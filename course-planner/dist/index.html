@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>虚拟选课 · 2027春 数学科学学院</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='white' font-family='PingFang SC,Microsoft YaHei,sans-serif'%3E%E9%80%89%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">选</div>
+    <div class="brand-text">
+      <h1>虚拟选课 · 排课台</h1>
+      <p class="sub" id="semesterLine">正在载入在册课程全表…</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="sync" id="syncState"><i class="dot" aria-hidden="true"></i><span id="syncText">连接中…</span></span>
+    <button id="btnRefresh" class="btn ghost" type="button">刷新数据</button>
+    <button id="btnClear" class="btn ghost" type="button">清空</button>
+    <button id="btnPrint" class="btn primary" type="button">打印 / 导出 PDF</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel side" aria-label="可选课程">
+    <section class="summary" id="summary"></section>
+
+    <div class="filters">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.9 10.5l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
+        <input id="search" type="search" placeholder="搜索课程名 / 代码 / 教师 / 教室" autocomplete="off" aria-label="搜索课程">
+      </div>
+      <div class="chips" id="catChips" role="group" aria-label="课程类别筛选"></div>
+      <div class="switches">
+        <label class="switch"><input type="checkbox" id="onlyFree"> 只看不冲突</label>
+        <label class="switch"><input type="checkbox" id="hideSelected"> 隐藏已选</label>
+      </div>
+    </div>
+
+    <div class="list" id="courseList"></div>
+    <p class="side-note">点击课程即可加入 / 移除；课表按周次自动判断单双周与起止周。</p>
+  </aside>
+
+  <section class="panel main" aria-label="课表">
+    <div class="tt-toolbar">
+      <div class="week-nav">
+        <button class="icon-btn" id="weekPrev" type="button" aria-label="上一周">‹</button>
+        <select id="weekSelect" aria-label="选择教学周"></select>
+        <button class="icon-btn" id="weekNext" type="button" aria-label="下一周">›</button>
+      </div>
+      <label class="switch"><input type="checkbox" id="hideInactive"> 隐藏非本周课程</label>
+      <div class="legend" id="legend" aria-label="课程类别图例"></div>
+    </div>
+
+    <div class="tt-wrap" id="ttWrap"></div>
+    <div id="conflictBox" class="below"></div>
+    <div id="unscheduledBox" class="below"></div>
+    <div id="printList" class="print-only"></div>
+  </section>
+</main>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
