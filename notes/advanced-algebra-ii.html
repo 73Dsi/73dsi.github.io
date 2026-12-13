@@ -58,19 +58,58 @@
   </div>
 </header>
 
-<main class="container">
+<main class="container note-body">
+  <article class="note-entry" id="aa2-notes">
 
-  <!-- ============================================================
-       每篇笔记一个 <article>：复制整个 article，改 id、标题、日期和内容。
-       公式用 \( ... \) 包裹，会自动渲染。
-       ============================================================ -->
+    <!-- ========== 改这里：章节链接 ==========
+         每章一个 <li>，链接到 advanced-algebra-ii/ 目录下的章节页；章下嵌套 <ul class="secs">
+         列该章的节（链接带章内锚点 #s1 等）；没有 \section 的章不嵌套。
+         新增章节时复制一个 <li> 改链接和章名，并在 advanced-algebra-ii/ 下复制一个章节页。
+         注意：测试题与试题解答不录入，只录入笔记正文。 -->
+    <h3>目录</h3>
+    <ul>
+      <li id="c1"><a href="advanced-algebra-ii/aa2-01.html">第一章 · 相抵、相似与对角化</a>
+        <ul class="secs">
+          <li><a href="advanced-algebra-ii/aa2-01.html#s1">1. 矩阵的相抵</a></li>
+          <li><a href="advanced-algebra-ii/aa2-01.html#s2">2. 矩阵的相似</a></li>
+          <li><a href="advanced-algebra-ii/aa2-01.html#s3">3. 特征值与特征向量</a></li>
+          <li><a href="advanced-algebra-ii/aa2-01.html#s4">4. 可对角化的条件</a></li>
+          <li><a href="advanced-algebra-ii/aa2-01.html#s5">5. 实对称矩阵的对角化</a></li>
+        </ul>
+      </li>
+      <li id="c2"><a href="advanced-algebra-ii/aa2-02.html">第二章 · 二次型</a>
+        <ul class="secs">
+          <li><a href="advanced-algebra-ii/aa2-02.html#s1">1. 二次型及其标准型</a></li>
+          <li><a href="advanced-algebra-ii/aa2-02.html#s2">2. 实二次型的规范型</a></li>
+          <li><a href="advanced-algebra-ii/aa2-02.html#s3">3. 正定矩阵与正定二次型</a></li>
+        </ul>
+      </li>
+      <li id="c3"><a href="advanced-algebra-ii/aa2-03.html">第三章 · 线性空间与线性映射再探</a>
+        <ul class="secs">
+          <li><a href="advanced-algebra-ii/aa2-03.html#s1">1. 子空间的和与直和</a></li>
+          <li><a href="advanced-algebra-ii/aa2-03.html#s2">2. 商空间</a></li>
+          <li><a href="advanced-algebra-ii/aa2-03.html#s3">3. 一些基本的线性变换</a></li>
+          <li><a href="advanced-algebra-ii/aa2-03.html#s4">4. 核与像</a></li>
+          <li><a href="advanced-algebra-ii/aa2-03.html#s5">5. 线性变换的不变子空间</a></li>
+          <li><a href="advanced-algebra-ii/aa2-03.html#s6">6. 极小多项式</a></li>
+          <li><a href="advanced-algebra-ii/aa2-03.html#s7">7. 幂零变换的Jordan典范型</a></li>
+          <li><a href="advanced-algebra-ii/aa2-03.html#s8">8. 线性变换的Jordan典范型</a></li>
+          <li><a href="advanced-algebra-ii/aa2-03.html#s9">9. 初等因子与不变因子</a></li>
+          <li><a href="advanced-algebra-ii/aa2-03.html#s10">10. 对偶空间</a></li>
+        </ul>
+      </li>
+      <li id="c4"><a href="advanced-algebra-ii/aa2-04.html">第四章 · 带度量的线性空间</a>
+        <ul class="secs">
+          <li><a href="advanced-algebra-ii/aa2-04.html#s1">1. 双线性函数</a></li>
+          <li><a href="advanced-algebra-ii/aa2-04.html#s2">2. 对称与反对称双线性函数</a></li>
+          <li><a href="advanced-algebra-ii/aa2-04.html#s3">3. 张量</a></li>
+          <li><a href="advanced-algebra-ii/aa2-04.html#s4">4. 实内积空间</a></li>
+          <li><a href="advanced-algebra-ii/aa2-04.html#s5">5. 带度量的线性空间拾遗</a></li>
+        </ul>
+      </li>
+    </ul>
 
-  <p class="note"><span data-lang="zh">笔记整理中，敬请期待。</span></p>
-
-  <!-- 示例结构，写好笔记后替换上面那句话：
-  <p class="note">笔记整理中，敬请期待。</p>
-  -->
-
+  </article>
 </main>
 
 <footer class="site-footer">

@@ -273,27 +273,31 @@ window.addEventListener('load', function () {
   document.querySelectorAll('.proof').forEach(function (p) {
     var q = p.querySelector('.qed');
     if (!q) return;
-    var trail = false;
-    for (var n = q.nextSibling; n; n = n.nextSibling)
-      if (n.nodeType !== 3 || n.textContent.trim() !== '') trail = true;
-    if (trail) p.appendChild(q);
-    var last = null;
-    for (var n = q.previousSibling; n; n = n.previousSibling) {
-      if (n.nodeType !== 3 || n.textContent.trim() !== '') { last = n; break; }
-    }
-    var host = null;
-    if (last && last.nodeType === 1 && last.matches('.katex-display')) host = last;
-    else if (last && last.nodeType === 1 && last.matches('p,div,li,section')) {
-      var ds = last.querySelectorAll('.katex-display');
-      if (ds.length) {
-        var ld = ds[ds.length - 1], after = false;
-        for (var m = ld.nextSibling; m; m = m.nextSibling)
-          if (m.nodeType !== 3 || m.textContent.trim() !== '') after = true;
-        if (!after) host = ld;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
       }
+      return null;
     }
-    if (host && host !== q.parentElement) host.appendChild(q);
-    else if (!host && q.parentElement !== p && q.parentElement.matches('p,div,li')) p.appendChild(q);
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
   });
 });
 </script>

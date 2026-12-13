@@ -1,0 +1,13 @@
+% aa2-ex-f10：交换图（高等代数 II 习题课 第六，e42 证明二内）。
+% 源 = Appx2.tex 第 556–563 行 tikzcd 原文，原样保留（tex 是唯一事实）。
+% 渲染记录：upmath.me /svg/ 接口，全量 URL 编码，curl 取回（python3 缺证书），
+% 删返回 SVG 里的 <script type="text/ecmascript">。
+% 本图宏处理：无宏展开；无中文（无需 o 占位注入）。
+        \begin{tikzcd}[row sep=tiny]
+        &\ker(\lambda \boldsymbol{I}-\boldsymbol{AB})&\ker(\lambda \boldsymbol{I}-\boldsymbol{BA})\\
+        f\colon&x&\boldsymbol{B}x\\
+        g\colon&\boldsymbol{A}x/\lambda&x
+        \arrow[<->,from=1-2,to=1-3,"1:1"]
+        \arrow[mapsto,from=2-2,to=2-3]
+        \arrow[mapsto,from=3-3,to=3-2]
+    \end{tikzcd}

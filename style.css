@@ -406,7 +406,6 @@ li { margin-bottom: 6px; }
 /* 行内小节头，与环境同格式、接排正文（编号并入全文连续序列） */
 .sub-head { font-weight: 600; }
 /* 连续编号的锚点跳转：落在顶栏下方 */
-.env[id], .sub[id] { scroll-margin-top: 64px; }
 /* 正文交叉引用：看起来像普通文字，点击跳到对应编号 */
 a.ref { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .env p { margin: 0.6em 0; }
@@ -490,7 +489,6 @@ blockquote.mumford .src { font-style: normal; text-align: right; }
 .toc li { margin: 0.3em 0; }
 .toc a { text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
-.note-body h3 { scroll-margin-top: 64px; }
 
 @media (min-width: 1240px) {
   /* 正文在视口正中，目录占左侧留白：三栏网格，左右两栏均分剩余宽度 */
@@ -611,7 +609,6 @@ html[data-theme="dark"] .dia-color { filter: invert(1) hue-rotate(180deg); }
 .course-sub { padding: 2px 16px 10px; font-size: 0.92rem; }
 .course-sub a { text-decoration: none; }
 .toc ol.toc-sub { list-style: none; margin: 2px 0 4px; padding-left: 1.1em; font-size: 0.85em; }
-/* ∎ 作为证明直接子元素时独占一行右对齐（移入公式块的情况不受影响） */
-.proof > .qed { display: block; text-align: right; }
+/* ∎ 一律 float 到证明最后一行右端（仿 amsart）；公式块内由 .katex-display > .qed 绝对定位 */
 /* 锚点跳转避开 sticky 顶栏（.top-bar 高 45px） */
 html { scroll-padding-top: 56px; }
