@@ -612,3 +612,8 @@ html[data-theme="dark"] .dia-color { filter: invert(1) hue-rotate(180deg); }
 /* ∎ 一律 float 到证明最后一行右端（仿 amsart）；公式块内由 .katex-display > .qed 绝对定位 */
 /* 锚点跳转避开 sticky 顶栏（.top-bar 高 45px） */
 html { scroll-padding-top: 56px; }
+
+/* enumerate[label=(\arabic*)]：圆括号数字标号 */
+ol.paren { list-style: none; margin: 0.4em 0 0.4em 1.6em; padding-left: 0; counter-reset: paren; }
+ol.paren > li { counter-increment: paren; }
+ol.paren > li::before { content: "(" counter(paren) ") "; }

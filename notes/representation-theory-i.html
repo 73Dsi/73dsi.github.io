@@ -24,6 +24,11 @@
   } catch (e) {}
 })();
 </script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 </head>
 
 <body>
@@ -32,7 +37,7 @@
 <div class="top-bar">
   <div class="container top-bar-inner">
         <a class="back-link" href="../notes.html">←
-          <span data-lang="zh">返回笔记目录</span>
+          <span>Notes index</span>
         </a>
         <div class="controls">
           <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
@@ -52,11 +57,1056 @@
 
 <div class="note-layout">
 
+<nav class="toc" aria-label="Contents">
+  <p class="toc-title">Contents</p>
+  <ol>
+    <li><a href="#s1">Lecture 1</a></li>
+    <li><a href="#s2">Lecture 2</a></li>
+    <li><a href="#s3">Lecture 3</a></li>
+    <li><a href="#s4">Lecture 4</a></li>
+    <li><a href="#s5">Lecture 5</a></li>
+  </ol>
+</nav>
+
 <main class="container note-body">
 
   <!-- ========== 改这里：表示论 I 笔记正文 ========== -->
-  <!-- 正文为手写英文笔记的 AI 转译稿；编号约定与其他笔记页相同（节编号 1.1、1.2 …，节内共用计数器）。 -->
-  <!-- 有公式后取消下方 KaTeX 注释；出现证明后跑 tools/sync-chrome.py --apply 补 ∎ 脚本。 -->
+  <!-- 正文为手写英文笔记的 AI 转译稿；编号约定与其他笔记页相同（节编号 K.J，节内共用计数器）。 -->
+
+  <h3 id="s1">Lecture 1</h3>
+
+  <p>Throughout, \(G\) is a finite group and \(F\) is a field.</p>
+
+  <div class="env def" id="e1"><span class="env-name">1.1. Definition (Representation).</span>
+    A <strong>representation</strong> of \(G\) is a pair \((\rho,V)\) where
+    <ul>
+      <li>\(V\) is a vector space over \(F\) (finite-dimensional, unless stated otherwise);</li>
+      <li>\(\rho \colon G \to \mathrm{GL}(V)\) is a homomorphism of groups.</li>
+    </ul>
+    One writes \(g\cdot v\) or \(gv\) for \(\rho(g)(v)\); the condition is
+    \(g(hv) = (gh)v\). The category of such pairs (with the morphisms below) is
+    denoted \(\mathrm{Rep}(G)\).
+  </div>
+
+  <div class="env def" id="e2"><span class="env-name">1.2. Definition (Morphisms of representations).</span>
+    A morphism \(V_1 \xrightarrow{f} V_2\) is an \(F\)-linear map such that
+    \[
+      f(gv) = g\,f(v) \qquad \text{for all } g \in G,\ v \in V_1 .
+    \]
+    The set of such morphisms is written \(\operatorname{Hom}_G(V_1,V_2)\). The map \(f\) is an
+    <strong>isomorphism</strong> if it is moreover bijective.
+  </div>
+
+  <div class="env def" id="e3"><span class="env-name">1.3. Definition (Matrix form).</span>
+    Fix a basis \(\mathcal{B} = \{e_1,\dots,e_n\}\) of \(V\). Then \(\rho\) corresponds to
+    a homomorphism
+    \[
+      \rho \colon G \longrightarrow \mathrm{GL}(V) \simeq \mathrm{GL}_n(F).
+    \]
+    If \(\mathcal{B}' = \{e_1',\dots,e_n'\}\) is another basis and
+    \((e_1 \cdots e_n) = (e_1' \cdots e_n')\,Q\), then the matrices are
+    related by
+    \[
+      \rho'(g) = Q\,\rho(g)\,Q^{-1}.
+    \]
+  </div>
+
+  <div class="env ex" id="e4"><span class="env-name">1.4. Example.</span>
+    <ul>
+      <li><strong>Trivial representation</strong> \(\mathbf{1}_G\): \(V = F\) and \(g\cdot v = v\) for all
+        \(g\), i.e. \(\rho(g) = \mathrm{id}_F\).
+      </li>
+      <li>A \(1\)-dimensional representation is the same thing as a homomorphism
+        \(G \to F^{\times}\), and such a homomorphism kills the commutator subgroup:
+        \[
+          \{\text{1-dim.\ reps}\}
+          \longleftrightarrow
+          \operatorname{Hom}(G, F^{\times})
+          = \operatorname{Hom}(G/G', F^{\times})
+          = \operatorname{Hom}(G^{\mathrm{ab}}, F^{\times}),
+        \]
+        displayed as the commuting diagram
+        <figure><img class="dia-img" src="representation-theory-i/dia/rt1-f1.svg" alt="交换图：左上 G、右上 F^×、左下 G^ab；G 到 F^× 横箭头 f，G 到 G^ab 竖虚箭头 π，G^ab 到 F^× 斜箭头 fbar"></figure>
+        where \(f(ghg^{-1}h^{-1}) = 1\).
+        In particular, for \(F = \mathbb{C}\) we write \(\widehat{G} := \operatorname{Hom}(G,\mathbb{C}^{\times})\).
+        <ol>
+          <li>\(G = \mathbb{Z}/n\mathbb{Z} = C_n\):
+            \[
+              \widehat{G}
+              = \bigl\{\xi_m \colon G \to \mathbb{C}^{\times},\ 1 \mapsto \zeta_n^{m}\bigr\}_{0 \le a \le n-1}
+              \simeq G ,
+            \]
+            where \(\zeta_n\) is a fixed \(n\)-th root of unity.
+          </li>
+          <li>\(G = G_1 \times G_2\) where \(G_1\) and \(G_2\) are cyclic:
+            \[
+              \widehat{G} \simeq \widehat{G}_1 \times \widehat{G}_2
+              \simeq G_1 \times G_2 \simeq G
+            \]
+          </li>
+        </ol>
+        Consequently
+        \[
+          \{\text{1-dim.\ reps}\} \longleftrightarrow \widehat{G}
+          \simeq \widehat{G/G'}\simeq G/G',
+          \qquad\text{so}\qquad
+          \#\{\text{1-dim.\ reps}\} = \#\,(G/G').
+        \]
+      </li>
+    </ul>
+  </div>
+
+  <div class="env ex" id="e5"><span class="env-name">1.5. Example (Permutation representation).</span>
+    Let \(G\) act on a set \(X\). Put
+    \[
+      V = \bigoplus_{x \in X} F e_x , \qquad \dim V = |X| , \qquad g\cdot e_x = e_{gx}.
+    \]
+    The special case \(X = G\) with the left multiplication action gives the
+    <strong>regular representation</strong> \(V_{\mathrm{reg}}\):
+    \[
+      \dim V_{\mathrm{reg}} = |G| .
+    \]
+  </div>
+
+  <div class="env def" id="e6"><span class="env-name">1.6. Definition (Group algebra).</span>
+    \[
+      F[G] = \Bigl\{\textstyle\sum_{g \in G} a_g\, g : a_g \in F\Bigr\}
+    \]
+    with the multiplication induced by \(G\); it is an \(F\)-algebra.
+  </div>
+
+  <div class="env rem" id="e7"><span class="env-name">1.7. Remark.</span>
+    \(F[G]\) is commutative \(\iff\) \(G\) is abelian.
+  </div>
+
+  <div class="env ex" id="e8"><span class="env-name">1.8. Example.</span>
+    Let \(G = \mathbb{Z}/4\mathbb{Z} = \langle s\rangle\) with \(s^{4} = 1\). Then
+    \(F[G] = F[s]\big/\langle s^{4} - 1\rangle\).
+    If \(F = \mathbb{C}\), then \(\mathbb{C}[G] \simeq \mathbb{C} \times \mathbb{C} \times \mathbb{C} \times\mathbb{C} \); if \(F = \mathbb{R}\), then \(\mathbb{R}[G] \simeq \mathbb{R} \times \mathbb{R} \times \mathbb{C}\).
+  </div>
+
+  <div class="env ex" id="e9"><span class="env-name">1.9. Example.</span>
+    For \(G = S_3\) one has \(\mathbb{C}[G] \simeq \mathbb{C} \times \mathbb{C} \times \mathrm{M}_2(\mathbb{C})\).
+  </div>
+
+  <div class="env thm" id="e10"><span class="env-name">1.10. Proposition (Universal property).</span>
+    Let \(R\) be an \(F\)-algebra. Then
+    \[
+      \operatorname{Hom}_{\mathsf{Grp}}\bigl(G, R^{\times}\bigr)
+      \simeq
+      \operatorname{Hom}_{F\text{-}\mathsf{alg}}\bigl(F[G], R\bigr).
+    \]
+  </div>
+
+  <p>Taking \(R = \operatorname{End}(V)\) with \(V\) a finite-dimensional \(F\)-vector space, this says:</p>
+
+  <table style="margin:0.8em auto;text-align:center">
+    <tbody>
+      <tr><td style="padding:2px 14px;text-align:left">representations of \(G\)</td><td style="padding:2px 8px">\(\longleftrightarrow\)</td><td style="padding:2px 14px;text-align:left">left \(F[G]\)-modules</td></tr>
+      <tr><td style="padding:2px 14px;text-align:left">morphisms</td><td style="padding:2px 8px">\(\longleftrightarrow\)</td><td style="padding:2px 14px;text-align:left">module homomorphisms</td></tr>
+      <tr><td style="padding:2px 14px;text-align:left">isomorphisms</td><td style="padding:2px 8px">\(\longleftrightarrow\)</td><td style="padding:2px 14px;text-align:left">module isomorphisms</td></tr>
+    </tbody>
+  </table>
+
+  <p>Here \(\rho : G \to \mathrm{GL}(V) = \operatorname{End}(V)^{\times}\) corresponds to the module structure
+    on \(V\). The trivial representation corresponds to
+    \[
+      \mathbf{1}_G \longleftrightarrow F e \quad (g\cdot e = e).
+    \]
+    The regular representation corresponds to \(V_{\mathrm{reg}} \leftrightarrow F[G]\).
+  </p>
+
+  <div class="env def" id="e11"><span class="env-name">1.11. Definition.</span>
+    Let \(V \in \mathrm{Rep}(G)\).
+    <ul>
+      <li>A <strong>subrepresentation</strong> is a subspace \(W \subseteq V\) with
+        \(g(W) \subseteq W\) for all \(g \in G\); equivalently \(W\) is a sub
+        \(F[G]\)-module.
+      </li>
+      <li>The <strong>quotient representation</strong> corresponds to the quotient
+        \(F[G]\)-module.
+      </li>
+      <li>\(V\) is <strong>irreducible</strong> (written \(V \in \mathrm{Irr}(G)\)) if \(V \neq 0\) and
+        the only subrepresentations are \(0\) and \(V\); equivalently \(V\) is a
+        simple module.
+      </li>
+      <li>\(V = W_1 \oplus W_2\) with \(W_1,W_2\) subrepresentations corresponds to a
+        direct sum of modules.
+      </li>
+    </ul>
+  </div>
+
+  <div class="env ex" id="e12"><span class="env-name">1.12. Example.</span>
+    A \(1\)-dimensional representation is irreducible.
+  </div>
+
+  <div class="env ex" id="e13"><span class="env-name">1.13. Example.</span>
+    Let \(G = S_3\) act on \(\{1,2,3\}\) and put \(V = Fe_1 \oplus Fe_2 \oplus Fe_3\).
+    Then
+    \[
+      V_1 = F(e_1 + e_2 + e_3) \simeq \mathbf{1}_G ,
+      \qquad
+      V_{\mathrm{std}} = \bigl\{x e_1 + y e_2 + z e_3 : x+y+z = 0\bigr\}.
+    \]
+    Here std means standard. If \(\operatorname{char} F \nmid 3\) then
+    \[
+      V = V_1 \oplus V_{\mathrm{std}}, \qquad \text{with } V_{\mathrm{std}} \text{ irreducible},
+    \]
+    whereas if \(\operatorname{char} F = 3\) then \(V_1 \subseteq V_{\mathrm{std}}\).
+  </div>
+
+  <div class="env thm" id="e14"><span class="env-name">1.14. Theorem (Maschke).</span>
+    \(\operatorname{char} F \nmid |G|\) if and only if the following holds:
+    for every representation \(V\) and every subrepresentation \(W \subseteq V\) there
+    exists a subrepresentation \(W' \subseteq V\) such that \(V = W \oplus W'\).
+  </div>
+
+  <div class="proof"><span class="env-name">Proof of \(\Rightarrow\).</span>
+    Let \(W \subseteq V\) be a subrepresentation. Choose a subspace \(W_0 \subseteq V\)
+    with \(V = W \oplus W_0\), and let \(P \colon V \to W\) be the projection along
+    \(W_0\).
+    <ul>
+      <li>If \(P \in \operatorname{Hom}_G(V,W)\), then \(W_0 = \ker P\) is a subrepresentation and
+        we are done.
+      </li>
+      <li>Otherwise consider the averaged (“symmetrized”) map
+        \[
+          P' = \frac{1}{|G|}\sum_{g \in G} \rho(g)\,P\,\rho(g)^{-1}
+              \in \operatorname{Hom}_G(V,W)
+          \qquad \Bigl(\text{uses } \operatorname{char} F \nmid |G|\Bigr).
+        \]
+        One checks \(P'|_{W} = \mathrm{id}_W\); hence \(W = W \oplus \ker P'\) and
+        \(\ker P'\) is the required subrepresentation.
+      </li>
+    </ul>
+  </div>
+
+  <div class="proof"><span class="env-name">Proof of \(\Leftarrow\).</span>
+    Let \(V = F[G]\) and let
+    \[
+      W = \ker\Bigl(F[G] \xrightarrow{\ f\ } F,\ g \mapsto 1\Bigr),
+    \]
+    which is a subrepresentation. By assumption \(V = W \oplus W'\) with \(W'\) a
+    subrepresentation, and
+    \[
+      W' \simeq V/W \simeq F \simeq \mathbf{1}_G .
+    \]
+    Since \(F[G]^{G} = Fe\) (the \(G\)-invariants are spanned by \(e = \sum_{g\in G} g\))
+    and \(W'\) is a trivial summand, necessarily \(W' = Fe\). On the other hand
+    \(f(e) = |G|\). If \(\operatorname{char} F \mid |G|\), then \(f(e) = 0\), hence
+    \(e \in \ker f = W\), so \(e \in W \cap W' = 0\),which is a contradiction.
+  </div>
+
+  <div class="env rem" id="e15"><span class="env-name">1.15. Remark.</span>
+    \(\operatorname{char} F \nmid |G|\) \(\iff\) \(F[G]\) is <strong>semisimple</strong>, i.e.
+    every module is a direct sum of simple modules (of finite dimension over \(F\)).
+  </div>
+
+  <div class="env thm" id="e16"><span class="env-name">1.16. Corollary.</span>
+    If \(\operatorname{char} F \nmid |G|\), every representation is a direct sum of
+    irreducible subrepresentations.
+  </div>
+
+  <div class="env rem" id="e17"><span class="env-name">1.17. Remark (Uniqueness of multiplicities).</span>
+    If \(V = \bigoplus_i V_i^{m_i}\) with \(V_i\) irreducible, the multiplicities \(m_i\)
+    are uniquely determined (Use Jordan–Hölder).
+  </div>
+
+  <p style="text-align:center">From now on we take \(F = \mathbb{C}\).</p>
+
+  <div class="env thm" id="e18"><span class="env-name">1.18. Proposition.</span>
+    If \(G\) is abelian, then every irreducible representation is \(1\)-dimensional.
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    For each \(g\) one has \(\rho(g)^{|G|} = \mathrm{id}_V\), so \(\rho(g)\) is diagonalizable
+    (its minimal polynomial divides \(x^{|G|}-1\), which has distinct roots). The
+    family \(\{\rho(g) : g \in G\}\) is commuting, hence <strong>simultaneously</strong>
+    diagonalizable. An irreducible representation in which every \(\rho(g)\) is
+    diagonal is therefore \(1\)-dimensional.
+  </div>
+
+  <div class="env ex" id="e19"><span class="env-name">1.19. Example.</span>
+    \(G = S_3\).
+    <ul>
+      <li>\(1\)-dimensional representations: Since \(S_3/S_3' = S_3/A_3 \simeq \mathbb{Z}/2\mathbb{Z}\), we have
+        \[
+         \mathbf{1}_G,\quad  \mathrm{sgn} \colon S_3 \to S_3/A_3 \to \{\pm 1\}.
+        \]
+      </li>
+      <li>\(2\)-dimensional: \(V_{\mathrm{std}}\).
+      </li>
+    </ul>
+    Hence \(\mathrm{Irr}(S_3) = \{\mathbf{1}_G,\ \mathrm{sgn},\ V_{\mathrm{std}}\}\).
+  </div>
+
+  <div class="env def" id="e20"><span class="env-name">1.20. Definition (Basic constructions).</span>
+    Let \(V, W \in \mathrm{Rep}(G)\).
+    <ul>
+      <li><strong>Direct sum</strong> \(V \oplus W\): \(g(v + w) = gv + gw\), i.e.
+        \[
+          \rho_{V\oplus W}(g)
+          = \begin{pmatrix} \rho_V(g) & 0 \\ 0 & \rho_W(g)\end{pmatrix},
+          \qquad \dim(V\oplus W) = \dim V + \dim W .
+        \]
+      </li>
+      <li><strong>Tensor product</strong> \(V \otimes W\): \(g(v \otimes w) = gv \otimes gw\),
+        i.e.
+        \[
+          \rho_{V\otimes W}(g) = \rho_V(g) \otimes \rho_W(g),
+          \qquad \dim(V\otimes W) = \dim V \cdot \dim W .
+        \]
+        For \(G = \mathbb{Z}/n\mathbb{Z}\) the characters multiply by
+        \(\zeta_a \otimes \zeta_b = \zeta_{a+b}\).
+      </li>
+      <li><strong>Dual</strong> \(V^{*}\): for \(f \in V^{*}\) and \(v \in V\),
+        \[
+          (g\cdot f)(v) = f(g^{-1}v),
+          \qquad
+          \rho_{V^{*}}(g) = \bigl(\rho_V(g)^{-1}\bigr)^{\intercal}.
+        \]
+        For \(G = \mathbb{Z}/n\mathbb{Z}\): \((\zeta_a)^{*} = \zeta_{-a}\).
+      </li>
+      <li><strong>\(\operatorname{Hom}\)-space</strong>: \(\operatorname{Hom}(V,W) = V^{*} \otimes W\) with
+        \[
+          (g\cdot f)(v) = g\bigl(f(g^{-1}v)\bigr).
+        \]
+      </li>
+    </ul>
+  </div>
+
+  <h3 id="s2">Lecture 2</h3>
+
+  <div class="env rem" id="e21"><span class="env-name">2.1. Question.</span>
+    How many irreducible representations are there? How to characterize them?
+  </div>
+
+  <div class="env thm" id="e22"><span class="env-name">2.2. Lemma (Schur).</span>
+    Let \(V, W \in \mathrm{Irr}(G)\). Then
+    \[
+      \dim \operatorname{Hom}_G(V,W) =
+      \begin{cases}
+        0, & V \not\simeq W,\\
+        1, & V \simeq W.
+      \end{cases}
+    \]
+    Moreover
+    \[
+      \operatorname{End}_G(V) = \{\lambda\,\mathrm{id}_V : \lambda \in \mathbb{C}\}.
+    \]
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Let \(0 \neq f \in \operatorname{Hom}_G(V,W)\). Then \(0 \neq \operatorname{im} f \subseteq W\)
+    with \(\operatorname{im} f\) a subrepresentation, so
+    \(\operatorname{im} f = W\); similarly \(0 \neq \ker f \subseteq V\) gives
+    \(\ker f = V\) or \(0\), and \(\ker f = V\) is excluded. Hence \(f\) is an isomorphism.
+    Next let \(f \in \operatorname{End}_G(V)\) and choose an eigenvalue \(\lambda\) of \(f\), i.e.
+    \(f - \lambda\,\mathrm{id}_V\) is not injective. But
+    \(f - \lambda\,\mathrm{id}_V \in \operatorname{End}_G(V)\), so by the first part
+    \(f - \lambda\,\mathrm{id}_V = 0\).
+  </div>
+
+  <div class="env thm" id="e23"><span class="env-name">2.3. Corollary.</span>
+    If \(G\) is abelian then its irreducible representations are \(1\)-dimensional.
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    For every \(g\) one has \(\rho(g) \in \operatorname{Hom}_G(V,V) = \{\lambda\,\mathrm{id}_V\}\) by Schur's
+    lemma; hence every subspace is stable and \(\dim V = 1\).
+  </div>
+
+  <div class="env def" id="e24"><span class="env-name">2.4. Definition.</span>
+    Let \(V \in \mathrm{Rep}(G)\). The <strong>character</strong> of \(V\) is
+    \[
+      \chi_V \colon G \to \mathbb{C}, \qquad g \mapsto \operatorname{tr}\bigl(\rho(g)\bigr).
+    \]
+  </div>
+
+  <div class="env thm" id="e25"><span class="env-name">2.5. Proposition.</span>
+    <ul>
+      <li>\(\chi_V(1) = \dim V\);</li>
+      <li>\(\chi_V(g^{-1}) = \overline{\chi_V(g)}\)
+        \quad (the eigenvalues \(\lambda_i\) of \(\rho(g)\) are roots of unity, so
+        the eigenvalues of \(\rho(g)^{-1} = \rho(g^{-1})\) are
+        \(\lambda_i^{-1} = \overline{\lambda_i}\));</li>
+      <li>\(\chi_V(ghg^{-1}) = \chi_V(h)\).</li>
+    </ul>
+  </div>
+
+  <div class="env def" id="e26"><span class="env-name">2.6. Definition.</span>
+    A <strong>class function</strong> is a function \(f \colon G \to \mathbb{C}\) such that
+    \[
+      f(ghg^{-1}) = f(h) \qquad (g,h \in G).
+    \]
+  </div>
+
+  <p>The space \(\mathrm{cf}(G)\) has, over \(\mathbb{C}\), the basis \(\{\mathbf{1}_C : C \text{ a conjugacy class}\}\); consequently
+    \[
+      \dim \mathrm{cf}(G) = \#\{\text{conjugacy classes}\}.
+    \]
+  </p>
+
+  <div class="env ex" id="e27"><span class="env-name">2.7. Example.</span>
+    <ul>
+      <li>If \(\dim V = 1\), then \(\chi_V(g) = \rho(g)\).</li>
+      <li>For a permutation representation \(G \curvearrowright X\),
+        \[
+          \chi_V(g) = \#\{x \in X : gx = x\}.
+        \]
+        In particular
+        \[
+          \chi_{V_{\mathrm{reg}}}(g) =
+          \begin{cases} |G|, & g = 1,\\ 0, & g \neq 1.\end{cases}
+        \]
+      </li>
+    </ul>
+  </div>
+
+  <div class="env thm" id="e28"><span class="env-name">2.8. Proposition.</span>
+    <ul>
+      <li>\(\chi_{V\oplus W}(g) = \chi_V(g) + \chi_W(g)\);</li>
+      <li>\(\chi_{V\otimes W}(g) = \chi_V(g)\cdot\chi_W(g)\);</li>
+      <li>\(\chi_{V^{*}}(g) = \chi_V(g^{-1}) = \overline{\chi_V(g)}\);</li>
+      <li>\(\chi_{\operatorname{Hom}(V,W)}(g) = \chi_{V^{*}\otimes W}(g)
+        = \overline{\chi_V(g)}\cdot\chi_W(g)\).</li>
+    </ul>
+  </div>
+
+  <div class="env ex" id="e29"><span class="env-name">2.9. Example (Character table of \(S_3\)).</span>
+    Let \(G = S_3\) and \(V = V_1 \oplus V_{\mathrm{std}}\). The conjugacy classes are
+    \(\{1\}\), the three transpositions, and the two \(3\)-cycles.
+    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+      <tbody>
+        <tr>
+          <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\((12),(23),(13)\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\((123),(132)\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(\chi_1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor"></td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px">\(\chi_V\)</td>
+          <td style="padding:2px 7px">\(3\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(0\)</td>
+          <td style="padding:2px 7px"></td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(\chi_{\mathrm{std}}\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(2\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(0\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(-1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="env def" id="e30"><span class="env-name">2.10. Definition (Inner product on class functions).</span>
+    \[
+      \langle f_1, f_2\rangle = \frac{1}{|G|}\sum_{g\in G} f_1(g)\,\overline{f_2(g)} .
+    \]
+  </div>
+
+  <div class="env thm" id="e31"><span class="env-name">2.11. Theorem (First orthogonality relation).</span>
+    If \(V, W \in \mathrm{Irr}(G)\), then
+    \[
+      \langle \chi_V, \chi_W\rangle =
+      \begin{cases} 1, & V \simeq W,\\ 0, & V \not\simeq W.\end{cases}
+    \]
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Compute
+    \[
+      \langle \chi_V,\chi_W\rangle
+      = \frac{1}{|G|}\sum_{g} \chi_V(g)\overline{\chi_W(g)}
+      = \frac{1}{|G|}\sum_{g\in G} \chi_{\operatorname{Hom}(W,V)}(g)
+      = \dim \operatorname{Hom}_G(W,V),\tag{*}
+    \]
+    where the last equality comes from the following averaging argument. consider
+    \[
+      P = \frac{1}{|G|}\sum_{g\in G}\rho(g) \colon V \longrightarrow V^{G}.
+    \]
+    Since \(P|_{V^{G}} = \mathrm{id}_{V^{G}}\), the map \(P\) is a projection, so \(P^{2} = P\) and
+    its eigenvalues are \(1\) and \(0\); hence
+    \[
+      \frac{1}{|G|}\sum_{g\in G}\chi_V(g) = \operatorname{tr} P = \dim V^{G}.
+    \]
+    For \(V\) irreducible, \(\dim V^{G} \in \{0,1\}\) (a \(G\)-invariant line is a
+    subrepresentation), and by Schur's lemma
+    \[
+      (\ast) = \dim \operatorname{Hom}_G(W,V)
+      = \begin{cases}1, & V \simeq W,\\ 0, & V \not\simeq W.\end{cases}
+    \]
+  </div>
+
+  <div class="env thm" id="e32"><span class="env-name">2.12. Corollary.</span>
+    Let \(W \in \mathrm{Rep}(G)\) and write \(W = \bigoplus_{i=1}^{s} V_i^{n_i}\) with \(V_i\)
+    irreducible. Then
+    \(
+      n_i = \langle \chi_W, \chi_{V_i}\rangle \). In particular
+    \[
+      W \simeq W' \iff \chi_W = \chi_{W'} .
+    \]
+  </div>
+
+  <div class="env ex" id="e33"><span class="env-name">2.13. Example (The regular representation).</span>
+    For \(V \in \mathrm{Irr}(G)\),
+    \[
+      \langle \chi_V, \chi_{V_{\mathrm{reg}}}\rangle
+      = \frac{1}{|G|}\sum_{g\in G}\chi_V(g)\,\overline{\chi_{V_{\mathrm{reg}}}(g)}
+      = \chi_V(1) = \dim V .
+    \]
+    Hence
+    \[
+      V_{\mathrm{reg}} \simeq \bigoplus_{V \in \mathrm{Irr}(G)} V^{\dim V}
+      \qquad\Longrightarrow\qquad
+      |G| = \dim V_{\mathrm{reg}} = \sum_{V \in \mathrm{Irr}(G)} (\dim V)^{2}
+    \]
+  </div>
+
+  <div class="env thm" id="e34"><span class="env-name">2.14. Corollary.</span>
+    \(W\) is irreducible \(\iff\) \(\langle \chi_W,\chi_W\rangle = 1\).
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Write \(W = \bigoplus_i V_i^{n_i}\). Then
+    \[
+      \langle \chi_W,\chi_W\rangle
+      = \Bigl\langle \sum_i n_i \chi_{V_i},\ \sum_j n_j \chi_{V_j}\Bigr\rangle
+      = n_1^{2} + \cdots + n_s^{2},
+    \]
+    which equals \(1\) exactly when one \(n_i\) equals \(1\) and the others vanish.
+  </div>
+
+  <div class="env ex" id="e35"><span class="env-name">2.15. Example (\(S_3\) continued).</span>
+    With the table of the previous section,
+    \[
+      \langle \chi_{\mathrm{std}},\chi_{\mathrm{std}}\rangle
+      = \frac{1}{6}\Bigl(2^{2} + 0^{2} + 0^{2} + 0^{2} + (-1)^{2} + (-1)^{2}\Bigr)
+      = 1,
+    \]
+    so \(V_{\mathrm{std}}\) is irreducible. Moreover \(1^{2} + 1^{2} + 2^{2} = 6 = |S_3|\), hence
+    \[
+      \mathrm{Irr}(S_3) = \{\mathbf{1},\ \mathrm{sgn},\ V_{\mathrm{std}}\}.
+    \]
+  </div>
+
+  <div class="env thm" id="e36"><span class="env-name">2.16. Theorem.</span>
+    The number of irreducible representations equals the number of conjugacy
+    classes:
+    \[
+      \#\mathrm{Irr}(G) = \#\{\text{conjugacy classes}\}.
+    \]
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Recall \(\dim \mathrm{cf}(G) = \#\{\text{conjugacy classes}\}\). Also
+    \(\{\chi_V : V \in \mathrm{Irr}(G)\}\) is an orthonormal set (<a href="#e31">Theorem 2.11</a>). It remains to show that it is a <strong>basis</strong> of
+    \(\mathrm{cf}(G)\).
+    Let \(f \in \mathrm{cf}(G)\) and assume \(\langle f, \chi_V\rangle = 0\) for all
+    \(V \in \mathrm{Irr}(G)\); we must show \(f = 0\). For \(V \in \mathrm{Irr}(G)\) define
+    \[
+      P_f = \sum_{g \in G} f(g)\,\rho(g) \colon V \to V .
+    \]
+    Then \(P_f \in \operatorname{Hom}_G(V,V) = \{\lambda\,\mathrm{id}_V\}\) by Schur, and
+    \[
+      \operatorname{tr}(P_f) = \sum_{g\in G} f(g)\,\chi_V(g) = |G|\,\langle f,\overline\chi_V\rangle .
+    \]
+    Hence
+    \[
+      P_f = \frac{|G|\,\langle f,\overline\chi_V\rangle}{\dim V}\,\mathrm{id}_V ,
+    \]
+    and by hypothesis \(P_f = 0\) for every irreducible \(V\); writing \(V_{\mathrm{reg}}\) as a
+    direct sum of irreducible representations, \(P_f\) acts as \(0\) on \(V_{\mathrm{reg}}\). Taking
+    \(\rho = \rho_{V_{\mathrm{reg}}}\) and \(e_1\) the basis vector at the identity,
+    \[
+      0 = P_f(e_1) = \sum_{g\in G} f(g)\,\rho(g)(e_1) = \sum_{g\in G} f(g)\, e_g ,
+    \]
+    so \(f(g) = 0\) for all \(g\) (the \(e_g\) are linearly independent). Thus \(f = 0\).
+  </div>
+
+  <div class="env thm" id="e37"><span class="env-name">2.17. Corollary.</span>
+    For \(f \in \mathrm{cf}(G)\) and \(W \in \mathrm{Rep}(G)\),
+    \[
+      f = \sum_{V \in \mathrm{Irr}(G)} \langle f,\chi_V\rangle\,\chi_V ,
+      \qquad
+      \chi_W = \sum_{V \in \mathrm{Irr}(G)} \langle \chi_W,\chi_V\rangle\,\chi_V .
+    \]
+  </div>
+
+  <h3 id="s3">Lecture 3</h3>
+
+  <div class="env thm" id="e38"><span class="env-name">3.1. Corollary.</span>
+    \(G\) is abelian \(\iff\) all irreducible representations have dimension \(1\).
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Write \(|G| = \sum_i n_i^{2}\) with \(n_i = \dim V_i\) over \(\mathrm{Irr}(G)\) and let \(r\) be
+    the number of conjugacy classes. Then
+    \[
+      \begin{aligned}
+        n_i = 1\ \ \forall i
+        &\iff r = |G| \\
+        &\iff \#\,(G/G') = |G| \\
+        &\iff \text{every conjugacy class is a single element} \\
+        &\iff G \text{ abelian}.
+      \end{aligned}
+    \]
+  </div>
+
+  <div class="env rem" id="e39"><span class="env-name">3.2. Remark (Reformulating first orthogonality).</span>
+    Recall that for irreducible \(i,j\)
+    \[
+      \frac{1}{|G|}\sum_{g\in G}\chi_i(g)\,\overline{\chi_j(g)} = \delta_{ij} .
+    \]
+    Grouping the terms by conjugacy classes this becomes
+    \[
+      \sum_{C\ \text{conj.\ class}} \frac{|C|}{|G|}\,\chi_i(C)\,\overline{\chi_j(C)}
+      = \delta_{ij} .
+    \]
+    consider the matrix
+    \[
+      B_{ij} = \Bigl(\sqrt{\frac{|C_j|}{|G|}}\ \chi_i(C_j)\Bigr)_{i,j \le r} ,
+    \]
+    whose <strong>rows</strong> are orthonormal. By linear algebra \(B\) is unitary, hence its
+    <strong>columns</strong> are also orthonormal:
+    \[
+      \forall\, C,C' : \qquad
+      \sum_{i=1}^{r} \sqrt{\frac{|C|}{|G|}}\sqrt{\frac{|C'|}{|G|}}\,
+      \chi_i(C)\,\overline{\chi_i(C')} = \delta_{C,C'} .
+    \]
+  </div>
+
+  <div class="env thm" id="e40"><span class="env-name">3.3. Theorem (Second orthogonality relation).</span>
+    Let \(C, C'\) be conjugacy classes. Then
+    \[
+      \sum_{i=1}^{r} \chi_i(C)\,\overline{\chi_i(C')}
+      = \frac{|G|}{|C|}\,\delta_{C,C'}
+      \qquad \bigl(C = C' \Rightarrow |C| = |C'|\bigr).
+    \]
+  </div>
+
+  <div class="proof"><span class="env-name">Proof (Second proof).</span>
+    Using the expansion of the indicator function of \(C\),
+    \[
+      \mathbf{1}_C = \sum_{V \in \mathrm{Irr}(G)} \langle \mathbf{1}_C,\chi_V\rangle\,\chi_V
+      = \sum_{V \in \mathrm{Irr}(G)} \frac{|C|}{|G|}\,\overline{\chi_V(C)}\,\chi_V .
+    \]
+    Evaluating at \(C'\) gives
+    \[
+      \delta_{C,C'}
+      = \sum_{V\in\mathrm{Irr}(G)} \frac{|C|}{|G|}\,\overline{\chi_V(C)}\,\chi_V(C'),
+    \]
+    which is the stated identity.
+  </div>
+
+  <div class="env ex" id="e41"><span class="env-name">3.4. Example (The quaternion group \(H_8\)).</span>
+    Let
+    \[
+      H_8 = \{\pm 1,\ \pm i,\ \pm j,\ \pm k\},
+      \qquad H_8' = \{\pm 1\},
+      \qquad H_8/H_8' \simeq C_2 \times C_2 .
+    \]
+    The conjugacy classes are \(\{1\}\), \(\{-1\}\), \(\{\pm i\}\), \(\{\pm j\}\),
+    \(\{\pm k\}\).
+    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+      <tbody>
+        <tr>
+          <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(-1\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(\pm i\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(\pm j\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(\pm k\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(\chi_1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px">\(\chi_2\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(-1\)</td>
+          <td style="padding:2px 7px">\(-1\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px">\(\chi_3\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(-1\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(-1\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px">\(\chi_4\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(-1\)</td>
+          <td style="padding:2px 7px">\(-1\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(\chi_5\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(2\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(-2\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(0\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(0\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(0\)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>We shall now prove, using the <strong>group algebra</strong>,</p>
+  <ol class="paren">
+    <li>\(\#\mathrm{Irr}(G) = \#\{\text{conjugacy classes}\}\),</li>
+    <li>\(\sum_i m_i^{2} = |G|\).</li>
+  </ol>
+
+  <div class="proof"><span class="env-name">Proof (via the structure of the group algebra).</span>
+    Since \(\mathbb{C}[G]\) is semisimple, write
+    \[
+      \mathbb{C}[G] \simeq \bigoplus_{i=1}^{s} \mathrm{M}_{n_i}(\mathbb{C})
+      \qquad\text{(as algebras).}
+    \]
+    The \(n_i\)'s run over all the possible simple modules, so \(s = \#\mathrm{Irr}(G)\).
+    Also \(m_i = \dim W_i\) for the corresponding simple module \(W_i\).
+    <p><strong>Step I.</strong> Let \(W \in \mathrm{Irr}(\mathbb{C}[G])\). Then \(\mathbb{C}[G] \to W\) is
+      surjective (otherwise the image is a proper submodule, and \(W\) has no
+      submodules): \(1 \mapsto a \neq 0\). By Jordan–Hölder, \(W\) has to be one of the
+      \(W_i\) above.</p>
+    <p><strong>Step II (matrix algebra decomposition).</strong>
+      \[
+        \operatorname{End}_{G}\bigl(\mathbb{C}[G]\bigr)
+        \simeq \operatorname{End}_{G}\Bigl(\bigoplus_{i=1}^{s} W_i^{m_i}\Bigr)
+        \overset{\text{(Schur)}}{\simeq} \prod_{i=1}^{s} \operatorname{End}_{G}\bigl(W_i^{m_i}\bigr)
+        \ \simeq\
+        \prod_{i=1}^{s} \mathrm{M}_{m_i}\bigl(\operatorname{End}_{G}(W_i)\bigr)
+        \overset{\text{(Schur)}}{\simeq} \prod_{i=1}^{s} \mathrm{M}_{m_i}(\mathbb{C}).
+      \]
+      Taking opposites (the opposite of \(\mathbb{C}[G]\) is \(\mathbb{C}[G]\) itself, the group being
+      finite) one obtains
+      \[
+        \mathbb{C}[G] \simeq \prod_{i=1}^{s} \mathrm{M}_{m_i}(\mathbb{C})^{\mathrm{op}}
+        \simeq \prod_{i=1}^{s}\mathrm{M}_{m_i}(\mathbb{C}^{\mathrm{op}})
+        = \prod_{i=1}^{s}\mathrm{M}_{m_i}(\mathbb{C})
+        \qquad \text{(as rings).}
+      \]</p>
+    <p><strong>Step III.</strong> \(s = r = \#\{\text{conjugacy classes}\}\).
+      Take centers:
+      \[
+        Z\bigl(\mathbb{C}[G]\bigr) = \prod_{i=1}^{s} Z\bigl(\mathrm{M}_{m_i}(\mathbb{C})\bigr)
+        = \prod_{i=1}^{s}\mathbb{C} .
+      \]
+      On the other hand
+      \[
+        Z(\mathbb{C}[G]) = \Bigl\{ \sum_g a_g g : a_{g} = a_{hgh^{-1}} \ \forall h\Bigr\}
+        = \operatorname{span}_{\mathbb{C}}\Bigl\{ e_C = \sum_{g\in C} g : C
+        \text{ a conjugacy class}\Bigr\},
+      \]
+      where one uses \(a\cdot a' = \sum_g a_g a'_g\) together with
+      \(a_{g} = a_{g^{-1}}\). Taking dimensions,
+      \[
+        \#\{\text{conjugacy classes}\} = s .
+      \]</p>
+    <p><strong>Step IV (explicit decomposition into simple modules).</strong>
+      \[
+        \mathbb{C}[G] = \bigoplus_{i=1}^{s} \mathrm{M}_{n_i}(\mathbb{C}).
+      \]
+      Each \(\mathrm{M}_{n_i}(\mathbb{C})\) has simple submodules
+      \[
+        V_{ij} = \begin{pmatrix} 0\\ \vdots\\ \ast\\ \vdots\\ 0\end{pmatrix}
+        \ \leftarrow \text{\(j\)-th column},
+        \qquad
+        \mathrm{M}_{n_i}(\mathbb{C}) = \bigoplus_{j=1}^{n_i} V_{ij} \simeq V_i^{\,n_i},
+      \]
+      also as \(\mathbb{C}[G]\)-modules via \(\mathbb{C}[G] \to \mathrm{M}_{n_i}(\mathbb{C})\). Consequently
+      \[
+        \mathbb{C}[G] \simeq \bigoplus_{i=1}^{s} V_i^{\,n_i},
+      \]
+      where \(\dim V_i = n_i\) and the \(V_i\) are pairwise non-isomorphic (they come
+      from different projections).</p>
+    <p><strong>Step V.</strong> Taking dimensions:
+      \[
+        |G| = \sum_{i=1}^{s} m_i^{2} = \sum_{i=1}^{s} (\dim V_i)^{2}.
+      \]</p>
+  </div>
+
+  <p>The next statement makes the decomposition \(\mathbb{C}[G] \simeq \prod_{i} \operatorname{End}(V_i)\) explicit and describes the corresponding idempotents \(e_i\).</p>
+
+  <div class="env thm" id="e42"><span class="env-name">3.5. Proposition.</span>
+    <ol class="paren">
+      <li>The map
+        \[
+          T \colon \mathbb{C}[G] \longrightarrow \prod_{i=1}^{r} \operatorname{End}(V_i),
+          \qquad
+          g \longmapsto \bigl(\rho_i(g)\bigr)_{1\le i \le r}
+        \]
+        is an isomorphism of algebras.</li>
+      <li>The inverse image of \((0,\dots,0,\mathrm{id}_{V_i},0,\dots,0)\) under \(T\) is
+        \[
+          e_i = \frac{\dim V_i}{|G|}\sum_{g\in G} \overline{\chi_i(g)}\, g .
+        \]</li>
+    </ol>
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    (1) By counting dimensions it suffices to show that \(T\) is injective. If
+    \(\sum_g a_g g \in \ker T\), then \(\sum_g a_g \rho_i(g)\) acts as zero on \(V_i\) for
+    every \(i\). Taking the direct sum, it acts as zero on \(V_{\mathrm{reg}}\), i.e.
+    \[
+      0 = \Bigl(\sum_g a_g \rho(g)\Bigr)(e_1) = \sum_{g} a_g e_g ,
+    \]
+    whence \(a_g = 0\) for all \(g\).
+    (2) Take the center: under
+    \[
+      \mathrm{cf}(G) \xrightarrow{\ \sim\ } Z(\mathbb{C}[G]) \xrightarrow{\ T\ } \prod_{i=1}^{r}\mathbb{C},
+      \qquad
+      f \longmapsto e_f = \sum_{g\in G} f(g)\, g \longmapsto
+      \Bigl(\frac{|G|\,\langle f,\overline\chi_i\rangle}{\dim V_i}\Bigr)_{i},
+    \]
+    one wants \(\langle f,\chi_i\rangle = 0\) for \(i \neq j\) and
+    \(\langle f,\chi_j\rangle = \tfrac{\dim V_j}{|G|}\) for the function \(f\) which is
+    \(1\) on \(V_j\) and \(0\) elsewhere. Substituting \(f(g) = \overline{\chi_j(g)}\) in
+    \(\sum_{g\in G} f(g)\,g\) gives the claimed formula for \(e_i\).
+  </div>
+
+  <div class="env rem" id="e43"><span class="env-name">3.6. Remark.</span>
+    The elements \(e_i\) satisfy
+    \[
+      e_i|_{V_i} = \mathrm{id}_{V_i}, \qquad e_i|_{V_j} = 0 \ (j \neq i),
+      \qquad\text{hence}\qquad
+      V = \bigoplus_{i=1}^{r} e_i V ,
+    \]
+    where \(e_i V\) is the direct sum of all copies of \(V_i\) inside \(V\) (the
+    <strong>isotypic component</strong> of \(V_i\)).
+  </div>
+
+  <div class="env ex" id="e44"><span class="env-name">3.7. Example.</span>
+    Let \(V \in \mathrm{Rep}(G)\). The isotypic component for \(\mathbf{1}_G\) is \(V^{G}\), and
+    \[
+      e_1 = \frac{1}{|G|}\sum_{g\in G} g
+    \]
+    is the projection \(V \to V^{G}\).
+  </div>
+
+  <h3 id="s4">Lecture 4</h3>
+
+  <p>Recall the identification
+    \[
+      \mathrm{cf}(G) \xrightarrow{\ \sim\ } Z(\mathbb{C}[G]) \xrightarrow{\ \operatorname{tr}\ } \mathbb{C},
+      \qquad
+      f \longmapsto e_f = \sum_{g\in G} f(g)\,g
+      \longmapsto \frac{|G|}{\dim V}\,\langle f,\overline\chi_V\rangle .
+    \]</p>
+
+  <div class="env thm" id="e45"><span class="env-name">4.1. Theorem.</span>
+    Let \(V \in \mathrm{Irr}(G)\). Then \(\dim V\) divides \(|G|\).
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    The idea is to prove that \(|G|/\dim V\) is an algebraic integer. consider the
+    ring homomorphism
+    \[
+      \operatorname{tr} \colon Z(\mathbb{C}[G]) \longrightarrow \mathbb{C},
+      \qquad
+      \rho_f = \sum_{g} f(g)\, g \longmapsto \frac{|G|}{\dim V}\langle f,\overline\chi_V\rangle .
+    \]
+    For each conjugacy class \(C\) consider
+    \[
+      \mathbf{1}_C \ \longleftrightarrow\ e_C = \sum_{g \in C} g
+      \ \longmapsto\ \frac{|G|}{\dim V}\langle \mathbf{1}_C,\overline\chi_V\rangle
+      = \frac{|G|}{\dim V}\cdot\frac{1}{|G|}\sum_{g\in G}\mathbf{1}_C(g)\chi_V(g)
+      = \frac{|C|}{\dim V}\,\chi_V(C).
+    \]
+    Now \(e_C \in Z(\mathbb{C}[G])\), which is a finitely generated \(\mathbb{Z}\)-module; hence \(e_C\)
+    is integral over \(\mathbb{Z}\), and so is
+    \[
+      \operatorname{tr}(e_C) = \frac{|C|}{\dim V}\,\chi_V(C) \in \overline{\mathbb{Z}}^{\,\mathrm{alg}} .
+    \]
+    Since \(V\) is irreducible, \(\langle \chi_V,\chi_V\rangle = 1\), i.e.
+    \[
+      \frac{1}{|G|}\sum_{\text{conj.\ classes } C} |C|\,\chi_V(C)\,\overline{\chi_V(C)}
+      = 1 .
+    \]
+    Therefore
+    \[
+      \frac{|G|}{\dim V}
+      = \sum_{C} \frac{|C|}{\dim V}\,\chi_V(C)\,\overline{\chi_V(C)}
+      \in \overline{\mathbb{Z}}^{\,\mathrm{alg}}
+    \]
+    (a sum of algebraic integers: each factor is the product of an algebraic
+    integer with a root of unity). Since moreover
+    \(|G|/\dim V \in \mathbb{Q}\), it follows that \(|G|/\dim V \in \mathbb{Z}\).
+  </div>
+
+  <div class="env thm" id="e46"><span class="env-name">4.2. Theorem.</span>
+    Let \(V \in \mathrm{Irr}(G)\). Then \(\dim V\) divides \([G : Z(G)]\).
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    The idea is that for \(g \in Z(G)\), \(\rho(g) \in \operatorname{End}_G(V) \simeq \mathbb{C}\,\mathrm{id}_V\), so
+    that \(\rho(g)\) is a scalar; one then applies <a href="#e45">Theorem 4.1</a> to a
+    suitable tensor power and divides by the size of a diagonal subgroup.
+    Consider \(\rho^{\otimes m} \colon G^{m} \to \mathrm{GL}(V^{\otimes m})\), which is
+    irreducible (exercise). Let
+    \[
+      H = \bigl\{(h_1,\dots,h_m) \in G^{m} : h_i \in Z(G) \text{ and }
+      h_1 h_2 \cdots h_m = 1\bigr\} \trianglelefteq G^{m} .
+    \]
+    Then \(H\) acts trivially on \(V^{\otimes m}\), so \(V^{\otimes m}\) becomes an
+    irreducible representation of \(G^{m}/H\). Since \(|H| = |Z(G)|^{m-1}\), <a href="#e45">Theorem 4.1</a> applied to \(G^{m}/H\) gives
+    \[
+      \dim V^{\otimes m} \ \Big|\ \frac{|G|^{m}}{|H|}
+      = \frac{|G|^{m}}{|Z(G)|^{m-1}},
+      \qquad\text{i.e.}\qquad
+      (\dim V)^{m} \ \Big|\ \frac{|G|^{m}}{|Z(G)|^{m-1}}
+      \quad \text{for all } m \in \mathbb{Z}_{+} .
+    \]
+    Hence
+    \[
+      \Bigl(\frac{|G|}{|Z(G)|\,\dim V}\Bigr)^{m} \in \frac{1}{|Z(G)|}\,\mathbb{Z}
+      \qquad \forall m ,
+    \]
+    forcing \(\dfrac{|G|}{|Z(G)|\dim V} \in \mathbb{Z}\), i.e. \(\dim V \mid [G:Z(G)]\).
+  </div>
+
+  <div class="env rem" id="e47"><span class="env-name">4.3. Remark.</span>
+    If \(A \trianglelefteq G\) is abelian and \(V \in \mathrm{Irr}(G)\) with \(A\) acting on \(V\)
+    by scalars (i.e. \(V\) lies over a character of \(A\)), then
+    \(\dim V \mid [G:A]\).
+  </div>
+
+  <p>We can now deduce some group-theoretic consequences of <a href="#e45">Theorem 4.1</a>.</p>
+
+  <div class="env thm" id="e48"><span class="env-name">4.4. Proposition.</span>
+    A group of order \(p^{2}\) is abelian.
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Write \(p^{2} = \sum_{i=1}^{r} n_i^{2}\) with \(n_i = \dim V_i\). By <a href="#e45">Theorem 4.1</a> each \(n_i\) divides \(p^{2}\), so \(n_i \in \{1,p\}\); and
+    \(n_1 = 1\) because the trivial representation occurs. If some \(n_i = p\) with
+    \(i \ge 2\), then
+    \[
+      p^{2} = \sum_{j} n_j^{2} \ \ge\ 1 + p^{2},
+    \]
+    a contradiction. Hence all \(n_i = 1\), i.e. every irreducible representation is
+    \(1\)-dimensional, and \(G\) is abelian.
+  </div>
+
+  <div class="env rem" id="e49"><span class="env-name">4.5. Remark (Solvable groups).</span>
+    Recall that \(G\) is <strong>solvable</strong> if there is a chain
+    \[
+      \{1\} = G_0 \trianglelefteq G_1 \trianglelefteq \cdots \trianglelefteq
+      G_{m-1} \trianglelefteq G_m = G
+      \qquad\text{with}\qquad G_i/G_{i-1}\ \text{abelian}.
+    \]
+  </div>
+
+  <div class="env thm" id="e50"><span class="env-name">4.6. Fact.</span>
+    For \(H \le G\): \(G\) solvable \(\iff\) \(H\) solvable and \(G/H\) solvable.
+  </div>
+
+  <div class="env thm" id="e51"><span class="env-name">4.7. Theorem (Burnside).</span>
+    A group of order \(p^{a}q^{b}\) is solvable.
+  </div>
+
+  <p>The proof uses the following consequence of Lecture 3: for an irreducible
+    character \(\chi\) and a conjugacy class \(C\),
+    \[
+      \operatorname{tr}(e_C) = \frac{|C|}{\chi(1)}\,\chi(C) \in \overline{\mathbb{Z}}^{\,\mathrm{alg}} .
+    \]</p>
+
+  <div class="env thm" id="e52"><span class="env-name">4.8. Lemma.</span>
+    If \(\dfrac{\chi(C)}{\chi(1)} \in \overline{\mathbb{Z}}^{\,\mathrm{alg}}\), then
+    \(\chi(C) = 0\) or \(\rho(C)\) is a scalar.
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Write \(n = \chi(1)\) and \(\chi(C) = \lambda_1 + \cdots + \lambda_n \in
+    \mathbb{Z}[\zeta_{|G|}]\), where the \(\lambda_i\) are roots of unity. In particular
+    \[
+      |\chi(C)| \le n = \chi(1).
+    \]
+    <ul>
+      <li>If \(|\chi(C)| = n = \chi(1)\), then \(\lambda_1 = \cdots = \lambda_n\),
+        so \(\rho(C)\) is a scalar.</li>
+      <li>If \(|\chi(C)| < n = \chi(1)\), then, taking the norm from
+        \(\mathbb{Q}(\zeta_{|G|})\) to \(\mathbb{Q}\),
+        \[
+          N_{\mathbb{Q}(\zeta_{|G|})/\mathbb{Q}}\Bigl(\frac{\chi(C)}{\chi(1)}\Bigr)
+          \in \mathbb{Q} \cap \overline{\mathbb{Z}}^{\,\mathrm{alg}} \cap (-1,1) = \{0\},
+        \]
+        so \(\chi(C) = 0\).</li>
+    </ul>
+  </div>
+
+  <div class="env thm" id="e53"><span class="env-name">4.9. Corollary.</span>
+    If \(\bigl(|C|,\chi(1)\bigr) = 1\) and \(\chi(C) \neq 0\), then \(\rho(C)\) is a
+    scalar.
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Choose \(a,b \in \mathbb{Z}\) with \(a|C| + b\chi(1) = 1\). Then
+    \[
+      \frac{\chi(C)}{\chi(1)}
+      = a\,\frac{|C|}{\chi(1)}\,\chi(C) + b\,\chi(C) \in \overline{\mathbb{Z}}^{\,\mathrm{alg}},
+    \]
+    since \(\frac{|C|}{\chi(1)}\chi(C) \in \overline{\mathbb{Z}}^{\,\mathrm{alg}}\) and
+    \(\chi(C) \in \overline{\mathbb{Z}}^{\,\mathrm{alg}}\). Apply <a href="#e52">Lemma 4.8</a>.
+  </div>
+
+  <div class="proof"><span class="env-name">Proof (of Burnside's theorem, Theorem 4.7).</span>
+    <p><strong>Step I.</strong> We may assume \(Z(G) = 1\): otherwise \(Z(G)\) is abelian, hence
+      solvable, and \(G/Z(G)\) is solvable by induction, so \(G\) is solvable.</p>
+    <p><strong>Step II.</strong> There exists a conjugacy class \(C \neq \{1\}\) with
+      \(|C| = p^{m}\). Otherwise every nontrivial conjugacy class has length divisible
+      by \(q\); using \(Z(G) = 1\) this leads to a contradiction (the class equation
+      \(|G| = 1 + \sum |C|\) would force \(q \mid 1\)).</p>
+    <p><strong>Step III.</strong> There exists an irreducible character \(\chi \neq \mathbf{1}\) with
+      \((p,\chi(1)) = 1\) and \(\chi(C) \neq 0\). Indeed, by the second orthogonality
+      relation,
+      \[
+        1 + \sum_{\chi \neq \mathbf{1}} \chi(1)\,\chi(C) = 0
+        \quad\Longrightarrow\quad
+        \frac{1}{p} + \sum_{\chi \neq \mathbf{1}} \frac{\chi(1)}{p}\,\chi(C) = 0 .
+      \]
+      If not, then for every \(\chi \neq \mathbf{1}\) either \(\frac{\chi(1)}{p} \in \mathbb{Z}\) or
+      \(\chi(C) = 0\); both lead to
+      \[
+        \sum_{\chi \neq \mathbf{1}} \frac{\chi(1)}{p}\,\chi(C) \in \overline{\mathbb{Z}}^{\,\mathrm{alg}},
+      \]
+      i.e. \(\frac{1}{p}\) is an algebraic integer — a contradiction.</p>
+    <p><strong>Step IV.</strong> \(G\) has a nontrivial normal subgroup \(N\). By <a href="#e53">Corollary 4.9</a>, \(\rho(C)\) is a scalar, hence
+      \(\rho(C) \in Z(\rho(G))\).
+      <ul>
+        <li>If \(\rho \colon G \to \mathrm{GL}(V)\) is injective, then \(C \subseteq Z(G)\) —
+          a contradiction.</li>
+        <li>If \(\rho\) is not injective, then \(\ker \rho\) is a nontrivial normal
+          subgroup.</li>
+      </ul>
+      By induction, \(|N| < |G|\) and \(|G/N| < |G|\) give \(N\) and \(G/N\) solvable, hence
+      \(G\) solvable.</p>
+  </div>
+
+  <h3 id="s5">Lecture 5</h3>
+  <p class="disclaimer">Pending — these notes are still being organized and will be uploaded later.</p>
 
 </main>
 
@@ -74,6 +1124,40 @@
     s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
     document.body.appendChild(s);
   })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
 </script>
 </body>
 </html>

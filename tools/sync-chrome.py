@@ -45,12 +45,15 @@ def back_of(path):
         return '../notes.html'
     return '../' + os.path.basename(os.path.dirname(path)) + '.html'
 
-def top_bar(path):
+def top_bar(path, src=''):
     back = back_of(path)
     lang = ('          <button id="lang-toggle" type="button" aria-label="Switch language / 切换语言">\n'
             '            <span data-lang="zh">EN</span><span data-lang="en">中文</span>\n'
             '          </button>\n') if page_class(path) == 'root' else ''
-    bl = ('        <a class="back-link" href="%s">←\n          <span data-lang="zh">返回笔记目录</span>\n        </a>\n' % back) if back else ''
+    if back and '<html lang="en">' in src and 'lang-toggle' not in src:
+        bl = ('        <a class="back-link" href="%s">←\n          <span>Notes index</span>\n        </a>\n' % back)
+    else:
+        bl = ('        <a class="back-link" href="%s">←\n          <span data-lang="zh">返回笔记目录</span>\n        </a>\n' % back) if back else ''
     cls = 'top-bar top-bar-bare' if path == 'index.html' else 'top-bar'
     return ('<div class="%s">\n  <div class="container top-bar-inner">\n' % cls
             + bl + '        <div class="controls">\n' + lang +
@@ -95,7 +98,7 @@ def canon_blocks(path, srcs, page_src):
   })();
 </script>''' % base
     d['noscript-css'] = '<noscript><link rel="stylesheet" href="%sstyle.css"></noscript>' % base
-    d['top-bar'] = top_bar(path)
+    d['top-bar'] = top_bar(path, page_src)
     d['main-loader'] = '''<script data-base="%s">
   (function () {
     var s = document.createElement('script');
