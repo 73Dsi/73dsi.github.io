@@ -141,7 +141,7 @@
       设\(\mathbb{F}\)是一个数域，则\(\mathbb{F}^n\)是\(\mathbb{F}\)上的线性空间，也称\(\mathbb{F}^n\)是\(\mathbb{F}\)上的<em>向量空间(vector space)</em>。因此线性空间中的元素都可称为向量。</div>
 
     <p>若无特殊说明，后文中向量空间\(\mathbb{F}^n\)中的元素都写成列向量的形式，即
-    \[\mathbb{F}^n=\{(a_1,\ldots,a_n)^{\mathrm{T}}\mid a_1,\ldots,a_n\in\mathbb{F}\}.\]</p>
+    \[\mathbb{F}^n=\{(a_1,\ldots,a_n)^{\intercal}\mid a_1,\ldots,a_n\in\mathbb{F}\}.\]</p>
 
     <h3 id="s2">2. 线性相关与线性无关</h3>
 
@@ -432,7 +432,7 @@
       <a class="eqref" href="#eq-star-6">\((*)\)</a>的解集作为\(\mathbb{F}^n\)的子集，是\(\mathbb{F}^n\)的一个子空间，称为<a class="eqref" href="#eq-star-6">\((*)\)</a>的<em>解空间</em>。解空间的一组基称为<em>基础解系</em>。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      解集显然非空。任取两个解\(X=(x_1,\ldots,x_n)^{\mathrm{T}}\)、\(Y=(y_1,\ldots,y_n)^{\mathrm{T}}\)，显然
+      解集显然非空。任取两个解\(X=(x_1,\ldots,x_n)^{\intercal}\)、\(Y=(y_1,\ldots,y_n)^{\intercal}\)，显然
       \[X+Y=\left(\begin{array}{c}
       x_1+y_1\\
       \cdots\\
@@ -582,7 +582,7 @@
       0&amp;0&amp;0&amp;0&amp;0
       \end{array}\right),
       \]
-      令自由变量都为零，得到一组特解\(\eta=(-1,-2,0,0)^{\mathrm{T}}\)。基础解系
+      令自由变量都为零，得到一组特解\(\eta=(-1,-2,0,0)^{\intercal}\)。基础解系
       \[\xi_1=\left(\begin{array}{c}
       -1\\
       2\\
@@ -658,7 +658,7 @@
 
     <div class="proof"><span class="env-name">证明.</span>
       任取\(V\)的一组基\(\eta_1,\ldots,\eta_n\)，\(W\)的一组基\(\xi_1,\ldots,\xi_m\)。设\(\mathcal{A}\)对应的矩阵为\(\boldsymbol{A}\)。
-      对任意\(\alpha=(\eta_1,\ldots,\eta_n){(x_1,\ldots,x_n)}^{\mathrm{T}}\)，有
+      对任意\(\alpha=(\eta_1,\ldots,\eta_n){(x_1,\ldots,x_n)}^{\intercal}\)，有
       \[\alpha\in\ker\mathcal{A}\iff \mathcal A(\alpha)=(\xi_1,\xi_2,\ldots,\xi_m)\boldsymbol{A}\left(\begin{array}{c}
       x_1\\
       x_2\\
@@ -666,7 +666,7 @@
       x_n
       \end{array}\right)=0,
       \]
-      即\(\ker\mathcal{A}\)是线性方程组\(\boldsymbol{A}{(x_1,\ldots,x_n)}^{\mathrm{T}}\)的解空间。注意
+      即\(\ker\mathcal{A}\)是线性方程组\(\boldsymbol{A}{(x_1,\ldots,x_n)}^{\intercal}\)的解空间。注意
       \[\dim\operatorname{im}\mathcal{A}=\dim\operatorname{span}\{\mathcal{A}(\xi_1),\ldots,\mathcal{A}(\xi_n)\}=\operatorname{rank}(\mathcal{A}(\xi_1),\ldots,\mathcal{A}(\xi_n))=\operatorname{rank}\boldsymbol{A},
       \]
       结合\(\dim V\)是该线性方程组未知数个数，得证。
@@ -706,7 +706,7 @@
       \(\dim\mathrm{M}_{m\times n}(\mathbb{F})=mn\)；\(\dim\operatorname{Hom}(V,W)=\dim(V)\cdot\dim(W)\)。</div>
 
     <div class="env thm" id="e64"><span class="env-name">命题7.18.</span>
-      \((\boldsymbol A+\boldsymbol B)^{\mathrm{T}}=\boldsymbol A^{\mathrm{T}}+\boldsymbol B^{\mathrm{T}}\)；\((k\boldsymbol A)^{\mathrm{T}}=k{\boldsymbol A}^{\mathrm{T}}\)。</div>
+      \((\boldsymbol A+\boldsymbol B)^{\intercal}=\boldsymbol A^{\intercal}+\boldsymbol B^{\intercal}\)；\((k\boldsymbol A)^{\intercal}=k{\boldsymbol A}^{\intercal}\)。</div>
 
     <h4 id="s7-2">7.2 矩阵的乘法</h4>
 
@@ -809,7 +809,7 @@
       \(\mathrm{M}_{n\times n}(\mathbb{F})\)是一个\(\mathbb{F}\)-代数。</div>
 
     <div class="env thm" id="e72"><span class="env-name">命题7.26.</span>
-      {(\boldsymbol{AB})}^{\mathrm{T}}={\boldsymbol{B}}^{\mathrm{T}}{\boldsymbol{A}}^{\mathrm{T}}。</div>
+      {(\boldsymbol{AB})}^{\intercal}={\boldsymbol{B}}^{\intercal}{\boldsymbol{A}}^{\intercal}。</div>
 
     <div class="env def" id="e73"><span class="env-name">定义7.27.</span>
       可以定义<em>方阵的幂</em> \(\boldsymbol{A}^k\)（约定\(\boldsymbol{A}^0=\boldsymbol{I}\)），且不难发现\(\boldsymbol{A}^l\boldsymbol{A}^k=\boldsymbol{A}^k\boldsymbol{A}^l\)。对多项式\(f(x)=a_nx^n+\cdots+a_1x^1+a_0x^0\)，定义\(f(\boldsymbol{A})=a_n\boldsymbol{A}^n+\cdots+a_1\boldsymbol{A}+a_0\boldsymbol{I}\)为<em>方阵的多项式</em>。</div>
@@ -818,7 +818,7 @@
       两个方阵的多项式是交换的。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      设\(\boldsymbol{A}=(a_{ij})_{m\times n}\)为某线性方程组的系数矩阵，\(\boldsymbol{X}={(x_1,\ldots,x_n)}^{\mathrm{T}},\beta={(b_1,\ldots,b_n)}^{\mathrm{T}}\)，则该线性方程组可被简单记为\(\boldsymbol{AX}=\beta\)。</div>
+      设\(\boldsymbol{A}=(a_{ij})_{m\times n}\)为某线性方程组的系数矩阵，\(\boldsymbol{X}={(x_1,\ldots,x_n)}^{\intercal},\beta={(b_1,\ldots,b_n)}^{\intercal}\)，则该线性方程组可被简单记为\(\boldsymbol{AX}=\beta\)。</div>
 
     <div class="env thm" id="e75"><span class="env-name">命题7.29.</span>
       \(|\boldsymbol{AB}|=|\boldsymbol{A}||\boldsymbol{B}|\)。</div>
@@ -878,11 +878,11 @@
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e79"><span class="env-name">命题7.33.</span>
-      已知\(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{R})\)，则\(\operatorname{rank} \boldsymbol{A}=\operatorname{rank}{\boldsymbol{A}^{\mathrm{T}}}\boldsymbol{A}\)。</div>
+      已知\(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{R})\)，则\(\operatorname{rank} \boldsymbol{A}=\operatorname{rank}{\boldsymbol{A}^{\intercal}}\boldsymbol{A}\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      考虑两个齐次线性方程组\({\boldsymbol{A}^{\mathrm{T}}}\boldsymbol{A}\boldsymbol{X}=\boldsymbol{0}\)与\(\boldsymbol{AX}=\boldsymbol{0}\)，显然后者的解一定是前者的解，只需证明前者的解也是后者的解。任取前者的解\(\boldsymbol{X}=\boldsymbol{X}_0\)。记\(\boldsymbol{AX}_0={(y_1,\ldots,y_m)}^{\mathrm{T}}\)，则
-      \[\sum_{k=1}^my_k^2={(\boldsymbol{AX}_0)}^{\mathrm{T}}\boldsymbol{AX}_0={\boldsymbol{X}_0}^{\mathrm{T}}{\boldsymbol{A}}^{\mathrm{T}}\boldsymbol{AX}_0=\boldsymbol{0},\]
+      考虑两个齐次线性方程组\({\boldsymbol{A}^{\intercal}}\boldsymbol{A}\boldsymbol{X}=\boldsymbol{0}\)与\(\boldsymbol{AX}=\boldsymbol{0}\)，显然后者的解一定是前者的解，只需证明前者的解也是后者的解。任取前者的解\(\boldsymbol{X}=\boldsymbol{X}_0\)。记\(\boldsymbol{AX}_0={(y_1,\ldots,y_m)}^{\intercal}\)，则
+      \[\sum_{k=1}^my_k^2={(\boldsymbol{AX}_0)}^{\intercal}\boldsymbol{AX}_0={\boldsymbol{X}_0}^{\intercal}{\boldsymbol{A}}^{\intercal}\boldsymbol{AX}_0=\boldsymbol{0},\]
       得到诸\(y_k=0\)，即\(\boldsymbol{AX}_0=\boldsymbol{0}\)。
       <span class="qed">∎</span></div>
 
@@ -897,8 +897,8 @@
         <li><em>对角(diagonal)矩阵</em> \(\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)；</li>
         <li><em>基本矩阵</em> \(\boldsymbol{E}_{ij}\)；</li>
         <li><em>上（下）三角(upper/lower-triangle)矩阵</em>、<em>严格上（下）三角矩阵</em>；</li>
-        <li><em>对称矩阵</em> \({\boldsymbol{A}^{\mathrm{T}}}=\boldsymbol{A}\)：关于对角线对称的矩阵；</li>
-        <li><em>斜对称矩阵</em> \({\boldsymbol{A}^{\mathrm{T}}}=-\boldsymbol{A}\)：对角线为零，对角线对应元素互为相反数的矩阵；</li>
+        <li><em>对称矩阵</em> \({\boldsymbol{A}^{\intercal}}=\boldsymbol{A}\)：关于对角线对称的矩阵；</li>
+        <li><em>斜对称矩阵</em> \({\boldsymbol{A}^{\intercal}}=-\boldsymbol{A}\)：对角线为零，对角线对应元素互为相反数的矩阵；</li>
         <li><em>初等矩阵</em>：对单位矩阵做一次初等行（列）变换得到的矩阵。共有以下三类：</li>
       </ul>
       \[\begin{aligned}\left(\begin{array}{ccccccc}
@@ -946,7 +946,7 @@
 
     <div class="proof"><span class="env-name">证明.</span>
       考虑恒等式
-      \[\boldsymbol{A}=\frac{\boldsymbol{A}+{\boldsymbol{A}^{\mathrm{T}}}}{2}+\frac{\boldsymbol{A}-{\boldsymbol{A}^{\mathrm{T}}}}{2}
+      \[\boldsymbol{A}=\frac{\boldsymbol{A}+{\boldsymbol{A}^{\intercal}}}{2}+\frac{\boldsymbol{A}-{\boldsymbol{A}^{\intercal}}}{2}
       \]
       即可。
       <span class="qed">∎</span></div>
@@ -1021,7 +1021,7 @@
       \(\boldsymbol{A}(\beta_1,\ldots,\beta_m)=(\boldsymbol{A}\beta_1,\ldots,\boldsymbol{A}\beta_m)\)。</div>
 
     <div class="env thm" id="e97"><span class="env-name">命题10.4.</span>
-      记\(\boldsymbol{A}=(\boldsymbol{A}_{ij})_{m\times n}\)，则\({\boldsymbol{A}^{\mathrm{T}}}=({{\boldsymbol{A}_{ji}}^{\mathrm{T}}})_{m\times n}\)。</div>
+      记\(\boldsymbol{A}=(\boldsymbol{A}_{ij})_{m\times n}\)，则\({\boldsymbol{A}^{\intercal}}=({{\boldsymbol{A}_{ji}}^{\intercal}})_{m\times n}\)。</div>
 
     <div class="env def" id="e98"><span class="env-name">定义10.5.</span>
       分块具有对角（上/下三角）形式的矩阵称为<em>准对角（上/下三角）矩阵</em>。</div>
@@ -1091,7 +1091,7 @@
       则称\(\eta_1,\ldots,\eta_n\)为\(E\)的一组<em>标准正交基(standard orthogonal basis)</em>。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      在\(\mathbb{R}^n\)的<em>标准内积</em> \((X,Y)={X}^{\mathrm{T}}Y\)下，\(\varepsilon_1,\ldots,\varepsilon_n\)是一组标准正交基。</div>
+      在\(\mathbb{R}^n\)的<em>标准内积</em> \((X,Y)={X}^{\intercal}Y\)下，\(\varepsilon_1,\ldots,\varepsilon_n\)是一组标准正交基。</div>
 
     <div class="env thm" id="e111"><span class="env-name">定理11.9.</span>
       任何有限维Euclid空间\(E\)都有一组标准正交基。</div>
@@ -1122,7 +1122,7 @@
       若Euclid空间\(E\)上的线性变换\(\mathcal{A}\)满足\((\mathcal A(\alpha),\mathcal A(\beta))=(\alpha,\beta)\)，则称其为\(E\)上的<em>正交变换(orthogonal transformation)</em>。</div>
 
     <div class="env def" id="e115"><span class="env-name">定义-定理11.13.</span>
-      \(\mathbb{R}\)上正交变换对应的矩阵\(\mathcal{A}(\eta_1,\ldots,\eta_n)=(\eta_1,\ldots,\eta_n)\boldsymbol{A}\)称为<em>正交矩阵</em>，满足\(\boldsymbol{A}{\boldsymbol{A}^{\mathrm{T}}}={\boldsymbol{A}^{\mathrm{T}}}\boldsymbol{A}=\boldsymbol{I}\)。</div>
+      \(\mathbb{R}\)上正交变换对应的矩阵\(\mathcal{A}(\eta_1,\ldots,\eta_n)=(\eta_1,\ldots,\eta_n)\boldsymbol{A}\)称为<em>正交矩阵</em>，满足\(\boldsymbol{A}{\boldsymbol{A}^{\intercal}}={\boldsymbol{A}^{\intercal}}\boldsymbol{A}=\boldsymbol{I}\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       记\(\boldsymbol{A}=(a_{ij})_{n\times n}\)，只需注意到

@@ -394,10 +394,10 @@
 
     <div class="proof"><span class="env-name">证明.</span>
       任取\(\chi_{\boldsymbol{A}}(\lambda)\)的复根\(\lambda_0\)，设\(0\ne \alpha\in\mathbb{C}^n\)使得\(\boldsymbol{A}\alpha=\lambda_0\alpha\)。两边分别取共轭和转置，得到
-      \[\boldsymbol{A}\overline{\alpha}=\overline{\lambda_0}\overline{\alpha},\quad {\alpha}^{\mathrm{T}}\boldsymbol{A}=\lambda_0{\alpha}^{\mathrm{T}}.\]
+      \[\boldsymbol{A}\overline{\alpha}=\overline{\lambda_0}\overline{\alpha},\quad {\alpha}^{\intercal}\boldsymbol{A}=\lambda_0{\alpha}^{\intercal}.\]
       那么
-      \[\lambda_0{\alpha}^{\mathrm{T}}\overline{\alpha}={\alpha}^{\mathrm{T}}\boldsymbol{A}\overline{\alpha}=\overline{\lambda_0}{\alpha}^{\mathrm{T}}\overline{\alpha},\]
-      结合\({\alpha}^{\mathrm{T}}\overline{\alpha}\ne 0\)，得到\(\lambda_0=\overline{\lambda_0}\)，即\(\lambda_0\in\mathbb{R}\)。
+      \[\lambda_0{\alpha}^{\intercal}\overline{\alpha}={\alpha}^{\intercal}\boldsymbol{A}\overline{\alpha}=\overline{\lambda_0}{\alpha}^{\intercal}\overline{\alpha},\]
+      结合\({\alpha}^{\intercal}\overline{\alpha}\ne 0\)，得到\(\lambda_0=\overline{\lambda_0}\)，即\(\lambda_0\in\mathbb{R}\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e38"><span class="env-name">引理5.2.</span>
@@ -405,7 +405,7 @@
 
     <div class="proof"><span class="env-name">证明.</span>
       任取实对称矩阵\(\boldsymbol{A}\)的两个不同特征值\(\lambda_1\)，\(\lambda_2\)，对应特征向量\(\alpha_1\)，\(\alpha_2\)，那么
-      \[(\lambda_1-\lambda_2)\cdot(\alpha_1,\alpha_2)=(\lambda_1\alpha_1,\alpha_2)-(\alpha_1,\lambda_2\alpha_2)={(\boldsymbol{A}\alpha_1)}^{\mathrm{T}}\alpha_2-{\alpha_1}^{\mathrm{T}}(\boldsymbol{A}\alpha_2)=0,\]
+      \[(\lambda_1-\lambda_2)\cdot(\alpha_1,\alpha_2)=(\lambda_1\alpha_1,\alpha_2)-(\alpha_1,\lambda_2\alpha_2)={(\boldsymbol{A}\alpha_1)}^{\intercal}\alpha_2-{\alpha_1}^{\intercal}(\boldsymbol{A}\alpha_2)=0,\]
       从而只能\((\alpha_1,\alpha_2)=0\)。
       <span class="qed">∎</span></div>
 
@@ -422,7 +422,7 @@
           \lambda_1&*\\
           0&\boldsymbol{B}
       \end{pmatrix}\]
-      因此上述分块矩阵就是\({\boldsymbol{P}}^{\mathrm{T}}\boldsymbol{AP}\)，是一个实对称矩阵，从而\(*\)对应0，\(\boldsymbol{B}\)是一个小一阶的实对称矩阵。对\(\boldsymbol{B}\)如法炮制，最终就得到了证明。
+      因此上述分块矩阵就是\({\boldsymbol{P}}^{\intercal}\boldsymbol{AP}\)，是一个实对称矩阵，从而\(*\)对应0，\(\boldsymbol{B}\)是一个小一阶的实对称矩阵。对\(\boldsymbol{B}\)如法炮制，最终就得到了证明。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e40"><span class="env-name">注记5.4.</span>

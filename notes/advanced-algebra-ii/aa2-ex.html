@@ -68,6 +68,7 @@
     <li><a href="#s7">第七次课</a></li>
     <li><a href="#s8">第八次课</a></li>
     <li><a href="#s9">第九次课</a></li>
+    <li><a href="#s10">第十次课</a></li>
     <li><a href="#s11">第十一次课</a></li>
     <li><a href="#s12">第十二次课</a></li>
     <li><a href="#s13">第十三次课</a></li>
@@ -173,22 +174,22 @@
     <div class="env def" id="e12"><span class="env-name">定义2.5.</span>
       令\(W \subseteq V = k^n\) 是一个子空间。我们记\(W\)的<em>假垂直空间</em>为：
       \[W^\perp:=\{v\in V\mid v\perp W\}.\]
-      其中\(v \perp W\) 定义为\(v \perp w\) 对任意\(w \in W\)，\(v \perp w\) 定义为\({v}^{\mathrm{T}} \cdot w = 0\)。</div>
+      其中\(v \perp W\) 定义为\(v \perp w\) 对任意\(w \in W\)，\(v \perp w\) 定义为\({v}^{\intercal} \cdot w = 0\)。</div>
 
     <div class="env thm" id="e13"><span class="env-name">命题2.6.</span>
       \(W^\perp\)不一定是\(W\)的补空间。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      令\(V=\mathbb{C}^2\)，\(W=\langle{(1,\mathrm{i})}^{\mathrm{T}}\rangle\)，则\(W^\perp=W\)。
+      令\(V=\mathbb{C}^2\)，\(W=\langle{(1,\mathrm{i})}^{\intercal}\rangle\)，则\(W^\perp=W\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e14"><span class="env-name">定理2.7.</span>
-      令\(W \subseteq V = k^n\) 是一个子空间。令\(\alpha_1,\ldots,\alpha_r\) 是\(W\)的一组基。则\(W^\perp  = \operatorname{ker}{\boldsymbol A}^{\mathrm{T}}\)，其中\(\boldsymbol A = (\alpha_1,\ldots,\alpha_r)\) ，也就是说\({\boldsymbol A}^{\mathrm{T}}\) 的第\(i\)行是\({\alpha_i}^{\mathrm{T}}\)。</div>
+      令\(W \subseteq V = k^n\) 是一个子空间。令\(\alpha_1,\ldots,\alpha_r\) 是\(W\)的一组基。则\(W^\perp  = \operatorname{ker}{\boldsymbol A}^{\intercal}\)，其中\(\boldsymbol A = (\alpha_1,\ldots,\alpha_r)\) ，也就是说\({\boldsymbol A}^{\intercal}\) 的第\(i\)行是\({\alpha_i}^{\intercal}\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       \(x\in W^{\perp}\)等价于\(x\in\alpha_i\)，\(i=1,\ldots,r,\)，也等价于
-      \[{\alpha_i}^{\mathrm{T}}\cdot x=0,\quad i=1,\ldots,r,\]
-      也等价于\({\boldsymbol{A}}^{\mathrm{T}}x=0\)，即\(x\in  \operatorname{ker}{\boldsymbol A}^{\mathrm{T}}\)。
+      \[{\alpha_i}^{\intercal}\cdot x=0,\quad i=1,\ldots,r,\]
+      也等价于\({\boldsymbol{A}}^{\intercal}x=0\)，即\(x\in  \operatorname{ker}{\boldsymbol A}^{\intercal}\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e15"><span class="env-name">定理2.8.</span>
@@ -199,7 +200,7 @@
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e16"><span class="env-name">定理2.9.</span>
-      \(\operatorname{ker} {\boldsymbol A}^{\mathrm{T}}=(\operatorname{im} \boldsymbol{A})^\perp\)。</div>
+      \(\operatorname{ker} {\boldsymbol A}^{\intercal}=(\operatorname{im} \boldsymbol{A})^\perp\)。</div>
 
     <div class="env thm" id="e17"><span class="env-name">定理2.10.</span>
       令\(W\subseteq k^n\) 是一个子空间。则\(\dim W + \dim W^\perp = n\)。</div>
@@ -208,17 +209,17 @@
       取定\(W\)的一组基\(\alpha_1, \ldots, \alpha_r\)。令矩阵\(\boldsymbol{A}_{n\times r} := (\alpha_1, \ldots, \alpha_r)\)，由列满知\(\operatorname{ker}\boldsymbol{A} = 0\)。
       <p>考虑左诱导映射
       \[\begin{aligned}
-        L_{{\boldsymbol{A}}^{\mathrm{T}}}\colon k^n&\to k^r\\
-        v&\mapsto {({\alpha_1}^{\mathrm{T}}\cdot v,\ldots {\alpha_r}^{\mathrm{T}}\cdot v)}^{\mathrm{T}} .
+        L_{{\boldsymbol{A}}^{\intercal}}\colon k^n&\to k^r\\
+        v&\mapsto {({\alpha_1}^{\intercal}\cdot v,\ldots {\alpha_r}^{\intercal}\cdot v)}^{\intercal} .
       \end{aligned}\]
-      容易验证\(\operatorname{ker}{\boldsymbol{A}}^{\mathrm{T}} = W^\perp\), \(\operatorname{im}\boldsymbol{A} = W\)。由维数公式我们有
-      \[n = \dim V = \dim \operatorname{ker}{\boldsymbol{A}}^{\mathrm{T}} + \dim \operatorname{im}{\boldsymbol{A}}^{\mathrm{T}}\leqslant \dim W^\perp+\dim W,\]
-      其中后一个不等式是由于\(\operatorname{im}{\boldsymbol{A}}^{\mathrm{T}}\subseteq k^r\)且按照设定\(\dim W = r\)。等号成立当且仅当\(\operatorname{im} {\boldsymbol{A}}^{\mathrm{T}}=k^r\)。</p>
-      <p>令\(V\subseteq k^r\) 是\({\boldsymbol A}^{\mathrm{T}}\)的列空间，同理可得\(\dim V +\dim V^\perp\geqslant r\)。注意到\(V = \operatorname{im} {\boldsymbol A}^{\mathrm{T}}\)，\(V^\perp = \operatorname{ker} {{\boldsymbol A}^{\mathrm{T}}}^{\mathrm{T}}= \operatorname{ker}\boldsymbol{A} = 0\)。故\(\dim V = r\)，也就是说\(\operatorname{im} {\boldsymbol A}^{\mathrm{T}} = k^r\)，定理得证。
+      容易验证\(\operatorname{ker}{\boldsymbol{A}}^{\intercal} = W^\perp\), \(\operatorname{im}\boldsymbol{A} = W\)。由维数公式我们有
+      \[n = \dim V = \dim \operatorname{ker}{\boldsymbol{A}}^{\intercal} + \dim \operatorname{im}{\boldsymbol{A}}^{\intercal}\leqslant \dim W^\perp+\dim W,\]
+      其中后一个不等式是由于\(\operatorname{im}{\boldsymbol{A}}^{\intercal}\subseteq k^r\)且按照设定\(\dim W = r\)。等号成立当且仅当\(\operatorname{im} {\boldsymbol{A}}^{\intercal}=k^r\)。</p>
+      <p>令\(V\subseteq k^r\) 是\({\boldsymbol A}^{\intercal}\)的列空间，同理可得\(\dim V +\dim V^\perp\geqslant r\)。注意到\(V = \operatorname{im} {\boldsymbol A}^{\intercal}\)，\(V^\perp = \operatorname{ker} {{\boldsymbol A}^{\intercal}}^{\intercal}= \operatorname{ker}\boldsymbol{A} = 0\)。故\(\dim V = r\)，也就是说\(\operatorname{im} {\boldsymbol A}^{\intercal} = k^r\)，定理得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e18"><span class="env-name">推论2.11（行秩等于列秩）.</span>
-      \(\dim \operatorname{im}\boldsymbol{A}=\dim\operatorname{im}{\boldsymbol{A}}^{\mathrm{T}}\)。</div>
+      \(\dim \operatorname{im}\boldsymbol{A}=\dim\operatorname{im}{\boldsymbol{A}}^{\intercal}\)。</div>
 
     <div class="env thm" id="e19"><span class="env-name">推论2.12.</span>
       \(W=(W^\perp)^\perp\)。</div>
@@ -417,7 +418,7 @@
       \end{pmatrix}
       \]
       的充要条件是：\(\operatorname{ker}\boldsymbol{A}\subseteq\operatorname{im}\boldsymbol{B}\)。
-      <p>显然只需考虑左侧向量组能生成\(\operatorname{im}\varphi_1\)的充要条件。对任意\({(\boldsymbol{A}x,x+\boldsymbol{B}y)}^{\mathrm{T}}\in\operatorname{im}\varphi_1\)，令
+      <p>显然只需考虑左侧向量组能生成\(\operatorname{im}\varphi_1\)的充要条件。对任意\({(\boldsymbol{A}x,x+\boldsymbol{B}y)}^{\intercal}\in\operatorname{im}\varphi_1\)，令
       \[x=\sum_{i=1}^r\lambda_ie_i+z,\quad z\in\operatorname{ker}\boldsymbol{A};\quad \boldsymbol{B}y=\sum_{i=1}^s\mu_i\beta_i,
       \]
       则
@@ -479,7 +480,7 @@
       我们用归纳法构造\(f\)的旗。
       <p>首先找到\(f\)的一个特征向量\(\alpha_1\)（根据代数闭性，特征向量一定存在）。令\(V_1=\langle\alpha_1\rangle\)，那么\(f(V_1)\subseteq V_1\)，归纳奠基证完。</p>
       <p>假设找到\(\alpha_1,\ldots,\alpha_i\)，且\(f(V_j)\subseteq V_j\)，其中\(V_j=\langle\alpha_1,\ldots,\alpha_j\rangle\)。我们想找到符合条件的\(\alpha_{i+1}\)。</p>
-      <p>设\(V_i^\perp\)有一组基\(\beta_1,\ldots,\beta_{r}\)，其中\(r=n-i\)。令矩阵\(\boldsymbol{P}={(\beta_1,\ldots,\beta_r)}^{\mathrm{T}}\)，则\(\operatorname{ker}\boldsymbol{P}=V_i\)。设\(f\)的某个矩阵表示为\(\boldsymbol{A}\)，考虑图表
+      <p>设\(V_i^\perp\)有一组基\(\beta_1,\ldots,\beta_{r}\)，其中\(r=n-i\)。令矩阵\(\boldsymbol{P}={(\beta_1,\ldots,\beta_r)}^{\intercal}\)，则\(\operatorname{ker}\boldsymbol{P}=V_i\)。设\(f\)的某个矩阵表示为\(\boldsymbol{A}\)，考虑图表
       <figure><img class="dia-img" src="dia/aa2-ex-f8.svg" alt="交换图：左上 k^n、右上 k^r、左下 k^n、右下 k^r；上边与下边横箭头 P（双头）向右，左侧竖箭头 A 向下，右侧竖虚箭头 B 向下"></figure>
       注意\(\boldsymbol{A}(\operatorname{ker}\boldsymbol{P})\subseteq\operatorname{ker}\boldsymbol{P}\)，下面验证存在\(\boldsymbol{B}\)使上图交换。</p>
       <p>首先验证\(\boldsymbol{B}\)良定。设\(\boldsymbol{P}x=\boldsymbol{P}x&#39;=y\)，则\(x-x&#39;\in\operatorname{ker} \boldsymbol{P}\)。需要\(\boldsymbol{B}y=\boldsymbol{PA}x=\boldsymbol{PA}x&#39;\)，即\(\boldsymbol{A}(x-x&#39;)\in\operatorname{ker}\boldsymbol{P}\)，这是成立的。再证明这是一个线性映射，按部就班即可。</p>
@@ -493,10 +494,10 @@
       这个证明其实可以用商空间的语言写。实际上，假垂直空间是商空间的提升。</div>
 
     <div class="env thm" id="e40"><span class="env-name">定理6.3.</span>
-      对\(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{C})\)，\(\boldsymbol{A}\sim{\boldsymbol{A}}^{\mathrm{T}}\)。</div>
+      对\(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{C})\)，\(\boldsymbol{A}\sim{\boldsymbol{A}}^{\intercal}\)。</div>
 
     <div class="proof"><span class="env-name">证明脉络.</span>
-      注意到这个结论是相似与对角分块不变的，因此只需要考虑单个Jordan块。进一步地可以设法消去对角线上的元素，最终归结为证明\(\boldsymbol{J}_0\sim{\boldsymbol{J}}^{\mathrm{T}}_0\)，其中
+      注意到这个结论是相似与对角分块不变的，因此只需要考虑单个Jordan块。进一步地可以设法消去对角线上的元素，最终归结为证明\(\boldsymbol{J}_0\sim{\boldsymbol{J}}^{\intercal}_0\)，其中
       \[\boldsymbol{J}_0=\begin{pmatrix}
           0&amp;1\\
           &amp;0&amp;1\\
@@ -509,7 +510,7 @@
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e41"><span class="env-name">注记6.4.</span>
-      实际上，该结论与基域的选取无关。其实还有\(\boldsymbol{A}\)与\({\boldsymbol{A}}^{\mathrm{T}}\)合同。</div>
+      实际上，该结论与基域的选取无关。其实还有\(\boldsymbol{A}\)与\({\boldsymbol{A}}^{\intercal}\)合同。</div>
 
     <div class="env thm" id="e42"><span class="env-name">命题6.5.</span>
       对任意\(\lambda\ne 0\)，都成立\(\operatorname{ker}(\lambda \boldsymbol{I}-\boldsymbol{AB})\cong\operatorname{ker}(\lambda \boldsymbol{I}-\boldsymbol{BA})\)。</div>
@@ -712,7 +713,7 @@
 
     <div class="proof"><span class="env-name">证明.</span>
       对\(r\)归纳。奠基显然。假设对\(r&lt;k\)，两族命题都成立，下面证明\(r=k\)的情形。
-      <p>设\(S\)为所有\(n\)级复对称阵构成的空间，定义\(\alpha(\boldsymbol{X})={\boldsymbol{A}}^{\mathrm{T}}\boldsymbol{X}+\boldsymbol{XA}\)，\(\beta(\boldsymbol{X} )={\boldsymbol{A}}^{\mathrm{T}}\boldsymbol{XA}\)。
+      <p>设\(S\)为所有\(n\)级复对称阵构成的空间，定义\(\alpha(\boldsymbol{X})={\boldsymbol{A}}^{\intercal}\boldsymbol{X}+\boldsymbol{XA}\)，\(\beta(\boldsymbol{X} )={\boldsymbol{A}}^{\intercal}\boldsymbol{XA}\)。
       注意到\(v_2(\dim S)&lt;k\)，用归纳假设就知\(\alpha\)，\(\beta\)有公共特征向量\(\boldsymbol{X}\)，设对应的特征值为\(\lambda\)，\(\mu\)。</p>
       <p>令\(t\)是二次方程\(x^2-\lambda x+\mu=0\)的一个复根，不难证明\(t\)就是\(\boldsymbol{A}\)的特征值，\(P_k\)证毕。</p>
       <p>由于\(P_k\)成立，因此\(\boldsymbol{A}\)有特征值\(\lambda\)。记\(S_\lambda=\operatorname{ker}(\lambda\cdot\operatorname{id}-\boldsymbol{A})\)，\(I_\lambda=\operatorname{im}(\lambda\cdot\operatorname{id}-\boldsymbol{A})\)，容易证明它们都是\(\boldsymbol{A}\)，\(\boldsymbol{B}\)的不变子空间。又因为\(\dim S_\lambda+\dim I_\lambda=n\)，因此
@@ -727,20 +728,20 @@
     <h3 id="s9">第九次课</h3>
 
     <div class="env def" id="e64"><span class="env-name">定义9.1.</span>
-      称复矩阵\(\boldsymbol{A}\) <em>正交</em>，如果\({\bar{\boldsymbol{A}}}^{\mathrm{T}}\boldsymbol{A}=\boldsymbol{I}\)。</div>
+      称复矩阵\(\boldsymbol{A}\) <em>正交</em>，如果\({\bar{\boldsymbol{A}}}^{\intercal}\boldsymbol{A}=\boldsymbol{I}\)。</div>
 
     <div class="env def" id="e65"><span class="env-name">定义9.2.</span>
-      定义\(\mathbb{C}^n\)上典范的内积为\((x,y):={\bar{y}}^{\mathrm{T}}x\)。它满足共轭双线性性。</div>
+      定义\(\mathbb{C}^n\)上典范的内积为\((x,y):={\bar{y}}^{\intercal}x\)。它满足共轭双线性性。</div>
 
     <div class="env thm" id="e66"><span class="env-name">定理9.3.</span>
       设\(\boldsymbol{A}\)是复方阵，则\(\boldsymbol{A}\)正交\(\iff\)\(\boldsymbol{A}\)保内积\(\iff\)\(\boldsymbol{A}\)保长\(\Longrightarrow\)\(\boldsymbol{A}\)保（实）角。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       若\(\boldsymbol{A}\)正交，则
-      \[(\boldsymbol{A}x,\boldsymbol{A}y)={\overline{\boldsymbol{A}y}}^{\mathrm{T}}\boldsymbol{A}x={\bar{y}}^{\mathrm{T}}x.
+      \[(\boldsymbol{A}x,\boldsymbol{A}y)={\overline{\boldsymbol{A}y}}^{\intercal}\boldsymbol{A}x={\bar{y}}^{\intercal}x.
       \]
       若\(\boldsymbol{A}\)保内积，则
-      \[|\boldsymbol{A}x|=(\boldsymbol{A}x,\boldsymbol{A}x)={\overline{\boldsymbol{A}x}}^{\mathrm{T}}\boldsymbol{A}x=(x,x)=|x|;\]
+      \[|\boldsymbol{A}x|=(\boldsymbol{A}x,\boldsymbol{A}x)={\overline{\boldsymbol{A}x}}^{\intercal}\boldsymbol{A}x=(x,x)=|x|;\]
       进而
       \[\cos\angle xoy=\frac{(x,y)}{|x||y|}=\frac{(\boldsymbol{A}x,\boldsymbol{A}y)}{|\boldsymbol{A}x||\boldsymbol{A}y|}=\cos\angle \boldsymbol{A}xo\boldsymbol{A}y.
       \]
@@ -756,7 +757,7 @@
       \end{aligned}\]
       所以就有
       \[
-          {\bar{\boldsymbol{A}}}^{\mathrm{T}}\boldsymbol{A}=\Bigl((\alpha_j,\alpha_i)\Bigr)_{i,j}=\boldsymbol{I}.
+          {\bar{\boldsymbol{A}}}^{\intercal}\boldsymbol{A}=\Bigl((\alpha_j,\alpha_i)\Bigr)_{i,j}=\boldsymbol{I}.
       \]
       </p>
       <span class="qed">∎</span></div>
@@ -821,6 +822,9 @@
       \]
       若\(\psi\)有非零解，则\(\det \boldsymbol{M}=0\)，即存在某个\(a_{ii}=b_{jj}\)，它们分别是\(\tilde{\boldsymbol{A}}\)，\(\tilde{\boldsymbol{B}}\)的特征值，得证。
       <span class="qed">∎</span></p></div>
+
+    <h3 id="s10">第十次课</h3>
+    <p>讲评期中试卷：Minkowski定理。</p>
 
     <h3 id="s11">第十一次课</h3>
 
@@ -1166,7 +1170,7 @@
       <p>为证明第三条结论，反设\(v\)与\(v'\)都是以\(\rho\)为特征值的特征向量，但它们不成比例。不妨设\(v&gt;0\)，\(v\)有一个分量为正数，那么可以取\(\varepsilon&gt;0\)使得\(v-\varepsilon v'\geqslant 0\)，且至少有一个但不是全部分量为零。但此时有
       \[v-\varepsilon v'=\rho^{-1}\boldsymbol{A}(v-\varepsilon v')&gt;0,\]
       矛盾。</p>
-      <p>考虑\(\boldsymbol{A}v=\rho v\)，\({u}^{\mathrm{T}}\boldsymbol{A}=\rho{u}^{\mathrm{T}}\)，则不难看出\(\mathbb{R}^n=\langle v\rangle \oplus\langle u\rangle^\perp\)是\(\boldsymbol{A}\)-不变的直和分解。记\(\boldsymbol{B}=\boldsymbol{A}|_{\langle u\rangle^\perp}\)，那么\(\chi_{\boldsymbol{A}}(\lambda)=(\lambda-\rho)\chi_{\boldsymbol{B}}\)。若\(\rho\)是\(\boldsymbol{B}\)的特征值，那么就有特征向量\(v'\)与\(v\)线性无关，这就与上一条矛盾。这就证明了最后一条结论。
+      <p>考虑\(\boldsymbol{A}v=\rho v\)，\({u}^{\intercal}\boldsymbol{A}=\rho{u}^{\intercal}\)，则不难看出\(\mathbb{R}^n=\langle v\rangle \oplus\langle u\rangle^\perp\)是\(\boldsymbol{A}\)-不变的直和分解。记\(\boldsymbol{B}=\boldsymbol{A}|_{\langle u\rangle^\perp}\)，那么\(\chi_{\boldsymbol{A}}(\lambda)=(\lambda-\rho)\chi_{\boldsymbol{B}}\)。若\(\rho\)是\(\boldsymbol{B}\)的特征值，那么就有特征向量\(v'\)与\(v\)线性无关，这就与上一条矛盾。这就证明了最后一条结论。
       <span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e118"><span class="env-name">命题14.6.</span>

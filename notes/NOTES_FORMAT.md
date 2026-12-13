@@ -48,7 +48,9 @@
   （`overflow-x: auto` + `width: max-content; min-width: 100%` 保证居中长公式左端可滑到），
   页面本身不会出横向滚动条；新笔记写公式不需要做任何额外处理。
 -  引号用弯引号 `“ ”`；网页上**禁止**出现 TeX 习惯的 `` ` `` 和 `''`。
--  节标题 `.note-body h3` 为 1.3em；所有跳转锚点已有 `scroll-margin-top: 64px`。
+-  矩阵转置一律写 `^{\intercal}`（不用 `^{\mathrm{T}}`）；`\zzhi` 宏按此展开。
+-  节标题 `.note-body h3` 为 1.3em；跳转锚点偏移由全局 `html { scroll-padding-top: 56px }` 提供，
+  不要再给元素加 `scroll-margin-top`（会双重叠加）。
 
 ## 5. 图
 

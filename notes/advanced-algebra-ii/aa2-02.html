@@ -86,13 +86,13 @@
       \(\mathbb{F}[x_1,\ldots,x_n]\)中的二次型与\(\mathrm{M}_n(\mathbb{F})\)中对称矩阵一一对应。</div>
 
     <div class="env thm" id="e3"><span class="env-name">推论1.3.</span>
-      记变量\(\boldsymbol{X}={(x_1,\ldots,x_n)}^{\mathrm{T}}\)，\(f\)的度量矩阵为\(\boldsymbol{M}\)，则\(f={\boldsymbol{X}}^{\mathrm{T}}\boldsymbol{MX}\)。</div>
+      记变量\(\boldsymbol{X}={(x_1,\ldots,x_n)}^{\intercal}\)，\(f\)的度量矩阵为\(\boldsymbol{M}\)，则\(f={\boldsymbol{X}}^{\intercal}\boldsymbol{MX}\)。</div>
 
     <div class="env def" id="e4"><span class="env-name">定义1.4.</span>
-      有两组变量\(\boldsymbol{X}={(x_1,\ldots,x_n)}^{\mathrm{T}}\)，\(\boldsymbol{Y}={(y_1,\ldots,y_n)}^{\mathrm{T}}\)。若存在\(\boldsymbol{P}\in\operatorname{GL}_n(\mathbb{F})\)，使得\(\boldsymbol{X}=\boldsymbol{PY}\)，则称\(\boldsymbol{Y}\)可由\(\boldsymbol{X}\) <em>通过非退化线性替换得到</em>。</div>
+      有两组变量\(\boldsymbol{X}={(x_1,\ldots,x_n)}^{\intercal}\)，\(\boldsymbol{Y}={(y_1,\ldots,y_n)}^{\intercal}\)。若存在\(\boldsymbol{P}\in\operatorname{GL}_n(\mathbb{F})\)，使得\(\boldsymbol{X}=\boldsymbol{PY}\)，则称\(\boldsymbol{Y}\)可由\(\boldsymbol{X}\) <em>通过非退化线性替换得到</em>。</div>
 
     <div class="env def" id="e5"><span class="env-name">定义1.5.</span>
-      若对称矩阵\(\boldsymbol{A},\boldsymbol{B}\in\mathrm{M}_n(\mathbb{F})\)满足，存在\(\boldsymbol{P}\in\operatorname{GL}_n(\mathbb{F})\)，使得\({\boldsymbol{P}}^{\mathrm{T}}\boldsymbol{AP}=\boldsymbol{B}\)，则称\(\boldsymbol{A}\)与\(\boldsymbol{B}\) <em>相合</em>。</div>
+      若对称矩阵\(\boldsymbol{A},\boldsymbol{B}\in\mathrm{M}_n(\mathbb{F})\)满足，存在\(\boldsymbol{P}\in\operatorname{GL}_n(\mathbb{F})\)，使得\({\boldsymbol{P}}^{\intercal}\boldsymbol{AP}=\boldsymbol{B}\)，则称\(\boldsymbol{A}\)与\(\boldsymbol{B}\) <em>相合</em>。</div>
 
     <div class="env thm" id="e6"><span class="env-name">推论1.6.</span>
       秩是相合的不变量。</div>
@@ -101,15 +101,15 @@
       相合矩阵是同一二次型在不同变量（非退化线性替换）下的度量矩阵。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \(f={\boldsymbol{X}}^{\mathrm{T}}\boldsymbol{MX}={(\boldsymbol{PY})}^{\mathrm{T}}\boldsymbol{M}(\boldsymbol{PY})={\boldsymbol{Y}}^{\mathrm{T}}({\boldsymbol{P}}^{\mathrm{T}}\boldsymbol{MP})\boldsymbol{Y}\)。
+      \(f={\boldsymbol{X}}^{\intercal}\boldsymbol{MX}={(\boldsymbol{PY})}^{\intercal}\boldsymbol{M}(\boldsymbol{PY})={\boldsymbol{Y}}^{\intercal}({\boldsymbol{P}}^{\intercal}\boldsymbol{MP})\boldsymbol{Y}\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e8"><span class="env-name">命题1.8.</span>
       实二次型可以通过一个非退化线性替换，使得其在新变量下只含平方项。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      对实二次型\(f={\boldsymbol{X}}^{\mathrm{T}}\boldsymbol{MX}\)，度量矩阵\(\boldsymbol{M}\)为实对称矩阵。存在\(\boldsymbol{P}\in\mathrm{O}_n(\mathbb{R})\)，使得
-      \[{\boldsymbol{P}}^{\mathrm{T}}\boldsymbol{MP}=\operatorname{diag}\{\lambda_1,\ldots,\lambda_n\},\]
+      对实二次型\(f={\boldsymbol{X}}^{\intercal}\boldsymbol{MX}\)，度量矩阵\(\boldsymbol{M}\)为实对称矩阵。存在\(\boldsymbol{P}\in\mathrm{O}_n(\mathbb{R})\)，使得
+      \[{\boldsymbol{P}}^{\intercal}\boldsymbol{MP}=\operatorname{diag}\{\lambda_1,\ldots,\lambda_n\},\]
       其中\(\lambda_1,\ldots,\lambda_n\)是\(n\)个特征值。作非退化的线性替换，得到\(f=\lambda_1 y_1^2+\cdots+\lambda_n y_n^2\)。
       <span class="qed">∎</span></div>
 
@@ -149,16 +149,16 @@
       任意域\(\mathbb{F}\)上的二次型都有标准型。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(f(x)={\boldsymbol{X}}^{\mathrm{T}}\boldsymbol{MX}\)，其中\(\boldsymbol{M}\)是对称矩阵。\(\boldsymbol{M}=0\)的情形显然，下设\(\boldsymbol{M}\ne 0\)。通过行列变换，不妨设\(a_{11}\ne 0\)，记
+      设\(f(x)={\boldsymbol{X}}^{\intercal}\boldsymbol{MX}\)，其中\(\boldsymbol{M}\)是对称矩阵。\(\boldsymbol{M}=0\)的情形显然，下设\(\boldsymbol{M}\ne 0\)。通过行列变换，不妨设\(a_{11}\ne 0\)，记
       \[
       \boldsymbol{M}=\begin{pmatrix}
-          a_{11}&amp;{\alpha}^{\mathrm{T}}\\
+          a_{11}&amp;{\alpha}^{\intercal}\\
           \alpha&amp;\boldsymbol{A}
       \end{pmatrix}.
       \]
       通过初等变换，存在\(\boldsymbol{P}_1\in\operatorname{GL}_n(\mathbb{F})\)，使
       \[
-      {\boldsymbol{P}_1}^{\mathrm{T}}\boldsymbol{MP}_1=\begin{pmatrix}
+      {\boldsymbol{P}_1}^{\intercal}\boldsymbol{MP}_1=\begin{pmatrix}
           a_{11}&amp;0\\
           0&amp;\boldsymbol{B}
       \end{pmatrix}.
@@ -170,7 +170,7 @@
       \(\mathbb{F}\)上的对称矩阵一定可以相合对角化。</div>
 
     <div class="env def" id="e14"><span class="env-name">定义1.14.</span>
-      定义<em>二次型的秩</em> \(\operatorname{rank}f=\operatorname{rank}\boldsymbol{M}\)，其中\(f(x)={\boldsymbol{X}}^{\mathrm{T}}\boldsymbol{MX}\)。定义是合理的，因为秩是相合不变量。</div>
+      定义<em>二次型的秩</em> \(\operatorname{rank}f=\operatorname{rank}\boldsymbol{M}\)，其中\(f(x)={\boldsymbol{X}}^{\intercal}\boldsymbol{MX}\)。定义是合理的，因为秩是相合不变量。</div>
 
     <h3 id="s2">2. 实二次型的规范型</h3>
 
@@ -197,7 +197,7 @@
           f(x)&amp;=y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_r^2\\
           &amp;=z_1^2+\cdots+z_q^2-z_{q+1}^2-\cdots-z_r^2.
       \end{aligned}\]
-      若\(p\ne q\)，不妨设\(p&gt;q\)。待定\(0\ne \boldsymbol{Y}={(k_1,\ldots,k_p,0,\ldots,0)}^{\mathrm{T}}\in\mathbb{R}^n\)，代入第一式，大于零；作非退化线性变换\(\boldsymbol{Z}=\boldsymbol{AY}\)（其中\(\boldsymbol{A}=(a_{ij})_{n}\)），即
+      若\(p\ne q\)，不妨设\(p&gt;q\)。待定\(0\ne \boldsymbol{Y}={(k_1,\ldots,k_p,0,\ldots,0)}^{\intercal}\in\mathbb{R}^n\)，代入第一式，大于零；作非退化线性变换\(\boldsymbol{Z}=\boldsymbol{AY}\)（其中\(\boldsymbol{A}=(a_{ij})_{n}\)），即
       \[\begin{aligned}
       z_1&amp;=a_{11}k_1+\cdots+a_{1p}k_p,\\
       &amp;\cdots\\
@@ -236,30 +236,30 @@
     <h3 id="s3">3. 正定矩阵与正定二次型</h3>
 
     <div class="env def" id="e23"><span class="env-name">定义3.1.</span>
-      若实对称矩阵\(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{R})\)满足对任意的\(0\ne \alpha\in\mathbb{R}^n\)，都有\({\alpha}^{\mathrm{T}}\boldsymbol{A}\alpha&gt;0\)，则称\(\boldsymbol{A}\)是一个<em>正定矩阵(positive definite matrix)</em>。也可以类似定义<em>正定二次型</em>。</div>
+      若实对称矩阵\(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{R})\)满足对任意的\(0\ne \alpha\in\mathbb{R}^n\)，都有\({\alpha}^{\intercal}\boldsymbol{A}\alpha&gt;0\)，则称\(\boldsymbol{A}\)是一个<em>正定矩阵(positive definite matrix)</em>。也可以类似定义<em>正定二次型</em>。</div>
 
     <div class="env thm" id="e24"><span class="env-name">命题3.2.</span>
       已知\(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{R})\)是实对称矩阵，则以下条件彼此等价：
       <ul>
         <li>\(\boldsymbol{A}\)正定；</li>
         <li>\(\boldsymbol{A}\)的正惯性指数\(p=n\)；</li>
-        <li>\(\boldsymbol{A}\)相合于\(\boldsymbol{I}_n\)，即存在\(\boldsymbol{P}\in\operatorname{GL}_n(\mathbb{R})\)，使得\(\boldsymbol{A}={\boldsymbol{P}}^{\mathrm{T}}\boldsymbol{P}\)；</li>
+        <li>\(\boldsymbol{A}\)相合于\(\boldsymbol{I}_n\)，即存在\(\boldsymbol{P}\in\operatorname{GL}_n(\mathbb{R})\)，使得\(\boldsymbol{A}={\boldsymbol{P}}^{\intercal}\boldsymbol{P}\)；</li>
         <li>\(\boldsymbol{A}\)的特征值都大于零。</li>
       </ul></div>
 
     <div class="proof"><span class="env-name">证明.</span>
       显然后三条彼此等价。下设\(\boldsymbol{A}\)正定。若\(p&lt;n\)，设存在\(\boldsymbol{Q}\in\operatorname{GL}_n(\mathbb{R})\)，使得
       \[
-      {\boldsymbol{Q}}^{\mathrm{T}}\boldsymbol{AQ}=\begin{pmatrix}
+      {\boldsymbol{Q}}^{\intercal}\boldsymbol{AQ}=\begin{pmatrix}
           \boldsymbol{I}_p\\
           &amp;-\boldsymbol{I}_q\\
           &amp;&amp;0
       \end{pmatrix}_n.
       \]
-      取\(\alpha={(\underbrace{0,\ldots,0}_p,1,\ldots,1)}^{\mathrm{T}}\)，则\({\alpha}^{\mathrm{T}}\boldsymbol{A}\alpha\leqslant 0\)，矛盾；
-      <p>若存在\(\boldsymbol{Q}\in\operatorname{GL}_n(\mathbb{R})\)，使得\({\boldsymbol{Q}}^{\mathrm{T}}\boldsymbol{AQ}=\boldsymbol{I}_n\)，则对任意\(0\ne \alpha\in\mathbb{R}^n\)，有
+      取\(\alpha={(\underbrace{0,\ldots,0}_p,1,\ldots,1)}^{\intercal}\)，则\({\alpha}^{\intercal}\boldsymbol{A}\alpha\leqslant 0\)，矛盾；
+      <p>若存在\(\boldsymbol{Q}\in\operatorname{GL}_n(\mathbb{R})\)，使得\({\boldsymbol{Q}}^{\intercal}\boldsymbol{AQ}=\boldsymbol{I}_n\)，则对任意\(0\ne \alpha\in\mathbb{R}^n\)，有
       \[
-          {\alpha}^{\mathrm{T}}\boldsymbol{A}\alpha={\alpha}^{\mathrm{T}}({\boldsymbol{Q}}^{\mathrm{T}})^{-1}\boldsymbol{Q}^{-1}\alpha={(\boldsymbol{Q}^{-1}\alpha)}^{\mathrm{T}}(\boldsymbol{Q}^{-1}\alpha)&gt;0,
+          {\alpha}^{\intercal}\boldsymbol{A}\alpha={\alpha}^{\intercal}({\boldsymbol{Q}}^{\intercal})^{-1}\boldsymbol{Q}^{-1}\alpha={(\boldsymbol{Q}^{-1}\alpha)}^{\intercal}(\boldsymbol{Q}^{-1}\alpha)&gt;0,
       \]
       即\(\boldsymbol{A}\)正定。
       <span class="qed">∎</span></div>
@@ -274,31 +274,31 @@
       设\(\boldsymbol{A}\)是实对称矩阵，则\(\boldsymbol{A}\)正定的充要条件是\(\boldsymbol{A}\)的所有顺序主子式大于零。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \((\Rightarrow)\) 设\(0\ne \beta\in\mathbb{R}^k\)，\(\alpha={({\beta}^{\mathrm{T}},0,\ldots,0)}^{\mathrm{T}}\)，\(\boldsymbol{A}\)的\(k\)阶顺序主子式对应的矩阵为\(\boldsymbol{A}_k\)，那么
+      \((\Rightarrow)\) 设\(0\ne \beta\in\mathbb{R}^k\)，\(\alpha={({\beta}^{\intercal},0,\ldots,0)}^{\intercal}\)，\(\boldsymbol{A}\)的\(k\)阶顺序主子式对应的矩阵为\(\boldsymbol{A}_k\)，那么
       \[
-      {\beta}^{\mathrm{T}}\boldsymbol{A}_k\beta={\alpha}^{\mathrm{T}}\boldsymbol{A}\alpha&gt;0,
+      {\beta}^{\intercal}\boldsymbol{A}_k\beta={\alpha}^{\intercal}\boldsymbol{A}\alpha&gt;0,
       \]
       从而\(\boldsymbol{A}_k\)也正定，行列式大于零。
       <p>\((\Leftarrow)\) 以下对\(n\)施归纳法。归纳奠基平凡。设
       \[
       \boldsymbol{A}=\begin{pmatrix}
           \boldsymbol{A}_{n-1}&amp;\boldsymbol{B}\\
-          {\boldsymbol{B}}^{\mathrm{T}}&amp;a
+          {\boldsymbol{B}}^{\intercal}&amp;a
       \end{pmatrix},
       \]
       那么\(\boldsymbol{A}_{n-1}\)的所有顺序主子式大于零，由归纳假设知\(\boldsymbol{A}_{n-1}\)正定，特别地可逆。施行列变换，知存在\(\boldsymbol{P}\in\operatorname{GL}_n(\mathbb{R})\)，使得
       \[
-      \boldsymbol{A}={\boldsymbol{P}}^{\mathrm{T}}\begin{pmatrix}
+      \boldsymbol{A}={\boldsymbol{P}}^{\intercal}\begin{pmatrix}
           \boldsymbol{A}_{n-1}&amp;0\\
           0&amp;b
       \end{pmatrix}\boldsymbol{P}.
       \]
-      那么对任意\(0\ne \alpha\in\mathbb{R}^n\)，记\(\boldsymbol{P}\alpha={({\beta}_{n-1}^{\mathrm{T}},c)}^{\mathrm{T}}\)，那么
+      那么对任意\(0\ne \alpha\in\mathbb{R}^n\)，记\(\boldsymbol{P}\alpha={({\beta}_{n-1}^{\intercal},c)}^{\intercal}\)，那么
       \[
-          {\alpha}^{\mathrm{T}}\boldsymbol{A}\alpha={(\boldsymbol{P}\alpha)}^{\mathrm{T}}\begin{pmatrix}
+          {\alpha}^{\intercal}\boldsymbol{A}\alpha={(\boldsymbol{P}\alpha)}^{\intercal}\begin{pmatrix}
           \boldsymbol{A}_{n-1}&amp;0\\
           0&amp;b
-      \end{pmatrix}(\boldsymbol{P}\alpha)={\beta}_{n-1}^{\mathrm{T}}\boldsymbol{A}_{n-1}\beta_{n-1}+bc^2\geqslant 0,
+      \end{pmatrix}(\boldsymbol{P}\alpha)={\beta}_{n-1}^{\intercal}\boldsymbol{A}_{n-1}\beta_{n-1}+bc^2\geqslant 0,
       \]
       注意等号不能同时取到，因此\(\boldsymbol{A}\)正定。
       <span class="qed">∎</span></div>
@@ -307,7 +307,7 @@
       设\(\boldsymbol{A}\)是实对称矩阵，则\(\boldsymbol{A}\)正定的充要条件是\(\boldsymbol{A}\)的所有主子式大于零。</div>
 
     <div class="env def" id="e29"><span class="env-name">定义3.7.</span>
-      若实对称矩阵\(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{R})\)满足对任意的\(\alpha\in\mathbb{R}^n\)，都有\({\alpha}^{\mathrm{T}}\boldsymbol{A}\alpha\geqslant 0\)，则称\(\boldsymbol{A}\)是一个<em>半正定矩阵(positive semi-definite matrix)</em>。也可以类似定义<em>半正定二次型</em>。</div>
+      若实对称矩阵\(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{R})\)满足对任意的\(\alpha\in\mathbb{R}^n\)，都有\({\alpha}^{\intercal}\boldsymbol{A}\alpha\geqslant 0\)，则称\(\boldsymbol{A}\)是一个<em>半正定矩阵(positive semi-definite matrix)</em>。也可以类似定义<em>半正定二次型</em>。</div>
 
     <div class="env rem" id="e30"><span class="env-name">注记3.8.</span>
       也可以类似定义<em>负定</em>、<em>半负定</em>的概念。最后可以定义<em>不定</em>的概念。</div>
@@ -321,7 +321,7 @@
         <li>\(\boldsymbol{A}\)半正定；</li>
         <li>\(\boldsymbol{A}\)的负惯性指数\(q=0\)；</li>
         <li>\(\boldsymbol{A}\)相合于\(\operatorname{diag}\{\boldsymbol{I}_n,0\}\)；</li>
-        <li>存在\(\boldsymbol{P}\in\mathrm{M}_n(\mathbb{R})\)，使得\(\boldsymbol{A}={\boldsymbol{P}}^{\mathrm{T}}\boldsymbol{P}\)；</li>
+        <li>存在\(\boldsymbol{P}\in\mathrm{M}_n(\mathbb{R})\)，使得\(\boldsymbol{A}={\boldsymbol{P}}^{\intercal}\boldsymbol{P}\)；</li>
         <li>\(\boldsymbol{A}\)的特征值都非负；</li>
         <li>\(\boldsymbol{A}\)的所有主子式非负。</li>
       </ul></div>

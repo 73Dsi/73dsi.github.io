@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- 语言由脚本自动切换：这里默认写中文，页面上的"EN/中文"按钮可以切换 -->
-<html lang="zh-CN" class="lang-zh">
+<html lang="en" class="lang-en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,10 +24,9 @@
     var t = localStorage.getItem('theme');
     if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
     var l = localStorage.getItem('lang');
-    if (l !== 'zh' && l !== 'en') {
-      l = ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0) ? 'zh' : 'en';
-    }
+    if (l !== 'zh' && l !== 'en') l = 'en';
     d.classList.add('lang-' + l);
+    d.lang = l === 'zh' ? 'zh-CN' : 'en';
   } catch (e) { d.classList.add('lang-zh'); }
 })();
 </script>

@@ -93,12 +93,12 @@
       记\(\boldsymbol{M}=\bigl(f(\eta_i,\eta_j)\bigr)\in\mathrm{M}_n(\mathbb{F})\)为\(f\)的<em>度量矩阵</em>。度量矩阵依赖于基的选取。</div>
 
     <div class="env thm" id="e4"><span class="env-name">命题1.4.</span>
-      取\(\alpha=(\eta_1,\ldots,\eta_n)\boldsymbol{X}\)，\(\beta=(\eta_1,\ldots,\eta_n)\boldsymbol{Y}\)，则\(f(\alpha,\beta)={\boldsymbol{X}}^{\mathrm{T}}\boldsymbol{MY}\)。</div>
+      取\(\alpha=(\eta_1,\ldots,\eta_n)\boldsymbol{X}\)，\(\beta=(\eta_1,\ldots,\eta_n)\boldsymbol{Y}\)，则\(f(\alpha,\beta)={\boldsymbol{X}}^{\intercal}\boldsymbol{MY}\)。</div>
 
     <div class="env thm" id="e5"><span class="env-name">命题1.5.</span>
       取\(V\)上双线性函数\(f\)在基\(\eta_1,\ldots,\eta_n\)下的度量矩阵为\(\boldsymbol{M}\)，另取一组基
       \[(\xi_1,\ldots,\xi_n)=(\eta_1,\ldots,\eta_n)\boldsymbol{P},\]
-      记\(f\)在这组基下的度量矩阵为\(\boldsymbol{M}'\)，则\(\boldsymbol{M}'={\boldsymbol{P}}^{\mathrm{T}}\boldsymbol{MP}\)。即不同基下的度量矩阵彼此相合。</div>
+      记\(f\)在这组基下的度量矩阵为\(\boldsymbol{M}'\)，则\(\boldsymbol{M}'={\boldsymbol{P}}^{\intercal}\boldsymbol{MP}\)。即不同基下的度量矩阵彼此相合。</div>
 
     <div class="env def" id="e6"><span class="env-name">定义1.6.</span>
       称\(\operatorname{rank} \boldsymbol{M}\)为\(f\)的<em>矩阵秩</em>，记为\(\operatorname{rank}_mf\)。定义合理，因为秩是相合不变量。</div>
@@ -126,7 +126,7 @@
       \(f\)非退化等价于\(f\)的度量矩阵满秩，也等价于左右根基中一个为零。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(\alpha\)对应向量\(\boldsymbol{X}\)。注意\(\alpha\in\operatorname{rad}_Lf\)等价于\({\boldsymbol{X}}^{\mathrm{T}}\boldsymbol{MY}=0\)对任意向量\(\boldsymbol{Y}\)，也等价于\({\boldsymbol{X}}^{\mathrm{T}}\boldsymbol{M}=0\)，所以\(\operatorname{rad}_Lf=0\)等价于\({\boldsymbol{X}}^{\mathrm{T}}\boldsymbol{M}=0\)只有零解，也等价于\(\boldsymbol{M}\)满秩。同理，\(\operatorname{rad}_Rf=0\)也等价于\(\boldsymbol{M}\)满秩。
+      设\(\alpha\)对应向量\(\boldsymbol{X}\)。注意\(\alpha\in\operatorname{rad}_Lf\)等价于\({\boldsymbol{X}}^{\intercal}\boldsymbol{MY}=0\)对任意向量\(\boldsymbol{Y}\)，也等价于\({\boldsymbol{X}}^{\intercal}\boldsymbol{M}=0\)，所以\(\operatorname{rad}_Lf=0\)等价于\({\boldsymbol{X}}^{\intercal}\boldsymbol{M}=0\)只有零解，也等价于\(\boldsymbol{M}\)满秩。同理，\(\operatorname{rad}_Rf=0\)也等价于\(\boldsymbol{M}\)满秩。
       <span class="qed">∎</span></div>
 
     <h3 id="s2">2. 对称与反对称双线性函数</h3>
