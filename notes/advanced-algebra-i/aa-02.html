@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高等代数 I · 第二章 多项式环 · 笔记</title>
+<meta name="description" content="高等代数 I（H）第二章：多项式环——一元多项式的基本概念、带余除法与欧氏整环、最大公因式与主理想整环、唯一分解定理与唯一分解整环、重因式与根、不可约多项式、一元多项式环补遗、多元多项式环的基本性质、对称多项式初探">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../advanced-algebra-i.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41 1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">高等代数 I · 第二章 · 多项式环</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+\1  <ol>
+    <li><a href="#s1">1. 一元多项式的基本概念</a></li>
+    <li><a href="#s2">2. 带余除法与欧氏整环</a></li>
+    <li><a href="#s3">3. 最大公因式与主理想整环</a></li>
+    <li><a href="#s4">4. 唯一分解定理与唯一分解整环</a></li>
+    <li><a href="#s5">5. 重因式与根</a></li>
+    <li><a href="#s6">6. 不可约多项式</a></li>
+      <ol class="toc-sub"><li><a href="#s6-1">6.1 复系数不可约多项式</a></li><li><a href="#s6-2">6.2 实系数不可约多项式</a></li><li><a href="#s6-3">6.3 有理系数不可约多项式与整系数不可约多项式</a></li></ol>
+    <li><a href="#s7">7. *一元多项式环补遗</a></li>
+      <ol class="toc-sub"><li><a href="#s7-1">7.1 一元多项式环上的中国剩余定理</a></li><li><a href="#s7-2">7.2 Bezout定理系数别解</a></li><li><a href="#s7-3">7.3 分圆多项式一瞥</a></li><li><a href="#s7-4">7.4 多项式版本的Fermat大定理</a></li><li><a href="#s7-5">7.5 多项式版本的Goldbach猜想</a></li></ol>
+    <li><a href="#s8">8. 多元多项式环的基本性质</a></li>
+    <li><a href="#s9">9. 对称多项式初探</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="ma-ch">
+    <h3 id="s1">1. 一元多项式的基本概念</h3>
+    <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
+    设\(\mathbb{F}\)是一个域，\(x\)是一个不定元，\(n\in\mathbb{N}\)。设\(a_0,a_1,\ldots,a_n\in\mathbb{F}\)，称
+    \[f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\]
+    <p>为\(\mathbb{F}\)上的<em>多项式(polynomial)</em>。诸\(a_ix^i\)称为\(f(x)\)的<em>项(term)</em>，其中若\(a_n\ne 0\)，则称\(a_nx^n\)为<em>首项(leading term)</em>；称\(a_0\)为<em>常数项(constant)</em>。诸\(a_i\)称为\(f(x)\)的<em>系数(coefficient)</em>。</p>
+    <p>若\(n\ne 0\)，则称\(n\)为\(f(x)\)的<em>次数(degree)</em>，记作\(\deg f\)。特别地，规定\(\deg 0=-\infty\)。</p>
+    </div>
+    <div class="env def" id="e2"><span class="env-name">定义-定理1.2.</span>
+    设\(\mathbb{F}\)是一个域。考虑\(\mathbb{F}\)上多项式组成的集合
+    \[\mathbb{F}[x]:=\{a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\mid a_0,a_1,\ldots,a_n\in\mathbb{F},n\in\mathbb{N}\},\]
+    <p>再引入加法和乘法：设</p>
+    \[f(x)=\sum_{i=0}^ma_ix^i,\quad g(x)=\sum_{i=0}^{n}b_ix^i,\]
+    <p>记</p>
+    \[+\colon f(x)+g(x)\overset{\triangle}{\mapsto}\sum_{i=0}^{\max\{m,n\}}(a_i+b_i)x_i,\quad {\cdot}\ \colon f(x)\cdot g(x)\overset{\triangle}{\mapsto}\sum_{k=0}^{m+n}\Biggl(\sum_{i+j=k}a_ib_j\Biggr)x^k,\]
+    <p>则\((\mathbb{F}[x],+,\cdot)\)构成一个环，称为\(\mathbb{F}\)上的<em>一元多项式环</em>。实际上，\(\mathbb{F}[x]\)是一个含幺交换环。</p>
+    </div>
+    <div class="env thm" id="e3"><span class="env-name">引理1.3.</span>
+    已知\(f,g\in\mathbb{F}[x]\)，则\(\deg(fg)=\deg f+\deg g\)、\(\deg(f\pm g)\leqslant \deg f+\deg g\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    沿用上述定义中的记号。当\(f\)、\(g\)均非零时，只需注意到
+    \[f(x)g(x)=a_nb_nx^{m+n}+\text{低次项}\implies\deg(fg)=\deg f+\deg g\]
+    <p>与</p>
+    \[f(x)\pm g(x)=\sum_{i=0}^{\max\{m,n\}}(a_i\pm b_i)x^i\implies\deg(f\pm g)\leqslant \deg f+\deg g.\]
+    <p>当\(f\)、\(g\)中有0时，容易验证命题也正确。</p>
+          <span class="qed">∎</span></div>
+    <div class="env rem" id="e4"><span class="env-name">注记1.4.</span>
+    如果定义环\(R\)上的多项式环\(R[x]\)，则上述第一条引理不再正确，需修正为\(\deg(fg)\leqslant \deg f+\deg g\)。这是因为无零因子性不一定被满足。
+    </div>
+    <div class="env thm" id="e5"><span class="env-name">命题1.5.</span>
+    \(\mathbb{F}[x]\)是一个整环。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    只需证明\(\mathbb{F}[x]\)没有非平凡零因子。设非零元\(f,g\in\mathbb{F}[x]\)，则\(\deg f,\deg g\geqslant 0\)，那么\(\deg(fg)=\deg f\deg g\geqslant 0\)，导出\(fg\ne 0\)。
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e6"><span class="env-name">推论1.6.</span>
+    \(\mathbb{F}[x]\)满足消去律。
+    </div>
+    <div class="env rem" id="e7"><span class="env-name">注记1.7.</span>
+    多项式与多项式函数不一定相同。例如取\(\mathbb{F}=\mathbb{Z}_2\)，则\(f(x)=x\)、\(g(x)=x^2\)作为多项式不同，但作为多项式函数相同。
+    <p>不过在无限域上，多项式与多项式函数是等价的。</p>
+    </div>
+    <div class="env thm" id="e8"><span class="env-name">定理1.8（多项式环的泛性(universal property)）.</span>
+    设\(\mathbb{F}\)是一个域，\(\mathbb{F}\subseteq R\)是域扩张（即\(R\)中有一个子环\(R'\simeq \mathbb{F}\)）。则对任意\(r\in R\)，一定有
+    \[f(r)+g(r)=(f+g)(r),\quad f(r)g(r)=(fg)(r),\]
+    <p>即不定元被\(R\)中任意元素代入后，能保持多项式的各个关系。</p>
+    </div>
+        <h3 id="s2">2. 带余除法与欧氏整环</h3>
+    <div class="env def" id="e9"><span class="env-name">定义2.1.</span>
+    设\(f,g\in\mathbb{F}[x]\)。若存在\(p\in\mathbb{F}[x]\)，使得\(g=fp\)，则称\(g\)被\(f\)<em>整除</em>，或称\(f\)是\(g\)的一个<em>因式(factor)</em>，记为\(f\mid g\)。若\(f\mid g\)且\(g\mid f\)，则称\(f\)与\(g\)是<em>相伴</em>的，记作\(f\sim g\)。
+    </div>
+    <div class="env thm" id="e10"><span class="env-name">引理2.2.</span>
+    整除关系满足自反性与传递性，但不满足传递性；相伴关系是等价关系。
+    </div>
+    <div class="env thm" id="e11"><span class="env-name">推论2.3.</span>
+    整除关系在相伴意义下可视作一个偏序关系。
+    </div>
+    <div class="env thm" id="e12"><span class="env-name">引理2.4.</span>
+    设非零元\(f,g\in\mathbb{F}[x]\)，则\(f\sim g\iff\text{存在非零\)a\in\F\(，使得\)f=ag\(}\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    \((\Leftarrow)\) 显然，下证\((\Rightarrow)\)。由\(f\sim g\)知存在\(h_1,h_2\in\mathbb{F}[x]\)，使\(g=h_1f\)、\(f=h_2g\)，那么\(h_1h_2=1\)，则\(\deg h_1+\deg h_2=\deg h_1h_2=0\)，那么\(\deg h_1=\deg h_2=0\)，即\(h_1,h_2\in\mathbb{F}\)。
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e13"><span class="env-name">命题2.5（整除的可加性）.</span>
+    已知\(f\mid g_i\)，\(i=1,2,\ldots,m\)。则对任意\(h_i\in\mathbb{F}[x]\)，\(i=1,2,\ldots,m\)，有
+    \[f(x)\Biggm|\sum_{i=1}^mg_ih_i.\]
+    </div>
+    <div class="env thm" id="e14"><span class="env-name">定理2.6（带余除法）.</span>
+    设\(f,g\in\mathbb{F}[x]\)，\(g\ne0\)，则存在唯一的\(q,r\in\mathbb{F}[x]\)，满足\(f=qg+r\)，且\(\deg r&lt;\deg g\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    先证存在性。对\(\deg f\)用归纳法，不妨只考虑\(\deg f\geqslant \deg g>0\)的情形。
+    <p>假设结论在不超过\(n\)时都成立，下证\(n+1\)的情形。设</p>
+    \[f(x)=a_{n+1}x^{n+1}+\text{低次项},\quad g(x)=b_{m}x^{m}+\text{低次项},\quad a_{n+1},b_m\ne 0,\]
+    <p>其中\(m\leqslant n+1\)。取\(F=f-(a_{n+1}/b_m)x^{n+1-m}g\)，则\(\deg F\leqslant n\)。</p>
+    <p>根据归纳假设，存在\(Q,R\in\mathbb{F}[x]\)，使得\(F=gQ+R\)，且\(\deg R&lt;\deg g\)。从而</p>
+    \[f=g\Bigl(Q+\frac{a_{n+1}}{b_m}x^{n+1-m}\Bigr)+R.\]
+    <p>记\(q=Q+(a_{n+1}/b_m)x^{n+1-m}\)、\(r=R\)，则\(f=gq+r\)，且\(\deg r&lt;\deg g\)。</p>
+    <p>再证唯一性。设\(f=gq+r=gp+s\)，其中\(\deg r,\deg s&lt;\deg g\)。那么</p>
+    \[g(p-q)=r-s,\]
+    <p>因此\(\deg g>\deg(r-s)=\deg g+\deg (p-q)\)，得\(\deg (p-q)&lt;0\)，只能\(p=q\)，从而\(r=s\)。</p>
+          <span class="qed">∎</span></div>
+    <div class="env thm"><span class="env-name">例.</span>
+    对\(f(x)=2x^5+2x^4+3x^3+2x^2+x+3\)、\(g(x)=x^2+x+1\)作带余除法。
+    </div>
+    <div class="proof"><span class="env-name">解.</span>
+    列长除法（只写系数，不写\(x\)）：
+      <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+<tbody>
+<tr>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(2\)</td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(1\)</td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(1\)</td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+</tr>
+<tr>
+<td style="padding:2px 7px;">\(1\)</td>
+<td style="padding:2px 7px;">\(1\)</td>
+<td style="padding:2px 7px;">\(1\)</td>
+<td style="padding:2px 7px;border-left:1px solid currentColor;border-right:1px solid currentColor;">\(2\)</td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(2\)</td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(3\)</td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(2\)</td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(1\)</td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(3\)</td>
+</tr>
+<tr>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;">\(2\)</td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;">\(2\)</td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;">\(2\)</td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+</tr>
+<tr>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(1\)</td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(2\)</td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(1\)</td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+</tr>
+<tr>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;">\(1\)</td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;">\(1\)</td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;">\(1\)</td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+</tr>
+<tr>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(1\)</td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(3\)</td>
+</tr>
+<tr>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;">\(1\)</td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;">\(1\)</td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;"></td>
+<td style="padding:2px 7px;border-bottom:1px solid currentColor;">\(1\)</td>
+</tr>
+<tr>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(-1\)</td>
+<td style="padding:2px 7px;"></td>
+<td style="padding:2px 7px;">\(2\)</td>
+</tr>
+</tbody>
+</table>
+      则\(f(x)=g(x)(2x^3+x+1)+(-x+2)\)。
+          <span class="qed">∎</span></div>
+    <div class="env def" id="e15"><span class="env-name">定义2.7.</span>
+    设\(R\)是一个整环。若存在映射\(\varphi\colon R\setminus\{0\}\to\mathbb{N}\)满足：对任意\(a,b\in R\)，\(b\ne 0\)，一定存在\(q,r\in R\)，使得\(a=bq+r\)，且\(\varphi(r)&lt;\varphi(b)\)或\(r=0\)，就称\(R\)是一个<em>欧氏整环(Euclid domain)</em>，简称<em>ED</em>。
+    </div>
+    <div class="env thm"><span class="env-name">例.</span>
+    \(\mathbb{F}[x]\)是ED；\(\mathbb{Z}\)是ED；域都是ED。
+    </div>
+        <h3 id="s3">3. 最大公因式与主理想整环</h3>
+    <div class="env def" id="e16"><span class="env-name">定义3.1.</span>
+    设\(f,g\in\mathbb{F}[x]\)。若\(d\in \mathbb{F}[x]\)满足\(d\mid f\)与\(d\mid g\)，则称\(d\)是\(f\)与\(g\)的<em>公因式(common factor)</em>。若\(d\)进一步满足：对\(f\)和\(g\)的任意公因式\(h\)，都有\(h\mid d\)，则称\(d\)是\(f\)与\(g\)的一个<em>最大公因式(greatest common factor)</em>。
+    </div>
+    <div class="env rem" id="e17"><span class="env-name">注记3.2.</span>
+    这是一个泛性的定义。
+    </div>
+    <div class="env rem" id="e18"><span class="env-name">注记3.3.</span>
+    最大公因式在相伴意义下唯一。记\((f,g)\)为首一的最大公因式，单独约定\((0,0)=0\)。
+    </div>
+    <div class="env thm" id="e19"><span class="env-name">命题3.4.</span>
+    在\(\mathbb{F}[x]\)中，\(f,g\in\mathbb{F}[x]\)的最大公因式一定存在。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    不妨设\(\deg f\geqslant \deg g\geqslant 0\)。由带余除法可设
+    \[f=gq+r_0,\quad \deg r_0&lt;\deg g;\]
+    <p>断言：\(\text{\)f,g\(有最大公因式}\iff\text{\)g,r\(有最大公因式}\)，且上述最大公因式一致。</p>
+    <p>只需证明\(f\)、\(g\)的公因式集合与\(g\)、\(r\)的公因式集合。这是因为</p>
+    \[h\mid f,h\mid g\ \implies\ h\mid f-qg=r,\quad h\mid r,h\mid g\ \implies\ h\mid qg+r=f.\]
+    <p>回到原题。我们继续做带余除法：</p>
+    \[g=r_0q_1+r_1,\quad \deg r_1&lt;\deg r_0,\]
+    <p>可以得到次数严格递减的多项式列\(\{r_n\}\)，必然在有限步后终止。归结为某个\((r_n,0)\)，就是与\(r_n\)相伴的首一多项式，这也是\((f,g)\)。</p>
+          <span class="qed">∎</span></div>
+    <div class="env rem" id="e20"><span class="env-name">注记3.5.</span>
+    上述过程中的算法称为<em>辗转相除法</em>。
+    </div>
+    <div class="env rem" id="e21"><span class="env-name">注记3.6.</span>
+    在一般的整环中，最大公因式未必存在。比如在整环\(\mathbb{Z}[\sqrt{-3}]\)中，4和\(2+2\sqrt{-3}\)就没有最大公因式。实际上，\(\mathbb{Z}[\sqrt{-3}]\)甚至不是ED。
+    </div>
+    <div class="env thm"><span class="env-name">例.</span>
+    求\(f(x)=x^4+x^2+x+1\)与\(g(x)=x^2+x-1\)的最大公因式。
+    </div>
+    <div class="proof"><span class="env-name">解.</span>
+    对\(f\)、\(g\)施辗转相除法：
+    \[\begin{aligned}
+    f(x)&amp;=g(x)(x^2-x+3)+(-3x+4),\\
+x^2+x-1&amp;=(-3x+4)\Bigl(-\frac13x-\frac79\Bigr)+\frac{19}9,\\
+-3x+4&amp;=\frac{19}{9}\Bigl(-\frac{27}{19}x+\frac{36}{19}\Bigr).
+    \end{aligned}\]
+    <p>因此\((f,g)=1\)。</p>
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e22"><span class="env-name">定理3.7（Bezout）.</span>
+    对任意\(f,g\in\mathbb{F}[x]\)，存在\(u,v\in\mathbb{F}[x]\)，使得\(uf+vg=(f,g)\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    从辗转相除法的过程中反推立得结论。
+          <span class="qed">∎</span></div>
+    <div class="env def" id="e23"><span class="env-name">定义3.8.</span>
+    设\(f,\ldots,f_n\in\mathbb{F}[x]\)。若\(d\in \mathbb{F}[x]\)满足\(d\mid f_i\)，\(i=1,\ldots,n\)，且对任意\(h\in\mathbb{F}[x]\)，若也有\(h\mid f_i\)，\(i=1,\ldots,n\)，就一定有\(h\mid d\)，则称\(d\)是\(f_1,\ldots,f_n\)的一个<em>最大公因式</em>。同样可记\((f_1,\ldots,f_n)\)为首一的最大公因式，并约定\((0,\ldots,0)=0\)。
+    </div>
+    <div class="env def" id="e24"><span class="env-name">定义3.9.</span>
+    若\((f,g)=1\)，则称\(f\)，\(g\)<em>互素</em>。若\((f_1,\ldots,f_n)=1\)，则称\(f_1,\ldots,f_n\)<em>互素</em>。
+    </div>
+    <div class="env rem" id="e25"><span class="env-name">注记3.10.</span>
+    对超过两个的多项式，互素与两两互素不等价，如\((3,2,6)=1\)。
+    </div>
+    <div class="env thm" id="e26"><span class="env-name">命题3.11.</span>
+    \((f,g)=1\)等价于存在\(u,v\in\mathbb{F}[x]\)，使得\(uf+vg=1\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    \((\Rightarrow)\) 是因为Bezout等式。\((\Leftarrow)\) 是因为若\((f,g)=d\)，那么\(d\mid f\)、\(d\mid g\)，从而\(d\mid uf+vg=1\)，得到\(d=1\)。
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e27"><span class="env-name">命题3.12.</span>
+    若\(f\mid gh\)，且\((f,g)=1\)，则\(f\mid h\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    由条件知存在\(u,v\in\mathbb{F}[x]\)使\(uf+vg=1\)。那么\(ufh+vgh=h\)，从而\(f\mid h\)。
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e28"><span class="env-name">命题3.13.</span>
+    若\(f\mid h\)、\(g\mid h\)，且\((f,g)=1\)，则\(fg\mid h\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    由\(f\mid h\)知可设\(h=fq\)，从而\(g\mid fq\)。又因为\((f,g)=1\)，因此\(g\mid q\)，从而可设\(q=gp\)，所以\(h=fgp\)，得到\(fg\mid h\)。
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e29"><span class="env-name">命题3.14.</span>
+    若\((f,h)=1\)、\((g,h)=1\)，则\((fg,h)=1\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    由条件知存在\(u,v,p,q\in\mathbb{F}[x]\)，使得\(uf+vh=pg+qh=1\)。两式相乘得\(upfg+(ufg+pgv+qvh)h=1\)，故\((fg,h)=1\)。
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e30"><span class="env-name">命题3.15.</span>
+    已知\(\mathbb{F}\subseteq\mathbb{F}'\)是域扩张。已知\(f,g\in\mathbb{F}[x]\subseteq\mathbb{F}'[x]\)，那么\(f\)，\(g\)作为\(\mathbb{F}[x]\)中元素有\(f\mid g\)当且仅当作为\(\mathbb{F}'[x]\)中元素有\(f\mid g\)。即多项式环的整除关系不依赖系数域的扩张。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    考虑带余除法即可。
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e31"><span class="env-name">推论3.16.</span>
+    多项式环的互素关系不依赖系数域的扩张。
+    </div>
+    <div class="env def" id="e32"><span class="env-name">定义3.17.</span>
+    设\(R\)是环。若加法子群\(I\subseteq R\)满足对任意\(r\in R\)与\(a\in I\)有\(ra,ar\in I\)，则称\(I\)是\(R\)的一个<em>理想(ideal)</em>。
+    </div>
+    <div class="env rem" id="e33"><span class="env-name">注记3.18.</span>
+    定义理想的动机是用子环定义<em>商环</em>。
+    <p>设\(S\)是环\(R\)的子环，定义等价关系\(a\sim b\overset{\triangle}{\iff}a-b\in S\)。我们希望商集\(R/S:=\{a+S\mid a\in R\}\)是环。希望有运算</p>
+    \[(a+S)+(b+S)=a+b+S,\quad (a+S)(b+S)=ab+S.\]
+    <p>加法明显成立。观察乘法：设\(a'-a=s\in S\)、\(b'-b=t\in S\)，需要\(a'b'-ab\in S\)。展开计算，即需要</p>
+    \[(a+s)(b+t)-ab=at+sb+st\in S.\]
+    <p>由于\(st\in S\)，因此需要\(at,sb\in S\)，这正要求\(S\)是\(R\)的理想。</p>
+    </div>
+    <div class="env def" id="e34"><span class="env-name">定义3.19.</span>
+    若理想\(I\subseteq R\)可由\(R\)中的一个元素\(a\)生成，即
+    \[I=\{r_1a+ar_2+r_3ar_4\mid r_1,r_2,r_3,r_4\in R\},\]
+    <p>就称\(I\)是\(R\)的一个<em>主理想(principal ideal)</em>。</p>
+    </div>
+    <div class="env def" id="e35"><span class="env-name">定义3.20.</span>
+    若整环\(R\)中每一个理想都是主理想，就称\(R\)是一个<em>主理想整环(principal ideal domain)</em>，简称<em>PID</em>。
+    </div>
+    <div class="env thm" id="e36"><span class="env-name">定理3.21.</span>
+    \(\mathbb{F}[x]\)是一个PID。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    任取\(\{0\}\ne I\subseteq \mathbb{F}[x]\)是一个理想，取其中次数最低的非零元素\(d\)。对任意\(f\in I\)，考虑带余除法
+    \[f=qd+r,\quad \deg r&lt;\deg d.\]
+    <p>因此\(r=f-qd\in I\)，只能\(r=0\)。这就证明了\(I\)由\(d\)生成。</p>
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e37"><span class="env-name">定理3.22.</span>
+    ED一定是PID，反之不然。
+    </div>
+        <h3 id="s4">4. 唯一分解定理与唯一分解整环</h3>
+    <div class="env def" id="e38"><span class="env-name">定义4.1.</span>
+    称\(p\in\mathbb{F}[x]\)，\(\deg p\geqslant 1\)为<em>不可约多项式(irreducible polynomial)</em>，如果\(p\)仅能被与1或\(p\)相伴的多项式整除。
+    </div>
+    <div class="env def" id="e39"><span class="env-name">定义4.2.</span>
+    称\(p\in\mathbb{F}[x]\)，\(\deg p\geqslant 1\)为<em>素多项式(prime)</em>，如果满足若\(p\mid fg\)，则\(p\mid f\)或\(p\mid g\)。
+    </div>
+    <div class="env thm" id="e40"><span class="env-name">命题4.3.</span>
+    设\(p\in\mathbb{F}[x]\)，\(\deg p\geqslant 1\)，则以下命题等价：
+    <ol class="prob">
+    <li>(1) \(p\)是不可约的；</li>
+    <li>(2) 对任意\(f\in\mathbb{F}[x]\)，要么\(p\mid f\)，要么\((p,f)=1\)；</li>
+    <li>(3) \(p\)是素的；</li>
+    <li>(4) \(p\)不能被分解成两个次数更低的多项式的乘积。</li>
+    </ol>
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    \((1)\Rightarrow(2)\)：若\((p,f)\ne 1\)，则由于\((p,f)\mid p\)，有\(p\sim(p,f)\mid f\)。
+    <p>\((2)\Rightarrow(3)\)：设\(p\mid fg\)。若\(p\nmid f\)，则有\((p,f)=1\)，从而\(p\mid g\)。</p>
+    <p>\((3)\Rightarrow(4)\)：反设\(p=fg\)，其中\(\deg f,\deg g&lt;\deg p\)，进而\(\deg f,\deg g\geqslant 1\)，由\(p\)素可知\(p\mid f\)或\(p\mid g\)，矛盾。</p>
+    <p>\((4)\Rightarrow(1)\)：反设\(p\)可约，则存在\(f\)，使得\(1\leqslant \deg f&lt;\deg p\)，且\(f\mid p\)，故\(p=fg\)，\(1\leqslant \deg g&lt;\deg p\)，矛盾。</p>
+          <span class="qed">∎</span></div>
+    <div class="env rem" id="e41"><span class="env-name">注记4.4.</span>
+    在一般的整环中，素性与不可约性未必等价。比如在整环\(\mathbb{Z}[\sqrt{-3}]\)中，\(2\)是不可约元，但不是素元。事实上，对于一般的整环，总有\(\text{素}\implies\text{不可约}\)。
+    </div>
+    <div class="env thm" id="e42"><span class="env-name">定理4.5（多项式环的唯一分解定理）.</span>
+    对\(f\in\mathbb{F}[x]\)，\(\deg f\geqslant 1\)，一定有不可约多项式\(p_1,\ldots,p_m\)，使得
+    \[f=p_1p_2\cdots p_m,\]
+    <p>且上述分解在相伴及置换意义下是唯一的，即若另有\(f(x)\)的不可约分解</p>
+    \[f=q_1q_2\cdots q_s,\]
+    <p>则一定有\(m=s\)，且存在\(\sigma\in\mathfrak S_m\)，使得在相伴意义下，</p>
+    \[p_i\sim q_{\sigma(i)},\quad i=1,2,\ldots,m.\]
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    先证存在性。若\(f\)不可约，则\(f=f\)即为不可约分解；若\(f\)可约，记\(f=gh\)，其中\(1\leqslant \deg g,\deg h&lt;\deg f\)，对\(\deg f\)用数学归纳法即可。
+    <p>再证唯一性。若\(f=p_1\cdots p_m=q_1\cdots q_s\)，不妨设\(r,s\geqslant 1\)。则</p>
+    \[q_1\mid p_1\cdots p_m \implies \text{存在}i_1\text{使得}q_1\mid p_{i_1},\]
+    <p>因此只能\(q_1\sim p_{i_1}\)。类似地，有</p>
+    \[q_1\Bigm| \frac{p_1\cdots p_m}{p_{i_1}} \implies \text{存在}i_2\text{使得}q_2\mid p_{i_2},\]
+    <p>得到\(q_2\sim p_{i_2}\)。重复上述操作\(s\)次，得到\(q_s\sim p_{i_s}\)，因此只能\(m=s\)，且得到了一个置换。</p>
+          <span class="qed">∎</span></div>
+    <div class="env def" id="e43"><span class="env-name">定义4.6.</span>
+    称
+    \[f=ap_1^{k_1}\cdots p_m^{k_m}\]
+    <p>为\(f\)的<em>标准分解</em>，若\(a\)为\(f\)的首项系数，\(p_1,\ldots,p_m\)为两两不同的不可约多项式，\(k_1,\ldots,k_n\geqslant 1\)。</p>
+    </div>
+    <div class="env rem" id="e44"><span class="env-name">注记4.7.</span>
+    对两个多项式
+    \[f=ap_1^{k_1}\cdots p_m^{k_m},\quad g=bp_1^{l_1}\cdots p_m^{l_m},\]
+    <p>可以利用标准分解简单地定义它们的最大公因式与最小公倍式</p>
+    \[(f,g)=p_1^{\min\{k_1,l_1\}}\cdots p_m^{\min\{k_m,l_m\}},\quad [f,g]=p_1^{\max\{k_1,l_1\}}\cdots p_m^{\max\{k_m,l_m\}}.\]
+    </div>
+    <div class="env def" id="e45"><span class="env-name">定义4.8.</span>
+    若整环\(R\)中任意不与1相伴的非零元总可以唯一分解成不可约元的乘积，则称\(R\)是一个<em>唯一分解整环(unique factorization domain)</em>，简称<em>UFD</em>。
+    </div>
+    <div class="env thm" id="e46"><span class="env-name">定理4.9.</span>
+    \(\mathbb{F}[x]\)是一个UFD。
+    </div>
+    <div class="env thm" id="e47"><span class="env-name">定理4.10.</span>
+    PID一定是UFD，反之不然。
+    </div>
+        <h3 id="s5">5. 重因式与根</h3>
+    <div class="env def" id="e48"><span class="env-name">定义5.1.</span>
+    记\(f\in\mathbb{F}[x]\)。若不可约多项式\(p\)满足
+    \[p^k\mid f,\quad p^{k+1}\nmid f,\]
+    <p>则称\(p\)是\(f\)的一个 <em>\(k\)-重因式</em>。当\(k\geqslant 2\)时，可简称\(p\)是\(f\)的<em>重因式</em>。</p>
+    </div>
+    <div class="env def" id="e49"><span class="env-name">定义5.2.</span>
+    在\(\mathbb{F}[x]\)中引入<em>形式求导</em>：
+      <figure><img class="dia-img" src="dia/aa-02-f1.svg" alt="形式求导示意图：f(x) 映到 f′(x)，下方对应 a_n x^n+⋯+a_1 x+a_0 映到 n a_n x^{n-1}+⋯+2a_2 x+a_1"></figure>
+      形式求导满足一般求导的所有运算规律。
+    </div>
+    <div class="env thm" id="e50"><span class="env-name">命题5.3.</span>
+    若\(p\)是\(f\)的\(k\)-重因式（\(k\geqslant 1\)），则\(p\)是\(f'\)的\((k-1)\)-重因式。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    设\(f=p^kg\)，其中\(p\nmid g\)，则
+    \[f'=kp^{k-1}p'g+g'p^{k-1}=p^{k-1}(kgp'+pg').\]
+    <p>注意\(p\nmid kgp'+pg'\)，因此\(p\)是\(f'\)的\((k-1)\)-重因式。</p>
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e51"><span class="env-name">推论5.4.</span>
+    已知不可约多项式\(p\mid f\)，则\(p\)是重因式等价于\(p\mid f'\)。
+    </div>
+    <div class="env thm" id="e52"><span class="env-name">推论5.5.</span>
+    \(f\)没有重因式等价于\((f,f')=1\)。
+    </div>
+    <div class="env thm" id="e53"><span class="env-name">推论5.6.</span>
+    多项式是否含重因式不依赖域的扩张。
+    </div>
+    <div class="env thm" id="e54"><span class="env-name">引理5.7.</span>
+    \(x-a\mid f\iff f(a)=0\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    做带余除法：\(f=q(x-a)+r\)，其中\(\deg r&lt;1\)，从而\(r\in\mathbb{F}\)是常多项式。因此\(f(a)=r\)，结论显然。
+          <span class="qed">∎</span></div>
+    <div class="env def" id="e55"><span class="env-name">定义5.8.</span>
+    若\(f(a)=0\)，则称\(a\)是\(f(x)\)的<em>根(root)</em>。可以类似地定义<em>重根</em>、<em>\(k\)-重根</em>。
+    </div>
+    <div class="env thm" id="e56"><span class="env-name">定理5.9.</span>
+    设\(f\in \mathbb{F}[x]\)，\(\deg f=n\)，则\(f\)至多有\(n\)个根。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    对\(n\)用数学归纳法。当\(n=0\)时显然只有0个根。假设结论对\(n-1\)成立，下证\(n\)的情形。若\(f\)无根，则结论平凡；否则设有根\(a\)，则可设\(f=(x-a)g\)。由归纳假设，\(g\)至多有\(n-1\)个根，从而\(f\)至多有\(n\)个根。
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e57"><span class="env-name">推论5.10.</span>
+    若\(f,g\in\mathbb{F}[x]\)满足\(\deg f\leqslant n\)、\(\deg g\leqslant n\)，且存在\(n+1\)个两两不同的数\(a_1,\ldots,a_{n+1}\)使得\(f(a_i)=g(a_i)\)，\(i=1,\ldots,n+1\)，则\(f=g\)。
+    </div>
+    <div class="env rem" id="e58"><span class="env-name">注记5.11.</span>
+    数域\(\mathbb{F}\)上的多项式环<em>同构(isomorphism)</em>于\(\mathbb{F}\)上的多项式函数环。
+    <p>所谓环同构，就是保持环结构的双射。</p>
+    </div>
+    <div class="env thm" id="e59"><span class="env-name">定理5.12.</span>
+    给定\((a_1,b_1),\ldots,(a_n,b_n)\in\mathbb{F}^2\)，其中\(a_1,\ldots,a_n\)两两不同，则存在唯一的\(f\in \mathbb{F}[x]\)，满足\(f(a_i)=b_i\)，\(i=1,\ldots,n\)，且\(\deg f\leqslant n-1\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    先证唯一性。设\(f\)和\(g\)都满足条件，令\(F=f-g\)，则\(F(a_i)=0\)，\(i=1,\ldots,n\)。但\(\deg F\leqslant \max\{\deg f,\deg g\}\leqslant n-1\)，因此\(F=0\)，即\(f=g\)。
+    <p>再证存在性。记</p>
+    \[\mathcal L_k=\prod_{i\ne k}\frac{x-a_i}{a_k-a_i},\quad k=1,\ldots,n,\]
+    <p>容易验证\(\mathcal L_k\)满足</p>
+    \[\mathcal L_k(a_j)=\begin{cases}
+1,&amp;j=k,\\
+0,&amp;j\ne k.
+\end{cases}\]
+    <p>取\(f=b_1\mathcal L_1+\cdots+b_n\mathcal L_n\)就符合要求。</p>
+          <span class="qed">∎</span></div>
+    <div class="env rem" id="e60"><span class="env-name">注记5.13.</span>
+    上述证明过程中构造的多项式\(f\)称为 <em>Lagrange插值多项式</em>。
+    </div>
+        <h3 id="s6">6. 不可约多项式</h3>
+    <div class="env thm" id="e61"><span class="env-name">命题6.1.</span>
+    多项式的不可约性<em>依赖</em>域的扩张。
+    </div>
+    <div class="env thm"><span class="env-name">例.</span>
+    \(x^2+1\)在\(\mathbb{R}\)中不可约，但在\(\mathbb{C}\)中可约。
+    </div>
+    <div class="env thm" id="e62"><span class="env-name">命题6.2.</span>
+    一次多项式一定是不可约的。
+    </div>
+        <h4 id="s6-1">6.1 复系数不可约多项式</h4>
+    <div class="env thm" id="e63"><span class="env-name">定理6.3（代数基本定理）.</span>
+    复系数多项式一定有复根。
+    </div>
+    <div class="env thm" id="e64"><span class="env-name">推论6.4.</span>
+    \(n\)次复系数多项式恰有\(n\)个复根（计算重数）。
+    </div>
+        <h4 id="s6-2">6.2 实系数不可约多项式</h4>
+    <div class="env thm" id="e65"><span class="env-name">定理6.5.</span>
+    \(f(x)\in\mathbb{R}[x]\)不可约的充要条件是\(\deg f=1\)，或\(\deg f=2\)且\(\Delta&lt;0\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    \((\Leftarrow)\) 显然，下面证明\((\Rightarrow)\)。若\(f\)不可约，且\(\deg f>1\)，只需证明\(f(x)=ax^2+bx+c\)（\(a\ne 0\)）且\(b^2-4ac&lt;0\)。进一步地，只需证\(\deg f=2\)。
+    <p>视\(f\in\mathbb{R}[x]\subset\mathbb{C}[x]\)为复系数多项式，由代数基本定理知\(f\)一定有复根\(a\)。</p>
+    <p>断言：\(\bar a\)也是\(f\)的根。记\(f(x)=a_nx^n+\cdots+a_1x+a_0\)，其中\(a_i\in\mathbb{R}\)，则</p>
+    \[f(a)=a_na^n+\cdots+a_1a+a_0=0.\]
+    <p>两边同时取共轭，得</p>
+    \[f(\bar a)=a_n\bar a^n+\cdots+a_1\bar a+a_0=\overline{a_n}\bar a^n+\cdots+\overline{a_1}\bar{a}+\overline{a_0}=0.\]
+    <p>回到原题。由条件知\(x-a\mid f\)、\(x-\bar a\mid f\)。若\(a\notin\mathbb{R}\)，则\((x-a)(x-\bar a)\mid f\)，即</p>
+    \[f\sim x^2-(a+\bar a)x+a\bar a\in\mathbb{R}[x],\]
+    <p>从而\(\deg f=2\)。</p>
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e66"><span class="env-name">推论6.6.</span>
+    实系数多项式的复根总是共轭成对出现。
+    </div>
+        <h4 id="s6-3">6.3 有理系数不可约多项式与整系数不可约多项式</h4>
+    <div class="env def" id="e67"><span class="env-name">定义-定理6.7.</span>
+    称\(f\in\mathbb{Z}[x]\)是<em>本原多项式(primative polynomial)</em>，若其系数互素。
+    </div>
+    <div class="env thm" id="e68"><span class="env-name">命题6.8.</span>
+    设\(f\in\mathbb{Q}[x]\)，则\(f\)一定可以表示为\(f=ag\)，其中\(a\in\mathbb{Q}\)，\(g\)是本原多项式。上述表达方式在相伴意义下是唯一的，即若\(f=ag=bh\)都满足条件，则\(a=\pm b\)，\(g=\pm h\)。
+    </div>
+    <div class="env thm" id="e69"><span class="env-name">定理6.9（Gauss）.</span>
+    本原多项式的乘积仍然是本原多项式。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    设
+    \[f(x)=a_mx^m+\cdots+a_1x+a_0,\quad g(x)=b_nx^n+\cdots+b_1x+b_0\quad \in\mathbb{Z}[x]\]
+    <p>是本原的，要证\(h(x)=f(x)g(x)=c_{m+n}x^{m+n}+\cdots+c_1x+c_0\)也本原。</p>
+    <p>反设\(h\)不是本原的，则存在素数\(p\)满足\(p\mid c_i\)，\(i=0,1,\ldots,m+n\)。考虑\(s\)，\(t\)，使得</p>
+    \[\begin{array}{ccccc}
+p\mid a_0,&amp;p\mid a_1,&amp;\ldots,&amp;p\mid a_{s-1},&amp;p\nmid a_s,\\
+p\mid b_0,&amp;p\mid b_1,&amp;\ldots,&amp;p\mid b_{t-1},&amp;p\nmid b_t.
+\end{array}\]
+    <p>则</p>
+    \[c_{s+t}=\sum_{i+j=s+t}a_ib_j=a_sb_t+\sum_{i>s}a_ib_{s+t-i}+\sum_{j>t}a_{s+t-j}b_j\]
+    <p>注意右侧求和式均能被\(p\)整除，只有\(p\nmid a_sb_t\)，故\(p\nmid c_{s+t}\)，矛盾。</p>
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e70"><span class="env-name">推论6.10.</span>
+    \(\text{本原多项式\)f\(可约}\iff\text{\)f=gh\(，其中\)g\(，\)h\(是次数小于\)\deg f\(的本原多项式}\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    \((\Leftarrow)\) 显然，下证\((\Rightarrow)\)。设\(f=GH\)，其中\(G,H\in\mathbb{Q}[x]\)且次数小于\(\deg f\)。
+    <p>记\(G=a\tilde{g}\)、\(H=b\tilde{h}\)，其中\(a,b\in\mathbb{Q}\)，\(\tilde{g},\tilde{h}\)是本原多项式。那么\(f=ab\tilde{g}\tilde{h}\)，只能\(ab=1\)。这就将\(f\)表示为了两个次数小于\(\deg f\)的本原多项式之积。</p>
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e71"><span class="env-name">推论6.11.</span>
+    设\(f\in\mathbb{Z}[x]\subset\mathbb{Q}[x]\)，则\(\text{\)f\(在\)\Z[x]\(上不可约}\iff\text{\)f\(在\)\Q[x]\(上不可约}\)。
+    </div>
+    <div class="env thm" id="e72"><span class="env-name">命题6.12.</span>
+    设\(f(x)=a_nx^n+\cdots+a_1x+a_0\in\mathbb{Z}[x]\)。若\(q/p\)（\(p\)、\(q\)互素）是\(f\)的一个有理根，则\(q\mid a_n\)、\(q\mid a_0\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    对\(f(q/p)=0\)两边同乘以\(p^n\)，得到
+    \[a_nq^n+a_{n-1}q^{n-1}q+\cdots+a_1qp^{n-1}+a_0p^{n}=0,\]
+    <p>因此左式被\(p\)和\(q\)整除，结论一目了然。</p>
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e73"><span class="env-name">推论6.13.</span>
+    首一整系数多项式的有理根一定是整数。
+    </div>
+    <div class="env thm" id="e74"><span class="env-name">定理6.14（Eisenstein）.</span>
+    设整系数多项式\(f(x)=a_nx^n+\cdots+a_1x+a_0\)，其中\(a_n\ne 0\)。若存在素数\(p\)满足：
+    <ul>
+    <li>\(p\nmid a_n\)；</li>
+    <li>\(p\mid a_0,\ldots,a_{n-1}\)；</li>
+    <li>\(p^2\nmid a_0\)，</li>
+    </ul>
+    <p>则\(f(x)\)在\(\mathbb{Q}[x]\)上不可约。</p>
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    反设\(f\)在\(\mathbb{Z}[x]\)中可约，则可设
+    \[f(x)=\sum_{i=0}^na_ix^i:=\Biggl(\sum_{i=0}^mb_ix^i\Biggr)\Biggl(\sum_{i=0}^{n-m}c_ix^i\Biggr).\]
+    <p>所以\(p\mid a_0=b_0c_0\)。结合\(p^2\nmid b_0c_0\)，知\(p\)恰整除\(b_0\)、\(c_0\)中的一个，不妨设\(p\mid b_0\)、\(p\nmid c_0\)。由于\(p\nmid a_n=b_mc_{n-m}\)，知\(p\nmid b_m\)，从而存在自然数\(k\)，使得</p>
+    \[p\mid b_0,\ p\mid b_1,\ \ldots,\ p\mid b_k,\ p\nmid b_{k+1}.\]
+    <p>考虑\(a_{k+1}\)（\(k+1\leqslant m&lt;n\)）：</p>
+    \[p\nmid a_{k+1}=\underbrace{b_0c_{k+1}+b_1c_k+\cdots+b_kc_1}_{\text{能被}p\text{整除}}+b_{k+1}c_0,\]
+    <p>矛盾。从而\(f\)在\(\mathbb{Z}[x]\)中不可约。</p>
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e75"><span class="env-name">推论6.15.</span>
+    存在任意次数的\(\mathbb{Z}[x]\)上的不可约多项式。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    根据Eisenstein判别法，
+      \(x^n+2\)在\(\mathbb{Z}[x]\)上不可约。
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e76"><span class="env-name">命题6.16.</span>
+    设\(p\)为素数，则映射\(\varphi\)：
+      <figure><img class="dia-img" src="dia/aa-02-f2.svg" alt="环同态示意图：Z[x] 到 F_p[x]，下方对应 a_n x^n+⋯+a_1 x+a_0 映到 [a_n]x^n+⋯+[a_1]x+[a_0]"></figure>
+      是一个环同态（保持加法和乘法）。
+    </div>
+    <div class="env thm" id="e77"><span class="env-name">推论6.17.</span>
+    若\(\varphi\circ f\)在\(\mathbb{F}_p[x]\)中不可约且\(p\)不整除\(f\)的首项系数，则\(f\)在\(\mathbb{Z}[x]\)不可约。
+    </div>
+    <div class="env rem" id="e78"><span class="env-name">注记6.18.</span>
+    Eisenstein和mod\(p\)判别法都不是充要的，\(f(x)=x^4-10x^2+1\)就是反例。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    在\(\mathbb{C}[x]\)中给出\(f(x)\)的分解：
+    \[f(x)=(x-\sqrt{2}-\sqrt{3})(x-\sqrt{2}+\sqrt{3})(x+\sqrt{2}-\sqrt{3})(x+\sqrt{2}+\sqrt{3}),\]
+    <p>因此\(f(x)\)在\(\mathbb{Q}[x]\)没有一次因式，简单讨论发现也没有二次因式，从而\(f(x)\)在\(\mathbb{Q}[x]\)不可约。</p>
+    <p>若存在整数\(m\)和素数\(p\)，使得\(f(x+m)\)可以用Eisenstein法判别，则由</p>
+    \[\begin{aligned}
+    f(x+m)&amp;=(x+m)^4-10(x+m)^2+1\\
+&amp;=x^4+
+4 m x^3 + 2(3 m^2-5) x^2 + 4m(m^2-5) x+ m^4-10 m^2+1
+    \end{aligned}\]
+    <p>得\(p\mid 4m\)。若\(p\mid m\)，则\(p\nmid m^4-10m^2+1\)，矛盾；因此\(p=2\)，从而</p>
+    \[m^4-10m^2+1\equiv 2\pmod 4,\]
+    <p>但由于\(m\)是奇数，有</p>
+    \[m^4-10m^2+1\equiv 1-2+1\equiv 0\pmod 4,\]
+    <p>矛盾。因此 <em>Eisenstein判别法对\(f(x)\)无效</em>。</p>
+    <p>回忆二次剩余理论给出的经典结论：</p>
+    <div class="env thm" id="e79"><span class="env-name">引理6.19.</span>
+    若\(a\)、\(b\)在\(\mathbb{F}_p\)中都不是平方数，则\(ab\)在\(\mathbb{F}_p\)中是平方数。
+    </div>
+    <p>考虑\(f(x)\)的三个分解式</p>
+    \[\begin{aligned}
+    f(x)&amp;=(x^2-2\sqrt{2}x-1)(x^2+2\sqrt{2}x-1)\\
+&amp;=(x^2-2\sqrt{3}x+1)(x^2+2\sqrt{3}x+1)\\
+&amp;=(x^2-5-2\sqrt{6})(x^2-5+2\sqrt{6}),
+    \end{aligned}\]
+    <p>因此可以分三类讨论，分别给出构造：</p>
+    <ul>
+    <li>\(2=a^2\)：&#8195; \(f(x)=(x^2-2ax-1)(x^2+2ax-1)\)；</li>
+    <li>\(3=a^2\)：&#8195; \(f(x)=(x^2-2ax+1)(x^2+2ax+1)\)；</li>
+    <li>\(6=a^2\)：&#8195; \(f(x)=(x^2-5-2a)(x^2-5+2a)\)，</li>
+    </ul>
+    <p>这就说明对任意素数\(p\)，\(f(x)\)在\(\mathbb{F}_p[x]\)都可约，即 <em>mod\(p\)判别法对\(f(x)\)无效</em>。</p>
+          <span class="qed">∎</span></div>
+        <h3 id="s7">7. *一元多项式环补遗</h3>
+        <h4 id="s7-1">7.1 一元多项式环上的中国剩余定理</h4>
+    <p class="centered"><em>三人同行七十稀，五树梅花廿一枝，七子团圆正月半，除百零五便得知。</em></p>
+    <p class="centered" style="text-align:right"><em>——程大位《孙子歌》</em></p>
+    <div class="env thm" id="e80"><span class="env-name">定理7.1（中国剩余定理）.</span>
+    已知\(a_1,a_2,\ldots,a_m\in\mathbb{F}[x]\)两两互素，\(b_1,b_2,\ldots,b_m\in\mathbb{F}[x]\)。则一定存在\(f\in\mathbb{F}[x]\)满足
+    \[f\equiv b_i\pmod{a_i},\quad i=1,2,\ldots,m,\]
+    <p>且\(f\)在模\(a_1\cdots a_m\)意义下唯一。</p>
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    先证存在性。下面先构造\(h_k\in\mathbb{F}[x]\)满足
+    \[h_k\equiv 1\pmod{a_k},\quad \text{且}\quad h_k\equiv 0\pmod{a_i},\ i\ne k.\]
+    <p>记</p>
+    \[A_k(x)=\frac{1}{a_k}\prod_{i=1}^ma_i\in\mathbb{F}[x],\]
+    <p>则\((A_k,a_k)=1\)。由Bezout等式，存在\(u_k,v_k\in\mathbb{F}[x]\)使得\(u_kA_k+v_ka_k=1\)，可取\(h_k=u_kA_k\)。</p>
+    <p>回到原题。令\(f=b_1h_1+\cdots+b_mh_m\)即可。</p>
+    <p>再证唯一性。若\(f,g\in\mathbb{F}[x]\)都满足条件，则</p>
+    \[a_i\mid f-g,\quad i=1,2,\ldots,m.\]
+    <p>根据诸\(a_i\)两两互素，得\(a_1a_2\cdots a_m\mid f-g\)，即\(f\equiv g\pmod{a_1a_2\cdots a_m}\)。</p>
+          <span class="qed">∎</span></div>
+    <div class="env rem" id="e81"><span class="env-name">注记7.2.</span>
+    实际上，若令 \(a := a_1 \cdots a_m\)，则映射\(\varphi\)：
+      <figure><img class="dia-img" src="dia/aa-02-f3.svg" alt="环同构示意图：F[x]/(a) 到 乘积 F[x]/(a_i)，下方对应 f+(a) 映到 (f+(a_i))"></figure>
+      是环同构。
+    </div>
+        <h4 id="s7-2">7.2 Bezout定理系数别解</h4>
+    <div class="env thm" id="e82"><span class="env-name">定理7.3.</span>
+    利用辗转相除法求\(f,g\in\mathbb{F}[x]\)的最大公因式时，得到
+    \[\begin{aligned}
+    f&amp;=q_1g+r_1,\\
+g&amp;=q_2r_1+r_2,\\
+&amp;\cdots,\\
+r_{k-1}&amp;=q_kr_{k},
+    \end{aligned}\]
+    <p>则\(r_k\)与\((f,g)\)相伴。由连分式</p>
+    \[q_1+\frac{1}{q_2+\dfrac{1}{q_3+\cdots+\dfrac{1}{q_{k-1}}}}\]
+    <p>确定的既约分式\(A/B\)满足：\(-Bf+Ag\)与\((f,g)\)相伴。</p>
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    从后往前递推即可。
+          <span class="qed">∎</span></div>
+    <div class="env thm"><span class="env-name">例.</span>
+    求\(f(x)=x^5 + x^4 + 3 x^3 - x^2 - 2 x - 2\)与\(g(x)=2 x^4 + 2 x^2 - 4 x\)的最大公因式，并确定满足\(uf+vg=(f,g)\)的次数最小的\(u,v\in\mathbb{R}[x]\)。
+    </div>
+    <div class="proof"><span class="env-name">解.</span>
+    对\(f\)、\(g\)施辗转相除法：
+    \[\begin{aligned}
+    f(x)&amp;=g(x)\Bigl(\frac{x+1}{2}\Bigr)+2(x^3-1),\\
+g(x)&amp;=2(x^3-1)x+2(x^2-x),\\
+2(x^3-1)&amp;=2(x^2-x)(x+1)+(2x-2)\\
+x+1&amp;=\frac{1}{2}(2x-2).
+    \end{aligned}\]
+    <p>因此\((f,g)=x-1\)。考虑连分式</p>
+    \[\frac{x+1}{2}+\frac{1}{x+\frac{1}{x+1}}=\frac{(x+1)(x^2+x+3)}{2 (x^2+x+1)},\]
+    <p>从而</p>
+    \[-2(x^2+x+1)f(x)+(x+1)(x^2+x+3)g(x)=k\cdot(f,g).\]
+    <p>为确定\(k\)的值，考虑令\(x=0\)，解得\(k=-4\)。因此可取</p>
+    \[u(x)=\frac{x^2+x+1}{2},\quad v(x)=-\frac{(x+1)(x^2+x+3)}{4}.\]
+          <span class="qed">∎</span></div>
+    <div class="env rem" id="e83"><span class="env-name">注记7.4.</span>
+    若需唯一确定\(u\)、\(v\)在相伴等价类中的代表元，可以用赋值法代入特定\(x\)值来确定常数因子。
+    </div>
+        <h4 id="s7-3">7.3 分圆多项式一瞥</h4>
+    <div class="env def" id="e84"><span class="env-name">定义7.5.</span>
+    设\(n\)为正整数，\(\zeta\in \mathbb{C}\)。若\(\zeta^n=1\)，则称\(\zeta\)为\(n\)次<em>单位根</em>；若\(\zeta^d=1\iff n\mid d\)，则称\(\zeta\)为\(n\)次<em>本原单位根</em>。
+    </div>
+    <div class="env def" id="e85"><span class="env-name">定义-定理7.6.</span>
+    \(n\)次<em>分圆多项式</em> \(\Phi_n\)由下式递归地定义：
+    \[x^n-1=\prod_{d\mid n}\Phi_d.\]
+    <p>\(\Phi_n\)是次数为\(\varphi(n)\)的整系数首一多项式，其中\(\varphi(n)\)意指不超过\(n\)且与\(n\)互素的正整数个数。</p>
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    利用初等数论可得关于Euler函数\(\varphi(n)\)的恒等式：
+    \[\sum_{d\mid n}\varphi(d)=n.\]
+    <p>因此归纳可知\(\deg\Phi_n=\varphi(n)\)，自然得到\(\Phi_n\in\mathbb{Q}[x]\)。简单归纳可知\(\Phi_n\)首一。</p>
+    <p>综上只需证明\(\Phi\in\mathbb{Z}[x]\)。这可由Gauss引理的推论归纳得到。</p>
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e86"><span class="env-name">推论7.7.</span>
+    在\(\mathbb{C}[x]\)中分解，有
+    \[\Phi_n=\prod_{n\text{次本原单位根}\zeta}(x-\zeta).\]
+    </div>
+    <div class="env thm" id="e87"><span class="env-name">推论7.8.</span>
+    对正整数\(m\ne n\)，\(\Phi_m\)与\(\Phi_n\)互素。
+    </div>
+    <div class="env thm" id="e88"><span class="env-name">推论7.9.</span>
+    对正整数\(n>1\)，\(\Phi_n(0)=1\)。
+    </div>
+    <div class="env thm" id="e89"><span class="env-name">命题7.10.</span>
+    对素数\(p\)，\(\Phi_p\)在\(\mathbb{Z}[x]\)上不可约。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    注意\(\Phi_p(x)\cdot (x-1)=x^p-1\)，因此
+    \[\Phi_p(x+1)=\frac{(x+1)^p-1}{x}=x^{p-1}+\mathrm C_p^1x^{p-2}+\cdots+\mathrm C_p^{p-1}.\]
+    <p>注意\(p\mid \mathrm C_p^i\)，\(i=1,\ldots,p-1\)，故对\(\Phi_p(x+1)\)与\(p\)施Eisenstein判别法就知\(\Phi_p\)不可约。</p>
+          <span class="qed">∎</span></div>
+    <p>实际上，可以证明如下的一般结论：</p>
+    <div class="env thm" id="e90"><span class="env-name">定理7.11.</span>
+    对正整数\(n\)，\(\Phi_n\)在\(\mathbb{Z}[x]\)上不可约。
+    </div>
+    <p>下面是分圆多项式的一则应用，即所谓Dirichlet 定理的特例。</p>
+    <div class="env thm" id="e91"><span class="env-name">命题7.12.</span>
+    集合\(1+n\mathbb{Z}\)中有无穷多个素数。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    首先断言：对任意\(k\in\mathbb{N}_+\)，\(\Phi_n(k)\)的素因子模\(n\)余0或1。
+    <p>设\(p\mid \Phi_n(k)\)，则由\(\Phi_n(k)\mid k^n-1\)知\(k^n\equiv 1\pmod p\)。设\(d\)是\(k\)关于乘法群\(\mathbb{F}_p^\times\)的阶，则\(d\mid n\)。若\(d=n\)。则根据Lagrange定理，有\(n\mid p-1\)；若\(d&lt;n\)，则考虑整系数多项式\(f(x)=(x^n-1)/(x^d-1)=1+x^d+\cdots+x^{n-d}\)，则</p>
+    \[f(k)\equiv\frac{n}{d}\pmod p.\]
+    <p>又因为\(\Phi_n\mid f\)，因此\(p\mid f(k)\)，从而\(p\mid n\)。断言证毕。</p>
+    <p>回到原题，由于\(\Phi_n(0)=1\)，所以\(\Phi_n(k!)\)与\(k!\)互素，故\(\Phi_n(k!)\)的素因子大于\(k\)，从而\(\{\Phi_n(k)\mid k\in\mathbb{N}_+\}\)的素因子集无限，其中是\(n\)因数的有限，其余都是\(1+n\mathbb{Z}\)中的素数。</p>
+          <span class="qed">∎</span></div>
+        <h4 id="s7-4">7.4 多项式版本的Fermat大定理</h4>
+    <div class="env def" id="e92"><span class="env-name">定义7.13.</span>
+    参照扩\(\mathbb{Z}\)为域\(\mathbb{Q}\)的进路，可以构造一般整环\(R\)的<em>分式域</em>；特别地，若\(R=\mathbb{F}[x]\)，则得到的域称为<em>有理函数域</em>，记作\(\mathbb{F}(x)\)。
+    <p>在\(\mathbb{F}(x)\)中也可以定义形式导数。</p>
+    <p>对\(h=f/g\in\mathbb{F}(x)\)，若\(h\ne 0\)，定义其次数\(\deg h=\deg f-\deg g\)。</p>
+    </div>
+    <div class="env thm" id="e93"><span class="env-name">定理7.14（Mason–Stothers）.</span>
+    取\(a,b,c\in\mathbb{F}[x]\)为两两互素的多项式，\(a'\)、\(b'\)、\(c'\)皆非零，并且满足\(a+b+c=0\)，则
+    \[\max\{\deg a,\deg b,\deg c\}\leqslant \deg\operatorname{rad}(abc)-1,\]
+    <p>其中\(\operatorname{rad}(f)\)定义为\(f\)所有不可约因式的乘积。</p>
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    形式求导得到 \(a' + b' + c' = 0\)。因此有理函数域 \(\mathbb{F}(x)\) 上的齐次线性方程组
+    \[\begin{aligned}
+    1 \cdot x + 1 \cdot y + 1 \cdot z &amp;= 0, \\
+\frac{a'}{a} \cdot x + \frac{b'}{b} \cdot y + \frac{c'}{c} \cdot z &amp;= 0
+    \end{aligned}\]
+    <p>有非零解 \((a, b, c)\)。由于\(a\)、\(b\)、\(c\)两两互素，因此\(a'/a\)、\(b'/b\)、\(c'/c\)两两不等，从而由Gauss-Jordan消元法，解空间由非零向量</p>
+    \[\Bigl( \frac{c'}{c} - \frac{b'}{b},\  \frac{a'}{a} - \frac{c'}{c},\  \frac{b'}{b} - \frac{a'}{a} \Bigr)\]
+    <p>生成，从而存在 \(\lambda \in \mathbb{F}(X)\) 使得</p>
+    \[\lambda \cdot (a, b, c) = \Bigl( \frac{c'}{c} - \frac{b'}{b},\  \frac{a'}{a} - \frac{c'}{c},\  \frac{b'}{b} - \frac{a'}{a} \Bigr). \]
+    <p>比较次数，就有</p>
+    \[\forall f \in \{a, b, c\}, \quad \deg \lambda + \deg f \leqslant -1.\]
+    <p>另一方面，注意到</p>
+    \[\operatorname{rad}(abc)\cdot \lambda\cdot a=\operatorname{rad}(abc)\Bigl(\frac{c'}{c}-\frac{b'}{b}\Bigr)\in\mathbb{F}[x],\]
+    <p>因此\(\operatorname{rad}(abc) \cdot \lambda\) 的既约分式的分母整除 \(a\)，同理也整除\(b\)与\(c\)。然而 \(a\)、\(b\)、\(c\) 互素，因此</p>
+    \[\operatorname{rad}(abc) \cdot \lambda \in \mathbb{F}[x],\]
+    <p>从而</p>
+    \[\quad \deg \operatorname{rad}(abc)\geqslant- \deg \lambda,\]
+    <p>因此</p>
+    \[\max\{\deg a,\deg b,\deg c\}\leqslant \deg\operatorname{rad}(abc)-1,\]
+    <p>得证。</p>
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e94"><span class="env-name">定理7.15.</span>
+    设 \(n\)为正整数。若存在两两互素的多项式 \(u, v, w \in \mathbb{Z}[X]\) 使得 \(u'\)、\(v'\)、\(w'\) 皆非零，而且满足 \(u^n + v^n = w^n\)，则必有 \(n &lt; 3\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    在上个定理中代入 \((a, b, c) = (u^n, v^n, -w^n)\)，它们的形式导数皆非零，则
+    \[n \cdot \max\{\deg u, \deg v, \deg w\} \leqslant \deg \operatorname{rad} (u^n v^n (-w)^n) - 1=\deg \operatorname{rad}(uvw) - 1.\]
+    <p>另一方面，若 \(n \geqslant 3\)，则</p>
+    \[\deg \operatorname{rad}(uvw) \leqslant \deg(uvw) \leqslant n \cdot \max\{\deg u, \deg v, \deg w\},\]
+    <p>显然矛盾。</p>
+          <span class="qed">∎</span></div>
+    <div class="env rem" id="e95"><span class="env-name">思考7.16（Fermat）.</span>
+    若正整数\(u\)、\(v\)、\(w\)满足\(u^n+v^n=w^n\)，则必有 \(n &lt; 3\)。
+    </div>
+        <h4 id="s7-5">7.5 多项式版本的Goldbach猜想</h4>
+    <div class="env thm" id="e96"><span class="env-name">定理7.17（Hayes,1965）.</span>
+    任一整系数多项式都可写成两个不可约整系数多项式之和。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    记
+    \[f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,\quad \deg f=n,\]
+    <p>下面给出\(f\)的分解。</p>
+    <p>取奇素数\(p\)、\(q\)，使\(pq\nmid a_0a_n\)。初等数论给出整数\(u\)、\(v\)，使\(up+vq=1\)，且\(p\nmid u\)、\(q\nmid d\)。</p>
+    <p>设两个多项式</p>
+    \[\begin{array}{ccccccccccc}
+g(x)&amp;=&amp;vqa_nx^n&amp;+&amp;upa_{n-1}x^{n-1}&amp;+&amp;\cdots&amp;+&amp;upa_1x&amp;+&amp;upa_0,\\
+h(x)&amp;=&amp;upa_nx^n&amp;+&amp;vqa_{n-1}x^{n-1}&amp;+&amp;\cdots&amp;+&amp;vqa_1x&amp;+&amp;vqa_0,
+\end{array}\]
+    <p>显然\(f=g+h\)。利用Eisenstein判别法，不难证明\(g\)、\(h\)均不可约，证毕。</p>
+          <span class="qed">∎</span></div>
+    <div class="env rem" id="e97"><span class="env-name">思考7.18（Goldbach）.</span>
+    任一大于2的偶数都可写成两个素数之和。
+    </div>
+        <h3 id="s8">8. 多元多项式环的基本性质</h3>
+    <div class="env def" id="e98"><span class="env-name">定义-定理8.1.</span>
+    设\(\mathbb{F}\)是一个域。考虑\(\mathbb{F}\)上多项式组成的集合
+    \[\mathbb{F}[x_1,\ldots,x_n]:=\Biggl\{\sum_{k_1,\ldots,k_n\in\mathbb{N}}a_{k_1,\ldots,k_n}\cdot x_1^{k_1}x_2^{k_2}\cdots x_n^{k_n}\Biggm|a_{k_1,\ldots,k_n}\in\mathbb{F},\text{几乎处处为0}\Biggr\},\]
+    <p>自然地引入加法和乘法，则\(\bigl(\mathbb{F}[x_1,\ldots,x_n],+,\cdot\bigr)\)构成一个含幺交换环。</p>
+    </div>
+    <div class="env def" id="e99"><span class="env-name">定义8.2.</span>
+    对\(f\in\mathbb{F}[x_1,\ldots,x_n]\)按照字典序排序，相应的首项称为\(f\)的<em>首项</em>。
+    </div>
+    <div class="env thm"><span class="env-name">例.</span>
+    \(f=x_1^5+x_2^3x_3^2+x_1^4x_2+x_1^4x_2^3\)的首项为\(x_1^5\)。
+    </div>
+    <div class="env thm" id="e100"><span class="env-name">命题8.3.</span>
+    对任意多项式环\(\mathbb{F}[x_1,\ldots,x_n]\)，有环同构
+    \[\mathbb{F}[x_1,\ldots,x_n]\simeq \mathbb{F}[x_1,\ldots,x_{n-1}][x_n]\simeq\cdots\simeq \mathbb{F}[x_1][x_2]\cdots[x_n].\]
+    </div>
+    <div class="env thm" id="e101"><span class="env-name">命题8.4.</span>
+    设\(f,g\in\mathbb{F}[x_1,\ldots,x_n]\)，则\(fg\)的首项是\(f\)、\(g\)的首项之积。
+    </div>
+    <div class="env thm" id="e102"><span class="env-name">推论8.5.</span>
+    \(\mathbb{F}[x_1,\ldots,x_n]\)是无零因子环，进而是整环。
+    </div>
+    <div class="env thm" id="e103"><span class="env-name">命题8.6.</span>
+    \(\mathbb{F}[x_1,\ldots,x_n]\)（\(n\geqslant 2\)）不是欧氏整环，没有带余除法。
+    </div>
+    <div class="env thm" id="e104"><span class="env-name">命题8.7.</span>
+    \(\mathbb{F}[x_1,\ldots,x_n]\)（\(n\geqslant 2\)）中可以定义最大公因式，但没有Bezout等式，进而不是主理想整环。
+    </div>
+    <div class="env thm" id="e105"><span class="env-name">命题8.8.</span>
+    \(\mathbb{F}[x_1,\ldots,x_n]\)（\(n\geqslant 2\)）中可以定义不可约多项式，且有唯一分解定理，进而是唯一分解整环。
+    </div>
+        <h3 id="s9">9. 对称多项式初探</h3>
+    <div class="env def" id="e106"><span class="env-name">定义9.1.</span>
+    若多项式\(f\in\mathbb{F}[x_1,\ldots,x_n]\)的每一项次数都相同，则称\(f\)为一个<em>齐次多项式(homogeneous polynomial)</em>。
+    </div>
+    <div class="env def" id="e107"><span class="env-name">定义9.2.</span>
+    设\(f(x_1,\ldots,x_n)\in\mathbb{F}[x_1,\ldots,x_n]\)。若对任意\(\sigma\in\mathfrak S_n\)，都有
+    \[f(x_1,\ldots,x_n)=f(x_{\sigma(1)},\ldots,x_{\sigma(n)}),\]
+    <p>则称\(f\)为一个<em>对称多项式(symmetric polynomial)</em>。</p>
+    </div>
+    <div class="env thm"><span class="env-name">例.</span>
+    \(f\)不是对称多项式，\(g\)是对称多项式，其中
+    \[\begin{aligned}
+    f(x_1,x_2,x_3)&amp;=x_1x_2x_3+x_1^3x_2+x_2^3x_3+x_3^3x_1,\\
+g(x_1,x_2,x_3)&amp;=x_1x_2x_3+x_1^3x_2+x_2^3x_3+x_3^3x_1+x_2^3x_1+x_3^3x_2+x_1^3x_2.
+    \end{aligned}\]
+    </div>
+    <div class="env thm" id="e108"><span class="env-name">引理9.3.</span>
+    对称多项式的每个齐次部分都是对称多项式。
+    </div>
+    <div class="env def" id="e109"><span class="env-name">定义-定理9.4.</span>
+    对称多项式集合在加法和乘法下构成一个含幺交换环，称为<em>对称多项式环</em>，记为 <em>\(\mathbb{F}[x_1,\ldots,x_n]^{\mathfrak S_n}\)</em>。这是\(n\)元多项式环的一个子环。
+    </div>
+    <div class="env def" id="e110"><span class="env-name">定义9.5.</span>
+    设\(1\leqslant i&lt;j\leqslant n\)，定义<em>对换</em> \((i,j)\in\mathfrak S_n\)为排列
+    \[(i,j)\colon k\mapsto\begin{cases}
+j,&amp;k=i,\\
+i,&amp;k=j,\\
+k,&amp;k\ne i,j.
+\end{cases}\]
+    <p>特别地，若\(j=i+1\)，则称\((i,i+1)\)为一个<em>相邻对换</em>。</p>
+    </div>
+    <div class="env thm" id="e111"><span class="env-name">定理9.6.</span>
+    任意排列\(\sigma\in\mathfrak S_n\)都可以写成一系列相邻对换的乘积。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    利用类似所谓“冒泡排序”的想法进行构造。
+          <span class="qed">∎</span></div>
+    <div class="env thm" id="e112"><span class="env-name">推论9.7.</span>
+    \(f(x_1,\ldots,x_n)\)是对称多项式的充要条件是对任意\(1\leqslant i\leqslant n-1\)，
+    \[f(x_1,\ldots,x_i,x_{i+1},\cdots,x_n)=f(x_1,\ldots,x_{i+1},x_i,\cdots,x_n).\]
+    </div>
+    <div class="env thm" id="e113"><span class="env-name">定理9.8（Vieta）.</span>
+    方程\(x^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0=0\)的\(n\)个复根\(x_1,\ldots,x_n\)满足
+    \[\begin{aligned}
+    \sigma_1&amp;:=x_1+\cdots+x_n=-a_{n-1},\\
+\sigma_2&amp;:=\sum_{1\leqslant i&lt;j\leqslant n}x_ix_j=a_{n-2},\\
+&amp;\cdots\\
+\sigma_k&amp;:=\sum_{1\leqslant i_1&lt;\cdots&lt;i_k\leqslant n}x_{i_1}\cdots x_{i_k}=(-1)^ka_{n-k},\\
+&amp;\cdots\\
+\sigma_n&amp;:=x_1x_2\cdots x_n=(-1)^na_{0}.
+    \end{aligned}\]
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    展开比较系数即可。
+          <span class="qed">∎</span></div>
+    <div class="env def" id="e114"><span class="env-name">定义-定理9.9.</span>
+    \(\sigma_1,\ldots,\sigma_n\)都是对称多项式，称为<em>初等对称多项式(elementary symmetric polynomial)</em>。
+    </div>
+    <div class="env thm" id="e115"><span class="env-name">定理9.10（对称多项式基本定理）.</span>
+    对任意\(f\in\mathbb{F}[x_1,\ldots,x_n]^{\mathfrak S_n}\)，存在唯一的\(g\in\mathbb{F}[x_1,\ldots,x_n]\)，使得
+    \[f(x_1,\ldots,x_n)=g(\sigma_1,\ldots,\sigma_n).\]
+    <p>实际上，\(\mathbb{F}[x_1,\ldots,x_n]^{\mathfrak S_n}\)可由\(\sigma_1,\ldots,\sigma_n\)生成，且\(\sigma_1,\ldots,\sigma_n\) <em>代数无关</em>。</p>
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+    先证存在性。任取\(f(x_1,\ldots,x_n)\in\mathbb{F}[x_1,\ldots,x_n]^{\mathfrak S_n}\)，设其首项为\(ax_1^{k_1}x_2^{k_2}\cdots x_n^{k_n}\)，则容易发现\(k_1\geqslant k_2\geqslant \cdots\geqslant k_n\)。构造
+    \[F(x_1,\ldots,x_n)=a\sigma_1^{k_1-k_2}\sigma_2^{k_2-k_3}\cdots\sigma_{n-1}^{k_{n-1}-k_n}\sigma_n^{k_n},\]
+    <p>不难发现其首项也为\(ax_1^{k_1}x_2^{k_2}\cdots x_n^{k_n}\)。因此\(f-F\)仍然是对称多项式，且其首项在字典序下小于\(f\)的首项。上述操作必然在有限步内终止，这就给出了\(f\)关于\(\sigma_1,\ldots,\sigma_n\)的多项式表示。</p>
+    <p>再证唯一性。若</p>
+    \[f(x_1,\ldots,x_n)=g(\sigma_1,\ldots,\sigma_n)=h(\sigma_1,\ldots,\sigma_n),\]
+    <p>且\(G:=g-h\ne 0\)，则存在\(b_1,\ldots,b_n\in\mathbb{F}\)使得\(G(b_1,\ldots,b_n)\ne 0\)。构造\(\mathbb{F}[t]\)中的多项式方程</p>
+    \[t^n-b_1t^{n-1}+b_2t^{n-2}-\cdots+(-1)^nb_n=0,\]
+    <p>在代数闭包\(\overline{\mathbb{F}}\)中考虑，设方程的\(n\)个根为\(t_1,\ldots,t_n\)，则</p>
+    \[\sigma_i(t_1,\ldots,t_n)=b_i,\quad i=1,2,\ldots,n.\]
+    <p>所以</p>
+    \[G(b_1,\ldots,b_n)=G\bigl(\sigma_1(t_1,\ldots,t_n),\ldots,\sigma_n(t_1,\ldots,t_n)\bigr)=0,\]
+    <p>矛盾。</p>
+          <span class="qed">∎</span></div>
+    <div class="env thm"><span class="env-name">例.</span>
+    将\(f=(x^2+xy+y^2)(y^2+yz+z^2)(z^2+zx+x^2)\)用初等对称多项式表出。
+    </div>
+    <div class="proof"><span class="env-name">解.</span>
+        \(f\)首项的幂指数组为\((4,2,0)\)，按字典序降序得到
+    <div class="eqw" id="eq-sym">\[(4,2,0)\succeq(4,1,1)\succeq(3,3,0)\succeq(3,2,1)\succeq(2,2,2).\tag{$*$}\]</div>
+      因此可设\(f=A\sigma_1^2\sigma_2^2+B\sigma_1^3\sigma_3+C\sigma_2^3+D\sigma_1\sigma_2\sigma_3+E\sigma_3^2\)。
+    <p>利用组合计数技术，分别比对上式中<a class="eqref" href="#eq-sym">\((*)\)</a>对应五项的系数，得到下三角的线性方程组</p>
+    \[\begin{array}{rccccccccccc}
+&amp;f&amp;&amp;\sigma_1^2\sigma_2^2&amp;&amp;\sigma_1^3\sigma_3&amp;&amp;\sigma_2^3&amp;&amp;\sigma_1\sigma_2\sigma_3&amp;&amp;\sigma_3^2\\
+x^4y^2:&amp;1&amp;=&amp;A,\\
+x^4yz:&amp;1&amp;=&amp;2A&amp;+&amp;B,\\
+x^3y^3:&amp;1&amp;=&amp;2A&amp;&amp;&amp;+&amp;C,\\
+x^3y^2z:&amp;2&amp;=&amp;8A&amp;+&amp;3B&amp;+&amp;3C&amp;+&amp;D,\\
+x^2y^2z^2:&amp;3&amp;=&amp;15A&amp;+&amp;6B&amp;+&amp;6C&amp;+&amp;3D&amp;+&amp;E.
+\end{array}\]
+    <p>解上述方程组，得到\(f=\sigma_1^2\sigma_2^2-\sigma_1^3\sigma_3-\sigma_2^3\)。</p>
+          <span class="qed">∎</span></div>
+    <div class="env rem" id="e116"><span class="env-name">注记9.11.</span>
+    这个方法利用组合计数技术减少计算量，其实与前述定理的证明中给出的算法等价。可以通过统计各列总项数检验。由于线性方程组的下三角性，可以在计算系数时逐步解出待定系数，并检验横向诸式是否成立，判断是否应停止计算。例如这里无需分解\(\sigma_1\sigma_2\sigma_3\)。
+    </div>
+    <div class="proof"><span class="env-name">解.</span>
+    仍旧设\(f=A\sigma_1^2\sigma_2^2+B\sigma_1^3\sigma_3+C\sigma_2^3+D\sigma_1\sigma_2\sigma_3+E\sigma_3^2\)，很明显\(A=1\)。
+    <p>通过赋\((x,y,z)\)为不同值，得到线性方程组</p>
+    \[\begin{array}{rccccccccccc}
+&amp;f&amp;&amp;\sigma_1^2\sigma_2^2&amp;&amp;\sigma_1^3\sigma_3&amp;&amp;\sigma_2^3&amp;&amp;\sigma_1\sigma_2\sigma_3&amp;&amp;\sigma_3^2\\
+(1,0,-1):&amp;1&amp;=&amp;&amp;&amp;&amp;-&amp;C,\\
+(1,\omega,\omega^2):&amp;0&amp;=&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;E,\\
+(1,1,-1):&amp;3&amp;=&amp;1&amp;-&amp;B&amp;-&amp;C&amp;+&amp;D&amp;-&amp;E,\\
+(1,1,1):&amp;27&amp;=&amp;81&amp;+&amp;27B&amp;+&amp;27C&amp;+&amp;9D&amp;+&amp;E.
+\end{array}\]
+    <p>其中\(\omega\)为三次单位根。解上述方程组，得到\(f=\sigma_1^2\sigma_2^2-\sigma_1^3\sigma_3-\sigma_2^3\)。</p>
+          <span class="qed">∎</span></div>
+    <div class="env rem" id="e117"><span class="env-name">注记9.12.</span>
+    使式子简单的秘诀是让\(\sigma_i\)的绝对值尽可能小，如解法中展示的几个就很好。但不宜让太多\(\sigma_i=0\)，否则可能无法解出所有系数。
+    </div>
+    <div class="proof"><span class="env-name">解.</span>
+    先处理轮换积中的一项：
+    \[\begin{aligned}
+    x^2+xy+y^2&amp;=(x+y)^2-xy\\
+&amp;=(\sigma_1-z)^2-\bigl(\sigma_2-(\sigma_1-z)z\bigr)=-\sigma_1 z+\sigma_1^2-\sigma_2=\sigma_1\Bigl(\frac{\sigma_1^2-\sigma_2}{\sigma_1}-z\Bigr).
+    \end{aligned}\]
+    <p>形式地考虑\((t-x)(t-y)(t-z)=t^3-\sigma_1 t^2+\sigma_2 t-\sigma_3\)，代入\(t=(\sigma_1^2-\sigma_2)/\sigma_1\)，得到</p>
+    \[\frac f{\sigma_1^3}=\Bigl(\frac{\sigma_1^2-\sigma_2}{\sigma_1}\Bigr)^3-\sigma_1 \cdot \Bigl(\frac{\sigma_1^2-\sigma_2}{\sigma_1}\Bigr)^2+\sigma_2\cdot \Bigl(\frac{\sigma_1^2-\sigma_2}{\sigma_1}\Bigr)-\sigma_3.\]
+    <p>利用所谓秦九韶算法化简，容易得到\(f=\sigma_1^2\sigma_2^2-\sigma_1^3\sigma_3-\sigma_2^3\)。</p>
+          <span class="qed">∎</span></div>
+    <div class="env rem" id="e118"><span class="env-name">注记9.13.</span>
+    这个方法不够普适。若得到关于\(z\)的式子超过一次，后续化简麻烦不少。
+    </div>
+  </article>
+
+  <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
+  <nav class="chap-nav">
+    <a class="prev" href="aa-01.html">← 上一章：第一章 预备知识</a>
+    <a class="next" href="aa-03.html">第三章 线性方程组与行列式 → 下一章</a>
+  </nav>
+  <!-- ========== 改这里结束 ========== -->
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var trail = false;
+    for (var n = q.nextSibling; n; n = n.nextSibling)
+      if (n.nodeType !== 3 || n.textContent.trim() !== '') trail = true;
+    if (trail) p.appendChild(q);
+    var last = null;
+    for (var n = q.previousSibling; n; n = n.previousSibling) {
+      if (n.nodeType !== 3 || n.textContent.trim() !== '') { last = n; break; }
+    }
+    var host = null;
+    if (last && last.nodeType === 1 && last.matches('.katex-display')) host = last;
+    else if (last && last.nodeType === 1 && last.matches('p,div,li,section')) {
+      var ds = last.querySelectorAll('.katex-display');
+      if (ds.length) {
+        var ld = ds[ds.length - 1], after = false;
+        for (var m = ld.nextSibling; m; m = m.nextSibling)
+          if (m.nodeType !== 3 || m.textContent.trim() !== '') after = true;
+        if (!after) host = ld;
+      }
+    }
+    if (host && host !== q.parentElement) host.appendChild(q);
+    else if (!host && q.parentElement !== p && q.parentElement.matches('p,div,li')) p.appendChild(q);
+  });
+});
+</script>
+</body>
+</html>

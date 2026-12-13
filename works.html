@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ========== 改这里：标签页标题（切换语言时脚本会同步改） ========== -->
+<title data-en="Mini Projects">小作品</title>
+<meta name="description" content="GitHub 上托管的小网页作品">
+<script data-base="">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="style.css"></noscript>
+<script>
+/* 主题与语言初始化：与首页相同，不用改 */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+    var l = localStorage.getItem('lang');
+    if (l !== 'zh' && l !== 'en') {
+      l = ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0) ? 'zh' : 'en';
+    }
+    d.classList.add('lang-' + l);
+  } catch (e) { d.classList.add('lang-zh'); }
+})();
+</script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回链接与语言/主题切换，滚动时固定在页面最上方 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="index.html">←
+          <span data-lang="zh">返回主页</span><span data-lang="en">Back to home</span>
+        </a>
+        <div class="controls">
+          <button id="lang-toggle" type="button" aria-label="Switch language / 切换语言">
+            <span data-lang="zh">EN</span><span data-lang="en">中文</span>
+          </button>
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+        </div>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <!-- ========== 改这里：页面标题 ========== -->
+    <h1 class="page-title"><span data-lang="zh">小作品</span><span data-lang="en">Mini projects</span></h1>
+    <p class="disclaimer"><span data-lang="zh">我在 GitHub 上托管的几个小网页。</span><span data-lang="en">A few small web pages I host on GitHub.</span></p>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ============================================================
+       每个作品一个 <section>：新增作品复制整段修改
+       ============================================================ -->
+
+  <section id="saolei">
+    <h2><span data-lang="zh">扫雷</span><span data-lang="en">Minesweeper</span></h2>
+    <div data-lang="zh">
+      <p>我的公众号文章<a href="https://mp.weixin.qq.com/s/CqQsPmSXHZtATGFGWaE5RA" target="_blank" rel="noopener">《【趣味小题】遍地皆雷》</a>的配套网页：<a href="saolei.html">打开扫雷 →</a></p>
+    </div>
+    <div data-lang="en">
+      <p>The companion page of my WeChat article <a href="https://mp.weixin.qq.com/s/CqQsPmSXHZtATGFGWaE5RA" target="_blank" rel="noopener">"【趣味小题】遍地皆雷"</a>: <a href="saolei.html">open Minesweeper →</a></p>
+    </div>
+  </section>
+
+  <section id="ocean3d">
+    <h2><span data-lang="zh">Ocean 3D</span><span data-lang="en">Ocean 3D</span></h2>
+    <div data-lang="zh">
+      <p>《AI 算法思维与实践》课程大作业项目：<a href="ocean3d/index.html">打开 Ocean 3D →</a></p>
+    </div>
+    <div data-lang="en">
+      <p>Final project of the course "AI Algorithmic Thinking and Practice": <a href="ocean3d/index.html">open Ocean 3D →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+      <span data-lang="en">© 2026 73Dsi · Last updated: December 2026</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高等代数 I · 第一章 预备知识 · 笔记</title>
+<meta name="description" content="高等代数 I（H）第一章：预备知识——集合、映射与关系，群、环、域的基本概念">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../advanced-algebra-i.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41 1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">高等代数 I · 第一章 · 预备知识</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1. 集合、映射与关系</a>
+      <ol class="toc-sub"><li><a href="#s1-1">1.1 集合与映射</a></li><li><a href="#s1-2">1.2 等价关系与商集</a></li><li><a href="#s1-3">1.3 等价关系的应用：数系的扩充</a></li></ol>
+    </li>
+    <li><a href="#s2">2. 群、环、域的基本概念</a>
+      <ol class="toc-sub"><li><a href="#s2-1">2.1 群</a></li><li><a href="#s2-2">2.2 环</a></li><li><a href="#s2-3">2.3 域</a></li></ol>
+    </li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="aa-ch">
+
+    <h3 id="s1">1. 集合、映射与关系</h3>
+
+    <h4 id="s1-1">1.1 集合与映射</h4>
+
+    <p>什么是<em>集合(set)</em>？</p>
+
+    <div class="env thm" id="e1"><span class="env-name">命题1.1（Russel悖论）.</span>
+      \(\mathcal{S}=\{A\mid A\notin A\}\)不是集合。</div>
+
+    <p>因为无论\(\mathcal S\)是否属于\(\mathcal S\)，都导出矛盾。</p>
+
+    <div class="env def" id="e2"><span class="env-name">定义1.2.</span>
+      两个集合\(A\)、\(B\)的<em>Descartes积</em>定义为\(A\times B:=\{(a,b)\mid a\in A,b\in B\}\)。</div>
+
+    <p>所谓<em>映射(map)</em>，就是集合之间的对应关系。</p>
+
+    <div class="env def" id="e3"><span class="env-name">定义1.3.</span>
+      设\(A\)和\(B\)为集合。若从\(A\)到\(B\)的对应关系\(f\)满足：对任意\(a\in A\)，都存在唯一的\(b\in B\)，使得\(f(a)=b\)，就称\(f\)是从\(A\)到\(B\)的<em>映射</em>，记作\(f\colon A\to B\)。</div>
+
+    <div class="env def" id="e4"><span class="env-name">定义1.4.</span>
+      若映射\(f\colon A\to B\)进一步满足：\(a\ne a'\implies f(a)\ne f(a')\)，就称\(f\)是<em>单射(injection)</em>；若对每个\(b\in B\)都存在\(a\in A\)使得\(f(a)=b\)，就称\(f\)是<em>满射(surjection)</em>；既单又满的映射称为<em>双射(bijection)</em>。</div>
+
+    <h4 id="s1-2">1.2 等价关系与商集</h4>
+
+    <div class="env def" id="e5"><span class="env-name">定义1.5.</span>
+      设\(S\)是一个集合。若\(R\subseteq S\times S\)满足:
+      <ul>
+        <li><strong>自反性</strong>&#8195;对所有\(a\in A\)都有\((a,a)\in R\)，\(\forall a\in S\)；</li>
+        <li><strong>对称性</strong>&#8195;设\(a,b\in A\)，若\((a,b)\in R\)，则\((b,a)\in R\)；</li>
+        <li><strong>传递性</strong>&#8195;设\(a,b,c\in A\)，若\((a,b)\in R\)、\((b,c)\in R\)，则\((a,c)\in R\)，</li>
+      </ul>
+      则称\(R\)是\(S\)上的一个<em>等价关系(equivalent relation)</em>。若\((a,b)\in R\)，则称\(a\)与\(b\)&#8194;<em>等价</em>，记为\(a\overset{R}{\sim}b\)。</div>
+
+    <div class="env thm"><span class="env-name">例.</span>
+      设\(S=\{\text{2025ECNUERs}\}\)，则\(R=\{(\text{张三},\text{李四})\mid \text{张三和李四在同一个院系}\}\)是\(S\)上的一个等价关系；相似、同余、平行（或重合）都是等价关系。</div>
+
+    <div class="env thm" id="e6"><span class="env-name">命题1.6.</span>
+      集合\(S\)上的等价关系与集合\(S\)的分割一一对应。</div>
+
+    <div class="env def" id="e7"><span class="env-name">定义1.7.</span>
+      设\(\sim\)是集合\(S\)上的一个等价关系。对每个\(a\in S\)，将
+      \[[a]:=\{b\in S\mid a\sim b\}\]
+      称为\(S\)中\(a\)所在的<em>等价类(equivalent class)</em>，\(a\)称为这个等价类的<em>代表元(representative)</em>。</div>
+
+    <div class="env rem" id="e8"><span class="env-name">注记1.8.</span>
+      定义在等价类上的映射一般要求与代表元的选取无关。</div>
+
+    <div class="env def" id="e9"><span class="env-name">定义1.9.</span>
+      设\(\sim\)是集合\(S\)上的一个等价关系。将
+      \[{S/{\sim}}:=\bigl\{[a]\mid a\in S\bigr\}\]
+      称为\(S\)关于等价关系\(\sim\)的<em>商集(quotient)</em>。</div>
+
+    <div class="env thm"><span class="env-name">例.</span>
+      在前述第一个例子中，有
+      \[S/{\sim}=\bigl\{\{\text{数学学院新生}\},\{\text{物理学院新生}\},\{\text{体健学院新生}\},\ldots\bigr\};\]
+      考虑\(\mathbb{Z}\)上模2同余的等价关系，有\(S/{\sim}=\bigl\{\{\text{奇数}\},\{\text{偶数}\}\bigr\}=\bigl\{[0],[1]\bigr\}\)，另记为\(\mathbb{Z}_2\)。</div>
+
+    <h4 id="s1-3">1.3 等价关系的应用：数系的扩充</h4>
+
+    <div class="env def" id="e10"><span class="env-name">定义1.10（Peano公理）.</span>
+      <em>自然数集\(\mathbb{N}\)</em>&#8194;是满足以下公理的集合：
+      <ol>
+        <li>\(0\in\mathbb{N}\)；</li>
+        <li>对任意\(a\in \mathbb{N}\)，存在唯一的后继\(a'\in \mathbb{N}\)；</li>
+        <li>0不是任何\(a\in\mathbb{N}\)的后继；</li>
+        <li>若\(a\ne b\)，则\(a'\ne b'\)；</li>
+        <li>若\(\mathbb{N}\)的子集\(S\)满足\(0\in S\)，且若\(a\in S\)，则\(a'\in S\)，则\(S=\mathbb{N}\)。</li>
+      </ol></div>
+
+    <div class="env rem" id="e11"><span class="env-name">注记1.11.</span>
+      我们可以具体地给出构造
+      \[\begin{aligned}
+        0&:=\varnothing,\quad 1:=\{\varnothing\},\quad\\
+        2&:=\bigl\{\varnothing,\{\varnothing\}\bigr\},\quad\\
+        3&:=\Bigl\{\varnothing,\bigl\{\varnothing,\{\varnothing\}\bigr\}\Bigr\},\quad \ldots
+      \end{aligned}\]</div>
+
+    <div class="env rem" id="e12"><span class="env-name">注记1.12.</span>
+      在Peano公理的基础上，我们可以在\(\mathbb{N}\)中引入常规的加法、乘法与大小关系，并验证它们满足我们熟知的一系列运算律。这一工作是初等且冗长无趣的，在此从略。</div>
+
+    <div class="env def" id="e13"><span class="env-name">定义-定理1.13.</span>
+      在\(\mathbb{N}^2\)上引入关系
+      \[\sim\colon (a,b)\sim(c,d) \overset{\triangle}{\iff} a+d=b+c,
+      \]
+      则\(\sim\)是等价关系。定义<em>整数集\(\mathbb{Z}\)</em>：\(\mathbb{Z}:={\mathbb{N}^2/{\sim}}=\bigl\{\ldots,(0,1),(0,0),(1,0),\ldots\bigr\}\)。</div>
+
+    <div class="env rem" id="e14"><span class="env-name">注记1.14.</span>
+      我们同样可以在\(\mathbb{Z}\)中引入常规的加法、减法、乘法与大小关系，并使\(\mathbb{N}\)中的运算与大小关系在\(\mathbb{Z}\)中仍然成立。</div>
+
+    <div class="env def" id="e15"><span class="env-name">定义-定理1.15.</span>
+      在\(\mathbb{Z}\times \bigl(\mathbb{Z}\setminus\{0\}\bigr)\)上引入关系
+      \[\sim\colon (a,b)\sim(c,d)\overset{\triangle}{\iff}ad=bc.
+      \]
+      则\(\sim\)是等价关系。定义<em>有理数集\(\mathbb{Q}\)</em>：\(\mathbb{Q}:={\mathbb{Z}\times \bigl(\mathbb{Z}\setminus\{0\}\bigr)\bigm/{\sim}}\)。</div>
+
+    <div class="env rem" id="e16"><span class="env-name">注记1.16.</span>
+      我们同样可以在\(\mathbb{Q}\)中引入常规的四则运算与大小关系，并使\(\mathbb{Z}\)中的运算与大小关系在\(\mathbb{Q}\)中仍然成立。</div>
+
+    <div class="env rem" id="e17"><span class="env-name">注记1.17.</span>
+      总结：数系扩充的进路如下图所示。
+      <figure><img class="dia-img" src="dia/aa-01-f1.svg" alt="数系扩充的进路：N、Z、Q、R、C、H 依次以箭头相连，Q 到 R 的箭头上标“数分”，R 到 C 的箭头上标“代数闭”；第二行的 N²/~ 与 Z×(Z\{0})/~ 分别是 N 到 Z、Z 到 Q 的构造，H 处标注“四元数体”"></figure></div>
+
+    <h3 id="s2">2. 群、环、域的基本概念</h3>
+
+    <h4 id="s2-1">2.1 群</h4>
+
+    <div class="env def" id="e18"><span class="env-name">定义2.1.</span>
+      设\(G\)是一个非空集合。若\(G\)上有一个运算\(\cdot\colon G\times G\to G\)（称为乘法），满足
+      <ul>
+        <li><strong>结合律</strong>&#8195;设\(a,b,c\in G\)，则\((ab)c=a(bc)\)；</li>
+        <li><strong>幺元</strong>&#8195;存在\(1\in G\)，使得\(1\cdot a=a\cdot 1=a\)对任意\(a\in G\)成立；</li>
+        <li><strong>逆元</strong>&#8195;对任意\(a\in G\)，都存在\(b\in G\)，使得\(ab=ba=1\)，</li>
+      </ul>
+      则称\((G,\cdot)\)是一个<em>群(group)</em>。不致混淆时，也可直接称\(G\)是一个群。</div>
+
+    <div class="env def" id="e19"><span class="env-name">定义2.2.</span>
+      满足交换律的群称为<em>交换群</em>或&#8194;<em>Abel 群(Abelian group)</em>。</div>
+
+    <div class="env thm" id="e20"><span class="env-name">引理2.3.</span>
+      群的幺元是唯一的；群中每个元素\(a\)的逆元也是唯一的（因此可记为\(a^{-1}\)）。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      若存在两个幺元\(e\)、\(e'\)，则\(e=e\cdot e'=e'\)；
+      若群中元素\(a\)存在两个逆元\(b\)、\(c\)，则
+      \[b=b\cdot e=b\cdot(a\cdot c)=(b\cdot a)\cdot c=e\cdot c=c.\]
+      <span class="qed">∎</span></div>
+
+    <div class="env rem" id="e21"><span class="env-name">注记2.4.</span>
+      在求\(a\)逆元\(a^{-1}\)时，只需验证\(aa^{-1}=e\)或\(a^{-1}a=e\)。</div>
+
+    <div class="env thm"><span class="env-name">例.</span>
+      \((\mathbb{Z},+)\)、\((\mathbb{Q},+)\)、\((\mathbb{Q}^\times,\times)\)、\((\mathbb{R}^\times,\times)\)都是群，\((\mathbb{Z},\times )\)、\((\mathbb{Q},\times)\)、\((\mathbb{R},\times)\)都不是群；记
+      \[C[a,b]:=\bigl\{f\colon [a,b]\to\mathbb{R}\bigm|f\text{在}[a,b]\text{上连续}\bigr\},\]
+      定义\(C[a,b]\)上的加法\((f+g)(x):=f(x)+g(x)\)，则\(\bigl(C[a,b],+\bigr)\)是一个群。</div>
+
+    <div class="env thm" id="e22"><span class="env-name">定理2.5.</span>
+      映射的复合满足结合律。即若映射\(f\)、\(g\)、\(h\)满足下图：
+      <figure><img class="dia-img" src="dia/aa-01-f2.svg" alt="映射复合的结合律示意图：A 经 h 到 B，B 经 g 到 C，C 经 f 到 D"></figure>
+      则一定有\((f\circ g)\circ h=f\circ(g\circ h)\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      直接验证
+      \[\begin{aligned}
+        \bigl((f\circ g)\circ h\bigr)(x)&=(f\circ g)\bigl(h(x)\bigr)=f\Bigl(g\bigl(h(x)\bigr)\Bigr)\\
+        &=f\bigl((g\circ h)(x)\bigr)=\bigl(f\circ(g\circ h)\bigr)(x).\end{aligned}\]
+      <span class="qed">∎</span></div>
+
+    <div class="env def" id="e23"><span class="env-name">定义-定理2.6.</span>
+      记
+      \[\mathfrak S_n:=\bigl\{\sigma\colon \{1,2,\ldots,n\}\to\{1,2,\ldots,n\}\bigm|\sigma\text{是双射}\bigr\},\]
+      再引入复合运算\(\circ\)，则\((\mathfrak S_n,\circ)\)是一个群，称为&#8194;<em>\(n\)阶对称群(symmetric group)</em>。
+      <p>\(\mathfrak S_n\)中的元素称为\(\{1,2,\ldots,n\}\)的一个<em>排列(arrangement)</em>&#8194;&#8194;或<em>置换(permutation)</em>。</p></div>
+
+    <div class="env rem" id="e24"><span class="env-name">注记2.7.</span>
+      在\(\mathfrak S_n\)中，复合运算不满足交换律。实际上，映射的复合一般不满足交换律。</div>
+
+    <h4 id="s2-2">2.2 环</h4>
+
+    <div class="env def" id="e25"><span class="env-name">定义2.8.</span>
+      设\(R\)是一个非空集合。若\(R\)上有两个运算（称为加法和乘法）
+      \[+\colon R\times R\to R,\quad \cdot\colon R\times R\to R,\]
+      满足
+      <ul>
+        <li>\((R,+)\)是交换群；</li>
+        <li><strong>乘法结合律</strong>&#8195;设\(a,b,c\in R\)，则\((ab)c=a(bc)\)；</li>
+        <li><strong>分配律</strong>&#8195;设\(a,b,c\in G\)，则\((a+b)c=ac=bc\)、\(a(b+c)=ab+ac\)；</li>
+      </ul>
+      则称\((R,+,\cdot)\)是一个<em>环(ring)</em>。不致混淆时，也可直接称\(R\)是一个环。在环\((R,+,\cdot)\)中，加法幺元另称为<em>零元</em>、加法逆元另称为<em>负元</em>。</div>
+
+    <div class="env def" id="e26"><span class="env-name">定义2.9.</span>
+      带有乘法幺元的环称为<em>含幺环</em>；满足交换律的环称为<em>交换环</em>。</div>
+
+    <div class="env thm" id="e27"><span class="env-name">引理2.10.</span>
+      设\(R\)是环，则对任意\(a\in R\)，有\(0\cdot a=a\cdot 0=0\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      只证\(0\cdot a=0\)。这是因为\(0\cdot a=(0+0)\cdot a=0\cdot a+0\cdot a\)，再两边加\((0\cdot a)^{-1}\)。
+      <span class="qed">∎</span></div>
+
+    <div class="env thm"><span class="env-name">例.</span>
+      \((\mathbb{Z},+,\cdot)\)是环，称为<em>整数环</em>；\((\mathbb{Q},+,\cdot)\)、\((\mathbb{R},+,\cdot)\)、\((\mathbb{C},+,\cdot)\)也是环。</div>
+
+    <div class="env def" id="e28"><span class="env-name">定义2.11.</span>
+      设\(R\)是一个环。称\(a\in R\)是<em>零因子</em>，如果存在\(b\in R\)使\(ab=0\)或\(ba=0\)。
+      <p>显然0是一个平凡的零因子。若\(\mathbb{R}\)中无平凡的零因子，则称\(R\)是一个<em>无零因子环</em>。</p>
+      <p>交换的无零因子环称为<em>整环(domain)</em>。</p></div>
+
+    <div class="env thm"><span class="env-name">例.</span>
+      \(\mathbb{Z}\)是整环；\([2]\)和\([3]\)是环\(\mathbb{Z}_6\)上的非平凡零因子，从而\(\mathbb{Z}_6\)不是整环。实际上，对素数\(p\)，\(\mathbb{Z}_p\)是整环。</div>
+
+    <div class="env thm" id="e29"><span class="env-name">命题2.12.</span>
+      对无零因子环，消去律成立。即若\(ab=ac\)或\(ba=ca\)（\(a\ne 0\)），则\(b=c\)。</div>
+
+    <h4 id="s2-3">2.3 域</h4>
+
+    <div class="env def" id="e30"><span class="env-name">定义2.13.</span>
+      已知\(\mathbb{F}\)是交换环。若\(\mathbb{F}\)的任意非零元都有逆元，则称\(F\)是一个<em>域(field)</em>。</div>
+
+    <div class="env rem" id="e31"><span class="env-name">注记2.14.</span>
+      在域中可做加、减、乘、除运算。</div>
+
+    <div class="env thm"><span class="env-name">例.</span>
+      \(\mathbb{Q}\)、\(\mathbb{R}\)、\(\mathbb{C}\)都是域。</div>
+
+    <div class="env thm" id="e32"><span class="env-name">命题2.15.</span>
+      对素数\(p\)，\(\mathbb{Z}_p\)是域。</div>
+
+    <div class="env thm" id="e33"><span class="env-name">引理2.16（Bezout）.</span>
+      设\(a,b\in\mathbb{Z}\)，且\((a,b)=d\)，则存在\(m,n\in\mathbb{Z}\)，使得\(ma+nb=d\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      只证非零元素都可逆。对任意非零元\([a]\in\mathbb{Z}_p\)，有\((a,p)=1\)，因此存在\(m,n\in\mathbb{Z}\)使\(ma+np=1\)，即\([m][a]=1\)。
+      <span class="qed">∎</span></div>
+
+    <div class="env def" id="e34"><span class="env-name">定义2.17.</span>
+      若域\(\mathbb{F}\)满足\(\mathbb{Q}\subseteq \mathbb{F}\subseteq\mathbb{C}\)，且结构与\(\mathbb{C}\)兼容，则称\(\mathbb{F}\)是<em>数域(number field)</em>。</div>
+
+    <div class="env thm"><span class="env-name">例.</span>
+      \(\mathbb{Q}[\sqrt{2}]=\{a+b\sqrt{2}\mid a,b\in\mathbb{Q}\}\)是数域。</div>
+
+  </article>
+
+  <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
+  <nav class="chap-nav">
+    <a class="next" href="aa-02.html">第二章 多项式环 → 下一章</a>
+  </nav>
+  <!-- ========== 改这里结束 ========== -->
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var trail = false;
+    for (var n = q.nextSibling; n; n = n.nextSibling)
+      if (n.nodeType !== 3 || n.textContent.trim() !== '') trail = true;
+    if (trail) p.appendChild(q);
+    var last = null;
+    for (var n = q.previousSibling; n; n = n.previousSibling) {
+      if (n.nodeType !== 3 || n.textContent.trim() !== '') { last = n; break; }
+    }
+    var host = null;
+    if (last && last.nodeType === 1 && last.matches('.katex-display')) host = last;
+    else if (last && last.nodeType === 1 && last.matches('p,div,li,section')) {
+      var ds = last.querySelectorAll('.katex-display');
+      if (ds.length) {
+        var ld = ds[ds.length - 1], after = false;
+        for (var m = ld.nextSibling; m; m = m.nextSibling)
+          if (m.nodeType !== 3 || m.textContent.trim() !== '') after = true;
+        if (!after) host = ld;
+      }
+    }
+    if (host && host !== q.parentElement) host.appendChild(q);
+    else if (!host && q.parentElement !== p && q.parentElement.matches('p,div,li')) p.appendChild(q);
+  });
+});
+</script>
+</body>
+</html>
