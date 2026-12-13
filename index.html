@@ -7,7 +7,15 @@
 <!-- ========== 改这里：浏览器标签页标题（切换语言时脚本会同步改） ========== -->
 <title data-en="73Dsi's Homepage">73Dsi的个人主页</title>
 <meta name="description" content="73Dsi的个人主页">
-<link rel="stylesheet" href="style.css">
+<script data-base="">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="style.css"></noscript>
 <script>
 /* 主题与语言初始化：放在页面最前面，避免刷新时闪一下白底/错语言，一般不用改 */
 (function () {
@@ -186,6 +194,12 @@
   </div>
 </footer>
 
-<script src="main.js"></script>
+<script data-base="">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
 </body>
 </html>
