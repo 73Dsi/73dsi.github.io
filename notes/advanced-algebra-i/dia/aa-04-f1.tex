@@ -1,0 +1,11 @@
+% aa-04-f1：线性映射与矩阵 1:1 双射示意图（高等代数 I 第四章 §7 定理7.5 内插图）。
+% 源 = Chap4.tex 第 614–617 行 tikzcd 原文。服务端宏展开：\hom→\hom（保留）、
+% \jz→\mathrm{M}、\F→\mathbb{F}（\jz \F 为服务端没有的速记宏，发送前展开）。
+% 渲染记录：upmath.me /svg/ 接口（全量 URL 编码），curl 取回（python3 缺证书），
+% 删返回 SVG 里的 <script type="text/ecmascript">。本图无中文（无需 o 占位注入）。
+% 双向箭头 <-> 正常渲染出两端箭头，"1:1" 标签在箭头上。
+% viewBox 经检查未裁切内容（含 1:1 标签顶部）。
+\begin{tikzcd}
+    \hom(V,W)&\mathrm{M}_{m\times n}(\mathbb{F})
+    \arrow[<->,from=1-1,to=1-2,"1:1"]
+\end{tikzcd}

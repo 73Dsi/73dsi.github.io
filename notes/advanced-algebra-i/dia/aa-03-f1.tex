@@ -1,0 +1,22 @@
+% aa-03-f1：三阶行列式定义示意图（高等代数 I 第二章 §2 命题2.3 内插图）。
+% 源 = Chap3.tex 第 174–189 行 tikzpicture 原文，原样保留（tex 是唯一事实）。
+% 渲染记录：upmath.me /svg/ 接口（全量 URL 编码），curl 取回（python3 缺证书），
+% 删返回 SVG 里的 <script type="text/ecmascript">。本图无中文（无需 o 占位注入）、
+% 无 \N \Z \Q \C 速记宏；红/蓝彩色线条，页面用 img.dia-color。
+% viewBox 经检查未裁切任何线条或节点（含 (11)--(-1,-3) 等外扩路径）。
+    \begin{tikzpicture}
+\foreach \i in {1,2,3}
+    \foreach \j in {1,2,3}
+        \node (\i\j) at (\j,-\i) {$a_{\i\j}$};
+\draw (11.north west)--(31.south west) (13.north east)--(33.south east);
+\draw [red](11)--(22)--(33);
+\begin{scope}[rounded corners,red]
+    \draw (13)--(5,-3)--(3.5,-4.5)--(32)--(21);
+    \draw (12)--(23)--(4,-3)--(2.5,-4.5)--(31);
+\end{scope}
+\draw[dashed,blue] (13)--(22)--(31);
+\begin{scope}[dashed,rounded corners,blue]
+    \draw (11)--(-1,-3)--(0.5,-4.5)--(32)--(23);
+    \draw (12)--(21)--(0,-3)--(1.5,-4.5)--(33);
+\end{scope}
+\end{tikzpicture}
