@@ -98,6 +98,9 @@ body {
 .top-bar .back-link { margin-right: auto; margin-bottom: 0; }
 .top-bar .controls { margin-bottom: 0; }
 
+/* 首页顶栏不固定、不带下划线 */
+.top-bar-bare { position: static; border-bottom: none; }
+
 /* 学期折叠框：点学期标题展开/收缩该学期的课，默认收缩 */
 .semester-box > summary {
   display: flex;
@@ -234,6 +237,14 @@ li { margin-bottom: 6px; }
 }
 
 .site-footer p { margin: 0; }
+
+/* 首页页脚引文 */
+.quote {
+  margin: 0 0 16px;
+  text-align: center;
+  line-height: 2;
+}
+.quote .quote-src { display: block; margin-top: 4px; text-align: right; }
 
 /* ---------- 笔记页 ---------- */
 .back-link {
