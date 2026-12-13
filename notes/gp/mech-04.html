@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>经典力学 · 第四章 质点系 · 笔记</title>
+<meta name="description" content="基础物理 I（H）经典力学第四章：质点系——质心运动、刚体">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../general-physics-i.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">经典力学 · 第四章 · 质点系</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1. 质心运动</a></li>
+    <li><a href="#s2">2. 刚体</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="gp-ch">
+
+    <h3 id="s1">1. 质心运动</h3>
+
+    <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
+      考虑 \(N\) 个粒子的<em>系统</em>，质量和位置分别为 \(m_i\)、\(\vec x_i\)。第 \(i\) 个粒子受到的力为
+      \[\vec F_i=\vec F_i^{\text{ext}}+\sum_{j\ne i}\vec F_{ij},\]
+      其中 \(\vec F_i^{\text{ext}}\) 是<em>外力</em>，\(\vec F_{ij}\) 是第 \(j\) 个粒子对第 \(i\) 个粒子的力。</div>
+
+    <div class="env rem" id="e2"><span class="env-name">注记1.2.</span>
+      如果直接对每个粒子列出 Newton 第二定律，相空间是 \(6N\) 维，太复杂了。因此考虑整体分析，考虑关于系统的物理量之间的性质。</div>
+
+    <div class="env thm" id="e3"><span class="env-name">命题1.3.</span>
+      记 \(\vec F=\vec F_1+\cdots+\vec F_N\)，则
+      \[\vec F=\sum_{i=1}^N\vec F_i^{\text{ext}},\]
+      称为系统<em>合外力</em>。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      直接计算
+      \[\vec F=\sum_{i=1}^N\vec F_i=\sum_{i=1}^n\Biggl(\vec F_i^{\text{ext}}+\sum_{j\ne i}\vec F_{ij}\Biggr)=\sum_{i=1}^N\vec F_i^{\text{ext}}+\sum_{1\le i&lt;j\le N}(\vec F_{ij}+\vec F_{ji})=\sum_{i=1}^N\vec F_i^{\text{ext}},\]
+      其中最后一步是因为 Newton 第三定律给出的 \(\vec F_{ij}=-\vec F_{ji}\)。
+      <span class="qed">∎</span></div>
+
+    <div class="env def" id="e4"><span class="env-name">定义-定理1.4.</span>
+      记系统<em>总质量</em> \(M=m_1+\cdots+m_N\)。设<em>质心</em> \(\vec R\) 满足 \(\vec F=M\ddot{\vec R}\)，且当所有质点重合时，质心也在这个位置。如此定义的质心唯一：
+      \[\vec R=\frac{1}{M}\sum_{i=1}^Nm_i\vec x_i.\]</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      由条件知
+      \[M\ddot{\vec R}=\vec F=\sum_{i=1}^N\vec F_i=\sum_{i=1}^Nm_i\ddot{\vec {x}}_i,\]
+      积两次分，得到
+      \[\vec R=\frac{1}{M}\sum_{i=1}^Nm_i\vec x_i+\vec C_1t+\vec C_2,\]
+      代入 \(\vec x_i=\vec x\)，得到
+      \[\vec x=\frac{1}{M}\sum_{i=1}^nm_i\vec x+\vec C_1 t+\vec C_2=\vec x+\vec C_1 t+\vec C_2,\quad t\in\mathbb{R},\]
+      那么 \(\vec C_1=\vec C_2=0\)，证毕。
+      <span class="qed">∎</span></div>
+
+    <div class="env def" id="e5"><span class="env-name">定义1.5.</span>
+      定义粒子的<em>动量</em> \(\vec p=m\dot{\vec x}\)。</div>
+
+    <div class="env thm" id="e6"><span class="env-name">推论1.6.</span>
+      Newton 第二定律与 \(\dot{\vec p}=\vec F\) 等价。</div>
+
+    <div class="env thm" id="e7"><span class="env-name">命题1.7.</span>
+      记系统<em>总动量</em> \(\vec P=\vec p_1+\cdots+\vec p_N\)，则 \(\vec P=M\dot{\vec R}\)，且 \(\dot{\vec P}={\vec F}\)。</div>
+
+    <div class="env thm" id="e8"><span class="env-name">推论1.8.</span>
+      若系统合外力为 0，那么 \(\dot{\vec P}=0\)，对应系统总动量守恒。</div>
+
+    <div class="env hyp" id="e9"><span class="env-name">假设1.9（强 Newton 第三定律）.</span>
+      任意两个粒子间的力大小相等，方向相反，且这两个力平行于两个粒子位置的连线。</div>
+
+    <div class="env thm" id="e10"><span class="env-name">例1.10.</span>
+      万有引力、Coulomb 力满足强 Newton 第三定律，但 Lorentz 力一般不满足。</div>
+
+    <div class="env thm" id="e11"><span class="env-name">命题1.11.</span>
+      记系统<em>总角动量</em>
+      \[\vec L=\sum_{i=1}^N\vec L_i=\sum_{i=1}^N\vec x_i\times \vec p_i,\]
+      则在强 Newton 第三定律的条件下，系统总角动量只与系统<em>总力矩</em>
+      \[\vec\tau=\sum_{i=1}^N\vec x_i\times\vec F_i^{\text{ext}}\]
+      有关。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      直接计算
+      \[\begin{aligned}
+      \frac{\mathrm{d} \vec L}{\mathrm{d} t}=\sum_{i=1}^N\bigl(\dot{\vec x}_i\times (m\dot{\vec x}_i)+\vec x_i\times \dot{\vec p}_i\bigr)&=\sum_{i=1}^N\vec x_i\times\Biggl(\vec F_i^{\text{ext}}+\sum_{j\ne i}\vec F_{ij}\Biggr)\\
+      &=\sum_{i=1}^N\vec x_i\times\vec F_i^{\text{ext}}+\sum_{1\le i&lt;j\le N}(\vec x_i\times \vec F_{ij}+\vec x_j\times \vec F_{ji})=\vec \tau,
+      \end{aligned}\]
+      最后一步依赖强 Newton 第三定律。
+      <span class="qed">∎</span></div>
+
+    <div class="env thm" id="e12"><span class="env-name">命题1.12.</span>
+      记 \(\vec y_i=\vec x_i-\vec R\)，则系统<em>总动能</em>是质心的动能与质点相对质心的动能之和
+      \[T=\frac{1}{2}M|\dot{\vec R}|^2+\frac{1}{2}\sum_{i=1}^Nm_i|\dot{\vec y}_i|^2.\]</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      直接计算
+      \[T=\frac{1}{2}\sum_{i=1}^Nm_i|\dot {\vec R}+\dot{\vec y}_i|^2=\frac{1}{2}\sum_{i=1}^Nm_i|\dot{\vec R}|^2+\sum_{i=1}^Nm_i\dot{\vec R}\cdot\dot{\vec y}_i+\frac{1}{2}\sum_{i=1}^Nm_i|\dot{\vec y}_i|^2.\]
+      整理中间一项
+      \[\sum_{i=1}^Nm_i\dot{\vec R}\cdot\dot{\vec y}_i=\dot{\vec R}\cdot\sum_{i=1}^Nm_i(\dot{\vec x}_i-\dot{\vec R})=\dot{\vec R}\cdot\Biggl(\sum_{i=1}^Nm_i\dot{\vec x}_i-M\dot{\vec R}\Biggr)=0,\]
+      证毕。
+      <span class="qed">∎</span></div>
+
+    <div class="env def" id="e13"><span class="env-name">定义-定理1.13.</span>
+      考虑第 \(i\) 个粒子从点 \(\vec x_{i}(t_1)\) 到点 \(\vec x_i(t_2)\) 沿曲线 \(C_i\) 运动。我们称系统是<em>保守系统</em>，如果外力与系统内任何一个力都是保守力，即它们做的功
+      \[\int_{C_i}\vec F_i^{\text{ext}}\cdot\mathrm{d}\vec x_i,\quad \int_{C_{ij}}\vec F_{ij}\cdot\mathrm{d} \vec {x}_i\]
+      都与路径 \(C_i\) 和相对路径 \(C_{ij}\) 无关，也即存在<em>势能</em> \(V_i^{\text{ext}}\) 与 \(V_{ij}\)，使得
+      \[\nabla_i V_i^{\text{ext}}(\vec x_i)=-\vec F_i^{\text{ext}},\quad \nabla_i V_{ij}(\vec x_i-\vec x_j)=-\vec F_{ij},\]
+      其中 \(\nabla _i\) 指的是对第 \(i\) 个质点求梯度。保守系统的能量 \(E=T+V\) 守恒，但这不是充要条件。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      求导立得保守系统的能量守恒。如果系统能量守恒，考虑系统做的<em>总功</em>
+      <div class="eqw" id="eq-1">
+      \[\begin{aligned}
+      W&=\sum_{i=1}^N\int_{C_i}\vec F_i\cdot\mathrm{d} \vec x_i=\sum_{i=1}^N\int_{C_i}\vec F_i^{\text{ext}}\cdot\mathrm{d} \vec x_i+\sum_{i=1}^N\sum_{j\ne i}\int_{C_{ij}}\vec F_{ij}\cdot\mathrm{d} \vec x_i\tag{1}\\
+      &=\sum_{i=1}^N\int_{t_1}^{t_2}\vec F_i(\vec x(t))\cdot\frac{\mathrm{d} \vec x_i}{\mathrm{d} t}\mathrm{d} t=\sum_{i=1}^N\int_{t_1}^{t_2}m\ddot{\vec{x}}_i\cdot\dot{\vec{x}}_i\mathrm{d} t=T(t_2)-T(t_1)=V(x_1)-V(x_2),
+      \end{aligned}\]
+      </div>
+      那么势能 \(V\) 与路径 \(C_i\) 无关，但该条件弱于保守系统，即 <a class="eqref" href="#eq-1">\((1)\)</a> 中每个积分都与路径无关。
+      <span class="qed">∎</span></div>
+
+    <div class="env thm" id="e14"><span class="env-name">例1.14.</span>
+      如果系统的内外力都是万有引力或者 Coulomb 力，那么它是保守系统。特别地，行星的运动是保守系统。</div>
+
+    <div class="env thm" id="e15"><span class="env-name">例1.15（二体问题）.</span>
+      设 \(N=2\)，系统不受外力。那么质心
+      \[\vec R=\frac{m_1\vec x_1+m_2\vec x_2}{m_1+m_2}\]
+      在两点的连线上。记相对距离 \(\vec r=\vec x_1-\vec x_2\)，解得
+      \[\vec x_1=\vec R+\frac{m_2}{m_1+m_2}\vec r,\quad \vec x_2=\vec R-\frac{m_1}{m_1+m_2}\vec r.\]
+      由于系统不受外力，那么 \(\ddot{\vec R}=0\)，即 \(\vec R(t)=\vec C_1t+\vec C_2\)。考虑
+      \[\ddot{\vec r}=\ddot{\vec x}_1-\ddot{\vec x}_2=\frac{{\vec F}_{12}}{m_1}-\frac{{\vec F}_{21}}{m_2}=\frac{m_1+m_2}{m_1m_2}\vec F_{12}.\]
+      记<em>约化质量</em> \(\mu=m_1m_2/(m_1+m_2)\)，则
+      \[\vec F_{12}=\mu\ddot{\vec r}.\]
+      至此我们将二体问题约化为了单体问题。解出 \(\vec r(t)\) 后，结合 \(\vec R(t)\) 就可以解出 \(\vec x_1\) 与 \(\vec x_2\)。</div>
+
+    <div class="env rem" id="e16"><span class="env-name">注记1.16.</span>
+      那三体问题呢？这很复杂，请参考刘慈欣的科幻小说《三体》。</div>
+
+    <div class="env thm" id="e17"><span class="env-name">例1.17（弹性碰撞）.</span>
+      如果碰撞前后动量与能量均守恒，就称为<em>弹性碰撞</em>。
+      <p>将质量为 \(m\) 的小球放在质量为 \(M\) 的大球后并同时释放，使它们以速度 \(u\) 匀速撞向墙面。规定朝向墙面为正方向。</p>
+      <p>大球先与墙碰撞，设速度变为 \(u'\)。设墙面质量为 \(\mathcal M\)，碰撞后获得速度 \(\mathcal V\)，则动量守恒和能量守恒给出
+      \[Mu=Mu'+\mathcal{MV},\quad Mu^2=Mu'^2+\mathcal{MV}^2.\]
+      解得
+      \[u'=\frac{M-\mathcal M}{M+\mathcal M}u,\quad \mathcal V=\frac{2M}{M+\mathcal M}u.\]
+      可以认为 \(\mathcal M\gg M\)，因此 \(u'=-u\)，\(\mathcal V=0\)。</p>
+      <p>大球再与小球碰撞，设大球速度变为 \(V\)，小球速度变为 \(v\)，则动量守恒和能量守恒给出
+      \[-Mu+mu=MV+mv,\quad Mu^2+mu^2=MV^2+mv^2.\]
+      利用平方差公式，可以把两式改写为
+      \[M(u+V)=m(u-v),\quad M(u+V)(u-V)=m(v+u)(v-u),\]
+      那么显然
+      \[V-u=v+u.\]
+      利用这个式子和动量守恒，解得
+      \[v=-\frac{3M-m}{M+m}u.\]
+      当 \(M\gg m\) 时，\(v=-3u\)，\(v^2=9u^2\)，这意味着小球的动能变为原来的 9 倍。</p></div>
+
+    <div class="env thm" id="e18"><span class="env-name">例1.18（理想火箭）.</span>
+      火箭向后喷射燃料，推动自己沿直线前进。设火箭剩余质量为 \(m(t)\)，速度为 \(v(t)\)。设燃料相对火箭以恒定速度 \(-u\) 喷出。
+      <p>在时刻 \(t\)，总动量 \(p(t)=m(t)v(t)\)；在时刻 \(t+\Delta t\)，总动量
+      \[p(t+\Delta t)=p_{\text{rocket}}(t+\Delta t)+p_{\text{fuel}}(t+\Delta t).\]</p>
+      <p>分别展开火箭与燃料的动量：
+      \[\begin{aligned}
+      p_{\text{rocket}}(t+\Delta t)&=m(t+\Delta t)v(t+\Delta t)\\
+      &=\Bigl(m(t)+\frac{\mathrm{d} m}{\mathrm{d} t}\Delta t+O(\Delta t^2)\Bigr)\Bigl(v(t)+\frac{\mathrm{d} v}{\mathrm{d} t}\Delta t+O(\Delta t^2)\Bigr)\\
+      &=m(t)v(t)+\Bigl(\frac{\mathrm{d} m}{\mathrm{d} t}v+\frac{\mathrm{d} v}{\mathrm{d} t}m\Bigr)\Delta t+O(\Delta t^2),\\
+      p_{\text{fuel}}(t+\Delta t)&=\bigl(m(t)-m(t+\Delta t)\bigr)\bigl(v(t+\Delta t)-u\bigr)\\
+      &=\Bigl(-\frac{\mathrm{d} m}{\mathrm{d} t}\Delta t+O(\Delta t^2)\Bigr)\bigl(v(t)-u+O(\Delta t)\bigr)\\
+      &=-\frac{\mathrm{d} m}{\mathrm{d} t}\bigl(v-u\bigr)\Delta t+O(\Delta t^2).
+      \end{aligned}\]</p>
+      <p>总之
+      \[p(t+\Delta t)=m(t)v(t)+\Bigl(\frac{\mathrm{d} v}{\mathrm{d} t}m+\frac{\mathrm{d} m}{\mathrm{d} t}u\Bigr)\Delta t+O(\Delta t^2)\]
+      代入 Newton 第二定律的等价形式，
+      \[F=\dot{p}=\lim_{\Delta t\to 0}\frac{p(t+\Delta t)-p(t)}{\Delta t}=\frac{\mathrm{d} v}{\mathrm{d} t}m+\frac{\mathrm{d} m}{\mathrm{d} t}u,\]
+      我们得到了大名鼎鼎的 <em>Tsiolkovsky 火箭方程</em>。</p></div>
+
+    <div class="env thm" id="e19"><span class="env-name">例1.19（太空中的自由火箭）.</span>
+      此时火箭不受外力，即 \(F=0\)。解火箭方程
+      \[\frac{\mathrm{d} v}{\mathrm{d} t}m+\frac{\mathrm{d} m}{\mathrm{d} t}u=0,\]
+      即
+      \[\frac{\mathrm{d} v}{\mathrm{d} t}=-u\frac{\mathrm{d}\ln m}{\mathrm{d} t}.\]
+      设在 \(t_0\) 时刻火箭质量为 \(m_0\)，速度为 \(v_0\)。两边积分：
+      \[v-v_0=-u\int_{t_0}^t\frac{\mathrm{d}\ln m}{\mathrm{d} t}=-u\ln \frac{m(t)}{m_0},\]
+      假设 \(\mathrm{d} m/\!\mathrm{d} t=-\alpha\) 恒定，其中 \(\alpha>0\)，那么
+      \[v(t)=v_0-u\ln\Bigl(1-\frac{\alpha}{m_0}t\Bigr).\]
+      两边积分，可以解出火箭的位置 \(x=x(t)\)。</div>
+
+    <h3 id="s2">2. 刚体</h3>
+
+    <div class="env def" id="e20"><span class="env-name">定义2.1.</span>
+      <em>刚体</em>是 \(N\)（可能无穷）个粒子组成的集合，满足任两粒子之间的距离不变，即
+      \[\frac{\mathrm{d}}{\mathrm{d} t}|\vec x_i(t)-\vec x_j(t)|^2=0,\quad 1\le i,j\le N.\]</div>
+
+    <div class="env rem" id="e21"><span class="env-name">注记2.2.</span>
+      刚体运动包含质点运动与绕点的旋转。</div>
+
+    <div class="env def" id="e22"><span class="env-name">定义2.3.</span>
+      考虑粒子绕轴旋转，则存在矢量 \(\vec \omega\)（称为<em>角速度</em>），使得 \(\dot{\vec x}=\vec\omega\times \vec x\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      不妨设粒子绕 \(e_3\) 轴旋转，到轴距离为 \(d\)，在 \(e_3\) 方向坐标为 \(x_3\)。那么粒子位置的极坐标形式为 \[\vec x=(d\cos\theta,d\sin\theta,x_3)\]
+      则 \(\dot{\vec x}=(-d\sin\theta\dot\theta,d\cos\theta\dot\theta,0)\)。取 \(\vec \omega=(0,0,\dot\theta)\) 即可。
+      <span class="qed">∎</span></div>
+
+    <div class="env thm" id="e23"><span class="env-name">推论2.4.</span>
+      \(\vec \omega\) 的大小 \(\omega=\dot\theta\)，方向平行于旋转轴；刚体运动的<em>线速度</em> \(v=|\dot{\vec x}|=\dot\theta d=\omega d\)。</div>
+
+    <div class="env thm" id="e24"><span class="env-name">命题2.5.</span>
+      刚体绕轴旋转时，刚体上不在轴上的每个粒子的角速度都相同。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      考虑粒子的柱坐标 \(\vec{x}_i=(d_i,\theta_i,x_{3i})\)。由于刚体绕轴旋转，因此 \(d_i\) 与 \(x_{3i}\) 不变。那么
+      \[\begin{aligned}
+      0&=\frac{\mathrm{d}}{\mathrm{d} t}|\vec x_i(t)-\vec x_j(t)|^2\\
+      &=\frac{\mathrm{d}}{\mathrm{d} t}(d_i^2+d_j^2-2d_id_j\cos(\theta_i-\theta_j)+(x_{3i}-x_{3j})^2)=2d_id_j\sin(\theta_i-\theta_j)(\dot{\theta}_i-\dot{\theta}_j),
+      \end{aligned}\]
+      无论如何总有 \(\dot{\theta}_i=\dot{\theta}_j\)。
+      <span class="qed">∎</span></div>
+
+    <div class="env def" id="e25"><span class="env-name">定义2.6.</span>
+      记刚体的<em>转动惯量</em> \(I=m_1d_1^2+\cdots+m_Nd_N^2\)，则刚体的动能 \(T=I\omega^2/2\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      直接计算
+      \[T=\frac{1}{2}\sum_{i=1}^Nm_i\dot{\vec {x}}_i\cdot\dot{\vec {x}}_i=\frac{1}{2}\sum_{i=1}^Nm_id_i^2\omega^2=\frac{1}{2} I\omega^2.\]
+      <span class="qed">∎</span></div>
+
+    <div class="env rem" id="e26"><span class="env-name">注记2.7.</span>
+      转动惯量可以与一般动能公式中的质量类比。</div>
+
+    <div class="env thm" id="e27"><span class="env-name">命题2.8.</span>
+      \(\vec L\cdot\vec\omega=I\omega^2=2T\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      直接计算
+      <div class="eqw" id="eq-2">
+      \[\begin{aligned}
+      \vec L=\sum_{i=1}^Nm_i\vec x_i\times \dot{\vec x}_i&=\sum_{i=1}^Nm_i\vec x_i\times(\vec \omega\times\vec x_i)\\
+      &=\sum_{i=1}^Nm_i\Bigl((\vec x_i\cdot\vec x_i)\vec \omega-(\vec \omega\cdot\vec x_i)\vec x_i\Bigr)\tag{2}\\
+      &=\sum_{i=1}^Nm_i\Bigl((d_i^2+x_{3i}^2)\vec \omega-(x_{3i} \omega)\vec x_i\Bigr)\\
+      &=\sum_{i=1}^Nm_i\Bigl(-d_i\cos\theta_ix_{3i}\omega,\ -d_i\sin\theta_ix_{3i}\omega,\ d_i^2\omega \Bigr),
+      \end{aligned}\]
+      </div>
+      这里利用了坐标 \(\vec \omega=(0,0,\omega)\) 与 \(\vec x_i=(d_i\cos\theta_i,d_i\sin\theta_i,x_{3i})\)。那么明显地有 \(\vec L\cdot\vec \omega=I\omega^2\)。
+      <span class="qed">∎</span></div>
+
+    <div class="env rem" id="e28"><span class="env-name">注记2.9.</span>
+      角动量方向一般与角速度方向不同。</div>
+
+    <div class="env def" id="e29"><span class="env-name">定义2.10.</span>
+      由 <a class="eqref" href="#eq-2">\((2)\)</a> 知 \(\vec L\) 关于 \(\vec \omega\) 线性，那么存在矩阵 \(\boldsymbol{\mathcal I}\)，使得 \(\vec L=\vec \omega\boldsymbol{\mathcal I}\)，称为<em>惯性张量</em>。</div>
+
+    <div class="env thm" id="e30"><span class="env-name">命题2.11.</span>
+      惯性张量是刚体的内在属性，不依赖于转动轴。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      直接根据 <a class="eqref" href="#eq-2">\((2)\)</a> 将向量内积改写成矩阵乘法
+      \[\vec L=\sum_{i=1}^Nm_i\Bigl(\vec \omega(|\vec x_i|^2\boldsymbol{I}_3)-(\vec \omega\vec x_i^\intercal)\vec x_i\Bigr)=\vec\omega\underbrace{\sum_{i=1}^Nm_i\Bigl(|\vec x_i|^2\boldsymbol{I}_3-\vec x_i^\intercal\vec x_i\Bigr)}_{=\boldsymbol{\mathcal I}},\]
+      因此 \(\boldsymbol{\mathcal I}\) 确实与转动轴无关。
+      <span class="qed">∎</span></div>
+
+    <div class="env thm" id="e31"><span class="env-name">推论2.12.</span>
+      \(2T=\vec{\omega}\boldsymbol{\mathcal I}\vec\omega^\intercal\)。</div>
+
+    <div class="env thm" id="e32"><span class="env-name">例2.13.</span>
+      考虑一个质量为 \(M\)，半径为 \(a\) 的均匀圆环，旋转轴过圆心且垂直于圆环平面。将圆环分为 \(N\) 份，每份长度为 \(\Delta x_i\)，质量为 \(M\Delta x_i/2\pi a\)，那么转动惯量
+      \[I=\sum_{i=1}^Nm_id_i^2=\sum_{i=1}^NM\frac{\Delta x_i}{2\pi a}a^2=Ma^2.\]
+      <p>现在假设圆环不一定均匀，密度为 \(\rho(x)\)，那么让 \(N\to\infty\)，转动惯量
+      \[I=\sum_{i=1}^N\rho(x_i)\Delta x_ia^2=a^2\int_{0}^{2\pi a}\rho(x)\mathrm{d} x=Ma^2.\]</p></div>
+
+    <div class="env thm" id="e33"><span class="env-name">例2.14.</span>
+      设长度为 \(L\)，质量为 \(M\) 的均匀细杆，旋转轴垂直于细杆并且通过一个端点。将细杆分为 \(N\) 份，每份长度为 \(\Delta x_i\)。考虑线密度 \(\rho=M/L\)，那么让 \(N\to\infty\)，转动惯量
+      \[I=\sum_{i=1}^N\rho(x)\Delta x_i\cdot x_i^2=\int_0^L\rho(x)x^2\mathrm{d} x=\frac{M}{L}\cdot\frac{1}{3}L^3=\frac{1}{3}ML^2.\]</div>
+
+    <div class="env thm" id="e34"><span class="env-name">定理2.15（平行轴定理）.</span>
+      假设刚体绕通过质心的转动轴 \(A\) 的转动惯量为 \(I_C\)。设直线 \(B\) 与 \(A\) 平行，距离为 \(h\)，则刚体绕 \(B\) 的转动惯量为 \(I=I_C+Mh^2\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      不妨新轴是坐标系的 \(e_3\) 轴，设质心位置为 \(\vec R\)，记 \(\vec y_i=\vec x_i-\vec R\)，那么
+      \[\begin{aligned}
+      I=\sum_{i=1}^Nm_i(\hat e_3\times \vec x_i)^2&=\sum_{i=1}^Nm_i|\hat e_3\times (\vec R+\vec y_i)|^2\\
+      &=\sum_{i=1}^Nm_i\Bigl(|\hat e_3\times \vec R|^2+2(\hat e_3\times \vec R)\cdot(\hat e_3\times \vec y_i)+|\hat e_3\times \vec y_i|^2\Bigr).
+      \end{aligned}\]
+      第一项
+      \[\sum_{i=1}^Nm_i|\hat e_3\times \vec R|^2=\sum_{i=1}^Nm_ih^2=Mh^2,\]
+      第二项
+      \[\sum_{i=1}^Nm_i(\hat e_3\times \vec R)\cdot(\hat e_3\times \vec y_i)=(\vec  e_3\times\vec R)\times \hat e_3\cdot\Biggl(\sum_{i=1}^Nm_i\vec y_i\Biggr)=0,\]
+      因为 \(m_1\vec y_1+\cdots+m_N\vec y_N=0\)。
+      第三项
+      \[\sum_{i=1}^Nm_i|\hat e_3\times \vec y_i|^2=I_C,\]
+      证毕。
+      <span class="qed">∎</span></div>
+
+    <div class="env thm" id="e35"><span class="env-name">例2.16.</span>
+      依旧考虑上个例子中的细杆，现在让旋转轴通过质心，那么转动惯量
+      \[I_C=I-M\Bigl(\frac L2\Bigr)^2=\frac{1}{12}ML^2.\]</div>
+
+    <div class="env thm" id="e36"><span class="env-name">命题2.17.</span>
+      设刚体质心位置为 \(\vec R(t)\)，刚体绕过质心的轴旋转，角速度为 \(\vec\omega\)。那么动能
+      \[T=\frac{1}{2}M|\dot{\vec R}|^2+\frac{1}{2}I_C\omega^2.\]</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      直接计算
+      \[\begin{aligned}
+      2T=\sum_{i=1}^Nm_i|\dot{\vec x}_i|^2&=\sum_{i=1}^Nm_i|\dot{\vec{R}}+\vec\omega\times {\vec y}_i|^2\\
+      &=\sum_{i=1}^Nm_i|\dot{\vec{R}}|^2+2\sum_{i=1}^Nm_i{\vec y}_i\cdot(\dot{\vec{R}}\times \vec\omega )+\sum_{i=1}^Nm_i|\vec\omega\times {\vec y}_i|^2=M|\dot{\vec R}|^2+I_C\omega^2.
+      \end{aligned}\]
+      <span class="qed">∎</span></div>
+
+    <div class="env thm" id="e37"><span class="env-name">例2.18（均匀细杆单摆）.</span>
+      长为 \(\ell\)，质量为 \(M\) 的均匀细杆一段固定。设细杆与竖直方向的夹角为 \(\theta\)。不难知道 \(v=-\ell\dot\theta\)，则 \(a=-\ell\ddot\theta\)。考虑动能
+      \[T=\frac{1}{2}I\dot\theta^2=\frac{1}{6}M\ell ^2\dot\theta^2,\]
+      其中 \(I=M\ell^2/3\) 在之前的例子算过。让 \(N\to\infty\)，势能
+      \[V=-\sum_{i=1}^N\frac{\Delta x_i}{\ell}Mg x\cos\theta=-\frac{Mg\cos\theta}{\ell}\int_0^\ell x\mathrm{d} x=-\frac{1}{2}Mg\ell\cos\theta.\]
+      那么能量
+      \[E=T+V=\frac{1}{6}M\ell^2\dot\theta^2-\frac{1}{2}Mg\ell\cos\theta\]
+      守恒，即
+      \[\frac{\mathrm{d} E}{\mathrm{d} t}=\frac{1}{3}M\ell^2\dot\theta\ddot\theta+\frac{1}{2}Mg\ell\sin\theta\dot\theta=0,\]
+      化简得
+      \[\frac{2}{3}\ddot\theta=-\frac g\ell\sin\theta.\]
+      这和第二章中我们得到轻杆单摆的方程相差一个常数 \(2/3\)。</div>
+
+    <div class="env rem" id="e38"><span class="env-name">注记2.19.</span>
+      还有一些有趣的例子，但因为需要多元微积分，在此从略。</div>
+
+  </article>
+
+  <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
+  <nav class="chap-nav">
+    <a class="prev" href="mech-03.html">← 上一章：第三章 中心力</a>
+    <a class="next" href="mech-05.html">第五章 非惯性系 → 下一章</a>
+  </nav>
+  <!-- ========== 改这里结束 ========== -->
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.qed').forEach(function (q) {
+    var prev = q.previousElementSibling;
+    if (!prev) return;
+    var n = q.previousSibling, ws = true;
+    while (n && n !== prev) {
+      if (n.nodeType !== 3 || n.textContent.trim() !== '') { ws = false; break; }
+      n = n.previousSibling;
+    }
+    if (!ws) return;
+    var d = prev.matches('.katex-display') ? prev : prev.querySelector('.katex-display');
+    if (d) d.appendChild(q);
+  });
+});
+</script>
+</body>
+</html>

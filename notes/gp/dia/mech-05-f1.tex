@@ -1,0 +1,48 @@
+% 发给 upmath /svg/ 接口的源（pic text 标签；服务端无 CJK 字体）
+% 渲出 SVG 后本地注入中文 <text>（地球）：坐标由象限弧 M 点与弧端点标定
+\usetikzlibrary{angles,calc}
+\begin{tikzpicture}[scale=1.5]
+  \def\Re{3}
+  \def\ang{53}
+  \def\hod{2}
+  \def\thet{68}
+  \def\Lr{1.25}
+  \def\Lmg{1.50}
+  \def\LT{0.95}
+  \def\LF{0.95}
+  \def\Lax{0.95}
+  \def\Lrad{0.95}
+  \pgfmathsetmacro{\Rp}{\Re+\hod}
+  \pgfmathsetmacro{\px}{\Rp*sin(\ang)}
+  \pgfmathsetmacro{\py}{\Rp*cos(\ang)}
+  \pgfmathsetmacro{\bx}{\px-\Lr*cos(\thet)}
+  \pgfmathsetmacro{\by}{\py-\Lr*sin(\thet)}
+  \pgfmathsetmacro{\mgx}{\bx-\Lmg*sin(\ang)}
+  \pgfmathsetmacro{\mgy}{\by-\Lmg*cos(\ang)}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (\px,\py);
+  \coordinate (B) at (\bx,\by);
+  \coordinate (C) at (\Re,0);
+  \coordinate (M) at (\mgx,\mgy);
+  \coordinate (Q) at ({\bx+\Lrad*sin(\ang)},{\by+\Lrad*cos(\ang)});
+  \fill[black!6] (0,0) -- (0,\Re) arc (90:0:\Re) -- cycle;
+  \draw[line width=1.2pt] (0,\Re) arc (90:0:\Re);
+  \node at (0.45,2.58) {地球};
+  \draw[dashed, gray] (O) -- (P);
+  \draw[line width=1pt] (P) -- (B);
+  \filldraw (P) circle (1pt);
+  \draw[dashed, gray] (O) -- (C);
+  \filldraw (B) circle (1.5pt);
+  \draw[->] (B) -- (M) node[below left, inner sep=2pt] {\(m\vec g\)};
+  \draw[->] (B) -- ++({\LT*0.5*cos(\thet)}, {\LT*0.5*sin(\thet)})
+    node[pos=0.75, right] {\(\vec T\)};
+  \draw[->] (B) -- ++(\LF, 0) node[right, inner sep=2pt] {\(\vec F_{\text{cent}}\)};
+  \pic[draw, ->, pic text={$\theta$}, angle radius=0.50cm, angle eccentricity=1.6]
+    {angle = C--O--P};
+  \pic[draw, ->, pic text={$\phi$}, angle radius=0.62cm, angle eccentricity=1.75]
+    {angle = O--P--B};
+  \draw[->] (O) -- ++({\Lax*sin(\ang)}, {\Lax*cos(\ang)})
+    node[above, inner sep=2pt] {\(\hat{ r}\)};
+  \draw[->] (O) -- ++({-\Lax*cos(\ang)}, {\Lax*sin(\ang)})
+    node[left, inner sep=2pt] {\(\hat{\theta}\)};
+\end{tikzpicture}

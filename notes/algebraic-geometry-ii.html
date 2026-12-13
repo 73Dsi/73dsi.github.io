@@ -973,7 +973,13 @@
 window.addEventListener('load', function () {
   document.querySelectorAll('.qed').forEach(function (q) {
     var prev = q.previousElementSibling;
-    if (!prev || q.previousSibling !== prev) return; // 公式与 ∎ 之间还有文字时不移动
+    if (!prev) return;
+    var n = q.previousSibling, ws = true;
+    while (n && n !== prev) {
+      if (n.nodeType !== 3 || n.textContent.trim() !== '') { ws = false; break; }
+      n = n.previousSibling;
+    }
+    if (!ws) return;
     var d = prev.matches('.katex-display') ? prev : prev.querySelector('.katex-display');
     if (d) d.appendChild(q);
   });

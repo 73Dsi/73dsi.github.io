@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>数学分析 I（H）· 笔记</title>
 <meta name="description" content="数学分析 I（H）的课程笔记">
-<link rel="stylesheet" href="../style.css">
+<script data-base="../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../style.css"></noscript>
 <script>
 /* 主题初始化（本页固定中文，不做语言切换） */
 (function () {
@@ -46,6 +54,7 @@
     <!-- ========== 改这里：课程名与课程信息 ========== -->
     <h1 class="page-title"><span data-lang="zh">数学分析 I（H）· 笔记</span>
         </h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
   </div>
 </header>
 
@@ -68,6 +77,12 @@
   </div>
 </footer>
 
-<script src="../main.js"></script>
+<script data-base="../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
 </body>
 </html>
