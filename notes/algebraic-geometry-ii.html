@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algebraic Geometry II · Notes</title>
+<meta name="description" content="Notes for Algebraic Geometry II (Algebra and Number Theory Summer School 2026)">
+<link rel="stylesheet" href="../style.css">
+<script>
+/* Theme init (this page is English-only, no language switching) */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- Math rendering (KaTeX) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回链接与语言/主题切换，滚动时固定在页面最上方 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../notes.html">← Back to courses &amp; notes</a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+
+    <!-- ========== Edit here: course name and course info ========== -->
+
+    <h1 class="page-title">Algebraic Geometry II · Notes</h1>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ============================================================
+       One <article> per note: copy the whole article, change id,
+       title, date and content. Math in \( ... \) renders automatically.
+       ============================================================ -->
+
+  <p class="note">Notes are being organized. Stay tuned.</p>
+
+  <!-- Example structure, replace the line above once notes are ready:
+  <article class="note-entry" id="note-xxx">
+    <h2>Note title</h2>
+    <p class="note-meta">2026-08-01</p>
+    <div>
+      <p>……</p>
+    </div>
+  </article>
+  -->
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 73Dsi · Last updated: December 2026</p>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+</body>
+</html>
