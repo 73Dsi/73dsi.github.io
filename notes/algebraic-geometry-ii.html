@@ -266,9 +266,9 @@
       \[x\mapsto\bigl(\phi_1(x),\ldots,\phi_n(x)\bigr),\quad \phi_1,\ldots,\phi_n\in\mathcal O_X(U).\]
     </div>
     <div class="proof"><span class="env-name">Proof.</span>
-      (\(\Rightarrow\)) Suppose \(f\) is a morphism. Since the projections
+      (\((\Rightarrow)\)) Suppose \(f\) is a morphism. Since the projections
       \(y_1,\ldots,y_n\in\mathcal O_Y(Y)\), we have \(\phi_1,\ldots,\phi_n\in\mathcal O_X(U)\) by definition.
-      <p>(\(\Leftarrow\)) Given a map \(f\colon U\to Y\), \(x\mapsto \bigl(\phi_1(x),\ldots,\phi_n(x)\bigr)\),
+      <p>(\((\Leftarrow)\)) Given a map \(f\colon U\to Y\), \(x\mapsto \bigl(\phi_1(x),\ldots,\phi_n(x)\bigr)\),
       where \(\phi_1,\ldots,\phi_n\in\mathcal O_X(U)\). Suppose \(Z\subseteq Y\) is closed, assume
       \(Z=V(g_1,\ldots,g_\ell)\). Then
       \[f^{-1}(Z)=\bigl\{x\in U\bigm|g_j\bigl(\phi_1(x),\ldots,\phi_n(x)\bigr)=0,\ \forall j\bigr\}\]
@@ -521,7 +521,10 @@
       Let \(X\) be a prevariety, \(U\subseteq X\) an open subset. Then we can naturally view \(U\) as an
       open <strong>subvariety</strong>. Let \(Y\subseteq X\) be a closed set. For every \(U\subseteq Y\)
       open, we define
-      \[\mathcal O_Y(U)=\bigl\{\phi\colon U\to k\bigm|\forall a\in U,\ \exists V\subseteq X\ \text{with}\ V\ni a,\ \psi\in\mathcal O_X(V)\ \text{s.t.}\ \phi=\psi\ \text{on}\ U\cap V\bigr\}.\]
+      \[\begin{aligned}
+      \mathcal O_Y(U)&=\bigl\{\phi\colon U\to k\bigm|\forall a\in U,\ \exists V\subseteq X\ \text{with}\ V\ni a,\\
+      &\psi\in\mathcal O_X(V)\ \text{s.t.}\ \phi=\psi\ \text{on}\ U\cap V\bigr\}.
+      \end{aligned}\]
       Then \(i\colon Y\to X\) is a morphism between ringed spaces, so \(Y\) can be viewed as a subvariety.
       <p>Now let \(X\) be a scheme. A closed <strong>subscheme</strong> \(Y\) of \(X\) is a morphism
       \(i\colon Y\to X\) such that there is an affine open cover \(\{X_i\}_{i\in I}\) of \(X\) with
@@ -695,7 +698,7 @@
       stalks for all \(\mathfrak p\in X\).
     </div>
     <div class="proof"><span class="env-name">Proof.</span>
-      "\(\Rightarrow\)" is trivial; we show "\(\Leftarrow\)".
+      "\((\Rightarrow)\)" is trivial; we show "\((\Leftarrow)\)".
       <p>We first show injectivity. For every \(\phi\in\mathcal F(U)\) such that
       \(f_U(\phi)=0\in\mathcal G(U)\), we have
       \[\overline{(U,f_{\mathfrak p}(\phi_{\mathfrak p}))}=0\in\mathcal G_{\mathfrak p},\quad \forall \mathfrak p\in U.\]
@@ -747,8 +750,11 @@
     <div class="env def" id="e74"><span class="env-name">6.9. Definition.</span>
       Let \(R\) be a ring, \(M\) an \(R\)-module, and \(X=\operatorname{Spec} R\). For every
       \(U\subseteq X\), define \(\widetilde{M}(U)\) to be
-      \[\bigl\{\phi=(\phi_{\mathfrak p})_{\mathfrak p\in U}\bigm|\phi_{\mathfrak p}\in M_{\mathfrak p},\
-        \forall \mathfrak p\in U,\ \exists U_{\mathfrak p}\subseteq U,\ g\in M,\ f\in R,\ f\notin \mathfrak q,\ \text{s.t.}\ \phi_{\mathfrak q}=g/f,\ \forall \mathfrak q\in U_{\mathfrak p}\bigr\}.\]
+      \[\begin{aligned}
+      \bigl\{\phi=(\phi_{\mathfrak p})_{\mathfrak p\in U}\bigm|\;&\phi_{\mathfrak p}\in M_{\mathfrak p},\ \forall \mathfrak p\in U,\\
+      &\exists U_{\mathfrak p}\subseteq U,\ g\in M,\ f\in R,\ f\notin \mathfrak q,\\
+      &\text{s.t.}\ \phi_{\mathfrak q}=g/f,\ \forall \mathfrak q\in U_{\mathfrak p}\bigr\}.
+      \end{aligned}\]
       It is clear that \(\widetilde{M}\) is a sheaf of \(\mathcal O_X\)-modules.
     </div>
 
@@ -812,8 +818,11 @@
     <div class="env def" id="e83"><span class="env-name">6.18. Definition.</span>
       Denote by \((\operatorname{im}'f)_{\mathfrak p}\) the corresponding stalk. For \(U\subseteq X\) open,
       define the <strong>image</strong>
-      \[(\operatorname{im} f)(U)=\bigl\{\phi=(\phi_{\mathfrak p})\bigm|\phi_{\mathfrak p}\in(\operatorname{im}' f)_{\mathfrak p},\
-        \forall \mathfrak p,\ \exists U_{\mathfrak p}\subseteq U,\ \psi\in(\operatorname{im}' f)(U_{\mathfrak p}),\ \text{s.t.}\ \phi_{\mathfrak q}=\psi_{\mathfrak q},\ \forall \mathfrak q\in U_{\mathfrak p}\bigr\}.\]
+      \[\begin{aligned}
+      (\operatorname{im} f)(U)&=\bigl\{\phi=(\phi_{\mathfrak p})\bigm|\phi_{\mathfrak p}\in(\operatorname{im}' f)_{\mathfrak p},\\
+      &\forall \mathfrak p,\ \exists U_{\mathfrak p}\subseteq U,\ \psi\in(\operatorname{im}' f)(U_{\mathfrak p}),\\
+      &\text{s.t.}\ \phi_{\mathfrak q}=\psi_{\mathfrak q},\ \forall \mathfrak q\in U_{\mathfrak p}\bigr\}.
+      \end{aligned}\]
       In fact, \(\operatorname{im} f\) is a sheaf.
       <p>Now we can talk about \(f\) being injective or surjective.</p>
     </div>
@@ -830,8 +839,11 @@
       \(T_{\mathfrak p}^{-1}R\) is a graded ring, where \(R=k[X_0,\ldots,X_n]\).
       Fix \(d\in\mathbb{Z}\). For every \(U\subseteq \mathbb{P}^n\) open subset, let
       \(\bigl(\mathcal O_{\mathbb{P}^n}(d)\bigr)(U)\) be the set
-      \[\bigl\{\phi=(\phi_{\mathfrak p})\bigm|\phi_{\mathfrak p}\in (T_{\mathfrak p}^{-1}R)_d,\
-        \forall \mathfrak p\in U,\ \exists U_{\mathfrak p}\subseteq U,\ g\in R_{d+m},\ f\in R_m,\ \text{s.t.}\ \phi_{\mathfrak q}=g/f,\ \forall \mathfrak q\in U_{\mathfrak p}\bigr\}.\]
+      \[\begin{aligned}
+      \bigl\{\phi=(\phi_{\mathfrak p})\bigm|\;&\phi_{\mathfrak p}\in (T_{\mathfrak p}^{-1}R)_d,\ \forall \mathfrak p\in U,\\
+      &\exists U_{\mathfrak p}\subseteq U,\ g\in R_{d+m},\ f\in R_m,\\
+      &\text{s.t.}\ \phi_{\mathfrak q}=g/f,\ \forall \mathfrak q\in U_{\mathfrak p}\bigr\}.
+      \end{aligned}\]
       \(\mathcal O_{\mathbb{P}^n}(d)\) is a sheaf of \(\mathcal O_{\mathbb{P}^n}\)-modules.</p>
     </div>
 
@@ -969,19 +981,32 @@
 </footer>
 
 <script>
-// 证明以行间公式结尾时，把 ∎ 移进公式块，由 CSS 钉在该行右端（同 amsart）
+// 证明以行间公式结尾时，把 ∎ 移进公式块右端；否则 ∎ 作为证明直接子元素独占一行右对齐（CSS）
 window.addEventListener('load', function () {
-  document.querySelectorAll('.qed').forEach(function (q) {
-    var prev = q.previousElementSibling;
-    if (!prev) return;
-    var n = q.previousSibling, ws = true;
-    while (n && n !== prev) {
-      if (n.nodeType !== 3 || n.textContent.trim() !== '') { ws = false; break; }
-      n = n.previousSibling;
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var trail = false;
+    for (var n = q.nextSibling; n; n = n.nextSibling)
+      if (n.nodeType !== 3 || n.textContent.trim() !== '') trail = true;
+    if (trail) p.appendChild(q);
+    var last = null;
+    for (var n = q.previousSibling; n; n = n.previousSibling) {
+      if (n.nodeType !== 3 || n.textContent.trim() !== '') { last = n; break; }
     }
-    if (!ws) return;
-    var d = prev.matches('.katex-display') ? prev : prev.querySelector('.katex-display');
-    if (d) d.appendChild(q);
+    var host = null;
+    if (last && last.nodeType === 1 && last.matches('.katex-display')) host = last;
+    else if (last && last.nodeType === 1 && last.matches('p,div,li,section')) {
+      var ds = last.querySelectorAll('.katex-display');
+      if (ds.length) {
+        var ld = ds[ds.length - 1], after = false;
+        for (var m = ld.nextSibling; m; m = m.nextSibling)
+          if (m.nodeType !== 3 || m.textContent.trim() !== '') after = true;
+        if (!after) host = ld;
+      }
+    }
+    if (host && host !== q.parentElement) host.appendChild(q);
+    else if (!host && q.parentElement !== p && q.parentElement.matches('p,div,li')) p.appendChild(q);
   });
 });
 </script>

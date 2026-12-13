@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实数的构造 · 文章</title>
+<meta name="description" content="利用 Cantor 的基本列方法从有理数构造实数：问题驱动的构造全过程，含商环、序、完备性与 p-进度量">
+<script data-base="../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]}); if (location.hash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回链接与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../notes.html">←
+          <span data-lang="zh">返回课程与笔记</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">实数的构造</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#gA">A 组</a></li>
+    <li><a href="#gB">B 组</a></li>
+    <li><a href="#gC">C 组</a></li>
+    <li><a href="#gD">D 组</a></li>
+    <li><a href="#gE">E 组</a></li>
+    <li><a href="#gF">F 组</a></li>
+    <li><a href="#gG">G 组</a></li>
+    <li><a href="#gH">H 组</a></li>
+    <li><a href="#gI">I 组</a></li>
+    <li><a href="#gJ">J 组</a></li>
+    <li><a href="#gK">K 组</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="reals">
+
+    <p class="centered"><em>本题的目标是利用Cantor的基本列方法，从有理数\(\mathbb{Q}\)构造实数\(\mathbb{R}\)。</em></p>
+
+    <p>定义\(\mathbb{Q}^\mathbb{N}\)为所有有理数列构成的集合。设
+    \[\mathcal R:=\{r\in\mathbb{Q}^\mathbb{N}\mid \text{\(r\)是Cauchy序列}\},\quad \mathfrak{c}_0:=\{r\in\mathbb{Q}^\mathbb{N}\mid \text{\(r\)是收敛到0的序列}\}.\]
+    接下来我们要用到高等代数I所学的一些概念。如果忘记了，可以翻翻笔记。</p>
+
+    <ol class="prob" id="gA">
+      <li><span class="lab">A1.</span>验证\(\mathbb{Q}^\mathbb{N}\)按逐分量的加法和乘法构成一个<strong>交换环</strong>，并写出其单位元\(\boldsymbol{1}\)与零元\(\boldsymbol{0}\)。</li>
+      <li><span class="lab">A2.</span>叙述\(\mathbb{Q}\)中<strong>Cauchy序列</strong>与<strong>收敛</strong>到0的序列的定义。注意我们还没有定义实数！</li>
+      <li><span class="lab">A3.</span>证明任意\(r\in\mathcal R\)有界；证明若\(r\in\mathcal R\)有在\(\mathbb{Q}\)中收敛的子列，则\(r\)在\(\mathbb{Q}\)中收敛。<span class="hint">（这些数学分析I的常用结论将在后面的问题中用到，所以你最好要熟悉。）</span></li>
+      <li><span class="lab">A4.</span>试写出一个有理数列\(r\in\mathcal R\)，它在\(\mathbb{Q}\)中不收敛。<span class="hint">（提示：数学分析I告诉我们\(r\)在\(\mathbb{R}\)中收敛。虽然我们还没有定义\(\mathbb{R}\)，但这是一种启发构造的直观。）</span></li>
+      <li><span class="lab">A5.</span>叙述环的<strong>子环</strong>的定义，并验证\(\mathcal R\)是\(\mathbb{Q}^\mathbb{N}\)的子环。<span class="hint">（提示：只需验证封闭性。）</span></li>
+      <li><span class="lab">A6.</span>叙述交换环\(\mathcal R\)的<strong>理想</strong>的定义，并说明\(\{\boldsymbol{0}\}\)和\(\mathcal R\)都是\(\mathcal R\)的理想。</li>
+      <li><span class="lab">A7.</span>证明\(\mathfrak{c}_0\)是\(\mathcal R\)的<strong>非零真理想</strong>，即\(\mathfrak{c}_0\)是\(\mathcal R\)的理想，且\(\{\boldsymbol{0}\}\subsetneq\mathfrak{c}_0\subsetneq\mathcal R\)。</li>
+      <li><span class="lab">A8.</span>叙述<strong>域</strong>的定义，并证明域\(F\)的所有非零理想都是\(F\)自身。进而推出\(\mathcal R\)<em>不是</em>域。</li>
+    </ol>
+
+    <p>数学分析I告诉我们\(\mathbb{Q}\)中任何Cauchy列\(r\in\mathcal R\)将会收敛到一个实数，于是我们就能将有理数列与我们想构造的实数对应起来。自然的想法是直接将\(\mathbb{R}\)等同于\(\mathcal R\)，但遗憾的是\(\mathcal R\)不是域，因此\(\mathcal R\not\simeq\mathbb{R}\)。问题出在上面的对应不是双射：会有很多不同序列收敛到同一个实数！所以我们想把这些序列<em>等同</em>起来，或者放进同一个等价类。这就自然想到构造<strong>商环</strong>\(R:=\mathcal R/\mathfrak{c}_0\)，行将证明\(R\)就可以被视为实数域\(\mathbb{R}\)。</p>
+
+    <p>或许你不记得商环是什么了，我们回忆一下。如果你熟悉，可以跳过这组题。</p>
+
+    <ol class="prob" id="gB">
+      <li><span class="lab">B1.</span>叙述<em>集合</em>\(A\)关于等价关系\(\sim\)的<strong>商集</strong>的定义。这是我们的出发点。</li>
+      <li><span class="lab">B2.</span>设\(p\geqslant 2\)。回忆商环的实例\[\mathbb Z/p\mathbb Z=\{[0],[1],\ldots,[p-1]\}.\]证明\(p\mathbb Z\)是环\(\mathbb Z\)的理想。验证两个整数\(a,b\in\mathbb Z\)在\(\mathbb Z/p\mathbb Z\)的同一个元素中，当且仅当\(a-b\in p\mathbb Z\)。定义\(\mathbb Z\)上的关系\(a\sim b:\iff a-b\in p\mathbb Z\)，验证它是等价关系，且作为<em>集合</em>，\(\mathbb Z/\sim=\mathbb Z/p\mathbb Z\)。写出\(\mathbb Z/p\mathbb Z\)作为<em>环</em>的加法与乘法。</li>
+      <li><span class="lab">B3.</span>现在我们有一个<em>交换环</em>\(A\)，子集\(I\subseteq A\)。我们想定义某种商环\(A/I\)。仿照\(\mathbb Z/p\mathbb Z\)的例子，定义关系\(a\sim b:\iff a-b\in I\)，验证关系是等价关系当且仅当\(I\)是\(A\)的<em>加法子群</em>。所以当\(I\)是一个加法子群时，可以定义商集的结构。</li>
+      <li><span class="lab">B4.</span>现在设\(I\subseteq A\)是加法子群，根据B3我们得到一个<em>商集</em>\(A/I\)，但我们还希望在上面定义环的运算。仿照\(\mathbb Z/p\mathbb Z\)的例子，定义运算
+      \[(a+I)+(b+I)=(a+b)+I,\quad (a+I)\cdot (b+I)=ab+I.\]
+      验证运算<strong>良好定义</strong>，即与等价类代表元的选取无关当且仅当\(I\)是\(A\)的<em>理想</em>。</li>
+      <li><span class="lab">B5.</span>我们来看一个例子。设\(I=(x-1)\subseteq\mathbb{Q}[x]\)是由 \(x-1\) 生成的理想。证明商环\(\mathbb{Q}[x]/I\)中的元素与有理数一一对应。<span class="hint">（提示：用带余除法找到等价类的代表元。实际上\(\mathbb{Q}[x]/I\simeq \mathbb{Q}\)是同构。值得思考的问题是：\(\mathbb{Q}[x]/(x^2-2)\)是什么？）</span></li>
+    </ol>
+
+    <p>现在我们知道，要想合理地定义商环，必须要有理想。实际上这就是定义理想的动机之一。我们回到商环\(R=\mathcal R/\mathfrak c_0\)。考虑映射
+    \[\varphi\colon\mathbb{Q}\to R,\quad a\mapsto (a,a,\ldots)+\mathfrak{c}_0\]
+    把有理数\(a\)映至常数列\((a,a,\ldots,)\)所在的等价类。</p>
+
+    <ol class="prob" id="gC">
+      <li><span class="lab">C1.</span>商环\(R\)中的元素和运算是什么？写出商环中的单位元\(1_R\)和零元\(0_R\)。</li>
+      <li><span class="lab">C2.</span>验证若\(r\in\mathcal R\)收敛到\(a\in\mathbb{Q}\)，则\(r\)对应的等价类\(r+\mathfrak c_0=\varphi(a)\)。</li>
+      <li><span class="lab">C3.</span>验证\(\varphi\)是一个<strong>环同态</strong>，即对任意\(a,b\in \mathbb{Q}\)成立
+      \[\varphi(a)+\varphi(b)=\varphi(a+b),\quad \varphi(a)\varphi(b)=\varphi(ab).\]</li>
+      <li><span class="lab">C4.</span>证明\(\varphi\)甚至是一个单射。<span class="hint">（温馨提示：时刻弄清你写的元素在\(\mathcal R\)还是\(R\)中。）</span></li>
+    </ol>
+
+    <p>至此我们可以将\(\mathbb{Q}\)视作\(R\)的子环，\(\varphi\colon \mathbb{Q}\hookrightarrow R\)视为环的嵌入，因此如果不引起歧义，下面也会把有理数\(a\in\mathbb{Q}\)的像\(\varphi(a)\)简单写为\(a\)。</p>
+
+    <p>接下来我们要在\(R\)上定义序关系，并证明这个序关系具有足够良好的性质。</p>
+
+    <p>称\(r=(r_n)\in\mathcal R\)是<strong>正序列</strong>，如果存在\(N,n_0\in\mathbb{N}_+\)使得\(r_n>1/N\)对\(n>n_0\)成立。设\(\mathcal P\)是所有正序列组成的集合，定义\(R\)上的序关系\(\leqslant\)：
+    \[r+\mathfrak{c}_0\leqslant s+\mathfrak{c}_0\quad:\iff\quad s-r\in\mathcal P\cup\mathfrak{c}_0.\]
+    <span class="hint">（可以把\(\mathcal P\)当成某种“正实数集”，但这只提供直观与证明思路，不能直接使用。）</span></p>
+
+    <ol class="prob" id="gD">
+      <li><span class="lab">D1.</span>说明上面定义的正序列和各项为正数的序列并<em>不等价</em>。</li>
+      <li><span class="lab">D2.</span>验证对任意\(r,s\in\mathcal P\)，成立\(r+s\in\mathcal P\)与\(rs\in\mathcal P\)，但\(\mathcal P\)<em>不是</em>\(\mathcal R\)的子环。</li>
+      <li><span class="lab">D3.</span>验证上面定义的序关系是良好定义的，即定义与等价类代表元的选取无关。</li>
+      <li><span class="lab">D4.</span>叙述<strong>偏序关系</strong>的定义，并验证上面定义的序关系是\(R\)上的偏序关系。</li>
+      <li><span class="lab">D5.</span>证明上面定义的序关系是\(R\)上的<strong>全序关系</strong>，即对任意\(r,s\in \mathcal R\)，
+      \[r+\mathfrak{c}_0&lt;s+\mathfrak{c}_0,\quad r+\mathfrak{c}_0=s+\mathfrak{c}_0,\quad r+\mathfrak{c}_0>s+\mathfrak{c}_0\]
+      三者必有一个成立，其中\(&lt;\)的意思是\(\leqslant\)但不等于，\(>\)类似地理解。<span class="hint">（提示：若小于和大于都不成立，证明\(r-s\)有一个收敛到0的子列，再利用A3。）</span></li>
+      <li><span class="lab">D6.</span>验证全序关系\(\leqslant\)与\(R\)的环结构兼容，即对任意\(r,s\in \mathcal R\)，若\(r+\mathfrak{c}_0\leqslant s+\mathfrak{c}_0\)，则
+      \[(r+\mathfrak{c}_0)+(t+\mathfrak{c}_0)\leqslant (s+\mathfrak{c}_0)+(t+\mathfrak{c}_0),\quad \forall\, t\in\mathcal R.\]
+      进一步地，若\(t+\mathfrak{c}_0\geqslant 0_R\)，则
+      \[(r+\mathfrak{c}_0)\cdot(t+\mathfrak{c}_0)\leqslant (s+\mathfrak{c}_0)\cdot(t+\mathfrak{c}_0).\]</li>
+      <li><span class="lab">D7.</span>证明\(\varphi\)是<strong>保序</strong>映射，即对任意有理数\(p,q\in\mathbb{Q}\)，成立\(p\leqslant q\iff\varphi(p)\leqslant \varphi(q)\)。</li>
+    </ol>
+
+    <p>至此我们证明了\((R,\leqslant)\)是一个带有全序关系的环，且\(\leqslant\)与\(\mathbb{Q}\)的序关系兼容。</p>
+
+    <ol class="prob" id="gE">
+      <li><span class="lab">E1.</span>设\(r=(r_n)\in\mathcal P\)，那么按定义，存在\(N,n_0\in\mathbb{N}_+\)使得\(r_n>1/N\)对\(n>n_0\)成立。逐分量地定义\(s=(s_n)\in\mathbb{Q}^\mathbb{N}\)：
+      \[s_n:=\begin{cases}
+        0,&n\leqslant n_0,\\
+        1/r_n,&n> n_0.
+      \end{cases}\]
+      证明：\(s\in \mathcal R\)，且\((r+\mathfrak{c}_0)\cdot(s+\mathfrak{c}_0)=1_R\)。</li>
+      <li><span class="lab">E2.</span>证明\(\mathfrak{c}_0\)是\(\mathcal R\)的<strong>极大理想</strong>，即若理想\(\mathfrak m\)满足\(\mathfrak{c}_0\subsetneq\mathfrak m\subseteq\mathcal R\)，则\(\mathfrak m=\mathcal R\)。<span class="hint">（提示：利用E1。如果可逆元在理想中，会发生什么？）</span></li>
+      <li><span class="lab">E3.</span>证明若\(\mathfrak m\)是交换环\(A\)的极大理想，则\(A/\mathfrak m\)是域。由此推出\(R\)是一个域。<span class="hint">（注：我们证明了一个一般的环论命题，但实际上E1已经给出了逆元。）</span></li>
+    </ol>
+
+    <p>至此我们证明了\(R\)是一个包含\(\mathbb{Q}\)的<strong>有序域</strong>，即\(R\)的全序关系与域的运算兼容。接下来我们考虑\(R\)的Archimedes性。一个包含\(\mathbb{Q}\)的有序域 \(F\) 称为 <strong>Archimedes 有序域</strong>，如果对任意 \(x\in F\)，存在 \(n\in\mathbb{N}\) 使 \(x&lt;\varphi(n)\)，其中\(\varphi\colon \mathbb{Q}\to F\)是相应的域嵌入。</p>
+
+    <ol class="prob" id="gF">
+      <li><span class="lab">F1.</span>验证 \(\mathbb{Q}\) 是Archimedes 有序域。</li>
+      <li><span class="lab">F2.</span>证明\(R\)是Archimedes 有序域。<span class="hint">（提示：利用A3与F1。）</span></li>
+    </ol>
+
+    <p>至此我们证明了\(R\)是一个包含\(\mathbb{Q}\)的<strong>Archimedes有序域</strong>。最后我们来证明\(R\)是<strong>Cauchy完备的</strong>，即\(R\)满足<strong>Cauchy收敛准则</strong>。利用Archimedes原理，我们还能证明\(R\)是<strong>Dedekind完备的</strong>，即\(R\)满足<strong>确界原理</strong>。<em>这一部分比较困难，请做好准备。</em></p>
+
+    <ol class="prob" id="gG">
+      <li><span class="lab">G1.</span>定义\(R\)中的绝对值
+      \[|x|:=\begin{cases}
+        x,&x\geqslant 0_R,\\
+        -x,&x&lt;0_R.
+      \end{cases}\]
+      叙述\(R\)中的<strong>Cauchy列</strong>的定义，叙述\(R\)中的<strong>Cauchy收敛准则</strong>。</li>
+      <li><span class="lab">G2.</span>证明\(\mathbb{Q}\)在\(R\)中<strong>稠密</strong>，即对任意\(x\in R\)与\(n\in\mathbb{N}_+\)，存在\(a\in\mathbb{Q}\)，使得\(|x-a|&lt;1/n\)。</li>
+      <li><span class="lab">G3.</span>证明如果\(r=(r_n)\in\mathcal R\)，则\(R\)中的序列\((\varphi(r_n))\)在\(R\)中收敛于\(r+\mathfrak c_0\)。</li>
+      <li><span class="lab">G4.</span>证明\(R\)满足Cauchy收敛准则。<span class="hint">（提示：先用G2把\(R\)中Cauchy列的每一项用有理数逼近，再证明得到的有理数列在\(\mathbb{Q}\)中是Cauchy列，最后结合G3。）</span></li>
+      <li><span class="lab">G5.</span>证明\(R\)满足确界原理。<span class="hint">（标准的数学分析I习题。哪里用了Archimedes性？）</span></li>
+    </ol>
+
+    <p>至此我们证明了由Cantor的Cauchy列定义的集合\(R\)满足实数的所有公理：</p>
+
+    <ol class="prob">
+      <li><span class="lab">(R1)</span>域公理：\((R,+,\cdot)\)是一个包含\(\mathbb{Q}\)的域。</li>
+      <li><span class="lab">(R2)</span>序公理：\((R,+,\cdot,\leqslant)\)是一个包含\(\mathbb{Q}\)的有序域。</li>
+      <li><span class="lab">(R3)</span>Archimedes公理：\((R,+,\cdot,\leqslant)\)是包含\(\mathbb{Q}\)的Archimedes有序域。</li>
+      <li><span class="lab">(R4)</span>完备性公理：\(R\)满足Cauchy收敛准则。</li>
+    </ol>
+
+    <p>从而我们给出了实数的一个构造。</p>
+
+    <p>我们已经用Cantor的基本列方法构造出了实数，但我们也曾用Dedekind的分割方法构造出过实数。自然的问题是：这两种构造是否等价。下面我们说明实数域是唯一的，无关于构造方法。</p>
+
+    <ol class="prob" id="gH">
+      <li><span class="lab">H1.</span>设\(F\)是另一个包含\(\mathbb{Q}\)的Archimedes有序域，且满足Cauchy收敛准则。证明\(\mathbb{Q}\)中的Cauchy列在\(F\)中也是Cauchy列。</li>
+      <li><span class="lab">H2.</span>在H1的条件下，设\(\psi\colon \mathbb{Q}\hookrightarrow F\)是对应的域嵌入。证明，存在唯一的域同态\(\Psi\)，使得下图交换：
+      <figure><img class="dia-img" src="dia/reals-f1.svg" alt="交换图：Q 到 R 的嵌入 φ 与 Q 到 F 的嵌入 ψ，存在唯一的 Ψ 使三角形交换"></figure>
+      <span class="hint">（提示：如果图表交换会发生什么？构造出\(\Psi\)后剩下的只是验证工作。）</span></li>
+      <li><span class="lab">H3.</span>在H2的条件下，证明\(\Psi\)实际上是同构。<span class="hint">（提示：\(R\)和\(F\)实际上地位等价。）</span></li>
+    </ol>
+
+    <p>从有理数\(\mathbb{Q}\)构造实数\(\mathbb{R}\)的故事到这里就结束了，接下来是一个额外的故事。</p>
+
+    <p>从\(\mathbb{Q}\)构造\(\mathbb{R}\)的过程称为<strong>完备化</strong>。我们可以把这个过程从有理数域推广到一般的空间。现在我们忘掉\(\mathbb{Q}\)的有序域结构，保留其<strong>度量空间</strong>的结构。所谓度量空间，就是一个集合\(X\)配有一个<strong>度量函数</strong>\(d\colon X\times X\to\mathbb{R}\)，满足</p>
+
+    <ul>
+      <li><strong>正定性</strong>：对任意\(x\in X\)，\(d(x,x)\geqslant 0\)，且\(d(x,y)=0\iff x=y\)；</li>
+      <li><strong>对称性</strong>：对任意\(x,y\in X\)，\(d(x,y)=d(y,x)\)；</li>
+      <li><strong>三角不等式</strong>：对任意\(x,y,z\in X\)，\(d(x,z)\leqslant d(x,y)+d(y,z)\)。</li>
+    </ul>
+
+    <p>利用度量函数的极限，可以在度量空间\(X\)中建立一整套极限理论（这是数学分析III的内容）。特别地，我们能在一般的度量空间上定义Cauchy列构成的集合\(\mathcal R\)。定义<strong>完备化</strong>\[\hat X:=\mathcal R/\sim,\]
+    其中\((x_n)\sim (y_n):\iff \displaystyle \lim\limits_{n\to\infty}d(x_n,y_n)=0\)。用与前面类似的技术，可以证明\(\hat X\)是Cauchy完备的度量空间，且满足一则<strong>泛性质</strong>。有了泛性质，我们立刻得到：完备化在某种意义上是唯一的。</p>
+
+    <ol class="prob" id="gI">
+      <li><span class="lab">I1.</span>尝试定义度量空间上的<strong>数列极限</strong>、<strong>Cauchy列</strong>、<strong>连续</strong>、<strong>一致连续</strong>的概念。</li>
+      <li><span class="lab">I2.</span>证明\(\hat d([x_n],[y_n])=\displaystyle \lim\limits_{n\to\infty}d(x_n,y_n)\)是\(\hat X\)上良定的度量函数，故\(\hat X\)是度量空间。</li>
+      <li><span class="lab">I3.</span>证明\(X\)是\(\hat X\)的稠密子集，且满足\(\varphi\colon X\to\hat X\)，\(x\mapsto(x,x,\ldots)\)是<strong>等距</strong>嵌入，即
+      \[d(x,y)=\hat d\bigl(\varphi(x),\varphi(y)\bigr),\quad x,y\in X.\]
+      <span class="hint">（提示：和G2的思路类似，但这里更简单。）</span></li>
+      <li><span class="lab">I4.</span>证明\(\hat X\)是Cauchy完备的度量空间。<span class="hint">（提示：和G4的思路完全一样。）</span></li>
+      <li><span class="lab">I5.</span>证明一致连续的映射把Cauchy列映到Cauchy列。</li>
+      <li><span class="lab">I6.</span>证明以下的泛性质成立：对任意Cauchy完备的度量空间\((Y,d_Y)\)与一致连续的映射\(\psi\colon X\to Y\)，存在唯一的连续映射\(\Psi\colon \hat X\to Y\)，使得下图交换：
+      <figure><img class="dia-img" src="dia/reals-f2.svg" alt="交换图：X 到 X̂ 的嵌入 φ 与 X 到 Y 的一致连续映射 ψ，存在唯一的连续 Ψ 使三角形交换"></figure>
+      这里\(\varphi\colon X\to\hat X\)是嵌入\(x\mapsto [(x,x,\ldots)]\)。<span class="hint">（提示：和H2的思路完全一样。）</span></li>
+      <li><span class="lab">I7.</span>证明，若还存在一个度量空间\((\tilde X,d')\)是Cauchy完备的，包含\(X\)作为稠密子集，且存在一个等距嵌入\(\tilde\varphi\colon X\to\tilde X\)，则\(\hat X\simeq\tilde X\)是等距同构。<span class="hint">（提示：和H3的思路完全一样。证明同构只需要I6的泛性质，与具体构造无关。）</span></li>
+    </ol>
+
+    <p>在\(\mathbb{Q}\)上选取显然的绝对值度量\(d(x,y)=|x-y|\)，完备化得到的就是实数域\(\mathbb{R}\)。如果我们在\(\mathbb{Q}\)上选取其他度量，就能得到不同的完备化。例如可取<strong>\(p\)-进度量</strong>：给定素数\(p\)，对于任意的有理数\(x\in\mathbb{Q}\)，我们都可以将它唯一的写成\(x=p^vn\)的形式，其中\(\gcd(n,p)=1\)。记\(v_p(x)\)为前述的\(v\)，额外定义\(v_p(0):=+\infty\)。定义
+    \[d_p(x,y):=p^{-v_p(x-y)},\]
+    并补充定义\(d_p(x,x)=0\)。不难验证这是一个度量。度量空间\((\mathbb{Q},d_p)\)并不Cauchy完备，它的完备化是<strong>\(p\)-进数域</strong> \(\mathbb{Q}_p\)。利用<strong>\(p\)-进展开</strong>，我们可以具体写出\(\mathbb{Q}_p\)中的元素：
+    \[\mathbb{Q}_p=\Biggl\{\sum_{k=-n}^\infty a_{k}p^k\Biggm|n\geqslant 0,a_i\in\mathbb{Z},0\leqslant a_k&lt;p,k\geqslant -n\Biggr\},\]
+    其中这里的级数只是形式地求和，并不是实数意义下收敛级数。</p>
+
+    <ol class="prob" id="gJ">
+      <li><span class="lab">J1.</span>证明对任意\(x,y,z\in\mathbb{Q}\)，
+      \[v_p(x-z)\geqslant \min\{v_p(x-y),v_p(y-z)\},\]
+      进而证明\(d_p\)是度量函数，从而\((\mathbb{Q},d_p)\)是度量空间。</li>
+      <li><span class="lab">J2.</span>验证在\(\mathbb{Q}_5\)中有
+      \[1+5+5^2+\cdots=-\frac{1}{4}.\]</li>
+      <li><span class="lab">J3.</span>证明\((\mathbb{Q},d_p)\)<em>不是</em>Cauchy完备的度量空间。<span class="hint">（提示：和A4大同小异。类似于有理数的10进小数表示，有理数的\(p\)-进展开总是无限循环的。）</span></li>
+      <li><span class="lab">J4.</span>验证用\(p\)-进展开构造的\(\mathbb{Q}_p\)满足完备化的泛性质，从而就是\((\mathbb{Q},d_p)\)的完备化。</li>
+    </ol>
+
+    <p>\(\mathbb{Q}_p\)是数论的重要研究对象。它与\(\mathbb{R}\)类似，但是又有很多不同的拓扑性质，导致\(p\)-进数域上的分析学与实数域上的分析学有很大的不同。</p>
+
+    <p>如果你熟悉一些基本的点集拓扑概念（这也是数学分析III的内容），可以思考下面的问题。</p>
+
+    <ol class="prob" id="gK">
+      <li><span class="lab">K1.</span>考虑<strong>\(p\)-进整数环</strong> \(\mathbb{Z}_p:=\{x\in\mathbb{Q}_p\mid v_p(x)\geqslant 0\}\)，证明所有的\(p^n\mathbb{Z}_p\)既开又闭。</li>
+      <li><span class="lab">K2.</span>证明\(\mathbb{Q}_p\)是<strong>完全不连通</strong>的，即\(\mathbb{Q}_p\)的每个连通分支都是单点集。</li>
+    </ol>
+
+  </article>
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>

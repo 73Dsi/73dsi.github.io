@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>数学分析 I（H）· 笔记</title>
-<meta name="description" content="数学分析 I（H）的课程笔记">
+<meta name="description" content="数学分析 I（H）课程笔记目录：实数集与函数、数列极限、实数的完备性、函数极限、函数的连续性、导数和微分、微分中值定理及其应用">
 <script data-base="../">
   (function () {
     var l = document.createElement('link');
@@ -24,15 +24,15 @@
   } catch (e) {}
 })();
 </script>
-<!-- 数学公式支持（KaTeX） -->
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
-  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}]});"></script>
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 </head>
 <body>
 
-<!-- 顶部固定栏：返回链接与语言/主题切换，滚动时固定在页面最上方 -->
+<!-- 顶部固定栏：返回链接与主题切换 -->
 <div class="top-bar">
   <div class="container top-bar-inner">
         <a class="back-link" href="../notes.html">←
@@ -40,8 +40,8 @@
         </a>
         <div class="controls">
           <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
-            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l-1.41 1.41"/></svg>
           </button>
         </div>
   </div>
@@ -49,25 +49,98 @@
 
 <header class="site-header">
   <div class="container">
-
-
-    <!-- ========== 改这里：课程名与课程信息 ========== -->
-    <h1 class="page-title"><span data-lang="zh">数学分析 I（H）· 笔记</span>
-        </h1>
+    <!-- ========== 改这里：页面标题 ========== -->
+    <h1 class="page-title">数学分析 I（H）· 笔记</h1>
     <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
   </div>
 </header>
 
-<main class="container">
+<div class="note-layout">
 
-  <!-- ============================================================
-       每篇笔记一个 <article>：复制整个 article，改 id、标题、日期和内容。
-       公式用 \( ... \) 包裹，会自动渲染。
-       ============================================================ -->
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#c1">第一章 实数集与函数</a></li>
+    <li><a href="#c2">第二章 数列极限</a></li>
+    <li><a href="#c3">第三章 实数的完备性</a></li>
+    <li><a href="#c4">第四章 函数极限</a></li>
+    <li><a href="#c5">第五章 函数的连续性</a></li>
+    <li><a href="#c6">第六章 导数和微分</a></li>
+    <li><a href="#c7">第七章 微分中值定理及其应用</a></li>
+  </ol>
+</nav>
 
-  <p class="note">笔记整理中，敬请期待。</p>
+<main class="container note-body">
+  <article class="note-entry" id="ma-notes">
 
+    <!-- ========== 改这里：章节链接 ==========
+         每章一个 <li>，链接到 ma/ 目录下的章节页；章下嵌套 <ul class="secs">
+         列该章的节（链接带章内锚点 #s1 等）；没有 \section 的章不嵌套。
+         新增章节时复制一个 <li> 改链接和章名，并在 ma/ 下复制一个章节页。
+         注意：测试题与试题解答不录入，只录入笔记正文。 -->
+    <h3>目录</h3>
+    <ul>
+      <li id="c1"><a href="analysis-i/ma-01.html">第一章 · 实数集与函数</a>
+        <ul class="secs">
+          <li><a href="analysis-i/ma-01.html#s1">1. 实数</a></li>
+          <li><a href="analysis-i/ma-01.html#s2">2. 确界原理</a></li>
+          <li><a href="analysis-i/ma-01.html#s3">3. 函数</a></li>
+        </ul>
+      </li>
+      <li id="c2"><a href="analysis-i/ma-02.html">第二章 · 数列极限</a>
+        <ul class="secs">
+          <li><a href="analysis-i/ma-02.html#s1">1. 数列极限的概念</a></li>
+          <li><a href="analysis-i/ma-02.html#s2">2. 收敛数列的性质</a></li>
+          <li><a href="analysis-i/ma-02.html#s3">3. 数列极限存在的条件</a></li>
+          <li><a href="analysis-i/ma-02.html#s4">4. 数列极限补遗</a></li>
+        </ul>
+      </li>
+      <li id="c3"><a href="analysis-i/ma-03.html">第三章 · 实数的完备性</a>
+        <ul class="secs">
+          <li><a href="analysis-i/ma-03.html#s1">1. 上极限与下极限</a></li>
+          <li><a href="analysis-i/ma-03.html#s2">2. 关于实数集完备性的基本定理</a></li>
+        </ul>
+      </li>
+      <li id="c4"><a href="analysis-i/ma-04.html">第四章 · 函数极限</a>
+        <ul class="secs">
+          <li><a href="analysis-i/ma-04.html#s1">1. 函数极限的概念</a></li>
+          <li><a href="analysis-i/ma-04.html#s2">2. 函数极限的性质</a></li>
+          <li><a href="analysis-i/ma-04.html#s3">3. 两个重要极限</a></li>
+          <li><a href="analysis-i/ma-04.html#s4">4. 无穷小量与无穷大量</a></li>
+        </ul>
+      </li>
+      <li id="c5"><a href="analysis-i/ma-05.html">第五章 · 函数的连续性</a>
+        <ul class="secs">
+          <li><a href="analysis-i/ma-05.html#s1">1. 连续性的概念</a></li>
+          <li><a href="analysis-i/ma-05.html#s2">2. 连续函数的性质</a></li>
+          <li><a href="analysis-i/ma-05.html#s3">3. 初等函数的连续性</a></li>
+        </ul>
+      </li>
+      <li id="c6"><a href="analysis-i/ma-06.html">第六章 · 导数和微分</a>
+        <ul class="secs">
+          <li><a href="analysis-i/ma-06.html#s1">1. 导数的概念</a></li>
+          <li><a href="analysis-i/ma-06.html#s2">2. 求导法则</a></li>
+          <li><a href="analysis-i/ma-06.html#s3">3. 参变量函数的导数</a></li>
+          <li><a href="analysis-i/ma-06.html#s4">4. 高阶导数</a></li>
+          <li><a href="analysis-i/ma-06.html#s5">5. 微分</a></li>
+        </ul>
+      </li>
+      <li id="c7"><a href="analysis-i/ma-07.html">第七章 · 微分中值定理及其应用</a>
+        <ul class="secs">
+          <li><a href="analysis-i/ma-07.html#s1">1. 微分中值定理</a></li>
+          <li><a href="analysis-i/ma-07.html#s2">2. L'Hospital 法则</a></li>
+          <li><a href="analysis-i/ma-07.html#s3">3. Taylor 公式</a></li>
+          <li><a href="analysis-i/ma-07.html#s4">4. 函数的极值与最值</a></li>
+          <li><a href="analysis-i/ma-07.html#s5">5. 函数的凹凸性</a></li>
+        </ul>
+      </li>
+    </ul>
+    <!-- ========== 改这里结束 ========== -->
+
+  </article>
 </main>
+
+</div>
 
 <footer class="site-footer">
   <div class="container">

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学分析 I · 第三章 实数的完备性 · 笔记</title>
+<meta name="description" content="数学分析 I（H）第三章：实数的完备性——上极限与下极限、关于实数集完备性的基本定理">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../analysis-i.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 1 1 1 11.21 3 7 7 0 0 1 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">数学分析 I · 第三章 · 实数的完备性</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1. 上极限与下极限</a></li>
+    <li><a href="#s2">2. 关于实数集完备性的基本定理</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="ma-ch">
+
+    <h3 id="s1">1. 上极限与下极限</h3>
+
+    <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
+      若在\(a\)的任意邻域都含有\(\{a_n\}\)的无穷多项，则称\(a\)是\(\{a_n\}\)的一个<em>聚点</em>。</div>
+
+    <div class="env thm" id="e2"><span class="env-name">推论1.2.</span>
+      若\(a_n\to a\)，则\(a\)是\(\{a_n\}\)的唯一聚点。</div>
+
+    <div class="env thm"><span class="env-name">例.</span>
+      设\(a_n=(-1)^n\)，则\(\pm 1\)都是\(\{a_n\}\)的聚点。</div>
+
+    <div class="env thm" id="e3"><span class="env-name">定理1.3.</span>
+      若\(\{a_n\}\)是有界数列，则\(\{a_n\}\)至少有一个聚点。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      因为\(\{a_n\}\)有界，因此存在子列\(\{a_{n_k}\}\)收敛，设\(a_{n_k}\to a\)。那么对任意\(\varepsilon>0\)，在\(U(a,\varepsilon)\)外只有\(\{a_{n_k}\}\)的有限项，即在\(U(a,\varepsilon)\)内有\(\{a_{n_k}\}\)的无限项，也有\(\{a_{n}\}\)的无限项，从而\(a\)是\(\{a_n\}\)的聚点。
+      <span class="qed">∎</span></div>
+
+    <div class="env def" id="e4"><span class="env-name">定义-定理1.4.</span>
+      有界数列\(\{a_n\}\)的最大（小）聚点一定存在，称为数列\(\{a_n\}\)的<em>上（下）极限</em>，记作 <em>\(\displaystyle \limsup_{n\to\infty} a_n\)（\(\displaystyle \liminf_{n\to\infty} a_n\)）</em>。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      记
+      \[E:=\{x\mid \text{\(x\)是\(\{a_n\}\)的聚点}\},\]
+      设\(\{a_n\}\)有上界\(M\)，则对任意\(|b|>M\)，邻域\(U\bigl(b,(|b|-M)/2\bigr)\)中不含\(\{a_n\}\)中的任何元素，从而\(b\notin E\)，因此\(E\subseteq[-M,M]\)。因此\(\sup E\)、\(\inf E\)都存在，分别记为\(\overline a\)、\(\underline a\)。
+      <p>只证\(\overline a\in E\)，另一边完全同理。由条件知对任意\(\varepsilon>0\)，存在\(a^*\in E\)，使得</p>
+      \[\overline a-\varepsilon&lt;a^*\le \overline a.\]
+      <p>由于\(a^*\)是聚点，因此邻域\(U(a^*,\varepsilon/2)\)中含有\(\{a_n\}\)的无穷多个元素。那么邻域\(U(\overline a,\varepsilon)\)中也含有\(\{a_n\}\)的无穷多个元素，推出\(\overline a\)也是一个聚点，证毕。</p>
+      <span class="qed">∎</span></div>
+
+    <div class="env thm"><span class="env-name">例.</span>
+      设\(a_n=(-1)^nn/(n+1)\)，则\(\pm 1\)都是\(\{a_n\}\)的聚点，且\(\displaystyle \limsup_{n\to\infty}=1\)、\(\displaystyle \liminf_{n\to\infty}a_n=-1\)。</div>
+
+    <div class="env thm" id="e5"><span class="env-name">命题1.5.</span>
+      \(a=\displaystyle \limsup_{n\to\infty}a_n\)的充要条件为以下二者同时成立：
+      <ul>
+        <li>任意\(\varepsilon>0\)，存在\(N>0\)，使当\(n>N\)时，\(a_n&lt;a+\varepsilon\)；</li>
+        <li>存在\(\{a_{n_k}\}\subseteq\{a_n\}\)，使得\(a_{n_k}\to a\)。即对任意\(\varepsilon>0\)，存在\(n_k\)使得\(a-\varepsilon&lt;a_{n_k}\)。</li>
+      </ul>
+      对下极限有类似的命题。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      \((\Rightarrow)\) 由条件知\(\{a_n\}\)有界，设\(a_n\in[-M,M]\)。由\(a\)是上极限知对任意\(b>a\)，\(b\)都不是\(\{a_n\}\)的聚点。第二条自然成立，下面证明第一条。
+      <p>若存在\(\varepsilon>0\)，使得存在\(\{a_n\}\)的无限项不小于\(a+\varepsilon\)，则在\([a+\varepsilon,M]\)中有\(\{a_n\}\)的无限多项。那么\(\{a_n\}\)就有一个子列\(\{a_{n_k}\}\subset[a+\varepsilon,M]\)收敛。记\(a_{n_k}\to c\)，那么在\([a+\varepsilon,M]\)中就含有\(\{a_n\}\)的一个聚点\(c\)，矛盾。</p>
+      <p>\((\Leftarrow)\) 第一条蕴涵了没有比\(a\)大的聚点，第二条蕴涵了\(a\)是聚点，因此\(a\)是最大的聚点。</p>
+      <span class="qed">∎</span></div>
+
+    <div class="env thm" id="e6"><span class="env-name">推论1.6.</span>
+      以下命题相互等价：
+      <ul>
+        <li>\(\displaystyle \lim_{n\to\infty}a_n=a\)；</li>
+        <li>\(a\)是\(\{a_n\}\)的唯一聚点；</li>
+        <li>\(\displaystyle \limsup_{n\to\infty}a_n=\displaystyle \liminf_{n\to\infty}a_n=a\)。</li>
+      </ul></div>
+
+    <div class="env thm" id="e7"><span class="env-name">定理1.7.</span>
+      设\(\{a_n\}\)为有界数列，则
+      \[\limsup_{n\to\infty}a_n=\lim_{n\to\infty}\sup_{k\ge n}a_k,\quad \liminf_{n\to\infty}a_n=\lim_{n\to\infty}\inf_{k\ge n}a_k.\]</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      我们只证明下极限的等式。
+      <p>记\(b_n=\inf_{k\ge n}\{a_n\}\)，则\(\{b_n\}\)单调递增且有界，故极限存在，设为\(b\)。下证\(b=\displaystyle \liminf_{n\to\infty}a_n\)。</p>
+      <p>由条件知对任意\(\varepsilon>0\)，存在\(N>0\)，使当\(n>N\)时，\(b-\varepsilon&lt;b_n&lt;b+\varepsilon\)。</p>
+      <p>令\(\varepsilon=1\)，则存在\(b_{n_1}\)使得\(b-1&lt;b_{n_1}&lt;b+1\)。由\(b_{n_1}=\inf_{k\ge n_1}\{a_k\}\)，知存在\(n_1^*\ge n_1\)，使得</p>
+      \[b-1&lt;b_{n_1}\le a_{n_1^*}&lt;b+1.\]
+      <p>类似地，令\(\varepsilon=1/2\)，就存在\(n_2^*>n_1^*\)，使得</p>
+      \[b-\frac{1}{2}&lt;a_{n_2^*}&lt;b+\frac12.\]
+      <p>以此类推，得到下标列\(\{n_k^*\}\)，使得</p>
+      \[b-\frac{1}{k}&lt; a_{n_k^*}&lt;b+\frac1k,\]
+      <p>故子列\(\{a_{n_k^*}\}\)收敛到\(b\)，即\(b\)是一个聚点。</p>
+      <p>接下来证明\(b\)是最小聚点。设\(c\)是另一个聚点，则存在子列\(\{a_{n_k'}\}\)收敛到\(c\)。注意到</p>
+      \[b_{n_k'}=\inf_{k\ge n_k'}\le a_{n_k'},\]
+      <p>两边取极限就有\(b\le c\)，得证。</p>
+      <span class="qed">∎</span></div>
+
+    <div class="env def" id="e8"><span class="env-name">定义1.8.</span>
+      称\(\displaystyle \lim_{n\to\infty}a_n=+\infty\)（或\(-\infty\)、\(\infty\)），若对任意\(M>0\)，都存在\(N>0\),使当\(n>N\)时，\(a_n&lt;M\)（或\(a_n\le -M\)、\(|a_n|\ge M\)）。</div>
+
+    <div class="env thm" id="e9"><span class="env-name">推论1.9.</span>
+      任何数列都存在广义收敛的子列。</div>
+
+    <div class="env thm" id="e10"><span class="env-name">推论1.10.</span>
+      任何数列的上下极限都广义存在。</div>
+
+    <div class="env thm" id="e11"><span class="env-name">命题1.11.</span>
+      若存在\(N>0\)，使当\(n>N\)时，\(a_n\le b_n\)，则\(\displaystyle \limsup_{n\to\infty}a_n\le \displaystyle \limsup_{n\to\infty}b_n\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      注意到\(\sup_{k\ge n}a_n\le \sup_{k\ge n}b_n\)对\(k>N\)成立，两边取极限就有\(\displaystyle \limsup_{n\to\infty}a_n\le \displaystyle \limsup_{n\to\infty}b_n\)。
+      <span class="qed">∎</span></div>
+
+    <div class="env thm" id="e12"><span class="env-name">命题1.12.</span>
+      \(\displaystyle \limsup_{n\to\infty}(a_n+b_n)\le \displaystyle \limsup_{n\to\infty}a_n+\displaystyle \limsup_{n\to\infty}b_n\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      首先成立不等式
+      \[\sup_{k\ge n}(a_n+b_n)\le \sup_{k\ge n}a_n+\sup_{k\ge n}b_n,\]
+      两边取极限即可。
+      <span class="qed">∎</span></div>
+
+    <div class="env rem" id="e13"><span class="env-name">思考1.13.</span>
+      设 \(\{a_n\}\) 为正数列，则
+      \[\varliminf_{n \to \infty} \frac{a_{n+1}}{a_n} \le \varliminf_{n \to \infty} \sqrt[n]{a_n} \le \varlimsup_{n \to \infty} \sqrt[n]{a_n} \le \varlimsup_{n \to \infty} \frac{a_{n+1}}{a_n}.\]
+      且存在一个\(\displaystyle \lim_{n\to\infty}\sqrt[n]{a_n}\)存在，但\(\displaystyle \lim_{n\to\infty}a_{n+1}/a_n\)不存在的例子。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      只证明最左侧的不等式。设\(m=\displaystyle \liminf_{n\to\infty}a_{n+1}/a_n\)。我们证明对任意\(\varepsilon>0\)都成立
+      \[\liminf_{n\to\infty}\sqrt[n]{a_n}\ge m-\varepsilon.\]
+      <p>对任意\(\varepsilon>0\)都存在正整数\(N\)，使\(a_{n+1}/a_n>m-\varepsilon\)对\(n\ge N\)成立。那么</p>
+      \[\sqrt[n]{a_n}=\Bigl(a_{N}\cdot\frac{a_{N+1}}{a_N}\cdots\frac{a_{n}}{a_{n-1}}\Bigr)^{1/n}>a_{N}^{1/n}\cdot(m-\varepsilon)^{(n-N)/n},\]
+      <p>两边取下极限即可。</p>
+      <p>例子可以取\(1,2,1,4,1,6,1,8,\ldots\)。</p>
+      <span class="qed">∎</span></div>
+
+    <div class="env thm" id="e14"><span class="env-name">例题1.14.</span>
+      设正数列\(\{a_n\}\)满足\(a_{m+n}\le a_m\cdot a_n\)。记
+      \[\alpha=\inf\Bigl\{\frac{\ln a_n}{n}\Bigr\},\]
+      证明：\(\{\ln a_n/{n}\}\)极限存在且等于\(\alpha\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      由\(\alpha\)定义知对任意正整数\(n\)，都有\(\alpha\le \ln a_n/n\)，因此
+      \[\alpha\le \liminf_{n\to\infty}\frac{\ln a_n}{n}.\]
+      由\(\alpha\)定义知对任意\(\varepsilon>0\)，存在\(N\)，使得
+      \[\frac{\ln a_N}{N}&lt;\alpha+\varepsilon.\]
+      固定\(N\)，记\(n=mN+k\)，其中\(m\in\mathbb{Z}\)，\(k=0,1,\ldots,N-1\)。因此根据题设不等式，有
+      \[a_n=a_{mN+k}\le a_{mN}\cdot a_k\le a_N^m\cdot a_k.\]
+      两边取对数：
+      \[\frac{\ln a_n}{n}\le \frac{m}{n}\ln a_N+\frac{\ln a_k}{n}=\frac{mN}{n}\cdot \frac{\ln a_N}{N}+\frac{\ln a_k}{n},\]
+      两边取上极限：
+      \[\begin{aligned}
+        \limsup_{n\to\infty}\frac{\ln a_n}{n}&\le \limsup_{n\to\infty}\frac{mN}{n}\cdot \limsup_{n\to\infty}\frac{\ln a_N}{N}+\limsup_{n\to\infty}\frac{\ln a_k}{n}\\
+        &\le 1\cdot(\alpha+\varepsilon)+0=\alpha+\varepsilon.
+      \end{aligned}\]
+      因此
+      \[\limsup_{n\to\infty}\frac{\ln a_n}{n}\le \alpha\le \liminf_{n\to\infty}\frac{\ln a_n}{n},\]
+      证毕。
+      <span class="qed">∎</span></div>
+
+    <div class="env thm" id="e15"><span class="env-name">例题1.15.</span>
+      设数列\(\{a_n\}\)满足\(\displaystyle \lim_{n\to\infty}(a_{n+1}-a_n)=0\)，且
+      \[\liminf_{n\to\infty}a_n=A&lt;B=\limsup_{n\to\infty}a_n,\]
+      则\([A,B]\)中任一点均为\(\{a_n\}\)的聚点。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      若不然，设\(a_0\in[A,B]\)不是\(\{a_n\}\)的聚点，则存在\(\delta>0\)，使得\(U(a_0,\delta)\)中不含\(\{a_n\}\)的其他元素。由条件知\(A\)、\(B\)均为\(\{a_n\}\)的聚点，则\(\delta&lt;\min\{|A-a_0|,|B-a_0|\}\)。
+      <p>根据\(\displaystyle \lim_{n\to\infty}(a_{n+1}-a_n)=0\)知存在\(N>0\)，使当\(n>N\)时，\(|a_{n+1}-a_n|&lt;\delta/2\)。</p>
+      <p>取\(\widetilde{N}>N\)且\(a_{\widetilde{N}}\ne a_0\)，不妨设\(a_{\widetilde{N}}\in[a_0+\delta,B]\)，则\(a_{\widetilde{N}+1}\in (a_{\widetilde{N}}-\delta/2,a_{\widetilde{N}}+\delta/2)\)，即</p>
+      \[a_{\widetilde{N}+1}>a_{\widetilde{N}}-\frac{\delta}2\ge a_0+\frac{\delta}2.\]
+      <p>而由\(U(a_0,\delta)\)中不含\(\{a_n\}\)的其他元素，知\(a_{\widetilde{N}+1}\in[a_0+\delta,B]\)。这导致\(a_n\in[a_0+\delta,B]\)对充分大的\(n\)均成立，使\([A,a_0-\delta]\)只有\(\{a_n\}\)的有限项，矛盾。</p>
+      <span class="qed">∎</span></div>
+
+    <h3 id="s2">2. 关于实数集完备性的基本定理</h3>
+
+    <div class="env def" id="e16"><span class="env-name">定义2.1.</span>
+      设\(\bigl\{[a_n,b_n]\bigr\}\)是一个闭区间列。若
+      <ul>
+        <li>对任意正整数\(n\)，\([a_{n+1},b_{n+1}]\subseteq[a_n,b_n]\)；</li>
+        <li>\(\displaystyle \lim_{n\to\infty}(b_n-a_n)=0\)，</li>
+      </ul>
+      则称\(\bigl\{[a_n,b_n]\bigr\}\)是一个<em>闭区间套</em>。</div>
+
+    <div class="env thm" id="e17"><span class="env-name">定理2.2（闭区间套定理）.</span>
+      若\(\bigl\{[a_n,b_n]\bigr\}\)是一个闭区间套，则存在唯一的\(\xi\in\mathbb{R}\)，使得对任意正整数\(n\)，\(a_n\le \xi\le b_n\)。</div>
+
+    <div class="env thm" id="e18"><span class="env-name">命题2.3.</span>
+      若闭区间列\(\bigl\{[a_n,b_n]\bigr\}\)满足对任意正整数\(n\)，\([a_{n+1},b_{n+1}]\subseteq[a_n,b_n]\)，则存在\(\xi\in\mathbb{R}\)，使得对任意正整数\(n\)，\(a_n\le \xi\le b_n\)。</div>
+
+    <div class="env def" id="e19"><span class="env-name">定义2.4.</span>
+      设\(E\)为点集。若\(x_0\)的任何邻域中都含有\(E\)的无穷多个元素，则称\(x_0\)为\(E\)的一个<em>聚点</em>。</div>
+
+    <div class="env thm" id="e20"><span class="env-name">推论2.5.</span>
+      以下命题相互等价：
+      <ul>
+        <li>\(x_0\)是\(E\)的一个聚点；</li>
+        <li>\(x_0\)的任何空心邻域中都含有\(E\)的至少一个元素；</li>
+        <li>\(x_0\)的任何邻域中都含有\(E\)的多于一个元素；</li>
+        <li>存在\(\{x_n\}\subseteq E\)，且\(\{x_n\}\)中各项互异，\(x_n\to x_0\)。</li>
+      </ul></div>
+
+    <div class="env thm"><span class="env-name">例.</span>
+      设\(E=(0,1)\)，则\(E\)的聚点集为\([0,1]\)。</div>
+
+    <div class="env thm"><span class="env-name">例.</span>
+      考虑数列\(a_n=(-1)^n\)，它有（数列）聚点\(\pm1\)；但将其视为点集\(\{-1,1\}\)，则没有（点集）聚点。</div>
+
+    <div class="env thm" id="e21"><span class="env-name">定理2.6（聚点定理）.</span>
+      设\(E\)是有界无限点集，则\(E\)至少有一个聚点。</div>
+
+    <div class="env thm" id="e22"><span class="env-name">推论2.7.</span>
+      聚点定理与致密性定理等价。</div>
+
+    <div class="env rem" id="e23"><span class="env-name">思考2.8.</span>
+      设\(E\)是有界无限点集，记
+      \[F:=\{x\mid \text{\(x\)是\(E\)的聚点}\},\]
+      证明：\(\sup F,\inf F\in F\)。进一步记
+      \[G:=\{x\mid \text{\(x\)是\(F\)的聚点}\},\]
+      若\(G\)非空，问\(\sup G\)、\(\inf G\)是否属于\(F\)？</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      体力活。
+      <span class="qed">∎</span></div>
+
+    <div class="env def" id="e24"><span class="env-name">定义2.9.</span>
+      设\(S\)是一个数集，\(\mathcal H\)是一些开区间构成的集合。若对任意\(x_0\in S\)，存在\(\mathcal H\)中的一个元素\(I\)，使得\(x_0\in I\)，则称\(\mathcal H\)是\(S\)的一个<em>开覆盖</em>。</div>
+
+    <div class="env thm"><span class="env-name">例.</span>
+      \(\mathcal H_1=\bigl\{U\bigl(x_0,\min\{x_0,1-x_0\}\bigr)\bigm|x_0\in(0,1)\bigr\}\)与\(\mathcal H_2=\bigl\{(0,1/2),(1/3,2/3),(1/2,1)\bigr\}\)都是\(S=(0,1)\)的开覆盖。</div>
+
+    <div class="env def" id="e25"><span class="env-name">定义2.10.</span>
+      设\(\mathcal H\)是\(S\)的一个开覆盖。如果\(\mathcal H^*\subseteq H\)也是\(S\)的一个开覆盖，则称\(\mathcal H^*\)是\(\mathcal H\)的<em>子覆盖</em>。</div>
+
+    <div class="env thm" id="e26"><span class="env-name">定理2.11（有限覆盖定理）.</span>
+      设\(\mathcal H\)是\([a,b]\)的一个开覆盖，则\(\mathcal H\)存在一个有限子覆盖。</div>
+
+    <div class="env def" id="e27"><span class="env-name">定义-定理2.12.</span>
+      设\(\mathcal H\)是\([a,b]\)的一个开覆盖，则存在\(\delta>0\)，使得若\(x_1,x_2\in [a,b]\)满足\(|x_1-x_2|&lt;\delta\)，则存在\((p,q)\in \mathcal H\)，使得\(x_1,x_2\in(p,q)\)。称\(\delta\)为开覆盖的 <em>Lebesgue数</em>。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      由条件知\(\mathcal H\)存在有限子覆盖，将这些开区间的端点从小到大排列为\(\{a_0,\ldots,a_N\}\)。令\(\delta=\min\{a_1-a_0,\ldots,a_N-a_{N-1}\}\)。考虑\(|x_1-x_2|&lt;\delta\)。若\(x_1\)与\(x_2\)间没有\(a_i\)，已经证毕；若不然，则恰好存在一个\(a_i\)。根据\(\delta\)的定义，覆盖\(a_i\)的开区间一定也覆盖\(x_1\)与\(x_2\)。
+      <span class="qed">∎</span></div>
+
+    <div class="env thm" id="e28"><span class="env-name">定理2.13.</span>
+      下列命题相互等价：
+      <ol>
+        <li>确界原理</li>
+        <li>单调有界定理</li>
+        <li>闭区间套定理</li>
+        <li>聚点定理（致密性定理）</li>
+        <li>有限覆盖定理</li>
+        <li>Cauchy收敛准则</li>
+        <li>Dedekind分割</li>
+      </ol></div>
+
+    <div class="proof"><span class="env-name">证明.</span>（\(2\Rightarrow 3\)）
+      设\([a_n,b_n]\)是一个闭区间套，满足\(\displaystyle \lim_{n\to\infty}(b_n-a_n)=0\)。则
+      \[a_1\le a_2\le \cdots\le a_n\le \cdots\le b_n\le b_2\le b_1,\]
+      从而\(\{a_n\}\)与\(\{b_n\}\)均单调有界，有极限\(a\)、\(b\)。根据\(\displaystyle \lim_{n\to\infty}(b_n-a_n)=b-a=0\)知\(a=b\)，记为\(\xi\)，则
+      \[a_n\le \cdots\le \sup\{a_n\}=\xi=\inf\{b_n\}\le \cdots \le b_n.\]
+      若存在\(\xi'\)也满足条件，则\(a_n-b_n\le \xi-\xi'\le b_n-a_n\)，根据迫敛性知\(\xi=\xi'\)。
+      <span class="qed">∎</span></div>
+
+    <div class="proof"><span class="env-name">证明.</span>（\(3\Rightarrow 4\)）
+      设无限点集\(E\subset[a_1,b_1]\)，我们构造闭区间套：考虑
+      \[\Bigl[a_1,\frac{a_1+a_2}{2}\Bigr],\quad \Bigl[\frac{a_1+a_2}{2},a_2\Bigr],\]
+      由于\(E\)是无限点集，则上述区间至少有一个含\(E\)中无限多个点，记为\([a_2,b_2]\)。以此类推，得到一个闭区间套。由于
+      \[b_n-a_n=\frac{b_{n-1}-a_{n-1}}{2}=\cdots=\frac{b_1-a_1}{2^{n-1}}\to0,\]
+      因此存在唯一的\(\xi\in[a_n,b_n]\)，下证\(\xi\)为聚点。对任意\(\delta>0\)，存在\(N>0\)，使得\([a_n,b_n]\subseteq U(\xi,\delta)\)对\(n>N\)成立。结合\([a_n,b_n]\)中含\(E\)中无限多个点，证毕。
+      <span class="qed">∎</span></div>
+
+    <div class="proof"><span class="env-name">证明.</span>（\(3\Rightarrow 5\)）
+      若不然，考虑
+      \[\Bigl[a_1,\frac{a_1+a_2}{2}\Bigr],\quad \Bigl[\frac{a_1+a_2}{2},a_2\Bigr],\]
+      其中至少有一个集合不能被\(\mathcal H\)中有限个元素覆盖，记为\([a_2,b_2]\)，以此类推，得到一个闭区间套。由于
+      \[b_n-a_n=\frac{b_{n-1}-a_{n-1}}{2}=\cdots=\frac{b_1-a_1}{2^{n-1}}\to0,\]
+      因此存在唯一的\(\xi\in[a_n,b_n]\)。设\(\xi\in (p,q)\in \mathcal H\)，取\(\delta=\min\bigl\{|p-\xi|,|q-\xi|\bigr\}\)，考虑\(U(\xi,\delta)\)。存在\(N>0\)，使当\(n>N\)时，\([a_n,b_n]\subseteq U(\xi,\delta)\subseteq (p,q)\)，则\([a_n,b_n]\)能被\(\mathcal H\)中一个元素\((p,q)\)覆盖，矛盾。
+      <span class="qed">∎</span></div>
+
+    <div class="proof"><span class="env-name">证明.</span>（\(5\Rightarrow 1\)）
+      设非空数集\(S\)有上界\(M\)，设\(x_0\in S\)。
+      <p>反设\(\sup S\)不存在，则对任意\(x\in \mathbb{R}\)，若\(x\)不是\(S\)的上界，则存在\(s\in S\)使得\(s>x\)，考虑邻域\(U(x,s-x)\)；若\(x\)是\(S\)的上界，则存在更小的上界\(x'\)，考虑邻域\(U(x,x-x')\)。上述开区间覆盖了\(S\)，从而存在一个有限子覆盖。注意到每个覆盖内的元素要么都是上界，要么都不是上界，从而\([x_0,M]\)中元素要么都是上界，要么都不是上界，矛盾。</p>
+      <span class="qed">∎</span></div>
+
+    <div class="proof"><span class="env-name">证明.</span>（\(6\Rightarrow 1\)）
+      不妨设\(\{a_n\}\)有上界，且至少有一项为正。对任意\(\alpha>0\)，由Archimedes原理，存在正数列\(\{\lambda_n\}\)，使得\(\lambda_n\)是\(\{a_n\}\)的上界，但\(\lambda_n-1/n\)不是\(\{a_n\}\)的上界。
+      <p>对任意\(\varepsilon>0\)，令\(N=1/\varepsilon+1\)，则当\(m,n>N\)时，</p>
+      \[\lambda_m-\frac{1}{m}&lt;\lambda_n,\quad \lambda_n-\frac1n&lt;\lambda_m,\]
+      <p>因此</p>
+      \[|\lambda_m-\lambda_n|&lt;\min\Bigl\{\frac{1}{m},\frac{1}{n}\Bigr\}&lt;\varepsilon,\]
+      <p>从而\(\{\lambda_n\}\)是Cauchy列，根据Cauchy收敛准则，可设\(\lambda_n\to \lambda\)。下证\(\lambda\)是\(\{a_n\}\)的上确界。</p>
+      <p>上界是因为保不等式性；最小性也很明显。</p>
+      <span class="qed">∎</span></div>
+
+    <div class="proof"><span class="env-name">证明.</span>（\(6\Rightarrow 7\)）
+      设\((X,Y)\)是一个分割，下证要么\(X\)中有最大元，要么\(Y\)中有最小元。
+      <p>令\(a_1\in X\)、\(b_1\in Y\)。考虑\(m=(a_1+b_1)/2\)：若\(m\in X\)，则令\(a_2=m\)、\(b_2=b_1\)；若\(m\in Y\)，则令\(a_2=a_1\)、\(b_2=m\)。以此类推，得到一个闭区间套。考虑数列\(\{c_n\}\)：</p>
+      \[a_1,\quad b_1,\quad a_2,\quad b_2,\quad \ldots,\quad a_n,\quad b_n,\quad \ldots,\]
+      &lt;p>对任意\(\varepsilon>0\)，存在充分大的\(N\)，使当\(m>n>N\)时，</p>
+      \[\max\bigl\{|a_n-a_m|,|b_n-b_m|,|a_n-b_m|,|a_m-b_n|\bigr\}\le \frac{|b_1-a_1|}{2^{n-1}}&lt;\varepsilon.\]
+      <p>因此由Cauchy收敛准则，\(\{c_n\}\)收敛，设极限为\(c\)。下证\(c\)要么是\(X\)中的最大元，要么是\(Y\)中的最小元。不妨设\(c\in X\)。若\(c\)不是最大元，则对充分大的\(n\)有\(a_n>c\)。但这与\(b_n\to c\)矛盾。证毕。</p>
+      <span class="qed">∎</span></div>
+
+    <div class="proof"><span class="env-name">证明.</span>（\(7\Rightarrow 1\)）
+      设\(S\)是有上界的数集，且没有最大元，因此\(S\)中元素有无限多个。
+      <p>记\(S\)的所有上界构成的集合为\(Y\)，\(X=\mathbb{R}\setminus Y\)，容易证明\((X,Y)\)是一个Dedekind分割，所以要么\(X\)中有最大元，要么\(Y\)中有最小元。若\(X\)中有最大元，则该最大元是\(S\)的上界，从而\(X\cap Y\ne\varnothing\)，矛盾；因此\(Y\)中有最小元\(\alpha\)，这是\(S\)的最小上界，即上确界。</p>
+      <span class="qed">∎</span></div>
+
+    <div class="env rem" id="e29"><span class="env-name">注记2.14.</span>
+      上述证明路径可用图示表示为
+      <figure><img class="dia-img" src="dia/ma-03-f1.svg" alt="七个定理的等价关系环：确界原理、单调有界原理、闭区间套定理、聚点定理、有限覆盖定理、Cauchy收敛准则、Dedekind分割，按图中箭头相互推导"></figure></div>
+
+    <div class="env rem" id="e30"><span class="env-name">注记2.15.</span>
+      注意到在闭区间套定理和Cauchy收敛准则推出其他定理时，证明中隐含了条件：Archimedes原理（如利用\(2^{-n}\to0\)），这是必要的。实际上，这两个定理比其他几个定理稍弱。可以举出在非Archimedes有序域中的反例，满足闭区间套定理或Cauchy收敛准则，但不满足其他定理。</div>
+
+  </article>
+
+  <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
+  <nav class="chap-nav">
+    <a class="prev" href="ma-02.html">← 上一章：第二章 数列极限</a>
+    <a class="next" href="ma-04.html">第四章 函数极限 → 下一章</a>
+  </nav>
+  <!-- ========== 改这里结束 ========== -->
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var trail = false;
+    for (var n = q.nextSibling; n; n = n.nextSibling)
+      if (n.nodeType !== 3 || n.textContent.trim() !== '') trail = true;
+    if (trail) p.appendChild(q);
+    var last = null;
+    for (var n = q.previousSibling; n; n = n.previousSibling) {
+      if (n.nodeType !== 3 || n.textContent.trim() !== '') { last = n; break; }
+    }
+    var host = null;
+    if (last && last.nodeType === 1 && last.matches('.katex-display')) host = last;
+    else if (last && last.nodeType === 1 && last.matches('p,div,li,section')) {
+      var ds = last.querySelectorAll('.katex-display');
+      if (ds.length) {
+        var ld = ds[ds.length - 1], after = false;
+        for (var m = ld.nextSibling; m; m = m.nextSibling)
+          if (m.nodeType !== 3 || m.textContent.trim() !== '') after = true;
+        if (!after) host = ld;
+      }
+    }
+    if (host && host !== q.parentElement) host.appendChild(q);
+    else if (!host && q.parentElement !== p && q.parentElement.matches('p,div,li')) p.appendChild(q);
+  });
+});
+</script>
+</body>
+</html>

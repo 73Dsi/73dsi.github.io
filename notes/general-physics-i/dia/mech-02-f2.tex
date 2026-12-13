@@ -1,0 +1,20 @@
+\usetikzlibrary{angles,quotes,calc}
+\begin{tikzpicture}[scale=0.9]
+  \def\L{4}
+  \def\ang{-30}
+  \coordinate (O) at (0,0);
+  \coordinate (B) at ({-\L*sin(\ang)}, {-\L*cos(\ang)});
+  \coordinate (C) at ({-\L*sin(\ang)/2}, {-\L*cos(\ang)/2});
+  \coordinate (Ref) at (0, -2.5);
+  \draw[line width=1.5pt] (-2.5, 0) -- (2.5, 0);
+  \draw[dashed, gray] (0, 0) -- (0, -5);
+  \draw (O) -- (B);
+  \pic [draw, ->, "\(\theta\)", angle radius=0.9cm, angle eccentricity=1.4]
+      {angle = Ref--O--B};
+  \filldraw (B) circle (2pt);
+  \node[right] at (B) {\(m\)};
+  \node [above right]at (C) {\(\ell\)};
+  \draw[->] (B) -- ++(0, -1.6) node[below right] {\(mg\)};
+  \draw[->] (B) -- (C) node[midway, above right, inner sep=2pt] {\(T\)};
+  \draw[->] (B) -- ++({-1.3*cos(\ang)}, {1.3*sin(\ang)}) node[left] {\({v}\)};
+\end{tikzpicture}

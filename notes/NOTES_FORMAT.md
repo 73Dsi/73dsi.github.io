@@ -92,12 +92,12 @@
 
 -  目录页 `notes/general-physics.html`：三部分（经典力学 / 狭义相对论 / 热学）各一个
   `h3#p1..p3`，下面是该部分章节的 `<ul>` 链接列表；左侧 TOC 只列三部分。
--  章节页放 `notes/gp/<部分缩写>-<章号>.html`（mech / rel / thermo），
+-  章节页放 `notes/general-physics-i/<部分缩写>-<章号>.html`（mech / rel / thermo），
   版式同普通笔记页：top-bar 返回链接指向 `../general-physics.html`（返回目录），
   左侧 TOC 列本章各节，正文按 §2 的按节编号规则写。
--  新增一章：在 `gp/` 复制一个章节页改标题与 TOC，再在目录页对应部分加一个 `<li>`。
+-  新增一章：在 `general-physics-i/` 复制一个章节页改标题与 TOC，再在目录页对应部分加一个 `<li>`。
 -  课程卡片（notes.html）的"笔记"链接指向目录页，不指向单章。
--  现有 `gp/mech-01.html` 是框架演示页（狭义相对论、热学的演示章已删），
+-  现有 `general-physics-i/mech-01.html` 是框架演示页（狭义相对论、热学的演示章已删），
   上传真实笔记后整体替换其正文。
 -  章节页底部 `<nav class="chap-nav">`（样式在 style.css：flex、两端对齐、
   上边框分隔）放上一章 / 下一章链接：左 `← 上一章：<章名>`，右 `<章名> → 下一章`；
@@ -136,3 +136,19 @@
   `<a class="eqref" href="#eq-xxx">\((\text{★})\)</a>`（跨章用 `mech-0X.html#eq-xxx`）；
   tag 用 `\tag{\text{★}}`、`\tag{\text{†}}`、`\tag{*}`、`\tag{1}`，符号必须和正文引用一致
   （别混 U+2605 ★ 和 U+22C6 ⋆）。:target 有淡青高亮。
+- tex 里公式环境外的间距命令（`\quad`、`\qquad`、`\,`、`\;`、`\:`、`\!`）**不能**原样留在
+  正文里（KaTeX 不处理，会显示成字面字符）：要么移进公式定界符内，要么换成空格实体
+  （`&#8194;` en space / `&#8195;` em space）。
+
+## 补充规则（2026-12 追加）
+
+- 行内数学里的 `\lim`/`\limsup`/`\liminf` 一律前置 `\displaystyle`（如 `\(\displaystyle \lim_{n\to\infty}a_n\)`）；行间 display 不加。
+- 小节标题要带编号：`<h4>K.J 标题</h4>`（K 为节号、J 为节内小节序号，如 4.1 Stolz定理）。
+- 公式箭头记号 `\tgq`/`\thl` 转行内数学时括号在箭头外面：`\((\Rightarrow)\)`、`\((\Leftarrow)\)`。
+- 一切 tikz/tikzcd 插图一律走 upmath 接口（`https://i.upmath.me/svg/` + 全量 URL 编码），不手写 SVG。
+  服务器无中文字体：先把每个汉字替换成两个等宽 `o` 发过去排版，渲染后删掉 `o` 的 `<use>`，
+  再按占位符位置注入真汉字 `<text>`（字号由数字字形高度 /0.70 估算）；箭头上的中文标签同法注入。
+  产物存 `<章目录>/dia/<章>-fN.svg`，同名 `.tex` 留源；页面里 `<figure><img class="dia-img" src="dia/…">`。
+- 上述全部规则（displaystyle、小节编号、箭头括号、插图走接口）同样适用于后续册子（级数、积分等）的笔记页。
+- ∎ 的落位由页底脚本统一处理：证明以行间公式结尾时 ∎ 移入该公式块右端；否则 ∎ 作为证明的直接子元素独占一行右对齐（`.proof > .qed`，CSS 在 style.css）。新页照抄页底脚本块。
+- 桌面宽度（约 1440px，正文栏 680px）下超宽的行间公式必须断行：包进 `\begin{aligned}…\end{aligned}`，在顶层关系符（=、≤、≥、⇒、\quad、逗号、集合条件从句）处用 `\\` 分行，需要时用 `&` 对齐关系符；内容与宏一字不改。改完用 1440px iframe 扫描 `.katex` 宽 ≤ `.katex-display` clientWidth 验证。

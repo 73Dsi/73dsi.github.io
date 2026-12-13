@@ -600,3 +600,18 @@ html[data-theme="dark"] .dia-color { filter: invert(1) hue-rotate(180deg); }
 .eqref { color: inherit; text-decoration: none; }
 .eqref:hover { text-decoration: underline; }
 .eqw:target { border-radius: 4px; box-shadow: 0 0 0 6px rgba(26, 129, 124, 0.10); }
+
+/* ---------- 文章页（构造实数）专用 ---------- */
+.note-body p.centered { text-align: center; }
+.note-body .hint { color: gray; }
+.note-body ol.prob { list-style: none; margin: 0.8em 0 0.8em 0.2em; padding: 0; }
+.note-body ol.prob > li { margin: 0.7em 0; }
+.note-body ol.prob > li > .lab { font-weight: 600; margin-right: 0.4em; }
+.note-body ol.prob img.dia-img { width: 132px; max-width: 100%; height: auto; }
+.course-sub { padding: 2px 16px 10px; font-size: 0.92rem; }
+.course-sub a { text-decoration: none; }
+.toc ol.toc-sub { list-style: none; margin: 2px 0 4px; padding-left: 1.1em; font-size: 0.85em; }
+/* ∎ 作为证明直接子元素时独占一行右对齐（移入公式块的情况不受影响） */
+.proof > .qed { display: block; text-align: right; }
+/* 锚点跳转避开 sticky 顶栏（.top-bar 高 45px） */
+html { scroll-padding-top: 56px; }
