@@ -420,6 +420,19 @@ a.ref { color: inherit; text-decoration: underline; text-underline-offset: 3px; 
 .note-body p::after { content: ""; display: table; clear: both; }
 /* 公式结尾的证明：∎ 钉在公式行右端（由页内脚本移入公式块） */
 .katex-display { position: relative; }
+/* 长公式适配：公式块内部横向滑动，不把页面撑出横向滚动条；
+   width:max-content + min-width:100% 保证居中的长公式左端也能滑到 */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.katex-display > .katex {
+  width: max-content;
+  min-width: 100%;
+  margin: 0 auto;
+}
 .katex-display > .qed {
   position: absolute;
   right: 0;
