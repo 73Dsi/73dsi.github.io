@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ========== 改这里：标签页标题（切换语言时脚本会同步改） ========== -->
+<title data-en="Course Notes">课程笔记</title>
+<meta name="description" content="课程记录与课程笔记">
+<link rel="stylesheet" href="style.css">
+<script>
+/* 主题与语言初始化：与首页相同，不用改 */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+    var l = localStorage.getItem('lang');
+    if (l !== 'zh' && l !== 'en') {
+      l = ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0) ? 'zh' : 'en';
+    }
+    d.classList.add('lang-' + l);
+  } catch (e) { d.classList.add('lang-zh'); }
+})();
+</script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回链接与语言/主题切换，滚动时固定在页面最上方 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="index.html">←
+          <span data-lang="zh">返回主页</span><span data-lang="en">Back to home</span>
+        </a>
+        <div class="controls">
+          <button id="lang-toggle" type="button" aria-label="Switch language / 切换语言">
+            <span data-lang="zh">EN</span><span data-lang="en">中文</span>
+          </button>
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+
+
+    <h1 class="page-title"><span data-lang="zh">课程与笔记</span><span data-lang="en">Courses &amp; Notes</span></h1>
+    <!-- ========== 改这里：笔记页的一句话介绍 ========== -->
+    <p class="page-sub">
+      <span data-lang="zh">修读过的课程，以及其中一部分课程的 LaTeX 笔记。</span>
+      <span data-lang="en">Courses I have taken, and notes from some of them, typeset in LaTeX.</span>
+    </p>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ============================================================
+       课程记录：按学期从旧到新排列，每学期一个 <section>。
+       · 每门课一行 <li>，点击课程名展开：课程类型 / 授课教师 / 参考教材 / 笔记链接
+       · 新增学期：复制整个 section，改 id 和标题
+       · 新增课程：复制 section 里的一个 <li> 修改；
+         有笔记的课在 notes/ 目录下新建一页（可复制现有页面改），
+         把"笔记"链接指过去；没笔记的课删掉最后一条 li
+       ============================================================ -->
+
+  <section class="semester" id="s-2025fa">
+    <details class="semester-box">
+      <summary><h2><span data-lang="zh">2025 秋</span><span data-lang="en">Fall 2025</span></h2></summary>
+      <ul class="course-list">
+        <li>
+          <details class="course">
+            <summary><span class="course-title"><span data-lang="zh">数学分析 I（H）</span><span data-lang="en">Analysis I (H)</span><span class="note-badge"><span data-lang="zh">笔记</span><span data-lang="en">Notes</span></span></span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">2025 级专业必修</span><span data-lang="en">Major required course, 2025 cohort</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">程涛</span><span data-lang="en">Cheng Tao</span></li>
+                <!-- 参考教材按参考文献格式写：作者. 书名. 版次. 出版地: 出版社, 年份. -->
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">华东师范大学数学科学学院. 数学分析. 6 版. 北京: 高等教育出版社, 2025.</span><span data-lang="en">School of Mathematical Sciences, East China Normal University. Mathematical Analysis. 6th ed. Beijing: Higher Education Press, 2025.</span></li>
+                <li><span class="label"><span data-lang="zh">笔记：</span><span data-lang="en">Notes: </span></span><a href="notes/analysis-i.html"><span data-lang="zh">中文笔记</span><span data-lang="en">Chinese notes</span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span class="course-title"><span data-lang="zh">高等代数 I（H）</span><span data-lang="en">Advanced Algebra I (H)</span><span class="note-badge"><span data-lang="zh">笔记</span><span data-lang="en">Notes</span></span></span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">2025 级专业必修</span><span data-lang="en">Major required course, 2025 cohort</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">罗栗</span><span data-lang="en">Luo Li</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">丘维声. 高等代数. 2 版. 北京: 清华大学出版社, 2019.</span><span data-lang="en">Qiu Weisheng. Advanced Algebra. 2nd ed. Beijing: Tsinghua University Press, 2019.</span></li>
+                <li><span class="label"><span data-lang="zh">笔记：</span><span data-lang="en">Notes: </span></span><a href="notes/advanced-algebra-i.html"><span data-lang="zh">中文笔记</span><span data-lang="en">Chinese notes</span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+      </ul>
+    </details>
+
+  </section>
+
+  <section class="semester" id="s-2026sp">
+    <details class="semester-box">
+      <summary><h2><span data-lang="zh">2026 春</span><span data-lang="en">Spring 2026</span></h2></summary>
+      <ul class="course-list">
+        <li>
+          <details class="course">
+            <summary><span data-lang="zh">数学分析 II（H）</span><span data-lang="en">Analysis II (H)</span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">2025 级专业必修</span><span data-lang="en">Major required course, 2025 cohort</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">程涛</span><span data-lang="en">Cheng Tao</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">华东师范大学数学科学学院. 数学分析. 6 版. 北京: 高等教育出版社, 2025.</span><span data-lang="en">School of Mathematical Sciences, East China Normal University. Mathematical Analysis. 6th ed. Beijing: Higher Education Press, 2025.</span></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span class="course-title"><span data-lang="zh">高等代数 II（H）</span><span data-lang="en">Advanced Algebra II (H)</span><span class="note-badge"><span data-lang="zh">笔记</span><span data-lang="en">Notes</span></span></span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">2025 级专业必修</span><span data-lang="en">Major required course, 2025 cohort</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">罗栗、孟晟</span><span data-lang="en">Luo Li, Meng Sheng</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">丘维声. 高等代数. 2 版. 北京: 清华大学出版社, 2019.</span><span data-lang="en">Qiu Weisheng. Advanced Algebra. 2nd ed. Beijing: Tsinghua University Press, 2019.</span></li>
+                <li><span class="label"><span data-lang="zh">笔记：</span><span data-lang="en">Notes: </span></span><a href="notes/advanced-algebra-ii.html"><span data-lang="zh">中文笔记</span><span data-lang="en">Chinese notes</span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span data-lang="zh">现代几何基础（H）</span><span data-lang="en">Basic Modern Geometry (H)</span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">2025 级专业必修</span><span data-lang="en">Major required course, 2025 cohort</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">王晁</span><span data-lang="en">Wang Chao</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">尤承业. 解析几何. 2 版. 北京: 北京大学出版社, 2025.</span><span data-lang="en">You Chengye. Analytic Geometry. 2nd ed. Beijing: Peking University Press, 2025.</span></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span data-lang="zh">现代数论</span><span data-lang="en">Modern Number Theory</span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">2024 级专业选修</span><span data-lang="en">Major elective, 2024 cohort</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">杨思熳</span><span data-lang="en">Yang Siman</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">柯召, 孙琦. 数论讲义. 2 版. 北京: 高等教育出版社, 2003.</span><span data-lang="en">Ke Zhao, Sun Qi. Lectures on Number Theory. 2nd ed. Beijing: Higher Education Press, 2003.</span></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <!-- 新增课程：复制下面注释块，取消注释后修改
+        <li>
+          <details class="course">
+            <summary><span data-lang="zh">课程名</span><span data-lang="en">Course name</span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">…</span><span data-lang="en">…</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">…</span><span data-lang="en">…</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">…</span><span data-lang="en">…</span></li>
+                <li><span class="label"><span data-lang="zh">笔记：</span><span data-lang="en">Notes: </span></span><a href="notes/xxx.html"><span data-lang="zh">中文笔记</span><span data-lang="en">Chinese notes</span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        -->
+      </ul>
+    </details>
+
+  </section>
+
+  <section class="semester" id="s-2026su">
+    <details class="semester-box">
+      <summary><h2><span data-lang="zh">2026 夏</span><span data-lang="en">Summer 2026</span></h2></summary>
+      <!-- ========== 改这里：暑期学校名称与链接 ========== -->
+      <p class="summer-school">
+        <span data-lang="zh">我在2026年夏天参加了</span><span data-lang="en">In the summer of 2026 I attended the </span><a href="http://antss.amss.ac.cn"><span data-lang="zh">2026“代数与数论”暑期学校</span><span data-lang="en">2026 “Algebra and Number Theory” Summer School</span></a><span data-lang="zh">，成绩合格。课程如下：</span><span data-lang="en"> with a passing grade. The courses were as follows:</span>
+      </p>
+      <ul class="course-list">
+        <li>
+          <details class="course">
+            <summary><span data-lang="zh">代数数论</span><span data-lang="en">Algebraic Number Theory</span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">薛航</span><span data-lang="en">Xue Hang</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">自编讲义.</span><span data-lang="en">Self-authored lecture notes.</span></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span data-lang="zh">表示论 I</span><span data-lang="en">Representation Theory I</span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">汪亦桐</span><span data-lang="en">Wang Yitong</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">Serre, J.-P. Linear Representations of Finite Groups. New York: Springer, 1977.</span><span data-lang="en">Serre, J.-P. Linear Representations of Finite Groups. New York: Springer, 1977.</span></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span data-lang="zh">代数几何 I</span><span data-lang="en">Algebraic Geometry I</span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">刘杰</span><span data-lang="en">Liu Jie</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">Gathmann, A. Plane Algebraic Curves. Lecture notes, RPTU Kaiserslautern, 2023.</span><span data-lang="en">Gathmann, A. Plane Algebraic Curves. Lecture notes, RPTU Kaiserslautern, 2023.</span></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span data-lang="zh">表示论 II</span><span data-lang="en">Representation Theory II</span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">余红杰</span><span data-lang="en">Yu Hongjie</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">Deitmar, A., Echterhoff, S. Principles of Harmonic Analysis. 2nd ed. Cham: Springer, 2014.</span><span data-lang="en">Deitmar, A., Echterhoff, S. Principles of Harmonic Analysis. 2nd ed. Cham: Springer, 2014.</span></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span class="course-title"><span data-lang="zh">代数几何 II</span><span data-lang="en">Algebraic Geometry II</span><span class="note-badge"><span data-lang="zh">笔记</span><span data-lang="en">Notes</span></span></span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">张通</span><span data-lang="en">Zhang Tong</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh"><ul class="ref-list"><li>Hartshorne, R. Algebraic Geometry. New York: Springer, 1977.</li><li>Liu, Q. Algebraic Geometry and Arithmetic Curves. Oxford: Oxford University Press, 2002.</li><li>Shafarevich, I. R. Basic Algebraic Geometry. Berlin: Springer, 1994.</li></ul></span><span data-lang="en"><ul class="ref-list"><li>Hartshorne, R. Algebraic Geometry. New York: Springer, 1977.</li><li>Liu, Q. Algebraic Geometry and Arithmetic Curves. Oxford: Oxford University Press, 2002.</li><li>Shafarevich, I. R. Basic Algebraic Geometry. Berlin: Springer, 1994.</li></ul></span></li>
+                <li><span class="label"><span data-lang="zh">笔记：</span><span data-lang="en">Notes: </span></span><a href="notes/algebraic-geometry-ii.html"><span data-lang="zh">英文笔记</span><span data-lang="en">English notes</span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <!-- 新增课程：复制上面任意一个 li 修改即可 -->
+      </ul>
+    </details>
+
+  </section>
+
+  <section class="semester" id="s-2026fa">
+    <details class="semester-box">
+      <summary><h2><span data-lang="zh">2026 秋</span><span data-lang="en">Fall 2026</span></h2></summary>
+      <ul class="course-list">
+        <li>
+          <details class="course">
+            <summary><span data-lang="zh">常微分方程（H）</span><span data-lang="en">Ordinary Differential Equations (H)</span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">2025 级专业必修</span><span data-lang="en">Major required course, 2025 cohort</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">张静</span><span data-lang="en">Zhang Jing</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">柳彬. 常微分方程. 北京: 北京大学出版社, 2021.</span><span data-lang="en">Liu Bin. Ordinary Differential Equations. Beijing: Peking University Press, 2021.</span></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span class="course-title"><span data-lang="zh">数学分析 III（H）</span><span data-lang="en">Analysis III (H)</span><span class="note-badge"><span data-lang="zh">笔记</span><span data-lang="en">Notes</span></span></span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">2025 级专业必修</span><span data-lang="en">Major required course, 2025 cohort</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">叶东、吴尉迟</span><span data-lang="en">Ye Dong, Wu Weichi</span></li>
+                <li><span class="label"><span data-lang="zh">笔记：</span><span data-lang="en">Notes: </span></span><a href="notes/analysis-iii.html"><span data-lang="zh">中文笔记</span><span data-lang="en">Chinese notes</span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span data-lang="zh">代数学 I（H）</span><span data-lang="en">Algebras I (H)</span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">2025 级专业必修</span><span data-lang="en">Major required course, 2025 cohort</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">晋海波</span><span data-lang="en">Jin Haibo</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">自编讲义.</span><span data-lang="en">Self-authored lecture notes.</span></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span class="course-title"><span data-lang="zh">基础物理 I（H）</span><span data-lang="en">General Physics I</span><span class="note-badge"><span data-lang="zh">笔记</span><span data-lang="en">Notes</span></span></span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">2025 级学科基础课</span><span data-lang="en">Discipline foundation course, 2025 cohort</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">刘博</span><span data-lang="en">Liu Bo</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh"><ul class="ref-list"><li>David Tong. Dynamics and Relativity（讲义）.</li><li>Stephen J. Blundell, Katherine M. Blundell. Concepts in Thermal Physics. 2 版. Oxford: Oxford University Press, 2009.</li></ul></span><span data-lang="en"><ul class="ref-list"><li>D. Tong, Dynamics and Relativity (lecture notes).</li><li>S. J. Blundell, K. M. Blundell, Concepts in Thermal Physics, 2nd ed., Oxford University Press, 2009.</li></ul></span></li>
+                <li><span class="label"><span data-lang="zh">笔记：</span><span data-lang="en">Notes: </span></span><a href="notes/general-physics-i.html"><span data-lang="zh">中文笔记</span><span data-lang="en">Chinese notes</span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span data-lang="zh">Fourier 分析</span><span data-lang="en">Fourier Analysis</span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">2024 级专业任意选修</span><span data-lang="en">Major open elective, 2024 cohort</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">周风</span><span data-lang="en">Zhou Feng</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">Stein, E. M., Shakarchi, R. Fourier Analysis: An Introduction. Princeton: Princeton University Press, 2003.</span><span data-lang="en">Stein, E. M., Shakarchi, R. Fourier Analysis: An Introduction. Princeton: Princeton University Press, 2003.</span></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span data-lang="zh">代数几何</span><span data-lang="en">Algebraic Geometry</span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">2024 级专业限制选修</span><span data-lang="en">Restricted major elective, 2024 cohort</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">谈胜利</span><span data-lang="en">Tan Shengli</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">谈胜利. 代数几何. 北京: 高等教育出版社, 2025.</span><span data-lang="en">Tan Shengli. Algebraic Geometry. Beijing: Higher Education Press, 2025.</span></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span data-lang="zh">图论及其应用</span><span data-lang="en">Graph Theory and Its Application</span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">2024 级专业任意选修</span><span data-lang="en">Major open elective, 2024 cohort</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">徐孜立</span><span data-lang="en">Xu Zili</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">自编讲义.</span><span data-lang="en">Self-authored lecture notes.</span></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="course">
+            <summary><span class="course-title"><span data-lang="zh">复分析</span><span data-lang="en">Complex Analysis</span><span class="note-badge"><span data-lang="zh">笔记</span><span data-lang="en">Notes</span></span></span></summary>
+            <div class="course-detail">
+              <ul class="course-fields">
+                <li><span class="label"><span data-lang="zh">课程类型：</span><span data-lang="en">Type: </span></span><span data-lang="zh">2024 级专业必修</span><span data-lang="en">Major required course, 2024 cohort</span></li>
+                <li><span class="label"><span data-lang="zh">授课教师：</span><span data-lang="en">Instructor: </span></span><span data-lang="zh">张通</span><span data-lang="en">Zhang Tong</span></li>
+                <li><span class="label"><span data-lang="zh">参考教材：</span><span data-lang="en">Textbook: </span></span><span data-lang="zh">庞学诚, 梁金荣. 复变函数. 2 版. 北京: 科学出版社, 2019.</span><span data-lang="en">Pang Xuecheng, Liang Jinrong. Complex Functions. 2nd ed. Beijing: Science Press, 2019.</span></li>
+                <li><span class="label"><span data-lang="zh">笔记：</span><span data-lang="en">Notes: </span></span><a href="notes/complex-analysis.html"><span data-lang="zh">中文笔记</span><span data-lang="en">Chinese notes</span></a></li>
+              </ul>
+            </div>
+          </details>
+        </li>
+        <!-- 新增课程：复制上面任意一个 li 修改即可 -->
+      </ul>
+    </details>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+      <span data-lang="en">© 2026 73Dsi · Last updated: December 2026</span>
+    </p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

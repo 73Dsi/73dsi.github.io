@@ -1,0 +1,380 @@
+/* ============================================================
+   个人主页样式 —— 想换配色、字号、间距，改这里的变量即可
+   ============================================================ */
+:root {
+  --text: #1c1e21;        /* 正文颜色 */
+  --muted: #5f6672;       /* 次要文字颜色 */
+  --line: #e4e6ea;        /* 分隔线颜色 */
+  --accent: #2b5c8a;      /* 链接颜色（一个低饱和的蓝） */
+  --bg: #ffffff;          /* 页面背景 */
+  --serif: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --max-width: 720px;     /* 内容最大宽度 */
+  color-scheme: light;
+}
+
+/* ---------- 黑夜模式 ----------
+   默认跟随系统：系统设为深色时自动使用下面这组颜色；
+   点过右上角按钮后，以手动选择为准（data-theme 属性）。
+   注意：下面两段深色变量内容相同，改深色配色时两处要一起改。 */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --text: #dde1e6;
+    --muted: #98a1ad;
+    --line: #2e3339;
+    --accent: #8ab4e8;
+    --bg: #16181c;
+    color-scheme: dark;
+  }
+}
+html[data-theme="dark"] {
+  --text: #dde1e6;
+  --muted: #98a1ad;
+  --line: #2e3339;
+  --accent: #8ab4e8;
+  --bg: #16181c;
+  color-scheme: dark;
+}
+
+/* ---------- 中英文切换：隐藏当前语言之外的内容 ---------- */
+html:not(.lang-en) [data-lang="en"] { display: none; }
+html.lang-en [data-lang="zh"] { display: none; }
+
+/* ---------- 主题切换按钮的图标 ---------- */
+.icon-sun { display: none; }
+html[data-theme="dark"] .icon-moon { display: none; }
+html[data-theme="dark"] .icon-sun { display: inline; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .icon-moon { display: none; }
+  html:not([data-theme="light"]) .icon-sun { display: inline; }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- 页头 ---------- */
+.site-header {
+  padding: 20px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* 顶部固定栏：返回链接与切换按钮同一行，滚动时固定在页面最上方 */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.top-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.top-bar .back-link { margin-right: auto; margin-bottom: 0; }
+.top-bar .controls { margin-bottom: 0; }
+
+/* 学期折叠框：点学期标题展开/收缩该学期的课，默认收缩 */
+.semester-box > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.semester-box > summary::-webkit-details-marker { display: none; }
+.semester-box > summary::after {
+  content: "+";
+  color: var(--muted);
+  font-weight: 400;
+}
+.semester-box[open] > summary::after { content: "−"; }
+.semester-box summary h2 { margin: 0; }
+.semester-box .course-list { margin-top: 12px; }
+
+/* 右上角控制按钮 */
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.affiliation {
+  margin: 6px 0 18px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 0.92rem;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 2px 0;
+}
+
+.site-nav a:hover { color: var(--accent); }
+
+/* ---------- 正文各节 ---------- */
+section {
+  padding: 36px 0 8px;
+}
+
+h2 {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+a { color: var(--accent); }
+a:hover { text-decoration: underline; }
+
+ul, ol { padding-left: 1.4em; margin: 0 0 12px; }
+li { margin-bottom: 6px; }
+
+/* ---------- 教育经历（左年份右内容） ---------- */
+.timeline { list-style: none; padding-left: 0; }
+
+.timeline li {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.timeline .year {
+  flex: 0 0 7.5em;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 论文列表 ---------- */
+.papers { padding-left: 1.6em; }
+
+.papers .ptitle { font-weight: 600; }
+.papers .journal { color: var(--muted); }
+.papers .links { font-size: 0.88rem; }
+
+.note { color: var(--muted); font-size: 0.92rem; }
+
+/* ---------- 联系方式 ---------- */
+.contact { list-style: none; padding-left: 0; }
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+  margin-top: 48px;
+  padding: 20px 0 32px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.site-footer p { margin: 0; }
+
+/* ---------- 笔记页 ---------- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.back-link:hover { color: var(--accent); }
+
+.page-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.page-sub {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* 目录 */
+.toc { list-style: none; padding-left: 0; margin-top: 28px; }
+
+.toc li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.toc-date {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 课程记录：每学期一个 section；课程行用 details/summary 做下拉展开 */
+.course-list { list-style: none; padding-left: 0; }
+
+.course-list li { margin-bottom: 8px; }
+
+.course {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.course summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+
+.course summary::-webkit-details-marker { display: none; }
+
+.course summary::after {
+  content: "+";
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.course[open] summary::after { content: "−"; }
+
+/* 有笔记的课程行：课程名后的小徽标 */
+.note-badge {
+  margin-left: 0.5em;
+  padding: 0.05em 0.55em;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: 0.1em;
+}
+
+/* 多本参考教材：无序列表 */
+.ref-list {
+  margin: 0.25em 0 0;
+  padding-left: 1.4em;
+}
+.ref-list li { margin-bottom: 0.2em; }
+.ref-list li::marker { color: var(--muted); }
+
+.course-detail {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.course-fields { list-style: none; padding-left: 0; margin: 0; }
+
+.course-fields li { margin-bottom: 6px; }
+
+.course-fields .label { color: var(--muted); }
+/* 暑期学校介绍行 */
+.summer-school { color: var(--muted); margin: 0.2em 0 0.9em; }
+
+/* 单篇笔记 */
+.note-entry {
+  padding: 30px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.note-entry:last-of-type { border-bottom: none; }
+
+.note-entry h2 {
+  margin-bottom: 4px;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.note-meta {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 手机端微调 ---------- */
+@media (max-width: 480px) {
+  body { font-size: 15px; }
+
+  .site-header { padding: 16px 0; }
+
+  .name { font-size: 1.6rem; }
+
+  .timeline li { flex-direction: column; gap: 0; }
+
+  .timeline .year { flex: none; margin-bottom: 2px; }
+}

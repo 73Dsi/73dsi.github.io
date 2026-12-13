@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!-- 语言由脚本自动切换：这里默认写中文，页面上的"EN/中文"按钮可以切换 -->
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ========== 改这里：浏览器标签页标题（切换语言时脚本会同步改） ========== -->
+<title data-en="73Dsi's Homepage">73Dsi的个人主页</title>
+<meta name="description" content="73Dsi的个人主页">
+<link rel="stylesheet" href="style.css">
+<script>
+/* 主题与语言初始化：放在页面最前面，避免刷新时闪一下白底/错语言，一般不用改 */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+    var l = localStorage.getItem('lang');
+    if (l !== 'zh' && l !== 'en') {
+      l = ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0) ? 'zh' : 'en';
+    }
+    d.classList.add('lang-' + l);
+  } catch (e) { d.classList.add('lang-zh'); }
+})();
+</script>
+<!-- 数学公式支持（KaTeX），如不需要可删除下面两行 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回链接与语言/主题切换，滚动时固定在页面最上方 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <div class="controls">
+          <button id="lang-toggle" type="button" aria-label="Switch language / 切换语言">
+            <span data-lang="zh">EN</span><span data-lang="en">中文</span>
+          </button>
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <!-- 右上角两个小按钮：语言切换、白天/黑夜切换（不用改） -->
+
+
+    <!-- ========== 改这里：姓名（中英文各一份） ========== -->
+    <h1 class="name"><span data-lang="zh">73Dsi的主页</span><span data-lang="en">Homepage of 73Dsi</span></h1>
+    <!-- ========== 改这里：职称 / 单位 ========== -->
+    <p class="affiliation">
+      <span data-lang="zh"></span>
+      <span data-lang="en"></span>
+    </p>
+    <nav class="site-nav">
+      <a href="#about"><span data-lang="zh">关于我</span><span data-lang="en">About me</span></a>
+
+      <a href="#education"><span data-lang="zh">教育经历</span><span data-lang="en">Education</span></a>
+      <a href="notes.html"><span data-lang="zh">笔记</span><span data-lang="en">Notes</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ========== 关于 ========== -->
+  <section id="about">
+    <h2><span data-lang="zh">关于我</span><span data-lang="en">About me</span></h2>
+    <div data-lang="zh">
+      <p>
+        你好，我是 73Dsi，<a href="https://math.ecnu.edu.cn" target="_blank" rel="noopener">华东师范大学数学科学学院</a>数学与应用数学专业本科生，预计 2029 年毕业。
+        我目前的学习兴趣是代数与数论。我最近正在学习经典的代数几何和代数数论理论。
+      </p>
+      <p>笔记页面记录了我修读的课程，以及其中一部分课程的 \( \LaTeX \) 笔记。</p>
+    </div>
+    <div data-lang="en">
+      <p>
+        Hello, I am 73Dsi, an undergraduate in Mathematics and Applied Mathematics at the
+        <a href="https://math.ecnu.edu.cn" target="_blank" rel="noopener">School of Mathematical Sciences, East China Normal University</a>,
+        expected to graduate in 2029. My current interests are in algebra and number theory.
+        I have recently been studying classical algebraic geometry and algebraic number theory.
+      </p>
+      <p>The notes page lists the courses I have taken, together with some of my own notes from them, typeset in \( \LaTeX \).</p>
+    </div>
+  </section>
+
+
+  <!-- ========== 教育经历：每条是一个 li，按需增删 ========== -->
+  <section id="education">
+    <h2><span data-lang="zh">教育经历</span><span data-lang="en">Education</span></h2>
+    <ul class="timeline">
+      <li>
+        <span class="year">2006</span>
+        <span class="detail">
+          <span data-lang="zh">出生于上海</span>
+          <span data-lang="en">Born in Shanghai</span>
+        </span>
+      </li>
+      <li>
+        <span class="year">2013–2022</span>
+        <span class="detail">
+          <span data-lang="zh">就读于<a href="https://www.ypbs.sh.cn/page/home" target="_blank" rel="noopener">上海外国语大学附属双语学校</a>（现名为上海杨浦双语学校）</span>
+          <span data-lang="en">Studied at <a href="https://www.ypbs.sh.cn/page/home" target="_blank" rel="noopener">Shanghai International Studies University Bilingual School</a> (now Shanghai Yangpu Bilingual School)</span>
+        </span>
+      </li>
+      <li>
+        <span class="year">2022–2025</span>
+        <span class="detail">
+          <span data-lang="zh">就读于<a href="https://fz.sjtu.edu.cn" target="_blank" rel="noopener">上海交通大学附属中学</a></span>
+          <span data-lang="en">Studied at <a href="https://fz.sjtu.edu.cn" target="_blank" rel="noopener">High School Affiliated to Shanghai Jiao Tong University</a></span>
+        </span>
+      </li>
+      <li>
+        <span class="year">2025 – <span data-lang="zh">至今</span><span data-lang="en">Present</span></span>
+        <span class="detail">
+          <span data-lang="zh">就读于<a href="https://math.ecnu.edu.cn" target="_blank" rel="noopener">华东师范大学数学科学学院</a></span>
+          <span data-lang="en">Studying at the <a href="https://math.ecnu.edu.cn" target="_blank" rel="noopener">School of Mathematical Sciences, East China Normal University</a></span>
+        </span>
+      </li>
+      <!-- 需要写其他经历时，复制上面整个 li 修改即可 -->
+    </ul>
+  </section>
+
+  <!-- ========== 对 AI 的看法：中英文各一份，新增条目直接改对应语言块 ========== -->
+  <section id="ai">
+    <h2><span data-lang="zh">我对 AI 的看法</span><span data-lang="en">My views on AI</span></h2>
+    <div data-lang="zh">
+      <p>
+        我愿意使用 AI。我利用它处理各种琐碎的事务，也有限地利用它学习数学。
+        对于 AI 为我生成的内容，我要求自己能充分理解，并最终将其转化为自己的知识与理解。
+        我相信在 AI 的帮助下，人们的认识边界将得到扩展，人们能够更好地学习并理解数学。
+      </p>
+      <p>我对我借助 AI 完成的所有作品负责。</p>
+      <p>另一方面，我强烈反对商业 AI 公司和一些不负责任的研究者滥用 AI。典型行为包括但不限于：</p>
+      <ul>
+        <li>发表自己并不理解、或直接由 AI 生成的文本，污染学术生态；</li>
+        <li>窃取他人的想法，再让 AI 直接生成并发布，以抢占功劳。</li>
+      </ul>
+      <p>这些行为会对本应开放包容的学术生态造成严重且不可逆的破坏。</p>
+    </div>
+    <div data-lang="en">
+      <p>
+        I am willing to use AI. I use it to take care of miscellaneous chores, and I draw on
+        it, in a limited way, for learning mathematics. Whatever AI produces for me, I insist
+        on understanding it fully and turning it into my own knowledge and understanding.
+        I believe that with AI's help, the boundaries of human understanding will widen, and
+        people will be able to learn and comprehend mathematics better.
+      </p>
+      <p>I take responsibility for every piece of work I produce with AI's assistance.</p>
+      <p>
+        On the other hand, I strongly oppose the misuse of AI by commercial AI companies and
+        by irresponsible researchers. Typical behaviors include, but are not limited to:
+      </p>
+      <ul>
+        <li>publishing text that the authors do not understand, or that AI generated directly, polluting the academic ecosystem;</li>
+        <li>taking others' ideas and having AI turn them into publishable text, in order to grab credit.</li>
+      </ul>
+      <p>
+        Such behaviors do serious and irreversible damage to an academic ecosystem that ought
+        to be open and inclusive.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <!-- ========== 改这里：版权一行，不需要可整行删除 ========== -->
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+      <span data-lang="en">© 2026 73Dsi · Last updated: December 2026</span>
+    </p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
