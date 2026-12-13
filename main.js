@@ -47,3 +47,18 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 })();
+
+/* 笔记页：显示层把中文空心句号“。”自动替换为实心句号“．”
+   （对应课程 tex 的 fullwidth-stop 映射；源文件文字不动，CSS 无法替换字形） */
+(function () {
+  if (!/\/notes\//.test(location.pathname)) return;
+  function skippable(el) {
+    return !!(el && el.closest && el.closest('.katex, script, style, textarea, input, code, pre'));
+  }
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var nodes = [], n;
+  while ((n = walker.nextNode())) if (!skippable(n.parentElement)) nodes.push(n);
+  nodes.forEach(function (t) {
+    if (t.nodeValue.indexOf('。') !== -1) t.nodeValue = t.nodeValue.replace(/。/g, '．');
+  });
+})();
