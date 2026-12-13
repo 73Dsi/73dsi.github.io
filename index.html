@@ -17,7 +17,7 @@
 </script>
 <noscript><link rel="stylesheet" href="style.css"></noscript>
 <script>
-/* 主题与语言初始化：放在页面最前面，避免刷新时闪一下白底/错语言，一般不用改 */
+/* 主题与语言初始化：与首页相同，不用改 */
 (function () {
   var d = document.documentElement;
   try {
@@ -31,7 +31,7 @@
   } catch (e) { d.classList.add('lang-zh'); }
 })();
 </script>
-<!-- 数学公式支持（KaTeX），如不需要可删除下面两行 -->
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
@@ -48,7 +48,7 @@
           </button>
           <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
             <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
           </button>
         </div>
   </div>
