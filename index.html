@@ -25,9 +25,12 @@
     if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
     var l = localStorage.getItem('lang');
     if (l !== 'zh' && l !== 'en') l = 'en';
+    /* 先删再加：静态 <html> 上带着 lang-en，只 add 不 remove
+       会让两个类并存，CSS 里 html:not(.lang-en) 失效，永远显示英文 */
+    d.classList.remove('lang-zh', 'lang-en');
     d.classList.add('lang-' + l);
     d.lang = l === 'zh' ? 'zh-CN' : 'en';
-  } catch (e) { d.classList.add('lang-zh'); }
+  } catch (e) {}
 })();
 </script>
 <!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
