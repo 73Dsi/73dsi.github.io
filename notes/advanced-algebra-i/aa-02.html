@@ -80,7 +80,7 @@
     设\(\mathbb{F}\)是一个域，\(x\)是一个不定元，\(n\in\mathbb{N}\)。设\(a_0,a_1,\ldots,a_n\in\mathbb{F}\)，称
       \[f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\]
       为\(\mathbb{F}\)上的<em>多项式(polynomial)</em>。诸\(a_ix^i\)称为\(f(x)\)的<em>项(term)</em>，其中若\(a_n\ne 0\)，则称\(a_nx^n\)为<em>首项(leading term)</em>；称\(a_0\)为<em>常数项(constant)</em>。诸\(a_i\)称为\(f(x)\)的<em>系数(coefficient)</em>。
-    <p>若\(n\ne 0\)，则称\(n\)为\(f(x)\)的<em>次数(degree)</em>，记作\(\deg f\)。特别地，规定\(\deg 0=-\infty\)。</p>
+    <p>若\(a_n\ne 0\)，则称\(n\)为\(f(x)\)的<em>次数(degree)</em>，记作\(\deg f\)。特别地，规定\(\deg 0=-\infty\)。</p>
     </div>
     <div class="env def" id="e2"><span class="env-name">定义-定理1.2.</span>
     设\(\mathbb{F}\)是一个域。考虑\(\mathbb{F}\)上多项式组成的集合
@@ -88,7 +88,7 @@
       再引入加法和乘法：设
       \[f(x)=\sum_{i=0}^ma_ix^i,\quad g(x)=\sum_{i=0}^{n}b_ix^i,\]
       记
-      \[+\colon f(x)+g(x)\overset{\triangle}{\mapsto}\sum_{i=0}^{\max\{m,n\}}(a_i+b_i)x_i,\quad {\cdot}\ \colon f(x)\cdot g(x)\overset{\triangle}{\mapsto}\sum_{k=0}^{m+n}\Biggl(\sum_{i+j=k}a_ib_j\Biggr)x^k,\]
+      \[+\colon f(x)+g(x)\overset{\triangle}{\mapsto}\sum_{i=0}^{\max\{m,n\}}(a_i+b_i)x^i,\quad {\cdot}\ \colon f(x)\cdot g(x)\overset{\triangle}{\mapsto}\sum_{k=0}^{m+n}\Biggl(\sum_{i+j=k}a_ib_j\Biggr)x^k,\]
       则\((\mathbb{F}[x],+,\cdot)\)构成一个环，称为\(\mathbb{F}\)上的<em>一元多项式环</em>。实际上，\(\mathbb{F}[x]\)是一个含幺交换环。
     </div>
     <div class="env thm" id="e3"><span class="env-name">引理1.3.</span>
@@ -96,7 +96,7 @@
     </div>
     <div class="proof"><span class="env-name">证明.</span>
     沿用上述定义中的记号。当\(f\)、\(g\)均非零时，只需注意到
-      \[f(x)g(x)=a_nb_nx^{m+n}+\text{低次项}\implies\deg(fg)=\deg f+\deg g\]
+      \[f(x)g(x)=a_mb_nx^{m+n}+\text{低次项}\implies\deg(fg)=\deg f+\deg g\]
       与
       \[f(x)\pm g(x)=\sum_{i=0}^{\max\{m,n\}}(a_i\pm b_i)x^i\implies\deg(f\pm g)\leqslant \deg f+\deg g.\]
       当\(f\)、\(g\)中有0时，容易验证命题也正确。
@@ -108,7 +108,7 @@
     \(\mathbb{F}[x]\)是一个整环。
     </div>
     <div class="proof"><span class="env-name">证明.</span>
-    只需证明\(\mathbb{F}[x]\)没有非平凡零因子。设非零元\(f,g\in\mathbb{F}[x]\)，则\(\deg f,\deg g\geqslant 0\)，那么\(\deg(fg)=\deg f\deg g\geqslant 0\)，导出\(fg\ne 0\)。
+    只需证明\(\mathbb{F}[x]\)没有非平凡零因子。设非零元\(f,g\in\mathbb{F}[x]\)，则\(\deg f,\deg g\geqslant 0\)，那么\(\deg(fg)=\deg f+\deg g\geqslant 0\)，导出\(fg\ne 0\)。
           <span class="qed">∎</span></div>
     <div class="env thm" id="e6"><span class="env-name">推论1.6.</span>
     \(\mathbb{F}[x]\)满足消去律。
@@ -118,9 +118,9 @@
     <p>不过在无限域上，多项式与多项式函数是等价的。</p>
     </div>
     <div class="env thm" id="e8"><span class="env-name">定理1.8（多项式环的泛性(universal property)）.</span>
-    设\(\mathbb{F}\)是一个域，\(\mathbb{F}\subseteq R\)是域扩张（即\(R\)中有一个子环\(R'\simeq \mathbb{F}\)）。则对任意\(r\in R\)，一定有
-      \[f(r)+g(r)=(f+g)(r),\quad f(r)g(r)=(fg)(r),\]
-      即不定元被\(R\)中任意元素代入后，能保持多项式的各个关系。
+    设\(\mathbb{F}\)是一个域，\(R\)是一个含幺交换环，\(\varphi\colon\mathbb{F}\to R\)是一个环同态。则对任意\(r\in R\)，存在<strong>唯一</strong>的环同态\(\Phi\colon\mathbb{F}[x]\to R\)，使得\(\Phi|_{\mathbb{F}}=\varphi\)且\(\Phi(x)=r\)；具体地
+      \[\Phi\Bigl(\sum_{i=0}^{n}a_ix^i\Bigr)=\sum_{i=0}^{n}\varphi(a_i)r^i.\]
+      特别地，取\(\varphi\)为嵌入\(\mathbb{F}\hookrightarrow R\)，就得到通常的求值映射\(f\mapsto f(r)\)。
     </div>
         <h3 id="s2">2. 带余除法与欧氏整环</h3>
     <div class="env def" id="e9"><span class="env-name">定义2.1.</span>
@@ -350,13 +350,13 @@ x^2+x-1&amp;=(-3x+4)\Bigl(-\frac13x-\frac79\Bigr)+\frac{19}9,\\
     从辗转相除法的过程中反推立得结论。
           <span class="qed">∎</span></div>
     <div class="env def" id="e23"><span class="env-name">定义3.8.</span>
-    设\(f,\ldots,f_n\in\mathbb{F}[x]\)。若\(d\in \mathbb{F}[x]\)满足\(d\mid f_i\)，\(i=1,\ldots,n\)，且对任意\(h\in\mathbb{F}[x]\)，若也有\(h\mid f_i\)，\(i=1,\ldots,n\)，就一定有\(h\mid d\)，则称\(d\)是\(f_1,\ldots,f_n\)的一个<em>最大公因式</em>。同样可记\((f_1,\ldots,f_n)\)为首一的最大公因式，并约定\((0,\ldots,0)=0\)。
+    设\(f_1,\ldots,f_n\in\mathbb{F}[x]\)。若\(d\in \mathbb{F}[x]\)满足\(d\mid f_i\)，\(i=1,\ldots,n\)，且对任意\(h\in\mathbb{F}[x]\)，若也有\(h\mid f_i\)，\(i=1,\ldots,n\)，就一定有\(h\mid d\)，则称\(d\)是\(f_1,\ldots,f_n\)的一个<em>最大公因式</em>。同样可记\((f_1,\ldots,f_n)\)为首一的最大公因式，并约定\((0,\ldots,0)=0\)。
     </div>
     <div class="env def" id="e24"><span class="env-name">定义3.9.</span>
     若\((f,g)=1\)，则称\(f\)，\(g\)<em>互素</em>。若\((f_1,\ldots,f_n)=1\)，则称\(f_1,\ldots,f_n\)<em>互素</em>。
     </div>
     <div class="env rem" id="e25"><span class="env-name">注记3.10.</span>
-    对超过两个的多项式，互素与两两互素不等价，如\((3,2,6)=1\)。
+    对超过两个的多项式，互素与两两互素不等价，如\(x(x+1)\)、\(x(x+2)\)、\((x+1)(x+2)\)三者互素，但两两不互素。
     </div>
     <div class="env thm" id="e26"><span class="env-name">命题3.11.</span>
     \((f,g)=1\)等价于存在\(u,v\in\mathbb{F}[x]\)，使得\(uf+vg=1\)。
@@ -380,7 +380,7 @@ x^2+x-1&amp;=(-3x+4)\Bigl(-\frac13x-\frac79\Bigr)+\frac{19}9,\\
     若\((f,h)=1\)、\((g,h)=1\)，则\((fg,h)=1\)。
     </div>
     <div class="proof"><span class="env-name">证明.</span>
-    由条件知存在\(u,v,p,q\in\mathbb{F}[x]\)，使得\(uf+vh=pg+qh=1\)。两式相乘得\(upfg+(ufg+pgv+qvh)h=1\)，故\((fg,h)=1\)。
+    由条件知存在\(u,v,p,q\in\mathbb{F}[x]\)，使得\(uf+vh=pg+qh=1\)。两式相乘得\(upfg+(uqf+pgv+qvh)h=1\)，故\((fg,h)=1\)。
           <span class="qed">∎</span></div>
     <div class="env thm" id="e30"><span class="env-name">命题3.15.</span>
     已知\(\mathbb{F}\subseteq\mathbb{F}'\)是域扩张。已知\(f,g\in\mathbb{F}[x]\subseteq\mathbb{F}'[x]\)，那么\(f\)，\(g\)作为\(\mathbb{F}[x]\)中元素有\(f\mid g\)当且仅当作为\(\mathbb{F}'[x]\)中元素有\(f\mid g\)。即多项式环的整除关系不依赖系数域的扩张。
@@ -404,7 +404,7 @@ x^2+x-1&amp;=(-3x+4)\Bigl(-\frac13x-\frac79\Bigr)+\frac{19}9,\\
     </div>
     <div class="env def" id="e34"><span class="env-name">定义3.19.</span>
     若理想\(I\subseteq R\)可由\(R\)中的一个元素\(a\)生成，即
-      \[I=\{r_1a+ar_2+r_3ar_4\mid r_1,r_2,r_3,r_4\in R\},\]
+      \[I=\{r_1as_1+\cdots+r_kas_k\mid k\in\mathbb{N}_+,\ r_i,s_i\in R\},\]
       就称\(I\)是\(R\)的一个<em>主理想(principal ideal)</em>。
     </div>
     <div class="env def" id="e35"><span class="env-name">定义3.20.</span>
@@ -456,16 +456,16 @@ x^2+x-1&amp;=(-3x+4)\Bigl(-\frac13x-\frac79\Bigr)+\frac{19}9,\\
     </div>
     <div class="proof"><span class="env-name">证明.</span>
     先证存在性。若\(f\)不可约，则\(f=f\)即为不可约分解；若\(f\)可约，记\(f=gh\)，其中\(1\leqslant \deg g,\deg h&lt;\deg f\)，对\(\deg f\)用数学归纳法即可。
-    <p>再证唯一性。若\(f=p_1\cdots p_m=q_1\cdots q_s\)，不妨设\(r,s\geqslant 1\)。则
+    <p>再证唯一性。若\(f=p_1\cdots p_m=q_1\cdots q_s\)，不妨设\(m,s\geqslant 1\)。则
       \[q_1\mid p_1\cdots p_m \implies \text{存在}i_1\text{使得}q_1\mid p_{i_1},\]
       因此只能\(q_1\sim p_{i_1}\)。类似地，有
-      \[q_1\Bigm| \frac{p_1\cdots p_m}{p_{i_1}} \implies \text{存在}i_2\text{使得}q_2\mid p_{i_2},\]
+      \[q_2\Bigm| \frac{p_1\cdots p_m}{p_{i_1}} \implies \text{存在}i_2\text{使得}q_2\mid p_{i_2},\]
       得到\(q_2\sim p_{i_2}\)。重复上述操作\(s\)次，得到\(q_s\sim p_{i_s}\)，因此只能\(m=s\)，且得到了一个置换。</p>
           <span class="qed">∎</span></div>
     <div class="env def" id="e43"><span class="env-name">定义4.6.</span>
     称
       \[f=ap_1^{k_1}\cdots p_m^{k_m}\]
-      为\(f\)的<em>标准分解</em>，若\(a\)为\(f\)的首项系数，\(p_1,\ldots,p_m\)为两两不同的不可约多项式，\(k_1,\ldots,k_n\geqslant 1\)。
+      为\(f\)的<em>标准分解</em>，若\(a\)为\(f\)的首项系数，\(p_1,\ldots,p_m\)为两两不同的不可约多项式，\(k_1,\ldots,k_m\geqslant 1\)。
     </div>
     <div class="env rem" id="e44"><span class="env-name">注记4.7.</span>
     对两个多项式
@@ -561,7 +561,7 @@ x^2+x-1&amp;=(-3x+4)\Bigl(-\frac13x-\frac79\Bigr)+\frac{19}9,\\
     </div>
         <h4 id="s6-1">6.1 复系数不可约多项式</h4>
     <div class="env thm" id="e63"><span class="env-name">定理6.3（代数基本定理）.</span>
-    复系数多项式一定有复根。
+    次数\(\geqslant 1\)的复系数多项式一定有复根。
     </div>
     <div class="env thm" id="e64"><span class="env-name">推论6.4.</span>
     \(n\)次复系数多项式恰有\(n\)个复根（计算重数）。
@@ -586,10 +586,10 @@ x^2+x-1&amp;=(-3x+4)\Bigl(-\frac13x-\frac79\Bigr)+\frac{19}9,\\
     </div>
         <h4 id="s6-3">6.3 有理系数不可约多项式与整系数不可约多项式</h4>
     <div class="env def" id="e67"><span class="env-name">定义-定理6.7.</span>
-    称\(f\in\mathbb{Z}[x]\)是<em>本原多项式(primative polynomial)</em>，若其系数互素。
+    称\(f\in\mathbb{Z}[x]\)是<em>本原多项式(primitive polynomial)</em>，若其系数互素。
     </div>
     <div class="env thm" id="e68"><span class="env-name">命题6.8.</span>
-    设\(f\in\mathbb{Q}[x]\)，则\(f\)一定可以表示为\(f=ag\)，其中\(a\in\mathbb{Q}\)，\(g\)是本原多项式。上述表达方式在相伴意义下是唯一的，即若\(f=ag=bh\)都满足条件，则\(a=\pm b\)，\(g=\pm h\)。
+    设\(f\in\mathbb{Q}[x]\)，则\(f\)一定可以表示为\(f=ag\)，其中\(a\in\mathbb{Q}\)，\(g\)是本原多项式。上述表达方式在相伴意义下是唯一的，即若\(f=ag=bh\)都满足条件，则\(a=b\)、\(g=h\)，或\(a=-b\)、\(g=-h\)。
     </div>
     <div class="env thm" id="e69"><span class="env-name">定理6.9（Gauss）.</span>
     本原多项式的乘积仍然是本原多项式。
@@ -615,14 +615,14 @@ p\mid b_0,&amp;p\mid b_1,&amp;\ldots,&amp;p\mid b_{t-1},&amp;p\nmid b_t.
       记\(G=a\tilde{g}\)、\(H=b\tilde{h}\)，其中\(a,b\in\mathbb{Q}\)，\(\tilde{g},\tilde{h}\)是本原多项式。那么\(f=ab\tilde{g}\tilde{h}\)，只能\(ab=1\)。这就将\(f\)表示为了两个次数小于\(\deg f\)的本原多项式之积。
           <span class="qed">∎</span></div>
     <div class="env thm" id="e71"><span class="env-name">推论6.11.</span>
-    设\(f\in\mathbb{Z}[x]\subset\mathbb{Q}[x]\)，则\(f\text{在}\mathbb{Z}[x]\text{上不可约}\iff f\text{在}\mathbb{Q}[x]\text{上不可约}\)。
+    设\(f\in\mathbb{Z}[x]\subset\mathbb{Q}[x]\)是本原多项式，则\(f\text{在}\mathbb{Z}[x]\text{上不可约}\iff f\text{在}\mathbb{Q}[x]\text{上不可约}\)。
     </div>
     <div class="env thm" id="e72"><span class="env-name">命题6.12.</span>
-    设\(f(x)=a_nx^n+\cdots+a_1x+a_0\in\mathbb{Z}[x]\)。若\(q/p\)（\(p\)、\(q\)互素）是\(f\)的一个有理根，则\(q\mid a_n\)、\(q\mid a_0\)。
+    设\(f(x)=a_nx^n+\cdots+a_1x+a_0\in\mathbb{Z}[x]\)。若\(q/p\)（\(p\)、\(q\)互素）是\(f\)的一个有理根，则\(p\mid a_n\)、\(q\mid a_0\)。
     </div>
     <div class="proof"><span class="env-name">证明.</span>
     对\(f(q/p)=0\)两边同乘以\(p^n\)，得到
-      \[a_nq^n+a_{n-1}q^{n-1}q+\cdots+a_1qp^{n-1}+a_0p^{n}=0,\]
+      \[a_nq^n+a_{n-1}q^{n-1}p+\cdots+a_1qp^{n-1}+a_0p^{n}=0,\]
       因此左式被\(p\)和\(q\)整除，结论一目了然。
           <span class="qed">∎</span></div>
     <div class="env thm" id="e73"><span class="env-name">推论6.13.</span>
@@ -674,7 +674,7 @@ f(x+m)&amp;=(x+m)^4-10(x+m)^2+1\\
 &amp;=x^4+
 4 m x^3 + 2(3 m^2-5) x^2 + 4m(m^2-5) x+ m^4-10 m^2+1
 \end{aligned}\]
-      得\(p\mid 4m\)。若\(p\mid m\)，则\(p\nmid m^4-10m^2+1\)，矛盾；因此\(p=2\)，从而
+      得\(p\mid 4m\)。若\(p\mid m\)，则\(p\nmid m^4-10m^2+1\)，矛盾；因此\(p=2\)。而Eisenstein判别法对\(p=2\)还要求\(4\nmid m^4-10m^2+1\)，即
       \[m^4-10m^2+1\equiv 2\pmod 4,\]
       但由于\(m\)是奇数，有
       \[m^4-10m^2+1\equiv 1-2+1\equiv 0\pmod 4,\]
@@ -747,7 +747,7 @@ r_{k-1}&amp;=q_kr_{k},
 f(x)&amp;=g(x)\Bigl(\frac{x+1}{2}\Bigr)+2(x^3-1),\\
 g(x)&amp;=2(x^3-1)x+2(x^2-x),\\
 2(x^3-1)&amp;=2(x^2-x)(x+1)+(2x-2)\\
-x+1&amp;=\frac{1}{2}(2x-2).
+2(x^2-x)&amp;=x(2x-2).
 \end{aligned}\]
       因此\((f,g)=x-1\)。考虑连分式
       \[\frac{x+1}{2}+\frac{1}{x+\frac{1}{x+1}}=\frac{(x+1)(x^2+x+3)}{2 (x^2+x+1)},\]
@@ -801,11 +801,11 @@ x+1&amp;=\frac{1}{2}(2x-2).
     集合\(1+n\mathbb{Z}\)中有无穷多个素数。
     </div>
     <div class="proof"><span class="env-name">证明.</span>
-    首先断言：对任意\(k\in\mathbb{N}_+\)，\(\Phi_n(k)\)的素因子模\(n\)余0或1。
-    <p>设\(p\mid \Phi_n(k)\)，则由\(\Phi_n(k)\mid k^n-1\)知\(k^n\equiv 1\pmod p\)。设\(d\)是\(k\)关于乘法群\(\mathbb{F}_p^\times\)的阶，则\(d\mid n\)。若\(d=n\)。则根据Lagrange定理，有\(n\mid p-1\)；若\(d&lt;n\)，则考虑整系数多项式\(f(x)=(x^n-1)/(x^d-1)=1+x^d+\cdots+x^{n-d}\)，则
+    首先断言：对任意\(k\in\mathbb{N}_+\)，\(\Phi_n(k)\)的素因子或者整除\(n\)，或者模\(n\)余1。
+    <p>设\(p\mid \Phi_n(k)\)，则由\(\Phi_n(k)\mid k^n-1\)知\(k^n\equiv 1\pmod p\)。设\(d\)是\(k\)关于乘法群\(\mathbb{F}_p^\times\)的阶，则\(d\mid n\)。若\(d=n\)，则根据Lagrange定理，有\(n\mid p-1\)；若\(d&lt;n\)，则考虑整系数多项式\(f(x)=(x^n-1)/(x^d-1)=1+x^d+\cdots+x^{n-d}\)，则
       \[f(k)\equiv\frac{n}{d}\pmod p.\]
       又因为\(\Phi_n\mid f\)，因此\(p\mid f(k)\)，从而\(p\mid n\)。断言证毕。</p>
-    <p>回到原题，由于\(\Phi_n(0)=1\)，所以\(\Phi_n(k!)\)与\(k!\)互素，故\(\Phi_n(k!)\)的素因子大于\(k\)，从而\(\{\Phi_n(k)\mid k\in\mathbb{N}_+\}\)的素因子集无限，其中是\(n\)因数的有限，其余都是\(1+n\mathbb{Z}\)中的素数。</p>
+    <p>回到原题，由于\(\Phi_n(0)=1\)，所以\(\Phi_n(k!)\)与\(k!\)互素，故\(\Phi_n(k!)\)的素因子大于\(k\)，从而\(\{\Phi_n(k)\mid k\in\mathbb{N}_+\}\)的素因子集无限，其中整除\(n\)的素因子只有有限个，其余都是\(1+n\mathbb{Z}\)中的素数。</p>
           <span class="qed">∎</span></div>
         <h4 id="s7-4">7.4 多项式版本的Fermat大定理</h4>
     <div class="env def" id="e92"><span class="env-name">定义7.13.</span>
@@ -826,7 +826,7 @@ x+1&amp;=\frac{1}{2}(2x-2).
 \end{aligned}\]
       有非零解 \((a, b, c)\)。由于\(a\)、\(b\)、\(c\)两两互素，因此\(a'/a\)、\(b'/b\)、\(c'/c\)两两不等，从而由Gauss-Jordan消元法，解空间由非零向量
       \[\Bigl( \frac{c'}{c} - \frac{b'}{b},\  \frac{a'}{a} - \frac{c'}{c},\  \frac{b'}{b} - \frac{a'}{a} \Bigr)\]
-      生成，从而存在 \(\lambda \in \mathbb{F}(X)\) 使得
+      生成，从而存在 \(\lambda \in \mathbb{F}(x)\) 使得
       \[\lambda \cdot (a, b, c) = \Bigl( \frac{c'}{c} - \frac{b'}{b},\  \frac{a'}{a} - \frac{c'}{c},\  \frac{b'}{b} - \frac{a'}{a} \Bigr). \]
       比较次数，就有
       \[\forall f \in \{a, b, c\}, \quad \deg \lambda + \deg f \leqslant -1.\]
@@ -841,7 +841,7 @@ x+1&amp;=\frac{1}{2}(2x-2).
       得证。</p>
           <span class="qed">∎</span></div>
     <div class="env thm" id="e94"><span class="env-name">定理7.15.</span>
-    设 \(n\)为正整数。若存在两两互素的多项式 \(u, v, w \in \mathbb{Z}[X]\) 使得 \(u'\)、\(v'\)、\(w'\) 皆非零，而且满足 \(u^n + v^n = w^n\)，则必有 \(n &lt; 3\)。
+    设 \(n\)为正整数。若存在两两互素的多项式 \(u, v, w \in \mathbb{Z}[x]\) 使得 \(u'\)、\(v'\)、\(w'\) 皆非零，而且满足 \(u^n + v^n = w^n\)，则必有 \(n &lt; 3\)。
     </div>
     <div class="proof"><span class="env-name">证明.</span>
     在上个定理中代入 \((a, b, c) = (u^n, v^n, -w^n)\)，它们的形式导数皆非零，则
@@ -861,7 +861,7 @@ x+1&amp;=\frac{1}{2}(2x-2).
     记
       \[f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,\quad \deg f=n,\]
       下面给出\(f\)的分解。
-      取奇素数\(p\)、\(q\)，使\(pq\nmid a_0a_n\)。初等数论给出整数\(u\)、\(v\)，使\(up+vq=1\)，且\(p\nmid u\)、\(q\nmid d\)。
+      取两个不同的奇素数\(p\)、\(q\)，使\(p\nmid a_0a_n\)、\(q\nmid a_0a_n\)。初等数论给出整数\(u\)、\(v\)，使\(up+vq=1\)（此时自动有\(p\nmid u\)、\(q\nmid v\)）。
     <p>设两个多项式
       \[\begin{array}{ccccccccccc}
 g(x)&amp;=&amp;vqa_nx^n&amp;+&amp;upa_{n-1}x^{n-1}&amp;+&amp;\cdots&amp;+&amp;upa_1x&amp;+&amp;upa_0,\\
@@ -916,7 +916,7 @@ h(x)&amp;=&amp;upa_nx^n&amp;+&amp;vqa_{n-1}x^{n-1}&amp;+&amp;\cdots&amp;+&amp;vq
     \(f\)不是对称多项式，\(g\)是对称多项式，其中
       \[\begin{aligned}
 f(x_1,x_2,x_3)&amp;=x_1x_2x_3+x_1^3x_2+x_2^3x_3+x_3^3x_1,\\
-g(x_1,x_2,x_3)&amp;=x_1x_2x_3+x_1^3x_2+x_2^3x_3+x_3^3x_1+x_2^3x_1+x_3^3x_2+x_1^3x_2.
+g(x_1,x_2,x_3)&amp;=x_1x_2x_3+x_1^3x_2+x_2^3x_3+x_3^3x_1+x_2^3x_1+x_3^3x_2+x_1^3x_3.
 \end{aligned}\]
     </div>
     <div class="env thm" id="e108"><span class="env-name">引理9.3.</span>
@@ -1008,7 +1008,7 @@ x^2y^2z^2:&amp;3&amp;=&amp;15A&amp;+&amp;6B&amp;+&amp;6C&amp;+&amp;3D&amp;+&amp;
 &amp;f&amp;&amp;\sigma_1^2\sigma_2^2&amp;&amp;\sigma_1^3\sigma_3&amp;&amp;\sigma_2^3&amp;&amp;\sigma_1\sigma_2\sigma_3&amp;&amp;\sigma_3^2\\
 (1,0,-1):&amp;1&amp;=&amp;&amp;&amp;&amp;-&amp;C,\\
 (1,\omega,\omega^2):&amp;0&amp;=&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;E,\\
-(1,1,-1):&amp;3&amp;=&amp;1&amp;-&amp;B&amp;-&amp;C&amp;+&amp;D&amp;-&amp;E,\\
+(1,1,-1):&amp;3&amp;=&amp;1&amp;-&amp;B&amp;-&amp;C&amp;+&amp;D&amp;+&amp;E,\\
 (1,1,1):&amp;27&amp;=&amp;81&amp;+&amp;27B&amp;+&amp;27C&amp;+&amp;9D&amp;+&amp;E.
 \end{array}\]
       其中\(\omega\)为三次单位根。解上述方程组，得到\(f=\sigma_1^2\sigma_2^2-\sigma_1^3\sigma_3-\sigma_2^3\)。</p>

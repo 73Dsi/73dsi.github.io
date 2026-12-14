@@ -110,13 +110,13 @@
       若\(\mathbb{F}=\mathbb{C}\)，\(V=\mathbb{R}^2\)，在\(\mathbb{R}^2\)上定义加法和数乘
       \[\begin{aligned}
         +\colon \quad\mathbb{R}^2&amp;\to\mathbb{R}^2,\quad &amp;(a_1,b_1)+(a_2,b_2)=(a_1+a_2,b_1+b_2),\\
-        \cdot\colon \quad\mathbb{C}&amp;\to\mathbb{R}^2,\quad &amp;(x+y\mathrm{i})(a,b)=(ax-by,ay+bx),
+        \cdot\colon \quad\mathbb{C}\times\mathbb{R}^2&amp;\to\mathbb{R}^2,\quad &amp;(x+y\mathrm{i})(a,b)=(ax-by,ay+bx),
       \end{aligned}\]
       可验证\(\mathbb{R}^2\)在上述加法和数乘下构成\(\mathbb{C}\)上的线性空间。这与\(\mathbb{R}^2\)作为\(\mathbb{R}\)上的线性空间不是同一个线性空间结构。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      记\(L^2[a,b]\)为\([a,b]\)上两个平方可积函数的集合。
-      \[L^2[a,b]:=\Bigl\{f\colon [a,b]\to\mathbb{C}\Bigm|\int_a^b|f(x)|^2&lt;\infty\Bigr\}\]
+      记\(L^2[a,b]\)为\([a,b]\)上平方可积函数的集合。
+      \[L^2[a,b]:=\Bigl\{f\colon [a,b]\to\mathbb{C}\Bigm|\int_a^b|f(x)|^2\,\mathrm{d}x&lt;\infty\Bigr\}\]
       则\(L^2[a,b]\)是\(\mathbb{C}\)上的线性空间。</div>
 
     <div class="env def" id="e3"><span class="env-name">定义1.3.</span>
@@ -169,7 +169,7 @@
       0\\
       0\\
       \vdots\\
-      n
+      1
       \end{array}\right)\]
       线性无关。</div>
 
@@ -180,12 +180,12 @@
       存在不全为零的数\(k_1,\ldots,k_s\in\mathbb{F}\)，使得
       \[k_1\alpha_1+\cdots+k_s\alpha_s=0,\]
       不妨设\(k_i\ne 0\)，则
-      \[\alpha_i=-\frac{k_1}{k_i}\alpha_1-\cdots-\frac{k_{i-1}}{k_i}\alpha_{i-1}-\frac{k_{i+1}}{k_i}\alpha_{i+1}-\cdots-\frac{k_n}{k_i}\alpha_n,\]
+      \[\alpha_i=-\frac{k_1}{k_i}\alpha_1-\cdots-\frac{k_{i-1}}{k_i}\alpha_{i-1}-\frac{k_{i+1}}{k_i}\alpha_{i+1}-\cdots-\frac{k_s}{k_i}\alpha_s,\]
       得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e10"><span class="env-name">命题2.3.</span>
-      \(\mathbb{F}^n\)中\(\alpha_1,\ldots,\alpha_s\)线性相关（无关）\(\iff\)齐次方程组有非零解（只有零解）。</div>
+      \(\mathbb{F}^n\)中\(\alpha_1,\ldots,\alpha_s\)线性相关（无关）\(\iff\)齐次线性方程组\(x_1\alpha_1+\cdots+x_s\alpha_s=0\)有非零解（只有零解）。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       展开一目了然。
@@ -230,10 +230,10 @@
       若\(\alpha_{i_1},\ldots,\alpha_{i_t}\)（\(1\leqslant i_1&lt;\cdots&lt;i_t\leqslant s\)）是线性无关的，则称\(\alpha_{i_1},\ldots,\alpha_{i_t}\)是I的<em>线性无关组</em>。进一步地，若\(\alpha_{i_1},\ldots,\alpha_{i_t}\)中添加任一向量都线性相关，则称\(\alpha_{i_1},\ldots,\alpha_{i_t}\)为I的<em>极大线性无关组</em>。</div>
 
     <div class="env rem" id="e17"><span class="env-name">注记3.2.</span>
-      极大线性相关组未必唯一。如\(\alpha=(1,0)\)、\(\beta=(2,0)\)中的一个都是\(\alpha,\beta\)的一个极大线性无关组。</div>
+      极大线性无关组未必唯一。如\(\alpha=(1,0)\)、\(\beta=(2,0)\)，则\(\{\alpha\}\)与\(\{\beta\}\)都是\(\{\alpha,\beta\}\)的极大线性无关组。</div>
 
     <div class="env def" id="e18"><span class="env-name">定义-定理3.3.</span>
-      有两个向量组I和II。如果一个向量组中所有向量都可由另一个向量组中的向量线性表出，则称向量组I、II是<em>等价</em>的。这是一个等价关系。</div>
+      有两个向量组I和II。如果I中每个向量都可由II中的向量线性表出，且II中每个向量也都可由I中的向量线性表出（即两个向量组互相线性表出），则称向量组I、II是<em>等价</em>的。这是一个等价关系。</div>
 
     <div class="env thm" id="e19"><span class="env-name">引理3.4.</span>
       向量组I中的所有向量都可由其极大线性无关组II线性表出。</div>
@@ -257,7 +257,7 @@
         a_{r1}\beta_1+a_{r2}\beta_2+\cdots+a_{rs}\beta_s&amp;=\alpha_r,
       \end{aligned}\]
       代入得到\((a_{11}k_1+a_{21}k_2+\cdots+a_{r1}k_r)\beta_1+\cdots+(a_{1s}k_1+a_{2s}k_2+\cdots+a_{rs}k_r)\beta_s=0\)。
-      <p>考虑系数对应的关于\(k_i\)的齐次线性方程组，它有\(r\)个方程、\(s\)个变元。由于\(r&gt;s\)，因此化为简化阶梯形矩阵后，主元个数不超过方程数。故方程组有无穷解。特别地，方程组有非零解，导致\(\alpha_1,\ldots,\alpha_r\)线性相关。</p>
+      <p>考虑系数对应的关于\(k_i\)的齐次线性方程组，它有\(s\)个方程、\(r\)个变元。由于\(s&lt;r\)，因此化为简化阶梯形矩阵后，主元个数不超过方程数。故方程组有无穷解。特别地，方程组有非零解，导致\(\alpha_1,\ldots,\alpha_r\)线性相关。</p>
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e23"><span class="env-name">定义-定理3.8.</span>
@@ -287,7 +287,7 @@
     <h3 id="s4">4. 线性空间的基与维数</h3>
 
     <div class="env def" id="e25"><span class="env-name">定义4.1.</span>
-      已知\(V\)是\(\mathbb{F}\)上的线性空间，若一系列向量\(\{\alpha_i\}\subseteq I\)满足：
+      已知\(V\)是\(\mathbb{F}\)上的线性空间，若一系列向量\(\{\alpha_i\}\subseteq V\)满足：
       <ul>
         <li>任意有限多个\(\alpha_i\)都是线性无关的；</li>
         <li>\(V\)中任意的元素都可由有限多个\(\alpha_i\)线性表出，</li>
@@ -617,7 +617,7 @@
         <li>对\(\alpha,\beta\in V\)，有\(\mathcal A(\alpha+\beta)=\mathcal A(\alpha)+\mathcal A(\beta)\)；</li>
         <li>对\(\alpha\in V\)，\(k\in\mathbb{F}\)，有\(\mathcal A(k\alpha)=k\mathcal A(\alpha)\)，</li>
       </ul>
-      则称\(\mathcal A\)是\(V\)到\(W\)的一个<em>线性映射(linear map)</em>。特别地，\(V\)到自身的线性映射称为<em>线性变换(linear transpomation)</em>。
+      则称\(\mathcal A\)是\(V\)到\(W\)的一个<em>线性映射(linear map)</em>。特别地，\(V\)到自身的线性映射称为<em>线性变换(linear transformation)</em>。
       \(V\)到\(W\)的所有线性映射的全体，记为 <em>\(\operatorname{Hom}_{\mathbb{F}}(V,W)\)</em> 或 <em>\(\operatorname{Hom}(V,W)\)</em>。\(V\)的所有线性变换的全体，记为 <em>\(\operatorname{End}_{\mathbb{F}}(V)\)</em> 或 <em>\(\operatorname{End}(V)\)</em>。</div>
 
     <div class="env rem" id="e48"><span class="env-name">注记7.2.</span>
@@ -666,8 +666,8 @@
       x_n
       \end{array}\right)=0,
       \]
-      即\(\ker\mathcal{A}\)是线性方程组\(\boldsymbol{A}{(x_1,\ldots,x_n)}^{\intercal}\)的解空间。注意
-      \[\dim\operatorname{im}\mathcal{A}=\dim\operatorname{span}\{\mathcal{A}(\xi_1),\ldots,\mathcal{A}(\xi_n)\}=\operatorname{rank}(\mathcal{A}(\xi_1),\ldots,\mathcal{A}(\xi_n))=\operatorname{rank}\boldsymbol{A},
+      即\(\ker\mathcal{A}\)是线性方程组\(\boldsymbol{A}{(x_1,\ldots,x_n)}^{\intercal}=0\)的解空间。注意
+      \[\dim\operatorname{im}\mathcal{A}=\dim\operatorname{span}\{\mathcal{A}(\eta_1),\ldots,\mathcal{A}(\eta_n)\}=\operatorname{rank}(\mathcal{A}(\eta_1),\ldots,\mathcal{A}(\eta_n))=\operatorname{rank}\boldsymbol{A},
       \]
       结合\(\dim V\)是该线性方程组未知数个数，得证。
       <span class="qed">∎</span></div>
@@ -693,8 +693,7 @@
       \[\mathcal A(\eta_1,\ldots,\eta_n)=(\xi_1,\ldots,\xi_m) \boldsymbol{A},\quad\mathcal B(\eta_1,\ldots,\eta_n)=(\xi_1,\ldots,\xi_m) \boldsymbol{B},
       \]
       则线性变换的运算与矩阵的运算间有关系
-      \[\begin{aligned}(\mathcal A+\mathcal B)(\eta_1,\ldots,\eta_n)&=(\xi_1,\ldots,\xi_m) (\boldsymbol A+\boldsymbol B),\\ (k\mathcal A)(\eta_1,\ldots,\eta_n)&=(\xi_1,\ldots,\xi_m) (k\boldsymbol A).\end{aligned}\]
-      \]</div>
+      \[\begin{aligned}(\mathcal A+\mathcal B)(\eta_1,\ldots,\eta_n)&=(\xi_1,\ldots,\xi_m) (\boldsymbol A+\boldsymbol B),\\ (k\mathcal A)(\eta_1,\ldots,\eta_n)&=(\xi_1,\ldots,\xi_m) (k\boldsymbol A).\end{aligned}\]</div>
 
     <div class="env thm" id="e61"><span class="env-name">推论7.15.</span>
       \(\mathrm{M}_{m\times n}(\mathbb{F})\)在加法和数乘下构成一个\(\mathbb{F}\)-线性空间，称为<em>全矩阵空间</em>。</div>
@@ -729,9 +728,8 @@
 
     <div class="proof"><span class="env-name">证明.</span>
       考虑
-      \[\begin{aligned}(\mathcal A\circ\mathcal B)(\eta_j)&=\mathcal A\left(\sum_{k=1}^m b_{kj}\xi_k\right)=\sum_{k=1}^m b_{kj}\mathcal{A}(\xi_k)\\&=\sum_{k=1}^m b_{kj}\left(\sum_{i=1}^l a_{sk}\zeta_i\right)=\sum_{i=1}^l\sum_{k=1}^m a_{ik}b_{kj}\zeta_i,\end{aligned}\]
-      \]
-      那么\(\boldsymbol A\boldsymbol B\)的\((i,j)\)-号元素为\(a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{in}b_{nj}\)，得证。
+      \[\begin{aligned}(\mathcal A\circ\mathcal B)(\eta_j)&=\mathcal A\left(\sum_{k=1}^m b_{kj}\xi_k\right)=\sum_{k=1}^m b_{kj}\mathcal{A}(\xi_k)\\&=\sum_{k=1}^m b_{kj}\left(\sum_{i=1}^l a_{ik}\zeta_i\right)=\sum_{i=1}^l\sum_{k=1}^m a_{ik}b_{kj}\zeta_i,\end{aligned}\]
+      那么\(\boldsymbol A\boldsymbol B\)的\((i,j)\)-号元素为\(a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{im}b_{mj}\)，得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm"><span class="env-name">例.</span>
@@ -797,13 +795,12 @@
       \end{array}\right),
       \]
       因此乘法一般不交换；加法零元为\(\operatorname{diag}(0,\ldots,0)\)，记为\(\boldsymbol{O}_n\)；最后验证分配律
-      \[\begin{aligned}(\boldsymbol{A}+\boldsymbol{B})\boldsymbol{C}&=(a_{ij}+b_{ij})(c_{ij})=\left(\sum_k(a_{ik}+b_{ik})c_{kj}\right)\\&=\left(\sum_ka_{ik}c_{kj}\right)+\left(\sum_kb_{ik}c_{kj}\right)=\boldsymbol{AB}+\boldsymbol{AC},\end{aligned}\]
-      \]
+      \[\begin{aligned}(\boldsymbol{A}+\boldsymbol{B})\boldsymbol{C}&=(a_{ij}+b_{ij})(c_{ij})=\left(\sum_k(a_{ik}+b_{ik})c_{kj}\right)\\&=\left(\sum_ka_{ik}c_{kj}\right)+\left(\sum_kb_{ik}c_{kj}\right)=\boldsymbol{AC}+\boldsymbol{BC},\end{aligned}\]
       另一边同理。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e70"><span class="env-name">定义7.24.</span>
-      若一个\(\mathbb{F}\)-线性空间上还配备了含幺环结构，且环上的乘法与线性空间上的数乘兼容（有结合律），则称其为 <em>\(\mathbb{F}\)-代数</em>，简称<em>代数</em>，或<em>结合代数(associative algebra)</em>。</div>
+      若一个\(\mathbb{F}\)-线性空间上还配备了含幺环结构，且环上的乘法与线性空间上的数乘相容，即对任意\(k\in\mathbb{F}\)与\(\alpha,\beta\)有\(k(\alpha\beta)=(k\alpha)\beta=\alpha(k\beta)\)，则称其为 <em>\(\mathbb{F}\)-代数</em>，简称<em>代数</em>，或<em>结合代数(associative algebra)</em>。</div>
 
     <div class="env thm" id="e71"><span class="env-name">推论7.25.</span>
       \(\mathrm{M}_{n\times n}(\mathbb{F})\)是一个\(\mathbb{F}\)-代数。</div>
@@ -815,10 +812,10 @@
       可以定义<em>方阵的幂</em> \(\boldsymbol{A}^k\)（约定\(\boldsymbol{A}^0=\boldsymbol{I}\)），且不难发现\(\boldsymbol{A}^l\boldsymbol{A}^k=\boldsymbol{A}^k\boldsymbol{A}^l\)。对多项式\(f(x)=a_nx^n+\cdots+a_1x^1+a_0x^0\)，定义\(f(\boldsymbol{A})=a_n\boldsymbol{A}^n+\cdots+a_1\boldsymbol{A}+a_0\boldsymbol{I}\)为<em>方阵的多项式</em>。</div>
 
     <div class="env thm" id="e74"><span class="env-name">命题7.28.</span>
-      两个方阵的多项式是交换的。</div>
+      同一个方阵的两个多项式彼此交换。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      设\(\boldsymbol{A}=(a_{ij})_{m\times n}\)为某线性方程组的系数矩阵，\(\boldsymbol{X}={(x_1,\ldots,x_n)}^{\intercal},\beta={(b_1,\ldots,b_n)}^{\intercal}\)，则该线性方程组可被简单记为\(\boldsymbol{AX}=\beta\)。</div>
+      设\(\boldsymbol{A}=(a_{ij})_{m\times n}\)为某线性方程组的系数矩阵，\(\boldsymbol{X}={(x_1,\ldots,x_n)}^{\intercal},\beta={(b_1,\ldots,b_m)}^{\intercal}\)，则该线性方程组可被简单记为\(\boldsymbol{AX}=\beta\)。</div>
 
     <div class="env thm" id="e75"><span class="env-name">命题7.29.</span>
       \(|\boldsymbol{AB}|=|\boldsymbol{A}||\boldsymbol{B}|\)。</div>
@@ -852,7 +849,7 @@
       1&amp;2&amp;\cdots&amp;m \\
       j_1&amp;j_2&amp;\cdots&amp;j_m
       \end{array}\right)\\
-      &amp;\boldsymbol A
+      &amp;\boldsymbol B
       \left(\begin{array}{cccc}
       j_1&amp;j_2&amp;\cdots&amp;j_m\\
       1&amp;2&amp;\cdots&amp;m
@@ -865,7 +862,7 @@
 
     <div class="proof"><span class="env-name">证明一.</span>
       令\(\boldsymbol{A}=(\alpha_1,\ldots,\alpha_n)\)、\(\boldsymbol{B}=(b_{ij})_{n\times p}\)，则\(\operatorname{rank}\boldsymbol{A}=\operatorname{rank}\{\alpha_1,\ldots,\alpha_n\}\)。考虑
-      \[\boldsymbol{AB}=(b_{11}\alpha_1+\cdots+b_{n1}\alpha_n,\quad \ldots,\quad b_{1n}\alpha_1+\cdots+b_{nn}\alpha_n),
+      \[\boldsymbol{AB}=(b_{11}\alpha_1+\cdots+b_{n1}\alpha_n,\quad \ldots,\quad b_{1p}\alpha_1+\cdots+b_{np}\alpha_n),
       \]
       则\(\operatorname{rank}\boldsymbol{AB}\leqslant \operatorname{rank}\boldsymbol{A}\)。同理考虑矩阵的行向量组，得\(\operatorname{rank}\boldsymbol{AB}\leqslant \operatorname{rank}\boldsymbol{B}\)。
       <span class="qed">∎</span></div>
@@ -978,7 +975,7 @@
       由上述定理可知，在实际操作中，只需要验证\(\boldsymbol{AB}=\boldsymbol{I}\)即可说明\(\boldsymbol{A}\)可逆。</div>
 
     <div class="env thm" id="e89"><span class="env-name">定理9.5.</span>
-      可逆矩阵可以通过初等行变换化为单位矩阵，即存在初等矩阵\(\boldsymbol{P}_1,\ldots,\boldsymbol{P}_s\)使得\(\boldsymbol{P}_1\cdots\boldsymbol{P}_s\boldsymbol{A}=\boldsymbol{I}\)，那么\(\boldsymbol{A}^{-1}=\boldsymbol{P}_s\cdots\boldsymbol{P}_1\)。</div>
+      可逆矩阵可以通过初等行变换化为单位矩阵，即存在初等矩阵\(\boldsymbol{P}_1,\ldots,\boldsymbol{P}_s\)使得\(\boldsymbol{P}_s\cdots\boldsymbol{P}_1\boldsymbol{A}=\boldsymbol{I}\)，那么\(\boldsymbol{A}^{-1}=\boldsymbol{P}_s\cdots\boldsymbol{P}_1\)。</div>
 
     <div class="env thm" id="e90"><span class="env-name">推论9.6.</span>
       上述定理给出了一个矩阵求逆的高效算法：对增广矩阵\((\boldsymbol{A}\mid \boldsymbol{I})\)做初等行变换，使左侧矩阵变为单位矩阵。最后得到的就是\((\boldsymbol{I}\mid \boldsymbol{A}^{-1})\)。</div>
@@ -1021,7 +1018,7 @@
       \(\boldsymbol{A}(\beta_1,\ldots,\beta_m)=(\boldsymbol{A}\beta_1,\ldots,\boldsymbol{A}\beta_m)\)。</div>
 
     <div class="env thm" id="e97"><span class="env-name">命题10.4.</span>
-      记\(\boldsymbol{A}=(\boldsymbol{A}_{ij})_{m\times n}\)，则\({\boldsymbol{A}^{\intercal}}=({{\boldsymbol{A}_{ji}}^{\intercal}})_{m\times n}\)。</div>
+      记\(\boldsymbol{A}=(\boldsymbol{A}_{ij})_{m\times n}\)，则\({\boldsymbol{A}^{\intercal}}=({{\boldsymbol{A}_{ji}}^{\intercal}})_{n\times m}\)。</div>
 
     <div class="env def" id="e98"><span class="env-name">定义10.5.</span>
       分块具有对角（上/下三角）形式的矩阵称为<em>准对角（上/下三角）矩阵</em>。</div>
@@ -1063,7 +1060,7 @@
       则称\((\cdot,\cdot)\)是\(V\)上的一个<em>内积</em>，\(\bigl(V,(\cdot,\cdot)\bigr)\)称为一个 <em>Euclid 空间</em>。</div>
 
     <div class="env rem" id="e104"><span class="env-name">注记11.2.</span>
-      单线性性与对称性足以推出双线线性。</div>
+      单线性性与对称性足以推出双线性。</div>
 
     <div class="env def" id="e105"><span class="env-name">定义11.3.</span>
       在\(V\)中引入<em>长度</em> \(|\alpha|\)与<em>角度</em> \(\langle\alpha,\beta\rangle\)：
@@ -1083,7 +1080,7 @@
       长度为1的向量称为<em>单位向量</em>。</div>
 
     <div class="env def" id="e110"><span class="env-name">定义11.8.</span>
-      若Euclid 空间一组基\(\eta_1,\ldots,\eta_n\)满足：
+      若Euclid 空间\(E\)的一组基\(\eta_1,\ldots,\eta_n\)满足：
       <ul>
         <li><strong>两两正交</strong> 对任意\(i\ne j\)，\((\eta_i,\eta_j)=0\)；</li>
         <li><strong>单位向量</strong> 对任意\(i\)，\((\eta_i,\eta_i)=1\)，</li>
@@ -1100,7 +1097,7 @@
       先找到\(E\)的一组基\(\alpha_1,\ldots,\alpha_n\)。不难验证以下操作递归地将它们正交化：
       \[\begin{aligned}
       \beta_1=\alpha_1,\quad &amp;\beta_2=\alpha_2-\cos\langle\alpha_1,\alpha_2\rangle\frac{|\alpha_2|}{|\alpha_1|}\alpha_1=\alpha_2-\frac{(\beta_1,\alpha_2)}{(\beta_1,\beta_1)}\beta_1,\\
-      &amp;\beta_k=\alpha_k-\sum_{k=1}^{k-1}\frac{(\beta_i,\alpha_k)}{(\beta_i,\beta_i)}\beta_i.
+      &amp;\beta_k=\alpha_k-\sum_{i=1}^{k-1}\frac{(\beta_i,\alpha_k)}{(\beta_i,\beta_i)}\beta_i.
       \end{aligned}\]
       最后将其标准化：\(\eta_i=\beta_i/|\beta_i|\)，就得到了一组标准正交基\(\eta_1,\ldots,\eta_n\)。
       <span class="qed">∎</span></div>
@@ -1126,13 +1123,13 @@
 
     <div class="proof"><span class="env-name">证明.</span>
       记\(\boldsymbol{A}=(a_{ij})_{n\times n}\)，只需注意到
-      \[(\eta_i,\eta_j)=\bigl(\mathcal{A}(\eta_i),\mathcal{A}(\eta_j)\bigr)=\left(\sum_{k=1}^na_{ki}\eta_k,\sum_{k=1}^na_{kj}\eta_k\right)=\sum_{k=1}^na_{ki}a_{kj}
+      \[(\eta_i,\eta_j)=\bigl(\mathcal{A}(\eta_i),\mathcal{A}(\eta_j)\bigr)=\left(\sum_{k=1}^na_{ki}\eta_k,\sum_{l=1}^na_{lj}\eta_l\right)=\sum_{k=1}^na_{ki}a_{kj}
       \]
       即可。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e116"><span class="env-name">推论11.14.</span>
-      正交向量的行（列）向量是\(\mathbb{R}^n\)一组标准正交基。</div>
+      正交矩阵的行（列）向量组是\(\mathbb{R}^n\)的一组标准正交基。</div>
 
     <div class="env def" id="e117"><span class="env-name">定义-定理11.15.</span>
       记所有\(n\times n\)阶的实正交矩阵为\(\mathrm{O}_n(\mathbb{R})\)，它与矩阵乘法构成一个群，称为<em>正交群</em>。</div>

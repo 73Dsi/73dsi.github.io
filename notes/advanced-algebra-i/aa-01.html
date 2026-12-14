@@ -77,7 +77,7 @@
 
     <p>什么是<em>集合(set)</em>？</p>
 
-    <div class="env thm" id="e1"><span class="env-name">命题1.1（Russel悖论）.</span>
+    <div class="env thm" id="e1"><span class="env-name">命题1.1（Russell 悖论）.</span>
       \(\mathcal{S}=\{A\mid A\notin A\}\)不是集合。</div>
 
     <p>因为无论\(\mathcal S\)是否属于\(\mathcal S\)，都导出矛盾。</p>
@@ -98,14 +98,14 @@
     <div class="env def" id="e5"><span class="env-name">定义1.5.</span>
       设\(S\)是一个集合。若\(R\subseteq S\times S\)满足:
       <ul>
-        <li><strong>自反性</strong>&#8195;对所有\(a\in A\)都有\((a,a)\in R\)，\(\forall a\in S\)；</li>
-        <li><strong>对称性</strong>&#8195;设\(a,b\in A\)，若\((a,b)\in R\)，则\((b,a)\in R\)；</li>
-        <li><strong>传递性</strong>&#8195;设\(a,b,c\in A\)，若\((a,b)\in R\)、\((b,c)\in R\)，则\((a,c)\in R\)，</li>
+        <li><strong>自反性</strong>&#8195;对所有\(a\in S\)都有\((a,a)\in R\)；</li>
+        <li><strong>对称性</strong>&#8195;设\(a,b\in S\)，若\((a,b)\in R\)，则\((b,a)\in R\)；</li>
+        <li><strong>传递性</strong>&#8195;设\(a,b,c\in S\)，若\((a,b)\in R\)、\((b,c)\in R\)，则\((a,c)\in R\)，</li>
       </ul>
-      则称\(R\)是\(S\)上的一个<em>等价关系(equivalent relation)</em>。若\((a,b)\in R\)，则称\(a\)与\(b\)&#8194;<em>等价</em>，记为\(a\overset{R}{\sim}b\)。</div>
+      则称\(R\)是\(S\)上的一个<em>等价关系(equivalence relation)</em>。若\((a,b)\in R\)，则称\(a\)与\(b\)&#8194;<em>等价</em>，记为\(a\overset{R}{\sim}b\)。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      设\(S=\{\text{2025ECNUERs}\}\)，则\(R=\{(\text{张三},\text{李四})\mid \text{张三和李四在同一个院系}\}\)是\(S\)上的一个等价关系；相似、同余、平行（或重合）都是等价关系。</div>
+      设\(S=\{\text{2025ECNUERs}\}\)，则\(R=\{(x,y)\mid x\text{和}y\text{在同一个院系}\}\)是\(S\)上的一个等价关系；相似、同余、平行（或重合）都是等价关系。</div>
 
     <div class="env thm" id="e6"><span class="env-name">命题1.6.</span>
       集合\(S\)上的等价关系与集合\(S\)的分割一一对应。</div>
@@ -113,7 +113,7 @@
     <div class="env def" id="e7"><span class="env-name">定义1.7.</span>
       设\(\sim\)是集合\(S\)上的一个等价关系。对每个\(a\in S\)，将
       \[[a]:=\{b\in S\mid a\sim b\}\]
-      称为\(S\)中\(a\)所在的<em>等价类(equivalent class)</em>，\(a\)称为这个等价类的<em>代表元(representative)</em>。</div>
+      称为\(S\)中\(a\)所在的<em>等价类(equivalence class)</em>，\(a\)称为这个等价类的<em>代表元(representative)</em>。</div>
 
     <div class="env rem" id="e8"><span class="env-name">注记1.8.</span>
       定义在等价类上的映射一般要求与代表元的选取无关。</div>
@@ -126,7 +126,7 @@
     <div class="env thm"><span class="env-name">例.</span>
       在前述第一个例子中，有
       \[S/{\sim}=\bigl\{\{\text{数学学院新生}\},\{\text{物理学院新生}\},\{\text{体健学院新生}\},\ldots\bigr\};\]
-      考虑\(\mathbb{Z}\)上模2同余的等价关系，有\(S/{\sim}=\bigl\{\{\text{奇数}\},\{\text{偶数}\}\bigr\}=\bigl\{[0],[1]\bigr\}\)，另记为\(\mathbb{Z}_2\)。</div>
+      考虑\(\mathbb{Z}\)上模2同余的等价关系，有\(\mathbb{Z}/{\sim}=\bigl\{\{\text{奇数}\},\{\text{偶数}\}\bigr\}=\bigl\{[0],[1]\bigr\}\)，另记为\(\mathbb{Z}_2\)。</div>
 
     <h4 id="s1-3">1.3 等价关系的应用：数系的扩充</h4>
 
@@ -155,7 +155,7 @@
       在\(\mathbb{N}^2\)上引入关系
       \[\sim\colon (a,b)\sim(c,d) \overset{\triangle}{\iff} a+d=b+c,
       \]
-      则\(\sim\)是等价关系。定义<em>整数集\(\mathbb{Z}\)</em>：\(\mathbb{Z}:={\mathbb{N}^2/{\sim}}=\bigl\{\ldots,(0,1),(0,0),(1,0),\ldots\bigr\}\)。</div>
+      则\(\sim\)是等价关系。定义<em>整数集\(\mathbb{Z}\)</em>：\(\mathbb{Z}:={\mathbb{N}^2/{\sim}}=\bigl\{\ldots,[(0,1)],[(0,0)],[(1,0)],\ldots\bigr\}\)。</div>
 
     <div class="env rem" id="e14"><span class="env-name">注记1.14.</span>
       我们同样可以在\(\mathbb{Z}\)中引入常规的加法、减法、乘法与大小关系，并使\(\mathbb{N}\)中的运算与大小关系在\(\mathbb{Z}\)中仍然成立。</div>
@@ -193,9 +193,9 @@
       群的幺元是唯一的；群中每个元素\(a\)的逆元也是唯一的（因此可记为\(a^{-1}\)）。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      若存在两个幺元\(e\)、\(e'\)，则\(e=e\cdot e'=e'\)；
+      若存在两个幺元\(1\)、\(1'\)，则\(1=1\cdot 1'=1'\)；
       若群中元素\(a\)存在两个逆元\(b\)、\(c\)，则
-      \[b=b\cdot e=b\cdot(a\cdot c)=(b\cdot a)\cdot c=e\cdot c=c.\]
+      \[b=b\cdot 1=b\cdot(a\cdot c)=(b\cdot a)\cdot c=1\cdot c=c.\]
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e21"><span class="env-name">注记2.4.</span>
@@ -236,7 +236,7 @@
       <ul>
         <li>\((R,+)\)是交换群；</li>
         <li><strong>乘法结合律</strong>&#8195;设\(a,b,c\in R\)，则\((ab)c=a(bc)\)；</li>
-        <li><strong>分配律</strong>&#8195;设\(a,b,c\in G\)，则\((a+b)c=ac=bc\)、\(a(b+c)=ab+ac\)；</li>
+        <li><strong>分配律</strong>&#8195;设\(a,b,c\in R\)，则\((a+b)c=ac+bc\)、\(a(b+c)=ab+ac\)；</li>
       </ul>
       则称\((R,+,\cdot)\)是一个<em>环(ring)</em>。不致混淆时，也可直接称\(R\)是一个环。在环\((R,+,\cdot)\)中，加法幺元另称为<em>零元</em>、加法逆元另称为<em>负元</em>。</div>
 
@@ -247,16 +247,16 @@
       设\(R\)是环，则对任意\(a\in R\)，有\(0\cdot a=a\cdot 0=0\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      只证\(0\cdot a=0\)。这是因为\(0\cdot a=(0+0)\cdot a=0\cdot a+0\cdot a\)，再两边加\((0\cdot a)^{-1}\)。
+      只证\(0\cdot a=0\)。这是因为\(0\cdot a=(0+0)\cdot a=0\cdot a+0\cdot a\)，两边同加\(-(0\cdot a)\)（负元总存在）即得\(0=0\cdot a\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm"><span class="env-name">例.</span>
       \((\mathbb{Z},+,\cdot)\)是环，称为<em>整数环</em>；\((\mathbb{Q},+,\cdot)\)、\((\mathbb{R},+,\cdot)\)、\((\mathbb{C},+,\cdot)\)也是环。</div>
 
     <div class="env def" id="e28"><span class="env-name">定义2.11.</span>
-      设\(R\)是一个环。称\(a\in R\)是<em>零因子</em>，如果存在\(b\in R\)使\(ab=0\)或\(ba=0\)。
-      <p>显然0是一个平凡的零因子。若\(\mathbb{R}\)中无平凡的零因子，则称\(R\)是一个<em>无零因子环</em>。</p>
-      <p>交换的无零因子环称为<em>整环(domain)</em>。</p></div>
+      设\(R\)是一个环。称非零元\(a\in R\)是<em>零因子</em>，如果存在非零元\(b\in R\)使\(ab=0\)或\(ba=0\)。
+      <p>按此约定，0不称为零因子（有时称它为平凡的零因子）。若\(R\)中没有零因子，则称\(R\)是一个<em>无零因子环</em>。</p>
+      <p>含幺交换的无零因子环称为<em>整环(domain)</em>。</p></div>
 
     <div class="env thm"><span class="env-name">例.</span>
       \(\mathbb{Z}\)是整环；\([2]\)和\([3]\)是环\(\mathbb{Z}_6\)上的非平凡零因子，从而\(\mathbb{Z}_6\)不是整环。实际上，对素数\(p\)，\(\mathbb{Z}_p\)是整环。</div>
@@ -267,7 +267,7 @@
     <h4 id="s2-3">2.3 域</h4>
 
     <div class="env def" id="e30"><span class="env-name">定义2.13.</span>
-      已知\(\mathbb{F}\)是交换环。若\(\mathbb{F}\)的任意非零元都有逆元，则称\(F\)是一个<em>域(field)</em>。</div>
+      若\(\mathbb{F}\)是含幺交换环，\(1\ne 0\)，且\(\mathbb{F}\)的任意非零元都有逆元，则称\(\mathbb{F}\)是一个<em>域(field)</em>。</div>
 
     <div class="env rem" id="e31"><span class="env-name">注记2.14.</span>
       在域中可做加、减、乘、除运算。</div>
@@ -281,8 +281,8 @@
     <div class="env thm" id="e33"><span class="env-name">引理2.16（Bezout）.</span>
       设\(a,b\in\mathbb{Z}\)，且\((a,b)=d\)，则存在\(m,n\in\mathbb{Z}\)，使得\(ma+nb=d\)。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
-      只证非零元素都可逆。对任意非零元\([a]\in\mathbb{Z}_p\)，有\((a,p)=1\)，因此存在\(m,n\in\mathbb{Z}\)使\(ma+np=1\)，即\([m][a]=1\)。
+    <div class="proof"><span class="env-name">命题2.15的证明.</span>
+      只证非零元素都可逆。对任意非零元\([a]\in\mathbb{Z}_p\)，有\(p\nmid a\)，故\((a,p)=1\)。由引理2.16（Bezout），存在\(m,n\in\mathbb{Z}\)使\(ma+np=1\)，即\([m][a]=1\)。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e34"><span class="env-name">定义2.17.</span>

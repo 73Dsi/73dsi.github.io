@@ -89,7 +89,7 @@
           \begin{array}{cccccccc}
               &amp;x_1&amp;+&amp;3x_2&amp;+&amp;x_3&amp;=&amp;2,\\
               &amp;3x_1&amp;+&amp;4x_2&amp;+&amp;2x_3&amp;=&amp;9,\\
-              -&amp;x_1&amp;-&amp;3x_2&amp;+&amp;4x_3&amp;=&amp;10,\\
+              -&amp;x_1&amp;-&amp;5x_2&amp;+&amp;4x_3&amp;=&amp;10,\\
               &amp;2x_1&amp;+&amp;7x_2&amp;+&amp;x_3&amp;=&amp;1.
           \end{array}\right.
       \]</div>
@@ -242,7 +242,7 @@
       引入<em>三阶行列式</em>：
       <figure><img class="dia-color" src="dia/aa-03-f1.svg" alt="三阶行列式定义示意图：3×3 个元素 a_{11} 至 a_{33} 排成方阵，左右各一条竖线；红色实线连出主对角线 a_11a_22a_33 与两条绕行回路 a_13a_32a_21、a_12a_23a_31（对应正项），蓝色虚线连出副对角线 a_13a_22a_31 与两条绕行回路 a_11a_32a_23、a_12a_21a_33（对应负项）"></figure>
       其值依图示定义为
-      \[a_{11}a_{12}a_{13}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{12}a_{21}a_{33}-a_{11}a_{23}a_{32}.
+      \[a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{12}a_{21}a_{33}-a_{11}a_{23}a_{32}.
       \]
       那么若类似定义的线性方程组
       \[\left\{\!\!\!
@@ -292,7 +292,7 @@
       置换\((i,j)\sigma\)与\(\sigma\)的奇偶性不同。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      不妨设\(i&gt;j\)，且\(\sigma^{-1}(i)=1\)、\(\sigma^{-1}(j)=n\)，则
+      用同一个置换\(\rho\)分别右乘\(\sigma\)与\((i,j)\sigma\)，两者的逆序数同时增加\(\ell(\rho)\)，奇偶性之差不变，故不妨设\(i&gt;j\)，且\(\sigma^{-1}(i)=1\)、\(\sigma^{-1}(j)=n\)，则
       \[\begin{aligned}
       \sigma&amp;=\left(\begin{array}{ccccccc}
          1  &amp; 2&amp;\cdots&amp;n-1&amp;n \\
@@ -303,7 +303,7 @@
          j&amp;\sigma(2)&amp;\cdots&amp;\sigma(n-1)&amp;i
       \end{array}\right).
       \end{aligned}\]
-      注意到对\(\sigma\)来说，\(i\)和\(j\)贡献的逆序对数之和为\((i-1)+(n-j)\)；对\((i,j)\sigma\)来说，\(i\)和\(j\)贡献的逆序对数之和为\((j-1)+(n-i)-1\)（\((j,i)\)被重复计算了一次），立刻得到奇偶性不同。
+      注意到对\(\sigma\)来说，\(i\)和\(j\)贡献的逆序对数之和为\((i-1)+(n-j)-1\)（\((i,j)\)本身就是\(\sigma\)的一个逆序对，被重复计算了一次）；对\((i,j)\sigma\)来说，相应之和为\((j-1)+(n-i)\)（此时\((i,j)\)不是逆序对，无需修正），立刻得到奇偶性不同。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e14"><span class="env-name">定义2.7.</span>
@@ -389,11 +389,10 @@
       变换后的行列式等于
       \[\begin{aligned}
           &amp;\phantom{=}\ \sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma)}a_{1\sigma(1)}\cdots a_{i\sigma(j)}\cdots a_{j\sigma(i)}\cdots a_{n\sigma(n)}\\
-          &amp;=\sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma(i,j))}a_{1\sigma(i,j)(1)}\cdots a_{i\sigma(i,j)(j)}\cdots a_{j\sigma(i,j)(i)}\cdots a_{n\sigma(i,j)(n)}\\
-          &amp;=\sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma(i,j))}a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{i\sigma(i)}\cdots a_{j\sigma(j)}\cdots a_{n\sigma(n)}\\
-          &amp;=-|a_{ij}|_{n\times n},
+          &amp;=\sum_{\tau\in\mathfrak S_n}(-1)^{\ell(\tau\circ(i,j))}a_{1\tau(1)}\cdots a_{i\tau(i)}\cdots a_{j\tau(j)}\cdots a_{n\tau(n)}\\
+          &amp;=-\sum_{\tau\in\mathfrak S_n}(-1)^{\ell(\tau)}a_{1\tau(1)}a_{2\tau(2)}\cdots a_{n\tau(n)}=-|a_{ij}|_{n\times n},
       \end{aligned}\]
-      得证。
+      其中第一步把求和指标由\(\sigma\)换为\(\tau=\sigma\circ(i,j)\)（\(\sigma\mapsto\sigma\circ(i,j)\)是\(\mathfrak S_n\)上的双射），此时\(\sigma(j)=\tau(i)\)、\(\sigma(i)=\tau(j)\)；最后一步用了命题2.6（\(\tau\circ(i,j)\)与\(\tau\)奇偶性相反）。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e23"><span class="env-name">推论3.2.</span>
@@ -493,7 +492,7 @@
           |a_{ij}|_{n\times n}&amp;=\sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma)}a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)}\\
           &amp;=\sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma)}a_{\sigma(1)1}a_{\sigma(2)2}\cdots a_{\sigma(n)n}\\
           &amp;=(-1)^{\ell(\tau)}\sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma)}a_{\tau(1)\sigma(1)}a_{\tau(2)\sigma(2)}\cdots a_{\tau(n)\sigma(n)},\quad \forall\tau\in\mathfrak S_n\\
-          &amp;=(-1)^{\ell(\sigma)}\sum_{\tau\in\mathfrak S_n}(-1)^{\ell(\sigma)}a_{\tau(1)\sigma(1)}a_{\tau(2)\sigma(2)}\cdots a_{\tau(n)\sigma(n)},\quad \forall\sigma\in\mathfrak S_n.
+          &amp;=(-1)^{\ell(\sigma)}\sum_{\tau\in\mathfrak S_n}(-1)^{\ell(\tau)}a_{\tau(1)\sigma(1)}a_{\tau(2)\sigma(2)}\cdots a_{\tau(n)\sigma(n)},\quad \forall\sigma\in\mathfrak S_n.
       \end{aligned}\]</div>
 
     <div class="env thm"><span class="env-name">例.</span>
@@ -520,7 +519,7 @@
       \end{vmatrix}\\
       &amp;=-
       \begin{vmatrix}
-          1&amp;-3&amp;4\\
+          1&amp;-2&amp;-3\\
           0&amp;300&amp;400\\
           0&amp;-5&amp;-5\\
       \end{vmatrix}=500
@@ -573,7 +572,7 @@
           0&amp;k-\lambda&amp;\cdots&amp;0\\
           \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
           0&amp;0&amp;\cdots&amp;k-\lambda
-      \end{vmatrix}=\bigl(k+(n-1)\lambda\bigr)(n-\lambda)^{n-1}.
+      \end{vmatrix}=\bigl(k+(n-1)\lambda\bigr)(k-\lambda)^{n-1}.
       \]
       <span class="qed">∎</span></div>
 
@@ -588,7 +587,7 @@
       \]</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      将第2到4行分别乘适当的系数后减到第1行，使行列式成为上三角：
+      将第2到4行分别乘适当的系数后减到第1行，使行列式成为下三角：
       \[\begin{vmatrix}
           1&amp;1&amp;1&amp;1\\
           1&amp;2&amp;0&amp;0\\
@@ -611,16 +610,16 @@
 
     <div class="env def" id="e34"><span class="env-name">定义4.2.</span>
       设\(\boldsymbol{A}=(a_{ij})_{n\times n}\in\mathrm{M}_{n}(\mathbb{F})\)。记删去第\(i\)行、第\(j\)列的行列式
-      \[M_{ij}=
-      \begin{vmatrix}
-      a_{11}&amp;\cdots&amp;\color{#CCCCCC}a_{1j}&amp;\cdots&amp;a_{1n} \\
-      \vdots&amp;\ddots&amp;\color{#CCCCCC}\vdots&amp;\ddots&amp;\vdots\\
-          \color{#CCCCCC}a_{i1}&amp;\color{#CCCCCC}\cdots&amp;\color{#CCCCCC}a_{ij}&amp;\color{#CCCCCC}\cdots&amp;\color{#CCCCCC}a_{in} \\
-          \vdots&amp;\ddots&amp;\color{#CCCCCC}\vdots&amp;\ddots&amp;\vdots\\
-      a_{n1}&amp;\cdots&amp;\color{#CCCCCC}a_{nj}&amp;\cdots&amp;a_{nn}
+      \[M_{ij}=\begin{vmatrix}
+      a_{11}&amp;\cdots&amp;a_{1,j-1}&amp;a_{1,j+1}&amp;\cdots&amp;a_{1n}\\
+      \vdots&amp;&amp;\vdots&amp;\vdots&amp;&amp;\vdots\\
+      a_{i-1,1}&amp;\cdots&amp;a_{i-1,j-1}&amp;a_{i-1,j+1}&amp;\cdots&amp;a_{i-1,n}\\
+      a_{i+1,1}&amp;\cdots&amp;a_{i+1,j-1}&amp;a_{i+1,j+1}&amp;\cdots&amp;a_{i+1,n}\\
+      \vdots&amp;&amp;\vdots&amp;\vdots&amp;&amp;\vdots\\
+      a_{n1}&amp;\cdots&amp;a_{n,j-1}&amp;a_{n,j+1}&amp;\cdots&amp;a_{nn}
       \end{vmatrix}
       \]
-      为\(\boldsymbol{A}\)关于\((i,j)\)号元素的<em>余子式</em>。记\(A_{ij}=(-1)^{i+j}M_{ij}\)为\(\boldsymbol{A}\)关于\((i,j)\)号元素的<em>代数余子式</em>。</div>
+      为\(\boldsymbol{A}\)关于\((i,j)\)号元素的<em>余子式</em>（即删去第\(i\)行、第\(j\)列后余下的\((n-1)\)阶行列式）。记\(A_{ij}=(-1)^{i+j}M_{ij}\)为\(\boldsymbol{A}\)关于\((i,j)\)号元素的<em>代数余子式</em>。</div>
 
     <div class="env thm" id="e35"><span class="env-name">定理4.3.</span>
       设\(\boldsymbol{A}=(a_{ij})_{n\times n}\in\mathrm{M}_{n}(\mathbb{F})\)，则
@@ -684,22 +683,22 @@
           a_1^2&amp;a_2^2&amp;a_3^2&amp;\cdots&amp;a_n^2\\
           \vdots&amp;\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
           a_1^{n-1}&amp;a_2^{n-1}&amp;a_3^{n-1}&amp;\cdots&amp;a_n^{n-1}\\
-      \end{vmatrix}=\prod_{i&lt;j}(a_i-a_j).
+      \end{vmatrix}=\prod_{i&lt;j}(a_j-a_i).
       \]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      对任意\(i=2,\ldots,n\)，把第\((i-1)\)行的\(a_1\)倍加到第\(i\)行，得到原行列式等于
+      对任意\(i=2,\ldots,n\)（从最后一行开始往前做），从第\(i\)行减去第\((i-1)\)行的\(a_1\)倍，得到原行列式等于
       \[\begin{vmatrix}
           1&amp;1&amp;1&amp;\cdots&amp;1\\
-          0&amp;a_1-a_2&amp;a_1-a_3&amp;\cdots&amp;a_1-a_n\\
-          0&amp;(a_1-a_2)a_2&amp;(a_1-a_3)a_3&amp;\cdots&amp;(a_1-a_n)a_n\\
+          0&amp;a_2-a_1&amp;a_3-a_1&amp;\cdots&amp;a_n-a_1\\
+          0&amp;(a_2-a_1)a_2&amp;(a_3-a_1)a_3&amp;\cdots&amp;(a_n-a_1)a_n\\
           \vdots&amp;\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
-          0&amp;(a_1-a_2)a_2^{n-3}&amp;(a_1-a_3)a_3^{n-3}&amp;\cdots&amp;(a_1-a_n)a_n^{n-3}\\
-          0&amp;(a_1-a_2)a_2^{n-2}&amp;(a_1-a_3)a_3^{n-2}&amp;\cdots&amp;(a_1-a_n)a_n^{n-2}\\
+          0&amp;(a_2-a_1)a_2^{n-3}&amp;(a_3-a_1)a_3^{n-3}&amp;\cdots&amp;(a_n-a_1)a_n^{n-3}\\
+          0&amp;(a_2-a_1)a_2^{n-2}&amp;(a_3-a_1)a_3^{n-2}&amp;\cdots&amp;(a_n-a_1)a_n^{n-2}\\
       \end{vmatrix}.
       \]
       按第1列展开，提出每一列的公因式，得到原行列式等于
-      \[(a_1-a_2)(a_1-a_3)\cdots(a_1-a_n)
+      \[(a_2-a_1)(a_3-a_1)\cdots(a_n-a_1)
       \begin{vmatrix}
           1&amp;1&amp;\cdots&amp;1\\
           a_2&amp;a_3&amp;\cdots&amp;a_{n}\\
