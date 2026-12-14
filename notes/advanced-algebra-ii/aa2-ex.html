@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>高等代数 II · 习题课 · 笔记</title>
-<meta name="description" content="高等代数 II（H）习题课课程笔记（授课教师：孟晟）：第一次课——表示的概念、核与像、维数与维数公式、矩阵的左右诱导映射；第二次课——列空间、直和与补空间、假垂直空间、行秩等于列秩">
+<meta name="description" content="高等代数 II（H）习题课课程笔记（授课教师：孟晟）：表示与核像、维数公式、矩阵的左右诱导映射、列空间与假垂直空间、行秩等于列秩、矩阵秩的不等式、线性变换的旗与上三角化、Jordan 标准型与 Cayley–Hamilton 定理、PID 上有限生成模结构定理、谱半径与 Perron 定理">
 <script data-base="../../">
   (function () {
     var l = document.createElement('link');
@@ -93,7 +93,7 @@
       <p>选取一个元素\(x\in S\)，那么称\(i(x)\)是\(x\)的表示。</p></div>
 
     <div class="env def" id="e2"><span class="env-name">定义1.2.</span>
-      令\(f\colon S\to T\)是一个映射，\(k\)是一个域。给定两个表示\(i_S\colon S\to k^m\)，\(i_T\colon k^n\)。称\(g\colon k^m\to k^n\)为\(f\)在\(i_S\)，\(i_T\)下的一个\(k\)-<em>表示</em>，如果以下图表交换：
+      令\(f\colon S\to T\)是一个映射，\(k\)是一个域。给定两个表示\(i_S\colon S\to k^m\)，\(i_T\colon T\to k^n\)。称\(g\colon k^m\to k^n\)为\(f\)在\(i_S\)，\(i_T\)下的一个\(k\)-<em>表示</em>，如果以下图表交换：
       <figure><img class="dia-img" src="dia/aa2-ex1-f1.svg" alt="交换图：左上 S、右上 k^m、左下 T、右下 k^n；上边横箭头 i_S、下边横箭头 i_T 均向右，左侧竖虚箭头 f、右侧竖实箭头 g 均向下"></figure></div>
 
     <div class="env thm"><span class="env-name">例.</span>
@@ -101,7 +101,7 @@
 
     <div class="env thm"><span class="env-name">例.</span>
       设\(f\in C^{\infty}(\mathbb{R})\)。那么0处的Taylor展开把\(f\)映至
-      \[\Bigl(f(0),\frac{f'(0)}{1!},\frac{f''(0)}{2!},\ldots,\Bigr),\]
+      \[\Bigl(f(0),\frac{f'(0)}{1!},\frac{f''(0)}{2!},\ldots\Bigr),\]
       这是一个无穷维表示。</div>
 
     <p>心法总纲：「天之道，损（核）有余而补（像）不足。」</p>
@@ -117,7 +117,7 @@
 
     <div class="env def" id="e4"><span class="env-name">定义1.4.</span>
       给定线性空间\(V\)，定义<em>维数</em>
-      \[\dim V=\max\{d\mid \text{存在线性无关组}v_1,\ldots,l_d\}=\min\{d\mid \text{存在生成组}v_1,\ldots,l_d\}\]</div>
+      \[\dim V=\max\{d\mid \text{存在线性无关组}v_1,\ldots,v_d\}=\min\{d\mid \text{存在生成组}v_1,\ldots,v_d\}\]</div>
 
     <div class="env thm" id="e5"><span class="env-name">定理1.5（维数公式）.</span>
       令\(f \colon  V \to W\) 是线性映射。则
@@ -130,15 +130,15 @@
       想要证明\(x_1,\ldots,x_s,v_1,\ldots,v_t\)是\(V\)的一组基。先证明线性无关性。设
       \[a_1x_1+\cdots +a_sx_s+b_1v_1+\cdots+b_tv_t=0,\]
       则
-      \[0=a_1f(x_1)+\cdots+a_sf(x_s)+b_1f(v_1)+\cdots+b_tf(t)=b_1f(v_1)+\cdots+b_tf(v_t),\]
-      那么\(a_1f(x_1)+\cdots+a_sf(x_s)\)=0，从而\(a_1=\cdots=a_s=b_1=\cdots=b_t=0\)。</p>
-      <p>再证明张成性。任取\(\alpha\in V\)，注意\(f(\alpha)\in\operatorname{im} V\)，因此存在\(b_1,\ldots,b_t\)使得
+      \[0=a_1f(x_1)+\cdots+a_sf(x_s)+b_1f(v_1)+\cdots+b_tf(v_t)=b_1f(v_1)+\cdots+b_tf(v_t),\]
+      由\(w_1,\ldots,w_t\)线性无关得\(b_1=\cdots=b_t=0\)，再由\(x_1,\ldots,x_s\)线性无关得\(a_1=\cdots=a_s=0\)。</p>
+      <p>再证明张成性。任取\(\alpha\in V\)，注意\(f(\alpha)\in\operatorname{im} f\)，因此存在\(b_1,\ldots,b_t\)使得
       \[f(\alpha)=b_1w_1+\cdots+b_tw_t=b_1f(v_1)+\cdots+b_tf(v_t),\]
       那么
       \[f(\alpha-b_1v_1-\cdots-b_tv_t)=0\quad \Longrightarrow \quad \alpha-b_1v_1-\cdots-b_tv_t\in\operatorname{ker} f.\]
       从而存在\(a_1,\ldots,a_s\)使得
       \[\alpha-b_1v_1-\cdots-b_tv_t=a_1x_1+\cdots +a_sx_s,\]
-      得证。
+      得证。</p>
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e6"><span class="env-name">定义1.6.</span>
@@ -168,7 +168,7 @@
       给定大空间\(V\)与一个子空间\(W_1\)，那么一定存在\(W_2\)，使得\(V=W_1\oplus W_2\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(\alpha_1,\ldots,\alpha_m\)是\(W\)的基。若\(V=\langle \alpha_1,\ldots,\alpha_m\rangle\)，则取\(W_2=0\)。不然存在\(\alpha_{m+1}\in V\setminus W_1\)，显然\(\alpha_1,\ldots,\alpha_m,\alpha_{m+1}\)线性无关，替换\(W_1=\langle \alpha_1,\ldots,\alpha_{m+1}\rangle\)，重复有限多次即可。
+      设\(\alpha_1,\ldots,\alpha_m\)是\(W_1\)的基。若\(V=\langle \alpha_1,\ldots,\alpha_m\rangle\)，则取\(W_2=0\)。不然存在\(\alpha_{m+1}\in V\setminus W_1\)，显然\(\alpha_1,\ldots,\alpha_m,\alpha_{m+1}\)线性无关，替换\(W_1=\langle \alpha_1,\ldots,\alpha_{m+1}\rangle\)，重复有限多次即可。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e12"><span class="env-name">定义2.5.</span>
@@ -187,7 +187,7 @@
       令\(W \subseteq V = k^n\) 是一个子空间。令\(\alpha_1,\ldots,\alpha_r\) 是\(W\)的一组基。则\(W^\perp  = \operatorname{ker}{\boldsymbol A}^{\intercal}\)，其中\(\boldsymbol A = (\alpha_1,\ldots,\alpha_r)\) ，也就是说\({\boldsymbol A}^{\intercal}\) 的第\(i\)行是\({\alpha_i}^{\intercal}\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \(x\in W^{\perp}\)等价于\(x\in\alpha_i\)，\(i=1,\ldots,r,\)，也等价于
+      \(x\in W^{\perp}\)等价于\(x\perp\alpha_i\)，\(i=1,\ldots,r\)，也等价于
       \[{\alpha_i}^{\intercal}\cdot x=0,\quad i=1,\ldots,r,\]
       也等价于\({\boldsymbol{A}}^{\intercal}x=0\)，即\(x\in  \operatorname{ker}{\boldsymbol A}^{\intercal}\)。
       <span class="qed">∎</span></div>
@@ -215,7 +215,7 @@
       容易验证\(\operatorname{ker}{\boldsymbol{A}}^{\intercal} = W^\perp\), \(\operatorname{im}\boldsymbol{A} = W\)。由维数公式我们有
       \[n = \dim V = \dim \operatorname{ker}{\boldsymbol{A}}^{\intercal} + \dim \operatorname{im}{\boldsymbol{A}}^{\intercal}\leqslant \dim W^\perp+\dim W,\]
       其中后一个不等式是由于\(\operatorname{im}{\boldsymbol{A}}^{\intercal}\subseteq k^r\)且按照设定\(\dim W = r\)。等号成立当且仅当\(\operatorname{im} {\boldsymbol{A}}^{\intercal}=k^r\)。</p>
-      <p>令\(V\subseteq k^r\) 是\({\boldsymbol A}^{\intercal}\)的列空间，同理可得\(\dim V +\dim V^\perp\geqslant r\)。注意到\(V = \operatorname{im} {\boldsymbol A}^{\intercal}\)，\(V^\perp = \operatorname{ker} {{\boldsymbol A}^{\intercal}}^{\intercal}= \operatorname{ker}\boldsymbol{A} = 0\)。故\(\dim V = r\)，也就是说\(\operatorname{im} {\boldsymbol A}^{\intercal} = k^r\)，定理得证。
+      <p>由于\(\alpha_1,\ldots,\alpha_r\)线性无关，转置后的\({\alpha_1}^{\intercal},\ldots,{\alpha_r}^{\intercal}\)仍线性无关，而它们正是\({\boldsymbol A}^{\intercal}\)的行向量，故\(\operatorname{rank}{\boldsymbol A}^{\intercal}=r\)，即\(\operatorname{im}{\boldsymbol A}^{\intercal}=k^r\)。于是上面的不等式取等号，定理得证。</p>
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e18"><span class="env-name">推论2.11（行秩等于列秩）.</span>
@@ -230,7 +230,7 @@
       若\(k=\mathbb{C}\)，则把垂直的定义改成共轭转置，得到的就是真垂直。</div>
 
     <div class="env thm" id="e21"><span class="env-name">命题3.2.</span>
-      设\(\boldsymbol{A}\in\mathrm{M}_{s\times n}(k)\)，证明：\(\operatorname{rank}\boldsymbol{A}=r\)当且仅当存在域\(k\)上的\(s\times n\)列满秩矩阵\(\boldsymbol{B}\)与\(r\times n\)行满秩矩阵\(\boldsymbol{C}\)，使得\(\boldsymbol{A}=\boldsymbol{BC}\)。</div>
+      设\(\boldsymbol{A}\in\mathrm{M}_{s\times n}(k)\)，证明：\(\operatorname{rank}\boldsymbol{A}=r\)当且仅当存在域\(k\)上的\(s\times r\)列满秩矩阵\(\boldsymbol{B}\)与\(r\times n\)行满秩矩阵\(\boldsymbol{C}\)，使得\(\boldsymbol{A}=\boldsymbol{BC}\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       \((\Rightarrow)\) 若\(\operatorname{rank}\boldsymbol{A}=r\)，则可将映射\(L_{\boldsymbol{A}}\)分解为
@@ -259,11 +259,11 @@
       因此\(\operatorname{im}(\boldsymbol{A}+\boldsymbol{B})\subseteq\operatorname{im}\boldsymbol{A}+\operatorname{im}\boldsymbol{B}\)。由条件知\(\operatorname{im} \boldsymbol{A}\subseteq\operatorname{im} \boldsymbol{A}^2\)，即对任意\(x\in k^n\)，存在\(y\in k^n\)，使\(\boldsymbol{A}x=\boldsymbol{A}^2y\)。那么对任意\(x\in k^n\)，有
       \[\boldsymbol{A}x=\boldsymbol{A}^2y+\boldsymbol{BA}y=(\boldsymbol{A}+\boldsymbol{B})\boldsymbol{A}y,\]
       即\(\operatorname{im} \boldsymbol A\subseteq\operatorname{im}(\boldsymbol{A}+\boldsymbol{B})\)。对任意\(x\in k^n\)，有
-      \[\boldsymbol{B}x=(\boldsymbol{A}+\boldsymbol{B})x-\boldsymbol{A}x=(\boldsymbol{A}+\boldsymbol{B})(x-y),\]
+      \[\boldsymbol{B}x=(\boldsymbol{A}+\boldsymbol{B})x-\boldsymbol{A}x=(\boldsymbol{A}+\boldsymbol{B})(x-\boldsymbol Ay),\]
       那么\(\operatorname{im} \boldsymbol{B}\subseteq\operatorname{im}(\boldsymbol{A}+\boldsymbol{B})\)。综上得到\(\operatorname{im} (\boldsymbol{A}+\boldsymbol{B})=\operatorname{im}\boldsymbol{A}+\operatorname{im}\boldsymbol{B}\)。
       <p>最后证明\(\operatorname{im} \boldsymbol{A}\cap \operatorname{im}\boldsymbol{B}=\{0\}\)，这样就得到\(\operatorname{im} (\boldsymbol{A}+\boldsymbol{B})=\operatorname{im}\boldsymbol{A}\oplus\operatorname{im}\boldsymbol{B}\)，两边取秩得证。设\(x\in\operatorname{im} \boldsymbol{A}\cap \operatorname{im}\boldsymbol{B}\)，则存在\(y,z\in k^n\)，使得\(x=\boldsymbol{A}y\)，\(x=\boldsymbol{B}z\)。那么
       \[\boldsymbol{A}^2y=\boldsymbol{A}x=\boldsymbol{AB}z=0,\]
-      得\(y\in\operatorname{ker}\boldsymbol{A}^2\)。又因为\(\operatorname{ker}\boldsymbol{A}^2\subseteq\operatorname{ker}\boldsymbol{A}\)，那么\(x=\boldsymbol{A}y=0\)。
+      得\(y\in\operatorname{ker}\boldsymbol{A}^2\)。又由\(\operatorname{rank}\boldsymbol{A}^2=\operatorname{rank}\boldsymbol{A}\)知\(\operatorname{ker}\boldsymbol{A}^2=\operatorname{ker}\boldsymbol{A}\)，那么\(x=\boldsymbol{A}y=0\)。
       <span class="qed">∎</span></p></div>
 
     <div class="env rem" id="e24"><span class="env-name">注记3.5.</span>
@@ -306,7 +306,7 @@
       显然\(p\)，\(q\)都良定，且\(q\)是满射。注意到\(\operatorname{ker} p=\operatorname{ker} q\cong\operatorname{ker}\boldsymbol{B}\)，因此条件等价于\(p\)也是满射，即对任意\(x\in\operatorname{ker}\boldsymbol{A}\)，存在\(y\in k^{n}\)，使得
       \[\begin{pmatrix}
         \boldsymbol{A}&amp;\boldsymbol{0}\\
-        \boldsymbol{I}_m&amp;\boldsymbol{B}
+        \boldsymbol{I}_n&amp;\boldsymbol{B}
       \end{pmatrix}\begin{pmatrix}
         x\\
         y
@@ -484,7 +484,7 @@
       <figure><img class="dia-img" src="dia/aa2-ex-f8.svg" alt="交换图：左上 k^n、右上 k^r、左下 k^n、右下 k^r；上边与下边横箭头 P（双头）向右，左侧竖箭头 A 向下，右侧竖虚箭头 B 向下"></figure>
       注意\(\boldsymbol{A}(\operatorname{ker}\boldsymbol{P})\subseteq\operatorname{ker}\boldsymbol{P}\)，下面验证存在\(\boldsymbol{B}\)使上图交换。</p>
       <p>首先验证\(\boldsymbol{B}\)良定。设\(\boldsymbol{P}x=\boldsymbol{P}x&#39;=y\)，则\(x-x&#39;\in\operatorname{ker} \boldsymbol{P}\)。需要\(\boldsymbol{B}y=\boldsymbol{PA}x=\boldsymbol{PA}x&#39;\)，即\(\boldsymbol{A}(x-x&#39;)\in\operatorname{ker}\boldsymbol{P}\)，这是成立的。再证明这是一个线性映射，按部就班即可。</p>
-      <p>根据代数闭性，可以找出\(\boldsymbol{B}\)的一个特征向量\(\beta\)，使得\(\boldsymbol{B}\beta=\lambda\beta\)。取\(\alpha_{i+1}\)使得\(\boldsymbol{P}\alpha_{i+1}=\beta\)，记\(V_{i+1}=\langle a_1,\ldots,a_{i+1}\rangle\)，只需验证\(f(V_{i+1})\subseteq V_{i+1}\)。首先可递推地证明\(\alpha_1,\ldots,\alpha_{i+1}\)线性无关，因此只需证明\(\boldsymbol{A}\alpha_{i+1}\in V_{i+1}\)。这是因为
+      <p>根据代数闭性，可以找出\(\boldsymbol{B}\)的一个特征向量\(\beta\)，使得\(\boldsymbol{B}\beta=\lambda\beta\)。取\(\alpha_{i+1}\)使得\(\boldsymbol{P}\alpha_{i+1}=\beta\)，记\(V_{i+1}=\langle \alpha_1,\ldots,\alpha_{i+1}\rangle\)，只需验证\(f(V_{i+1})\subseteq V_{i+1}\)。首先可递推地证明\(\alpha_1,\ldots,\alpha_{i+1}\)线性无关，因此只需证明\(\boldsymbol{A}\alpha_{i+1}\in V_{i+1}\)。这是因为
       \[\boldsymbol{PA}\alpha_{i+1}=\boldsymbol{BP}\alpha_{i+1}=\lambda\beta=\boldsymbol{P}\lambda\alpha_{i+1}\quad \Longleftarrow\quad \boldsymbol{A}\alpha_{i+1}-\lambda\alpha_{i+1}\in\operatorname{ker}\boldsymbol{P}=V_i,
       \]
       归纳递推证完。
@@ -518,7 +518,7 @@
     <div class="proof"><span class="env-name">证明一.</span>
       考虑映射
       <figure><img class="dia-img" src="dia/aa2-ex-f9.svg" alt="交换图：上行 ker(λI−AB) → ker(λI−BA) → ker(λI−AB)；第二行 x ↦ p1 Bx；第三行 x ↦ p2 Ax"></figure>
-      注意到\(p_1\circ p_2\)是单的线性变换，从而是一个双射。同理\(p_2\circ p_1\)也是双射，从而\(p_1\)是双射。
+      注意到\(p_1\circ p_2=\lambda\operatorname{id}\)（\(y\mapsto\boldsymbol{BA}y=\lambda y\)）是单的线性变换，从而是一个双射。同理\(p_2\circ p_1=\lambda\operatorname{id}\)也是双射，从而\(p_1\)是双射。
       <span class="qed">∎</span></div>
 
     <div class="proof"><span class="env-name">证明二.</span>
@@ -528,7 +528,7 @@
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e43"><span class="env-name">推论6.6.</span>
-      \(\boldsymbol{AB}\)和\(\boldsymbol{BA}\)的几何重数对应相等。</div>
+      \(\boldsymbol{AB}\)和\(\boldsymbol{BA}\)的非零特征值的几何重数对应相等。</div>
 
     <div class="env thm" id="e44"><span class="env-name">命题6.7.</span>
       \(\boldsymbol{AB}\)和\(\boldsymbol{BA}\)的特征多项式相等。</div>
@@ -548,7 +548,7 @@
       令\(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{R})\)。则存在\(\boldsymbol A_i\in\operatorname{GL}_n(\mathbb{R})\) 使得\(\displaystyle\lim_{i\to\infty} \boldsymbol A_i=\boldsymbol A\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \(f(x)=|x\boldsymbol{I}+\boldsymbol{A}|\)至多有\(n\)个根。那么存在\(s\)使得\(0&lt;|x|&lt;s\)时\(x\boldsymbol{I}+\boldsymbol{A}\)可逆。
+      \(f(x)=|x\boldsymbol{I}+\boldsymbol{A}|\)至多有\(n\)个根。那么存在\(s\)使得\(0&lt;|x|&lt;s\)时\(x\boldsymbol{I}+\boldsymbol{A}\)可逆。取\(\boldsymbol A_i=\boldsymbol A+\frac1i\boldsymbol I\)，当\(i&gt;1/s\)时\(\boldsymbol A_i\)可逆，且\(\lim_{i\to\infty}\boldsymbol A_i=\boldsymbol A\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e46"><span class="env-name">命题7.2.</span>
@@ -568,7 +568,7 @@
       设\(k\)是域，则存在一个无限域\(k&#39;\)，使得\(k&#39;\)包含\(k\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      考虑\(k\)的分式域。
+      考虑\(k\)上的一元有理函数域\(k(t)\)（即\(k[t]\)的分式域）。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e49"><span class="env-name">引理7.5.</span>
@@ -578,7 +578,7 @@
       对变元个数\(n\)归纳。当\(n=1\)时，结合无限域命题显然；记
       \[f=\sum_{i=0}^ma_ix_n^i,\quad a_i\in k[x_1,\ldots,x_{n-1}],
       \]
-      由于\(n=1\)情形蕴含诸\(a_i=0\)，那么归纳假设给出诸\(a_i\)是零多项式。从而\(f\)是零多项式。
+      固定\((x_1,\ldots,x_{n-1})\in k^{n-1}\)，由\(n=1\)情形知诸\(a_i(x_1,\ldots,x_{n-1})=0\)。因\((x_1,\ldots,x_{n-1})\)任意，诸\(a_i\)作为函数恒为零，再由归纳假设知它们都是零多项式。从而\(f\)是零多项式。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e50"><span class="env-name">定理7.6.</span>
@@ -592,7 +592,7 @@
       设无限域\(k\)上的多项式\(f\)满足：对任意可逆阵\(\boldsymbol{X}\)都有\(f(\boldsymbol{X})=0\)，那么\(f\)是零多项式。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      考虑映射\(\boldsymbol{X}\mapsto |\boldsymbol{X}|\)满足前述条件。
+      取\(g(\boldsymbol{X})=\det\boldsymbol{X}\)，它不是零多项式（\(g(\boldsymbol{I})=1\)）。由假设，\(f=0\)在\(g\ne 0\)处恒成立；由定理7.6，\(f=0\)在\(g=0\)处也成立。因\(k\)无限，\(f\)是零多项式。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e52"><span class="env-name">命题7.8.</span>
@@ -636,10 +636,10 @@
       <p>记\(m_{\mathcal A}=p_1^{r_1}\cdots p_k^{r_k}\)，其中诸\(p_i\)不可约。由于\(\deg (m_{\mathcal A}/p_i)&lt;\deg m_{\mathcal A}\)，因此存在向量\(w_i\)满足
       \[\frac{m_{\mathcal A}}{p_i}(\mathcal A)w_i\ne 0.
       \]
-      记\(v_i=(m_{\mathcal A}/p_i^{r_i})(\mathcal A)w_i\)，那么不难发现\(m_{\mathcal A,v_i}=p_i^{r_i}\)。令\(v_0=v_1+\cdots+v_n\)，下证\(m_{\mathcal A,v_0}=m_{\mathcal A}\)。</p>
+      记\(v_i=(m_{\mathcal A}/p_i^{r_i})(\mathcal A)w_i\)，那么不难发现\(m_{\mathcal A,v_i}=p_i^{r_i}\)。令\(v_0=v_1+\cdots+v_k\)，下证\(m_{\mathcal A,v_0}=m_{\mathcal A}\)。</p>
       <p>只需证明若\((m_{\mathcal A,u},m_{\mathcal A,v})=1\)，则\(m_{\mathcal A,u+v}=m_{\mathcal A,u}\cdot m_{\mathcal A,v}\)。首先
       \[\bigl(m_{\mathcal A,u}\cdot m_{\mathcal A,v}\bigr)(\mathcal A)(u+v)=0,\]
-      因此\(m_{\mathcal A,u+v}\mid m_{\mathcal A,u}\cdot m_{\mathcal A,v}\)；其次记\(y=m_{\mathcal A,v_0}(\mathcal A)u=-m_{\mathcal A,v_0}(\mathcal A)v\)，则
+      因此\(m_{\mathcal A,u+v}\mid m_{\mathcal A,u}\cdot m_{\mathcal A,v}\)；其次记\(y=m_{\mathcal A,u+v}(\mathcal A)u=-m_{\mathcal A,u+v}(\mathcal A)v\)，则
       \[m_{\mathcal A,u}(\mathcal A)y=m_{\mathcal A,v}(\mathcal A)y=0,
       \]
       从而\(m_{\mathcal A,y}\mid m_{\mathcal A,u}\)，\(m_{\mathcal A,y}\mid m_{\mathcal A,v}\)，只能\(m_{\mathcal A,y}=1\)，即\(y=0\)，从而\(m_{\mathcal A,u}\cdot m_{\mathcal A,v}\mid m_{\mathcal A,u+v}\)。
@@ -668,15 +668,14 @@
       <p>首先，由于\(\boldsymbol{A}\)可上三角化，于是存在\(\lambda\in k\)以及\(0 \ne x \in k^n\) 使得\(\boldsymbol{A}x= \lambda x\)。</p>
       <p>考虑轨道空间\(W=\langle \mathcal O_{\boldsymbol{B}}(x)\rangle\)，立得\(\boldsymbol{B}(W)\subseteq W\)。断言\(\boldsymbol{A}(W)\subseteq W\)，对应的表示矩阵为
       \[\boldsymbol{A}|_W=\begin{pmatrix}
-          \lambda&amp;\lambda&amp;\lambda&amp;\cdots&amp;\lambda&amp;\lambda\\
-          0&amp;\lambda&amp;2\lambda&amp;\cdots&amp;\binom{s-1}2\lambda&amp;\binom s2\lambda\\
-          0&amp;0&amp;\lambda&amp;\cdots&amp;\binom{s-1}3\lambda&amp;\binom s3\lambda\\
-          0&amp;0&amp;0&amp;\ddots&amp;\vdots&amp;\vdots\\
-          0&amp;0&amp;0&amp;0&amp;\lambda&amp;\binom s{s-1}\lambda\\
-          0&amp;0&amp;0&amp;0&amp;0&amp;\lambda\\
+          \lambda&amp;\lambda&amp;\lambda&amp;\cdots&amp;\lambda\\
+          0&amp;\lambda&amp;2\lambda&amp;\cdots&amp;\binom{s-1}1\lambda\\
+          0&amp;0&amp;\lambda&amp;\cdots&amp;\binom{s-1}2\lambda\\
+          0&amp;0&amp;0&amp;\ddots&amp;\vdots\\
+          0&amp;0&amp;0&amp;\cdots&amp;\lambda\\
       \end{pmatrix},
       \]
-      注意\(\operatorname{tr} \boldsymbol{A}|_W=\operatorname{tr}(\boldsymbol{AB}|_W-\boldsymbol{BA}|_W)=0\)，因此\((s+1)\lambda=0\)，零特征给出\(\lambda=0\)，那么\(\boldsymbol{A}|_W=0\)。</p>
+      注意\(\operatorname{tr} \boldsymbol{A}|_W=\operatorname{tr}(\boldsymbol{AB}|_W-\boldsymbol{BA}|_W)=0\)，因此\(s\lambda=0\)，零特征给出\(\lambda=0\)，那么\(\boldsymbol{A}|_W=0\)。</p>
       <p>由于\(\boldsymbol{B}\)可上三角化，因此容易证明\(\boldsymbol{B}|_W\)也可上三角化（取出一个旗），故有特征向量\(v\in W\)，则\(\boldsymbol{A}v=0\)，从而\(v\)是\(\boldsymbol{A}\)与\(\boldsymbol{B}\)的公共特征向量。</p>
       <p>接下来我们用归纳法证明，存在一个\(\boldsymbol{A}\)和\(\boldsymbol{B}\)的公共旗，这样就完成了证明。奠基已证。</p>
       <p>假设找到\(\alpha_1,\ldots,\alpha_i\)，且\(\boldsymbol{A}(V_j)\subseteq V_j\)，\(\boldsymbol{B}(V_j)\subseteq V_j\)，其中\(V_j=\langle\alpha_1,\ldots,\alpha_j\rangle\)（\(1\leqslant j\leqslant i\)）。我们想找到符合条件的\(\alpha_{i+1}\)。考虑图表
@@ -700,7 +699,7 @@
       设\(\boldsymbol{A},\boldsymbol{B}\in\mathrm{M}_n(\mathbb{C})\)满足\(\boldsymbol{AB}=\boldsymbol{BA}\)，则\(\boldsymbol{A}\)，\(\boldsymbol{B}\)可同时上三角化。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(\lambda\in \mathbb{C}\)是\(\boldsymbol{A}\)的特征值，那么\(\boldsymbol{A}|_{V_\lambda}=\lambda\cdot\operatorname{id}\)。考虑轨道空间\(W=\langle \mathcal O_{\boldsymbol{B}}(x)\rangle\)，立得\(\boldsymbol{A}|_{W}=\operatorname{diag}\{\lambda,\ldots,\lambda\}\)，
+      设\(\lambda\in \mathbb{C}\)是\(\boldsymbol{A}\)的特征值，记\(V_\lambda=\operatorname{ker}(\lambda\boldsymbol{I}-\boldsymbol{A})\)，取\(0\ne x\in V_\lambda\)。由\(\boldsymbol{AB}=\boldsymbol{BA}\)知\(\boldsymbol{B}(V_\lambda)\subseteq V_\lambda\)，故轨道空间\(W=\langle \mathcal O_{\boldsymbol{B}}(x)\rangle\subseteq V_\lambda\)，立得\(\boldsymbol{A}|_{W}=\operatorname{diag}\{\lambda,\ldots,\lambda\}\)，
       一定存在\(0\ne y\in W\)，使得\(\boldsymbol{B}y=\mu y\)，得证。
       <span class="qed">∎</span></div>
 
@@ -741,7 +740,7 @@
       \[(\boldsymbol{A}x,\boldsymbol{A}y)={\overline{\boldsymbol{A}y}}^{\intercal}\boldsymbol{A}x={\bar{y}}^{\intercal}x.
       \]
       若\(\boldsymbol{A}\)保内积，则
-      \[|\boldsymbol{A}x|=(\boldsymbol{A}x,\boldsymbol{A}x)={\overline{\boldsymbol{A}x}}^{\intercal}\boldsymbol{A}x=(x,x)=|x|;\]
+      \[|\boldsymbol{A}x|^2=(\boldsymbol{A}x,\boldsymbol{A}x)={\overline{\boldsymbol{A}x}}^{\intercal}\boldsymbol{A}x=(x,x)=|x|^2;\]
       进而
       \[\cos\angle xoy=\frac{(x,y)}{|x||y|}=\frac{(\boldsymbol{A}x,\boldsymbol{A}y)}{|\boldsymbol{A}x||\boldsymbol{A}y|}=\cos\angle \boldsymbol{A}xo\boldsymbol{A}y.
       \]
@@ -787,7 +786,7 @@
       \end{aligned}\]
       注意到\(\mathbb{C}\langle\Re v_i,\Im v_i\rangle=\mathbb{C}\langle v_i,\bar v_i\rangle\)二维，因此改变系数域后也有\(\dim_{\mathbb{R}} W_i=2\)。
       <p>由于复正交阵的不同特征值对应的特征向量正交（证明与实的情形类似），因此
-      \[0=(v_i,\bar v_i)=(\Re v_i+\Im v_i,\Re v_i-\Im v_i)=|\Re v_i|^2-|\Im v_i|^2+2\mathrm{i}(\Re v_i,\Im v_i),
+      \[0=(v_i,\bar v_i)=(\Re v_i+\mathrm{i}\Im v_i,\Re v_i-\mathrm{i}\Im v_i)=|\Re v_i|^2-|\Im v_i|^2+2\mathrm{i}(\Re v_i,\Im v_i),
       \]
       故\((\Re v_i,\Im v_i)=0\)。归一化\(a_i=\Re v_i/|\Re v_i|\)，\(b_i=\Im v_i/|\Im v_i|\)，则\(\{a_i,b_i\}\)是\(W_i\)的标准正交基。所以\(\boldsymbol{A}|_{W_i}\)在这组标准正交基下对应一个2阶实正交阵，容易验证只能为\(\boldsymbol{R}_\theta\)的形式。</p>
       <p>对实向量\(v_i\)，对应的特征值\(\lambda_i\)也是实数，结合\(|\lambda_iv_i|=|\boldsymbol{A}v_i|=|v_i|\)知\(\lambda=\pm 1\)，对应一个一维不变子空间\(V_i\)。</p>
@@ -801,15 +800,15 @@
       设\(\boldsymbol{A},\boldsymbol{B}\in\mathrm{M}_n(k)\)。若\(\boldsymbol{AX}=\boldsymbol{XB}\)有非零解，则\(\boldsymbol{A}\)，\(\boldsymbol{B}\)有公共特征值。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(\boldsymbol{S},\boldsymbol{T}\in\mathrm{M}_n(k)\)使得\(\boldsymbol{T}^{-1}\boldsymbol{AT}=\tilde{\boldsymbol A}=(a_{ij})\)上三角，\(\boldsymbol{S}^{-1}\boldsymbol{BS}=\tilde{\boldsymbol B}=(b_{ij})\)下三角。
+      把基域扩张到代数闭包（仍记为\(k\)），则存在\(\boldsymbol{S},\boldsymbol{T}\in\mathrm{M}_n(k)\)使得\(\boldsymbol{T}^{-1}\boldsymbol{AT}=\tilde{\boldsymbol A}=(a_{ij})\)上三角，\(\boldsymbol{S}^{-1}\boldsymbol{BS}=\tilde{\boldsymbol B}=(b_{ij})\)下三角。
       <p>考虑线性映射\(\varphi\colon\boldsymbol{X}\mapsto\boldsymbol{AX}-\boldsymbol{XB}\)，\(\psi\colon \boldsymbol{X}\mapsto\boldsymbol{\tilde AX}-\boldsymbol{X\tilde B}\)。不难验证它们相似，其中过渡映射为\(\sigma\colon \boldsymbol{X}\mapsto\boldsymbol{TX}\boldsymbol{S}^{-1}\)。因此只需要考虑\(\tilde{\boldsymbol{A}}\)，\(\tilde{\boldsymbol{B}}\)的情况即可。</p>
       <p>考虑线性映射\(\psi\)在基\(\boldsymbol{E}_{11},\ldots,\boldsymbol{E}_{nn}\)下的表示矩阵。先看
       \[\psi(\boldsymbol{E}_{ij})=\begin{pmatrix}
-              &amp;&amp;a_{11}\\
-              &amp;&amp;\vdots\\
-              -b_{j1}&amp;\cdots&amp;a_{ii}-b_{jj}\\
-              &amp;&amp;&amp;&amp;&amp;&amp;&amp;\\
-              &amp;&amp;&amp;&amp;&amp;&amp;&amp;\\
+              &amp; &amp; a_{1i} &amp; &amp;\\
+              &amp; &amp; \vdots &amp; &amp;\\
+              -b_{j1}&amp;\cdots&amp;a_{ii}-b_{jj}&amp;\cdots&amp;-b_{jn}\\
+              &amp; &amp; \vdots &amp; &amp;\\
+              &amp; &amp; a_{ni} &amp; &amp;
           \end{pmatrix}_{n\times n},
       \]
       其中空缺的位置为零。所以表示矩阵为一个上三角阵
@@ -869,7 +868,7 @@
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e74"><span class="env-name">定义11.5.</span>
-      对一个零化多项式\(f(x)=(x-\lambda_1)^{a_1}\cdots(x-\lambda_r)^{a_r}\)，定义<em>广义特征子空间</em>为有限并\[\overline{V}_{\lambda_i}:=\operatorname{ker}(\lambda_i\boldsymbol{I}-\boldsymbol{A})^{\infty}=\bigcup_{s=1}^\infty\operatorname{ker}(\lambda_i\boldsymbol{I}-\boldsymbol{A})^{s}=\operatorname{ker}(\lambda_i\boldsymbol{I}-\boldsymbol{A})^{a_i}.
+      对一个零化多项式\(f(x)=(x-\lambda_1)^{a_1}\cdots(x-\lambda_r)^{a_r}\)，定义<em>广义特征子空间</em>为\[\overline{V}_{\lambda_i}:=\operatorname{ker}(\lambda_i\boldsymbol{I}-\boldsymbol{A})^{\infty}=\bigcup_{s=1}^\infty\operatorname{ker}(\lambda_i\boldsymbol{I}-\boldsymbol{A})^{s}=\operatorname{ker}(\lambda_i\boldsymbol{I}-\boldsymbol{A})^{a_i}.
       \]</div>
 
     <div class="env thm" id="e75"><span class="env-name">引理11.6.</span>
@@ -914,7 +913,7 @@
       取\(\overline{V}_{\lambda_1},\ldots,\overline{V}_{\lambda_r}\)的基 \(\alpha_{11},\ldots,\alpha_{1d_1},\ldots,\alpha_{r1},\ldots,\alpha_{rd_r}\)，那么\(\boldsymbol{A}\)在这组基下的表示是分块对角阵。</div>
 
     <div class="env thm" id="e79"><span class="env-name">推论11.10.</span>
-      \((\lambda\boldsymbol{I}-\boldsymbol{A})|_{\overline{V}_{\lambda_i}}\)幂零。</div>
+      \((\lambda_i\boldsymbol{I}-\boldsymbol{A})|_{\overline{V}_{\lambda_i}}\)幂零。</div>
 
     <div class="env def" id="e80"><span class="env-name">定义11.11.</span>
       设\(\boldsymbol{A}\)是幂零矩阵，记\(s\)是<em>幂零指数</em>，即\(\boldsymbol{A}^s=0\)，\(\boldsymbol{A}^{s-1}\ne 0\)。显然\(s\leqslant n\)。</div>
@@ -993,7 +992,7 @@
     <div class="proof"><span class="env-name">证明.</span>
       考虑任意\(0\ne v\in V_x\)，按照基写成
       \[v=k_{i_1}\boldsymbol{A}^{i_1}x+\cdots+k_{i_s}\boldsymbol{A}^{i_s}x,\]
-      其中\(i_1&lt;\cdots&lt;i_S\)，\(k_{i_1},\ldots,k_{i_s}\)非零。注意\(\operatorname{age}(k_{i_j}\boldsymbol{A}^{i_j}x)=\operatorname{age}(x)+i_j\)，因此利用三角不等式，
+      其中\(i_1&lt;\cdots&lt;i_s\)，\(k_{i_1},\ldots,k_{i_s}\)非零。注意\(\operatorname{age}(k_{i_j}\boldsymbol{A}^{i_j}x)=\operatorname{age}(x)+i_j\)，因此利用三角不等式，
       \[\operatorname{age}(v)=\operatorname{age}(k_{i_1}\boldsymbol{A}^{i_1}x)=\operatorname{age}(x)+i_1.\]
       不难验证\(v\)是纯血的。
       <span class="qed">∎</span></div>
@@ -1053,16 +1052,16 @@
       且\(\langle v_i\rangle\cong R/p^{d_i}R\) 对某个正整数\(d_i\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      不妨设\(V\ne 0\)，且\(V=\langle v_1,\ldots,v_m\rangle\)，对\(m\)用归纳法，奠基显然。
+      不妨设\(V\ne 0\)，且\(V=\langle \alpha_1,\ldots,\alpha_m\rangle\)，对\(m\)用归纳法，奠基显然。
       <p>设\(d_i\)是最小的满足\(p^{d_i}\alpha_i=0\)的正整数，不妨设\(d_1\geqslant \cdots\geqslant d_m\)。令\(s=d_1\)，则\(p^sv=0\)对任意\(v\in V\)成立。考虑商映射
       \[\pi\colon V\to V/\langle \alpha_1\rangle=\bigl\langle\pi(\alpha_2),\ldots,\pi(\alpha_m)\bigr\rangle,\]
       归纳假设给出存在\(w_2,\ldots,w_m\in V/\langle \alpha_1\rangle\)使得
       \[V/\langle \alpha_1\rangle=\bigoplus_{i=2}^m\langle w_i\rangle.\]
       固定\(i\)，设\(u_i\in V\)满足\(\pi(u_i)=w_i\)，且\(r\)是最小的满足\(p^rw_i=0\)的正整数，记\(p^ru_i=a\alpha_1\)。</p>
       <p>记\(a=p^eb\)，其中\((b,p)=1\)，断言\(e\geqslant r\)。若不然，则\(r-e\geqslant 1\)，那么
-      \[0\ne p^{s-1}\alpha_1=p^{s-1}(xb+yp)\alpha_1=p^{s-1}xb\alpha_1=p^{r-e-1}(p^{s-r}a\alpha_1)=p^{r-e-1}(p^su_i)=0,\]
+      \[0\ne p^{s-1}\alpha_1=p^{s-1}(xb+yp)\alpha_1=p^{s-1}xb\alpha_1=p^{r-e-1}(xp^{s-r}a\alpha_1)=p^{r-e-1}(xp^su_i)=0,\]
       矛盾。记\(v_i=u_i-bp^{e-r}\alpha_1\)，则\(p^rv_i=0\)。容易验证\(\pi|_{\langle v_i\rangle }\colon \langle v_i\rangle \to\langle w_i\rangle\)是双射，进而不难验证
-      \[V=\bigoplus_{i=1}^m\langle v_i\rangle,\]得证。
+      \[V=\langle\alpha_1\rangle\oplus\bigoplus_{i=2}^m\langle v_i\rangle,\]得证。
       <span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e106"><span class="env-name">定理13.6（PID上的有限生成模结构定理）.</span>
@@ -1102,7 +1101,7 @@
           \vdots&amp;\vdots&amp;\ddots&amp;0&amp;\vdots\\
           0&amp;0&amp;0&amp;1&amp;q_{n+s-1}
       \end{pmatrix},\]
-      记最后的矩阵为\(\boldsymbol{C}\in\mathrm{M}_n(k)\)。迭代就有
+      记最后的矩阵为\(\boldsymbol{C}_n\in\mathrm{M}_s(k)\)。若诸\(q_i\)不依赖\(n\)，则\(\boldsymbol{C}_n=\boldsymbol{C}\)与\(n\)无关，此时迭代就有
       \[(a_{n+1},\ldots,a_{n+s})=(a_1,\ldots,a_s)\boldsymbol{C}^n.\]
       将\(\boldsymbol{C}\)对角化，就得到了中学所学的递推公式。
       <span class="qed">∎</span></div>
@@ -1119,8 +1118,8 @@
           0&amp;1\\
           -1&amp;0
       \end{pmatrix}\begin{pmatrix}
-          s'\\
-          s''
+          s\\
+          s'
       \end{pmatrix},\]
       对角化后得到
       \[\begin{pmatrix}
@@ -1162,11 +1161,11 @@
       <p>首先不难看出\(\boldsymbol{A}v&gt;0\)与\(\boldsymbol{A}v\geqslant \rho v\)。若\(\boldsymbol{A}v\ne \rho v\)，则\(\boldsymbol{A}(\boldsymbol{A}v-\rho v)&gt;0\)。取\(\varepsilon,t&gt;0\)，使得\[\boldsymbol{A}(\boldsymbol{A}v-\rho v)&gt;\varepsilon\boldsymbol{A}v,\quad w=t\boldsymbol{A}v\in S.\]
       条件变为\(\boldsymbol{A}w&gt;(\rho+\varepsilon)w\)，那么\(\mathcal L(w)&gt;\rho+\varepsilon\)，与极大值矛盾，因此\(\boldsymbol{A}v=\rho v\)，\(v=\rho^{-1}\boldsymbol{A}v&gt;0\)。</p>
       <p>设\(\mu\in\mathbb{C}\)是\(\boldsymbol{A}\)的特征值，\(\boldsymbol{A}w=\mu w\)，我们证明\(|\mu|\leqslant \rho\)，这样就有\(\rho(\boldsymbol{A})\leqslant \rho\)，断言得证。不妨设\(|w|=1\)，\(w'\in S\)是将\(w\)各分量取模长后得到的向量，那么
-      \[\boldsymbol{A}w'=\left(\sum_{j=1}^na_{ij}|w_j|\right)_n\geqslant \left(\left|\sum_{j=1}^na_{ij}w_j\right|\right)_n=|\mu|\cdot w',\]
+      \[\boldsymbol{A}w'=\left(\sum_{j=1}^na_{ij}|w_j|\right)_i\geqslant \left(\left|\sum_{j=1}^na_{ij}w_j\right|\right)_i=|\mu|\cdot w',\]
       从而\(\mathcal L(w')\geqslant |\mu|\)，得证。</p>
       <p>设\(|\mu|=\rho\)，我们证明\(\mu\in\mathbb{R}_+\)，这样就有\(\mu=\rho\)，第二条结论得证。注意此时
       \[\sum_{j=1}^na_{ij}|w_j|=\left|\sum_{j=1}^na_{ij}w_j\right|\]
-      的取等条件给出\(w_1,\ldots,w_n\)与原点在复平面上共线，从而存在\(0\ne c\in\mathbb{C}\)，\(0\ne u\in\mathbb{R}^n\)，\(u\geqslant 0\)，满足\(w=cu\)。代入得\(\boldsymbol{A}u=\lambda u\)，就知\(\lambda&gt;0\)，得证。</p>
+      的取等条件给出\(w_1,\ldots,w_n\)与原点在复平面上共线，从而存在\(0\ne c\in\mathbb{C}\)，\(0\ne u\in\mathbb{R}^n\)，\(u\geqslant 0\)，满足\(w=cu\)。代入得\(\boldsymbol{A}u=\mu u\)，就知\(\mu&gt;0\)，得证。</p>
       <p>为证明第三条结论，反设\(v\)与\(v'\)都是以\(\rho\)为特征值的特征向量，但它们不成比例。不妨设\(v&gt;0\)，\(v\)有一个分量为正数，那么可以取\(\varepsilon&gt;0\)使得\(v-\varepsilon v'\geqslant 0\)，且至少有一个但不是全部分量为零。但此时有
       \[v-\varepsilon v'=\rho^{-1}\boldsymbol{A}(v-\varepsilon v')&gt;0,\]
       矛盾。</p>
@@ -1182,7 +1181,7 @@
       设谱半径为\(\rho\)，对应的单位特征向量为\(u\)。由于\(\rho\)的代数重数为1，因此对几乎所有\(v\ne 0\)，Jordan标准型定理给出唯一的分解\(v=c_1u+v'\)，其中\(c_1\ne 0\)。那么结合定理，有
       <p>\[\begin{aligned}
         \lim_{k\to\infty}\frac{\boldsymbol{A}^kv}{|\boldsymbol{A}^k v|}&amp;=\lim_{k\to\infty}\frac{\boldsymbol{A}^kv/\rho^k}{|\boldsymbol{A}^k v/\rho^k|}\\
-        &amp;=\lim_{k\to\infty}\frac{c_1u+\boldsymbol{A}^kv'/\rho^n}{|c_1u+\boldsymbol{A}^kv'/\rho^n|}\\
+        &amp;=\lim_{k\to\infty}\frac{c_1u+\boldsymbol{A}^kv'/\rho^k}{|c_1u+\boldsymbol{A}^kv'/\rho^k|}\\
         &amp;=\frac{c_1u}{|c_1|}=\text{\(u\)或\(-u\)}.
       \end{aligned}\]</p>
       <span class="qed">∎</span></div>
@@ -1202,7 +1201,7 @@
     <div class="proof"><span class="env-name">证明.</span>
       考虑单纯形
       \[\Delta^{n-1}=\{x\in\mathbb{R}^n\mid x_i\geqslant 0,x_1+\cdots+x_n=1\},\]
-      这是一个非空凸集。考虑连续映射\(T\colon \Delta^{n-1}\to\Delta^{n-1}\)，\(x\mapsto \boldsymbol{A}x/|\boldsymbol{A}x|\)。由于\(\boldsymbol{A}x&gt;0\)，因此定义良好。Brouwer不动点定理给出不动点\(x^*\)，即\(\boldsymbol{A}x^*/|\boldsymbol{A}x^*|=x^*\)，这就给出正的特征值\(|\boldsymbol{A}x^*|\)。
+      这是一个非空凸集。考虑连续映射\(T\colon \Delta^{n-1}\to\Delta^{n-1}\)，\(x\mapsto \boldsymbol{A}x/\sum_i(\boldsymbol{A}x)_i\)。由于\(\boldsymbol{A}x&gt;0\)，因此定义良好。Brouwer不动点定理给出不动点\(x^*\)，即\(\boldsymbol{A}x^*/\sum_i(\boldsymbol{A}x^*)_i=x^*\)，这就给出正的特征值\(\sum_i(\boldsymbol{A}x^*)_i\)。
       <span class="qed">∎</span></div>
 
   </article>

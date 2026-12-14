@@ -84,7 +84,7 @@
     <div class="proof"><span class="env-name">证明.</span>
       显然是等价关系。后一句话从下面的交换图中一眼看穿：
       <figure><img class="dia-img" src="dia/aa2-01-f1.svg" alt="交换图：左上 \F^n 与右上 \F^m 经 A 相连，左侧竖箭头 Q 向下、右侧竖箭头 P 向上，中间 V 经 𝒜 到 W，斜箭头 η、ξ、η′、ξ′ 连接四角与 V、W"></figure>
-      （非交换图的叙述可以参考矩阵的相似对应命题）
+      <p>具体地，设\(\boldsymbol A\)、\(\boldsymbol B\)分别是同一线性映射\(\mathcal A\colon V\to W\)在基\((\xi,\eta)\)、\((\xi',\eta')\)下的矩阵。若\(\xi'=\xi\boldsymbol Q\)、\(\eta'=\eta\boldsymbol P\)（\(\boldsymbol P\)、\(\boldsymbol Q\)可逆），则由坐标变换\(\boldsymbol A=\boldsymbol P\boldsymbol B\boldsymbol Q^{-1}\)，故\(\boldsymbol A\)与\(\boldsymbol B\)相抵。（交换图即上述基变换的图示，可参考矩阵的相似对应命题）</p>
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e4"><span class="env-name">定理1.4.</span>
@@ -98,7 +98,7 @@
           \boldsymbol{0}&\boldsymbol{0}
       \end{pmatrix},\]
       根据传递性，它们显然相抵。
-      <span class="qed">∎</span></div>
+      </p><span class="qed">∎</span></div>
 
     <div class="env def" id="e5"><span class="env-name">定义1.5.</span>
       矩阵
@@ -173,7 +173,7 @@
       设\(\boldsymbol{A}=(a_{ij})_{m\times n}\)，\(\boldsymbol{B}=(b_{ij})_{n\times m}\)，直接计算
       \[\begin{aligned}
         \operatorname{tr}\boldsymbol{AB}&=\operatorname{tr}\left(\sum_{k=1}^na_{ik}b_{kj}\right)_{m\times m}=\sum_{i=1}^{m}\sum_{k=1}^na_{ik}b_{ki}\\
-        &=\sum_{i=1}^n\sum_{k=1}^m a_{ik}b_{ki}=\operatorname{tr}\left(\sum_{k=1}^mb_{ik}a_{kj}\right)_{n\times n}=\operatorname{tr}\boldsymbol{BA}.
+        &=\sum_{i=1}^n\sum_{k=1}^m a_{ki}b_{ik}=\operatorname{tr}\left(\sum_{k=1}^mb_{ik}a_{kj}\right)_{n\times n}=\operatorname{tr}\boldsymbol{BA}.
       \end{aligned}\]
       <span class="qed">∎</span></div>
 
@@ -233,7 +233,7 @@
         \end{pmatrix}\\
         &=(\lambda_1\alpha_1,\ldots,\lambda_n\alpha_n).
       \end{aligned}\]
-      \((\Leftarrow)\) 取\(\boldsymbol{P}=(\alpha_1,\ldots,\alpha_n)\)，根据上述过程就知满足满足条件。
+      \((\Leftarrow)\) 取\(\boldsymbol{P}=(\alpha_1,\ldots,\alpha_n)\)，根据上述过程就知满足条件。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e17"><span class="env-name">推论3.4.</span>
@@ -279,13 +279,13 @@
       取\(V_{\lambda_0}\)的一组基\(\alpha_1,\ldots,\alpha_s\)，则几何重数为\(s\)。由此扩充为\(\mathbb{F}^n\)的一组基，组成一个可逆矩阵\(\boldsymbol{P}\)，则
       \[\boldsymbol{AP}=\boldsymbol{P}\begin{pmatrix}
           \lambda_0\boldsymbol{I}_s&*\\
-          0&*
+          0&\boldsymbol{B}
       \end{pmatrix},\]
-      从而\(\boldsymbol{A}\)与上述分块矩阵相似。由下面即将证明的定理，它们的特征多项式相同，即
+      从而\(\boldsymbol{A}\)与上述分块矩阵相似（记其右下块为\(\boldsymbol{B}\)）。由下面即将证明的定理，它们的特征多项式相同，即
       \[\chi_{\boldsymbol{A}}(\lambda)=\begin{vmatrix}
-          \lambda_0\boldsymbol{I}_s&*\\
-          0&*
-      \end{vmatrix}=(\lambda-\lambda_0)^s\lvert*\rvert,\]
+          \lambda\boldsymbol{I}_s-\lambda_0\boldsymbol{I}_s&*\\
+          0&\lambda\boldsymbol{I}_{n-s}-\boldsymbol{B}
+      \end{vmatrix}=(\lambda-\lambda_0)^s\lvert\lambda\boldsymbol{I}_{n-s}-\boldsymbol{B}\rvert,\]
       得证。
       <span class="qed">∎</span></div>
 
@@ -296,9 +296,9 @@
       记\(\boldsymbol{A}=\boldsymbol{P}^{-1}\boldsymbol{BP}\)，则
       \[\chi_{\boldsymbol{A}}(\lambda)=|\lambda\boldsymbol{I}-\boldsymbol{P}^{-1}\boldsymbol{BP}|=|\boldsymbol{P}^{-1}||\lambda\boldsymbol{I}-\boldsymbol{B}||\boldsymbol{P}|=\chi_{\boldsymbol{B}}(\lambda).\]
       特征值及其代数重数的相似不变量性只是特征多项式的相似不变量性的直接推论。
-      <p>只需再证几何重数是相似不变量。设\(\boldsymbol{A}=\boldsymbol{P}^{-1}\boldsymbol{AP}\)，\(V_\lambda^{\boldsymbol{A}}\)与\(V_\lambda^{\boldsymbol{B}}\)是对应的特征子空间。</p>
+      <p>只需再证几何重数是相似不变量。设\(\boldsymbol{B}=\boldsymbol{P}^{-1}\boldsymbol{AP}\)，\(V_\lambda^{\boldsymbol{A}}\)与\(V_\lambda^{\boldsymbol{B}}\)是对应的特征子空间。</p>
       <p>任取\(V_\lambda^{\boldsymbol{A}}\)的一组基\(\alpha_1,\ldots,\alpha_s\)，则诸\(\boldsymbol{P}\alpha_i\in V_\lambda^{\boldsymbol{B}}\)。显然诸\(\boldsymbol{P}\alpha_i\)线性无关，则\(\dim V_\lambda^{\boldsymbol{B}}\geqslant\dim V_\lambda^{\boldsymbol{A}}\)，同理有另一侧，得证。
-      <span class="qed">∎</span></div>
+      </p><span class="qed">∎</span></div>
 
     <div class="env thm" id="e29"><span class="env-name">定理3.16.</span>
       \(\chi_{\boldsymbol{A}}(\lambda)\)中\(\lambda^{n-k}\)的系数是\(\boldsymbol{A}\)的所有\(k\)阶主子式之和乘\((-1)^{k}\)。</div>
@@ -316,7 +316,7 @@
       \(\boldsymbol{A}\)可对角化的充要条件是存在\(\mathbb{F}^n\)的一组基可由\(\boldsymbol{A}\)的所有特征向量组成。</div>
 
     <div class="env def" id="e33"><span class="env-name">定义4.2.</span>
-      称\(\operatorname{diag}\{\lambda_1,\ldots,\lambda_n\}\)为可对角化矩阵\(\boldsymbol{A}\)的一个<em>相似标准型</em>。详细标准型在相差一个对角置换的意义下唯一。事实上，\(\lambda_1,\ldots,\lambda_n\)正是\(\boldsymbol{A}\)的特征值。</div>
+      称\(\operatorname{diag}\{\lambda_1,\ldots,\lambda_n\}\)为可对角化矩阵\(\boldsymbol{A}\)的一个<em>相似标准型</em>。相似标准型在相差一个对角元置换的意义下唯一。事实上，\(\lambda_1,\ldots,\lambda_n\)正是\(\boldsymbol{A}\)的特征值。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
       矩阵
@@ -328,6 +328,7 @@
       是否可对角化？若可以，求对角矩阵\(\boldsymbol{D}\)及过渡矩阵\(\boldsymbol{P}\)，使得\(\boldsymbol{A}=\boldsymbol{P}^{-1}\boldsymbol{DP}\)。</div>
 
     <div class="proof"><span class="env-name">解.</span>
+      注意\(\lambda_2,\lambda_3\notin\mathbb R\)，故\(\boldsymbol A\)在\(\mathbb R\)上不可对角化；以下在\(\mathbb C\)上考虑。
       计算得特征多项式
       \[\chi_{\boldsymbol{A}}(\lambda)=(\lambda-2)(\lambda^2-2\lambda+2),\]
       那么\(\boldsymbol{A}\)有三个特征值\(\lambda_1=2\)，\(\lambda_2=1+\mathrm{i}\)，\(\lambda_3=1-\mathrm{i}\)。对应的特征向量分别为
@@ -350,7 +351,7 @@
         \boldsymbol{P}=\begin{pmatrix}
           -2&-1+2\mathrm{i}&-1-2\mathrm{i}\\
           1&1-\mathrm{i}&1+\mathrm{i}\\
-          1&2&1
+          1&2&2
         \end{pmatrix}^{-1}\\
         &=\frac{1}{2}\begin{pmatrix}
           -4&-8&2\\
@@ -358,6 +359,7 @@
           1-\mathrm{i}&2-3\mathrm{i}&\mathrm{i}
         \end{pmatrix}.
       \end{aligned}\]
+      即\(\boldsymbol A\)在\(\mathbb C\)上可对角化，且\(\boldsymbol A=\boldsymbol P^{-1}\boldsymbol D\boldsymbol P\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e34"><span class="env-name">命题4.3.</span>
@@ -367,9 +369,9 @@
       设\(\alpha_1,\ldots,\alpha_s\)是两两不同的特征值\(\lambda_1,\ldots,\lambda_s\)对应的特征向量，再记\(k_1\alpha_1+\cdots+k_s\alpha_s=0\)。那么
       \[0=\boldsymbol{A}(k_1\alpha_1+\cdots+k_s\alpha_s)=k_1\lambda_1\alpha_1+\cdots+k_s\lambda_s\alpha_s,\]
       另有
-      \[k_1\lambda_s\alpha_1+\cdots+k_1\lambda_s\alpha_1,\]
+      \[k_1\lambda_s\alpha_1+\cdots+k_s\lambda_s\alpha_s=0.\]
       那么
-      \[k_1(\lambda_1-\lambda_s)\alpha_1+\cdots+k_{s-1}(\lambda_{s-1}-\lambda_s)\alpha_s=0.\]
+      \[k_1(\lambda_1-\lambda_s)\alpha_1+\cdots+k_{s-1}(\lambda_{s-1}-\lambda_s)\alpha_{s-1}=0.\]
       以此类推，最终划归为一个向量的情形
       \[k_1(\lambda_1-\lambda_s)\cdots(\lambda_1-\lambda_{2})\alpha_1=0,\]
       得\(k_1=0\)，同理，所有\(k_i\)都为零。
@@ -382,7 +384,7 @@
       \(\boldsymbol{A}\)可对角化的充要条件是\(\boldsymbol{A}\)所有特征值的代数重数之和等于几何重数之和。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(\lambda_0\)是\(A\in\mathrm{M}_{n}(\mathbb{F})\)的特征值，解非齐次线性方程组\((\lambda_0\boldsymbol{I}-\boldsymbol{A})\boldsymbol{X}=0\)，得到基础解系\(\xi_1,\ldots,\xi_s\)，那么
+      设\(\lambda_0\)是\(A\in\mathrm{M}_{n}(\mathbb{F})\)的特征值，解齐次线性方程组\((\lambda_0\boldsymbol{I}-\boldsymbol{A})\boldsymbol{X}=0\)，得到基础解系\(\xi_1,\ldots,\xi_s\)，那么
       \[\dim V_{\lambda_0}=s=n-\operatorname{rank}(\lambda_0\boldsymbol{I}-\boldsymbol{A}),\]
       这就得到\(\boldsymbol{A}\)可对角化的充要条件是\(\boldsymbol{A}\)的几何重数之和为\(n\)。又因为代数重数不大于\(n\)，不小于几何重数，这就完成了证明。
       <span class="qed">∎</span></div>
@@ -429,7 +431,7 @@
       实际上进一步地，过渡矩阵还能在\(\operatorname{SO}_n(\mathbb{R})\)中取。</div>
 
     <div class="env def" id="e41"><span class="env-name">定义5.5.</span>
-      若存在\(\boldsymbol{P}\in \operatorname{O}_n(\mathbb{R})\)使得\(\operatorname{P}^{-1}\boldsymbol{AP}=\boldsymbol{B}\)，则称\(\boldsymbol{A}\)与\(\boldsymbol{B}\) <em>正交相似</em>。</div>
+      若存在\(\boldsymbol{P}\in \operatorname{O}_n(\mathbb{R})\)使得\(\boldsymbol{P}^{-1}\boldsymbol{AP}=\boldsymbol{B}\)，则称\(\boldsymbol{A}\)与\(\boldsymbol{B}\) <em>正交相似</em>。</div>
 
     <div class="env thm" id="e42"><span class="env-name">推论5.6.</span>
       两个实对称矩阵正交相似的充要条件是它们相似。</div>

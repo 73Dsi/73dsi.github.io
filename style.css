@@ -10,7 +10,7 @@
   --serif: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
   --sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
           "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-  --max-width: 720px;     /* 内容最大宽度 */
+  --max-width: 1024px;    /* 内容最大宽度 */
   color-scheme: light;
 }
 
@@ -618,3 +618,8 @@ html { scroll-padding-top: 56px; }
 ol.paren { list-style: none; margin: 0.4em 0 0.4em 1.6em; padding-left: 0; counter-reset: paren; }
 ol.paren > li { counter-increment: paren; }
 ol.paren > li::before { content: "(" counter(paren) ") "; }
+ol.alpha { list-style: none; margin: 0.4em 0 0.4em 1.6em; padding-left: 0; counter-reset: alpha; }
+ol.alpha > li { counter-increment: alpha; }
+ol.alpha > li::before { content: "(" counter(alpha, lower-alpha) ") "; }
+.note-body ol.prob .src { color: var(--muted); font-size: 0.85em; }
+#an3-ex ol.prob { margin-left: 1.6em; }

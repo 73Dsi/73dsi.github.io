@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学分析 III · 习题课 · 讲义</title>
+<meta name="description" content="数学分析 III（H）习题课中文讲义：九份习题讲义共 79 题按六章知识结构重排（Euclid 空间的拓扑、多元映射的连续性、可微性与微分、逆映射定理及其应用、Riemann 积分、曲线积分），每题保留原题号与出处">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../analysis-iii.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">数学分析 III · 习题课 · 题目汇编</h1>
+    <p class="disclaimer"><span data-lang="zh">题目抄自习题讲义，如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1 Euclid 空间的拓扑</a>
+      <ol>
+        <li><a href="#s1-1">1.1 内积、范数与等价范数</a></li>
+        <li><a href="#s1-2">1.2 有界集、Cauchy 列与序列收敛</a></li>
+        <li><a href="#s1-3">1.3 开集、闭集的判别与运算</a></li>
+        <li><a href="#s1-4">1.4 内部、闭包、边界与聚点</a></li>
+        <li><a href="#s1-5">1.5 紧性、Lebesgue 数与分离性</a></li>
+      </ol>
+    </li>
+    <li><a href="#s2">2 多元映射的连续性</a>
+      <ol>
+        <li><a href="#s2-1">2.1 重极限、累次极限与无穷小量</a></li>
+        <li><a href="#s2-2">2.2 连续性的等价刻画与判别</a></li>
+        <li><a href="#s2-3">2.3 连续函数的整体性质</a></li>
+        <li><a href="#s2-4">2.4 矩阵群与连通性</a></li>
+      </ol>
+    </li>
+    <li><a href="#s3">3 多元映射的可微性和微分</a>
+      <ol>
+        <li><a href="#s3-1">3.1 方向导数与偏导数</a></li>
+        <li><a href="#s3-2">3.2 可微性、连续性与 \(C^{1}\)</a></li>
+        <li><a href="#s3-3">3.3 中值定理与一致连续</a></li>
+        <li><a href="#s3-4">3.4 高阶偏导数与 Taylor 公式</a></li>
+        <li><a href="#s3-5">3.5 复合求导、极坐标与 Laplace 算子</a></li>
+        <li><a href="#s3-6">3.6 齐次函数与凸函数</a></li>
+      </ol>
+    </li>
+    <li><a href="#s4">4 逆映射定理及其应用</a>
+      <ol>
+        <li><a href="#s4-1">4.1 复合映射的 Jacobi 矩阵与球坐标</a></li>
+        <li><a href="#s4-2">4.2 隐函数定理与隐函数的极值</a></li>
+        <li><a href="#s4-3">4.3 秩定理与局部标准形</a></li>
+        <li><a href="#s4-4">4.4 整体逆映射定理</a></li>
+        <li><a href="#s4-5">4.5 Lagrange 乘子法与条件极值</a></li>
+      </ol>
+    </li>
+    <li><a href="#s5">5 多元函数的 Riemann 积分</a>
+      <ol>
+        <li><a href="#s5-1">5.1 积分与极限交换</a></li>
+        <li><a href="#s5-2">5.2 累次积分与积分计算</a></li>
+        <li><a href="#s5-3">5.3 积分不等式与估值</a></li>
+        <li><a href="#s5-4">5.4 几何应用：立体的体积</a></li>
+        <li><a href="#s5-5">5.5 变量代换</a></li>
+      </ol>
+    </li>
+    <li><a href="#s6">6 曲线和曲线积分</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="an3-ex">
+
+
+    <h3 id="s1">1 Euclid 空间的拓扑</h3>
+    <h4 id="s1-1">1.1 内积、范数与等价范数</h4>
+    <ol class="prob">
+      <li><span class="lab">1.</span>对于 \(\mathbb{R}^{n}\) 中的 Euclid 范数，
+<ol class="alpha"><li>求证 \(x,y\in\mathbb{R}^{n}\) 正向平行当且仅当 \(\|x+y\|=\|x\|+\|y\|\).</li><li>求证 \(\bigl|\|x\|-\|y\|\bigr|\le\|x-y\|\).</li><li>若 \(\langle x,y\rangle=0\)，我们称 \(x,y\) 正交。证明下面的“Pythagorean 定理”：若 \(x,y\) 正交，则\[
+\|x+y\|^{2}=\|x\|^{2}+\|y\|^{2}.
+\]
+</li><li>证明“平行四边形定理”：\[
+\|x+y\|^{2}+\|x-y\|^{2}=2\bigl(\|x\|^{2}+\|y\|^{2}\bigr),\qquad \forall x,y\in\mathbb{R}^{n}.
+\]
+</li></ol></li>
+      <li><span class="lab">2.</span>对于 \(\mathbb{R}^{n}\) 中的两个范数 \(\|\cdot\|^{\prime},\|\cdot\|^{\prime\prime}\)，如果存在 \(m,M&gt;0\)，使得对任意 \(x\in\mathbb{R}^{n}\)，有
+\[
+m\|x\|^{\prime\prime}\le\|x\|^{\prime}\le M\|x\|^{\prime\prime},
+\]
+我们称 \(\|\cdot\|^{\prime}\) 与 \(\|\cdot\|^{\prime\prime}\) 等价。
+<ol class="alpha"><li>（自反性）对任意范数 \(\|\cdot\|^{\prime}\)，求证 \(\|\cdot\|^{\prime}\) 与自身等价；</li><li>（对称性）若 \(\|\cdot\|^{\prime}\) 与 \(\|\cdot\|^{\prime\prime}\) 等价，求证 \(\|\cdot\|^{\prime\prime}\) 与 \(\|\cdot\|^{\prime}\) 等价；</li><li>（传递性）若 \(\|\cdot\|^{\prime}\) 与 \(\|\cdot\|^{\prime\prime}\) 等价，\(\|\cdot\|^{\prime\prime}\) 与 \(\|\cdot\|^{\prime\prime\prime}\) 等价，求证 \(\|\cdot\|^{\prime}\) 与 \(\|\cdot\|^{\prime\prime\prime}\) 等价；</li><li>求证无穷范数 \(\displaystyle\|x\|_{\infty}:=\max_{1\le i\le n}|x_{i}|\) 与 \(1\)-范数 \(\displaystyle\|x\|_{1}:=\sum_{1\le i\le n}|x_{i}|\) 确实是 \(\mathbb{R}^{n}\) 中的范数；</li><li>求证无穷范数 \(\|\cdot\|_{\infty}\)、\(1\)-范数 \(\|\cdot\|_{1}\) 与 Euclid 范数两两等价；</li><li>画出 \(\mathbb{R}^{2}\) 中以上三种范数对应的单位球的图像；</li><li>对 \(p&gt;1\)，定义 \(p\)-范数为 \(\displaystyle\|x\|_{p}:=\Bigl(\sum_{1\le i\le n}|x_{i}|^{p}\Bigr)^{1/p}\)，求证 \(\|\cdot\|_{p}\) 确实是一个范数，且此 \(p\)-范数与上面三个范数等价；（提示：应用 Minkowski 不等式）</li><li>对任意范数 \(\|\cdot\|^{\prime}\)，试参考序列收敛的定义给出序列 \(\{x_{n}\}\) 关于范数 \(\|\cdot\|^{\prime}\) 收敛的定义；</li><li>若 \(\|\cdot\|^{\prime}\) 与 \(\|\cdot\|^{\prime\prime}\) 等价，则序列 \(\{x_{n}\}\) 关于范数 \(\|\cdot\|^{\prime}\) 收敛当且仅当序列 \(\{x_{n}\}\) 关于范数 \(\|\cdot\|^{\prime\prime}\) 收敛。</li></ol></li>
+      <li><span class="lab">3.</span>设 \(\|\cdot\|^{\prime}\) 与 \(\|\cdot\|^{\prime\prime}\) 是 \(\mathbb{R}^{n}\) 与 \(\mathbb{R}^{m}\) 上的任意两个范数，对任意 \((x,y)\in\mathbb{R}^{n}\times\mathbb{R}^{m}=\mathbb{R}^{n+m}\)，定义
+\[
+\begin{gathered}
+\|(x,y)\|_{a}:=\sqrt{\|x\|^{\prime\,2}+\|y\|^{\prime\prime\,2}},\\
+\|(x,y)\|_{b}:=\|x\|^{\prime}+\|y\|^{\prime\prime},\\
+\|(x,y)\|_{c}:=\max\bigl\{\|x\|^{\prime},\|y\|^{\prime\prime}\bigr\},
+\end{gathered}
+\]
+求证 \(\|\cdot\|_{a},\|\cdot\|_{b},\|\cdot\|_{c}\) 都是 \(\mathbb{R}^{n+m}\) 上的范数。
+</li>
+    </ol>
+    <h4 id="s1-2">1.2 有界集、Cauchy 列与序列收敛</h4>
+    <ol class="prob">
+      <li><span class="lab">4.</span>求证：对于 \(\mathbb{R}^{n}\) 中非空集合 \(A\)，\(A\) 有界当且仅当 \(\displaystyle\sup_{x\in A}\|x\|&lt;+\infty\).
+</li>
+      <li><span class="lab">5.</span>求证：\(\mathbb{R}^{n}\) 中的序列 \(\{x_{k}\}\) 收敛当且仅当 \(\{x_{k}\}\) 是一个 Cauchy 序列。
+</li>
+      <li><span class="lab">6.</span>求证：\(\mathbb{R}^{n}\) 中的 Cauchy 序列有界。
+</li>
+      <li><span class="lab">7.</span>对 \(\mathbb{R}^{n}\) 中的序列 \(\{x_{k}\}\)，求证：若级数 \(\displaystyle\sum_{k=1}^{\infty}\|x_{k+1}-x_{k}\|\) 收敛，则序列 \(\{x_{k}\}\) 收敛。
+</li>
+    </ol>
+    <h4 id="s1-3">1.3 开集、闭集的判别与运算</h4>
+    <ol class="prob">
+      <li><span class="lab">8.</span>判断下列集合是开集，闭集，既开又闭还是不开不闭。如果没有明确答案，请举例说明。
+<ol class="alpha"><li>\(\mathbb{R}^{n}\) 中的有限点集；</li><li>\(\mathbb{R}^{n}\) 中的可数点集；</li><li>\(\bigl\{x=(x_{1},\dots,x_{n})\in\mathbb{R}^{n}: f(x)=0,\ f\in\mathbb{R}[x_{1},\dots,x_{n}]\ \text{为一实系数多项式}\bigr\}\)；</li><li>对 \(n\times n\) 方阵 \(A=(a_{ij})_{n\times n}\)，可将其视为一 \(n^{2}\) 维向量，即 \(A\in\mathbb{R}^{n^{2}}\)。在这种看法下，考虑集合 \(\bigl\{A\in\mathbb{R}^{n^{2}}:\det(A)\neq0\bigr\}\)。</li></ol></li>
+      <li><span class="lab">9.</span><ol class="alpha"><li>构造开集列 \(\{G_{k}\}\) 使得 \(\displaystyle\bigcap_{k}G_{k}=\{x\in\mathbb{R}^{n}:\|x\|\le1\}\)；</li><li>构造闭集列 \(\{F_{k}\}\) 使得 \(\displaystyle\bigcup_{k}F_{k}=\{x\in\mathbb{R}^{n}:\|x\|&lt;1\}\)。</li></ol></li>
+      <li><span class="lab">10.</span>定义投影算子 \(P:\mathbb{R}^{2}\to\mathbb{R}\)，使得 \(P\bigl((x,y)\bigr)=x\)。求证：\(P\) 把开集映为开集。注意：\(P\) 不一定把闭集映为闭集。请举例说明。
+</li>
+      <li><span class="lab">11.</span>计算：\(\overline{\mathbb{Q}}=?\)\quad \(\mathbb{Q}^{\circ}=?\)\quad \(\partial\mathbb{Q}=?\)\quad \(\overline{\mathbb{Q}}^{\,c}=?\)\quad \((\mathbb{Q}^{c})^{\circ}=?\)\quad \(\partial(\mathbb{Q}^{c})=?\)
+</li>
+      <li><span class="lab">12.</span>求证：
+<ol class="alpha"><li>\(A\) 是开集当且仅当 \(A^{\circ}=A\)；</li><li>\((A^{\circ})^{\circ}=A^{\circ}\)，\quad \(A^{\circ}=\overline{A^{c}}^{\,c}\)；</li><li>若 \(A\subset B\)，则 \(A^{\circ}\subset B^{\circ}\)；</li><li>\((A\cap B)^{\circ}=A^{\circ}\cap B^{\circ}\)，并举例说明 \((A\cup B)^{\circ}\neq A^{\circ}\cup B^{\circ}\)。</li></ol></li>
+    </ol>
+    <h4 id="s1-4">1.4 内部、闭包、边界与聚点</h4>
+    <ol class="prob">
+      <li><span class="lab">13.</span>设 \(A\subset\mathbb{R}^{n}\)。
+<ol class="alpha"><li>求证：\(x\in\partial A\) 当且仅当对任意 \(\delta&gt;0\)，\(B(x,\delta)\cap A\neq\varnothing\) 且 \(B(x,\delta)\cap A^{c}\neq\varnothing\)；</li><li>求证：\(\partial A=\overline{A}\setminus A^{\circ}\)，\ \(\partial A=\overline{A}\cap\overline{A^{c}}\)；</li><li>求证：\(\partial A\) 是闭集。</li></ol></li>
+      <li><span class="lab">14.</span>记 \(A^{d}\) 为集合 \(A\subset\mathbb{R}^{n}\) 的所有聚点的集合。求证：\(A^{d}\) 的所有聚点都在 \(A^{d}\) 中，即 \((A^{d})^{d}\subset A^{d}\).
+</li>
+      <li><span class="lab">15.</span>求证：\(A^{\circ}\) 是 \(A\) 中最大的开子集；\(\overline{A}\) 是包含 \(A\) 的最小闭集。
+</li>
+      <li><span class="lab">16.</span>求证：
+<ol class="alpha"><li>\(A\) 是闭集当且仅当 \(A=\overline{A}\)；</li><li>\(\overline{\overline{A}}=\overline{A}\)；</li><li>若 \(A\subset B\)，则 \(\overline{A}\subset\overline{B}\)；</li><li>\(\overline{A\cup B}=\overline{A}\cup\overline{B}\)，并举例说明 \(\overline{A\cap B}\neq\overline{A}\cap\overline{B}\)。</li></ol></li>
+      <li><span class="lab">17.</span>求证：
+<ol class="alpha"><li>\(\partial\overline{A}\subset\partial A\)，\ \(\partial(A^{\circ})\subset\partial A\)，\ \(\partial(A\cup B)\subset\partial A\cup\partial B\)；</li><li>若 \(\overline{A}\cap\overline{B}=\varnothing\)，则 \(\partial(A\cup B)=\partial A\cup\partial B\)；</li><li>\(A\) 是开集当且仅当 \(\partial A=\overline{A}\setminus A\)。</li></ol></li>
+    </ol>
+    <h4 id="s1-5">1.5 紧性、Lebesgue 数与分离性</h4>
+    <ol class="prob">
+      <li><span class="lab">18.</span>求证：紧集的闭子集是紧集。
+</li>
+      <li><span class="lab">19.</span>请证明下列“紧集套”定理：设 \(\{F_{k}\}\subset\mathbb{R}^{n}\) 是一个非空的闭集列，满足
+<ol class="paren"><li>\(F_{k+1}\subset F_{k}\)；</li><li>\(\operatorname{diam}(F_{k})\to\ell&lt;\infty\)，</li></ol>那么 \(\displaystyle\bigcap_{k\in\mathbb{N}}F_{k}\) 非空。
+</li>
+      <li><span class="lab">20.</span>求证：对紧集 \(A\) 的任一开覆盖 \(\{U_{\lambda}\}_{\lambda\in\Lambda}\)，存在正数 \(\beta&gt;0\)，使得对 \(\forall x\in A\)，\(\exists\lambda\in\Lambda\)，\(B(x,\beta)\subset U_{\lambda}\)。此常数 \(\beta&gt;0\) 称为 Lebesgue 数。
+</li>
+      <li><span class="lab">21.</span>求证：\(\mathbb{R}^{n}\) 中的紧子集存在可数稠密子集，即对紧集 \(A\)，存在可数序列 \(\{x_{n}\}\)，使得对 \(\forall x\in A\)，\(\forall\varepsilon&gt;0\)，\(\exists n\in\mathbb{N}\)，使得 \(x_{n}\in B(x,\varepsilon)\)。我们也称紧集具有可分性。
+</li>
+      <li><span class="lab">22.</span><ol class="alpha"><li>对 \(\mathbb{R}^{n}\) 中两点 \(x_{1},x_{2}\)，求证：存在 \(x_{1},x_{2}\) 的两个开邻域 \(U_{1},U_{2}\)，使得 \(U_{1}\cap U_{2}=\varnothing\)；</li><li>对 \(\mathbb{R}^{n}\) 中的两个有界闭集 \(S_{1},S_{2}\)，定义 \(\displaystyle d(S_{1},S_{2}):=\inf_{x_{1}\in S_{1},\,x_{2}\in S_{2}}|x_{1}-x_{2}|\)。求证：若 \(S_{1}\cap S_{2}=\varnothing\)，则 \(d(S_{1},S_{2})&gt;0\)；</li><li>对 \(\mathbb{R}^{n}\) 中的两个互不相交的有界闭集 \(S_{1},S_{2}\)，求证：存在开集 \(U_{1},U_{2}\)，使得 \(S_{1}\subset U_{1}\)，\(S_{2}\subset U_{2}\)，\(U_{1}\cap U_{2}=\varnothing\)。</li></ol></li>
+    </ol>
+    <h3 id="s2">2 多元映射的连续性</h3>
+    <h4 id="s2-1">2.1 重极限、累次极限与无穷小量</h4>
+    <ol class="prob">
+      <li><span class="lab">23.</span>计算 \(\displaystyle\lim_{(x,y)\to(0,0)}\bigl(x^{2}+y^{2}\bigr)^{x^{2}y^{2}}\).
+</li>
+      <li><span class="lab">24.</span>对函数 \(f:[0,1]\times[0,1]\to\mathbb{R}\)，请比较
+\[
+\inf_{y\in[0,1]}\sup_{x\in[0,1]}f(x,y)\qquad\text{与}\qquad \sup_{x\in[0,1]}\inf_{y\in[0,1]}f(x,y)
+\]
+的大小。
+</li>
+      <li><span class="lab">25.</span>记
+\[
+g(x,y)=\frac{|x|^{\alpha}|y|^{\beta}}{x^{4}+y^{2}},
+\]
+请问何时 \(\displaystyle\lim_{(x,y)\to(0,0)}g(x,y)\) 存在？
+</li>
+      <li><span class="lab">26.</span>求证：若函数 \(f(x,y)\) 在 \((x_{0},y_{0})\) 处极限 \(\displaystyle\lim_{(x,y)\to(x_{0},y_{0})}f(x,y)\) 与累次极限 \(\displaystyle\lim_{x\to x_{0}}\lim_{y\to y_{0}}f(x,y)\) 都存在，则他们一定相等。
+</li>
+    </ol>
+    <h4 id="s2-2">2.2 连续性的等价刻画与判别</h4>
+    <ol class="prob">
+      <li><span class="lab">27.</span>对映射 \(f:\mathbb{R}^{n}\to\mathbb{R}^{m}\)，证明如下条件等价：
+<ol class="alpha"><li>\(f\) 连续；</li><li>对任意 \(\mathbb{R}^{m}\) 中的开集 \(U\)，\(U\) 的原像是 \(\mathbb{R}^{n}\) 中的开集；</li><li>对任意 \(\mathbb{R}^{m}\) 中的闭集 \(F\)，\(F\) 的原像是 \(\mathbb{R}^{n}\) 中的闭集；</li><li>\(\forall E\subset\mathbb{R}^{n}\)，\(f(\overline{E})\subset\overline{f(E)}\).</li></ol></li>
+      <li><span class="lab">28.</span>设 \(f_{k}:D\subset\mathbb{R}^{n}\to\mathbb{R}^{m}\)，\(k\in\mathbb{N}^{*}\) 为一列连续映射。求证：若 \(\{f_{k}\}\) 一致收敛，则极限函数在 \(D\) 上连续。
+</li>
+      <li><span class="lab">29.</span>设 \(f(x,y):D\subset\mathbb{R}^{2}\to\mathbb{R}\) 分别关于 \(x\) 和 \(y\) 连续，求证：
+<ol class="alpha"><li>若 \(f(x,y)\) 关于 \(x\) 对 \(y\) 一致连续，即\[
+\begin{gathered}
+\forall x_{0},\ \forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ \text{使得}\ \forall y,\ (x_{0},y),(x,y)\in D,\\
+\text{当}\ |x-x_{0}|&lt;\delta\ \text{时},\ |f(x,y)-f(x_{0},y)|&lt;\varepsilon,
+\end{gathered}
+\]
+则 \(f:D\to\mathbb{R}\) 连续；
+</li><li>若 \(f\) 在 \(D\) 上对于 \(x\) 局部满足关于 \(y\) 一致的 Lipschitz 条件\[
+\begin{gathered}
+\forall(x_{0},y_{0})\in D,\ \exists r&gt;0,\ L&gt;0,\ \text{使得}\\
+\forall(x_{1},y),(x_{2},y)\in D\cap B_{r}\bigl((x_{0},y_{0})\bigr),\\
+|f(x_{1},y)-f(x_{2},y)|&lt;L|x_{1}-x_{2}|,
+\end{gathered}
+\]
+则 \(f:D\to\mathbb{R}\) 连续；
+</li><li>若 \(f(x,y)\) 关于 \(y\) 单调，则 \(f:D\to\mathbb{R}\) 连续。</li></ol></li>
+    </ol>
+    <h4 id="s2-3">2.3 连续函数的整体性质</h4>
+    <ol class="prob">
+      <li><span class="lab">30.</span>设 \(u=f(x,y,z)\) 在闭立方体 \([a,b]^{3}\) 上连续，试证
+\[
+g(x,y)=\max_{a\le z\le b}f(x,y,z)
+\]
+在正方形 \([a,b]^{2}\subset\mathbb{R}^{2}\) 上连续。
+</li>
+      <li><span class="lab">31.</span>对函数 \(f:D\subset\mathbb{R}^{n}\to\mathbb{R}\)，\(a\in D\)，\(\delta&gt;0\)，定义 \(f\) 在 \(D\cap B(a,\delta)\) 上的振幅为
+\[
+\omega_{f}(a,\delta):=\sup_{x\in D\cap B(a,\delta)}f(x)-\inf_{x\in D\cap B(a,\delta)}f(x).
+\]
+令 \(\omega_{f}(a)=\lim_{\delta\to0}\omega_{f}(a,\delta)\)，称为 \(f\) 在 \(a\) 点的振幅。求证：
+<ol class="alpha"><li>若 \(f\) 在 \(D\) 上有界，则对 \(\forall a\in D\)，\(\omega_{f}(a)\) 存在；</li><li>\(f\) 在 \(a\) 点连续当且仅当 \(\omega_{f}(a)=0\).</li></ol></li>
+      <li><span class="lab">32.</span>对函数 \(f:[0,1]\times[0,1]\to\mathbb{R}\)，求证：若 \(f\) 在 \(\bigl\{(x,y)\in[0,1]\times[0,1]: y=0\bigr\}\) 上连续，则存在 \(\delta&gt;0\)，使得 \(f\) 在 \(\bigl\{(x,y)\in[0,1]\times[0,1]: 0\le y\le\delta\bigr\}\) 上有界。
+</li>
+      <li><span class="lab">33.</span><ol class="alpha"><li>设 \(f:\mathbb{R}^{n}\to\mathbb{R}\) 连续，且 \(\displaystyle\lim_{\|x\|\to+\infty}f(x)=0\)，求证：\(f\) 在 \(\mathbb{R}^{n}\) 上一致连续；</li><li>设 \(f:D\subset\mathbb{R}^{n}\to\mathbb{R}\) 连续，\(D\) 为有界开集，求证：\(f\) 在 \(D\) 上一致连续当且仅当 \(\forall x_{0}\in\partial D\)，\(\displaystyle\lim_{x\in D,\,x\to x_{0}}f(x)\) 存在。</li></ol></li>
+      <li><span class="lab">34.</span>设 \(f:[a,A]\times[b,B]\to\mathbb{R}\) 连续，函数列 \(\{\varphi_{n}\}\) 在 \([a,A]\) 上一致收敛且对 \(\forall n\)，\(\forall x\in[a,A]\)，\(b\le\varphi_{n}(x)\le B\)，求证：\(\bigl\{f\bigl(x,\varphi_{n}(x)\bigr)\bigr\}\) 在 \([a,A]\) 上一致收敛。
+</li>
+    </ol>
+    <h4 id="s2-4">2.4 矩阵群与连通性</h4>
+    <ol class="prob">
+      <li><span class="lab">35.</span>设
+\[
+\mathrm{GL}(n,\mathbb{R})=\bigl\{A=(a_{ij}) \mid \det A\neq0,\ A\ \text{为}\ n\times n\ \text{实矩阵}\bigr\},
+\]
+称它为 \(n\) 阶一般线性群。证明：
+<ol class="alpha"><li>\(\mathrm{GL}(n,\mathbb{R})\) 非紧致；</li><li>\(\mathrm{GL}^{+}(n,\mathbb{R})=\{A\mid \det A&gt;0,\ A\ \text{为}\ n\times n\ \text{实矩阵}\}\) 与 \(\mathrm{GL}^{-}(n,\mathbb{R})=\{A\mid \det A&lt;0,\ A\ \text{为}\ n\times n\ \text{实矩阵}\}\) 都是道路连通的；</li><li>\(\mathrm{GL}(n,\mathbb{R})\) 不是道路连通的，也不是连通的。</li></ol></li>
+      <li><span class="lab">36.</span>求证：不存在闭区间到圆周的一对一连续对应。
+</li>
+    </ol>
+    <h3 id="s3">3 多元映射的可微性和微分</h3>
+    <h4 id="s3-1">3.1 方向导数与偏导数</h4>
+    <ol class="prob">
+      <li><span class="lab">37.</span>考虑函数
+\[
+f(x,y)=\begin{cases}\dfrac{2xy}{x^{2}+y^{2}}, &amp; (x,y)\neq(0,0),\\[0.5em] 1, &amp; (x,y)=(0,0).\end{cases}
+\]
+请问 \(f(x,y)\) 是否在某个方向存在方向导数？
+</li>
+      <li><span class="lab">38.</span>试举例说明存在函数在某点满足各个方向的方向导数均存在但不连续。
+</li>
+      <li><span class="lab">39.</span>对 \(f(x)=\|x\|\)，\(x\in\mathbb{R}^{n}\)，计算
+\[
+\frac{\partial f}{\partial x_{i}}(x),\qquad 1\le i\le n.
+\]
+</li>
+      <li><span class="lab">40.</span>对 \(1\le i\le n\)，考虑第 \(i\) 个坐标函数 \(x_{i}:\mathbb{R}^{n}\to\mathbb{R}\)，\((x_{1},\dots,x_{n})\mapsto x_{i}\)，对任意 \(x_{0}\in\mathbb{R}^{n}\)，计算 \(\dfrac{\partial x_{i}}{\partial x_{j}}(x_{0})\).
+</li>
+    </ol>
+    <h4 id="s3-2">3.2 可微性、连续性与 \(C^{1}\)</h4>
+    <ol class="prob">
+      <li><span class="lab">41.</span>考虑函数
+\[
+f(x,y)=\begin{cases}x^{3}y^{3}\sin\dfrac{1}{x}\sin\dfrac{1}{y}, &amp; xy\neq0,\\[0.5em] 0, &amp; xy=0.\end{cases}
+\]
+求证 \(f\in C^{1}(\mathbb{R}^{2})\).
+</li>
+      <li><span class="lab">42.</span>设 \(f(x,y)=\sqrt{|xy|}\)，证明：
+<ol class="paren"><li>\(f(x,y)\) 在 \((0,0)\) 点连续；</li><li>\(\dfrac{\partial f}{\partial x}(0,0)\)，\(\dfrac{\partial f}{\partial y}(0,0)\) 都存在；</li><li>\(f(x,y)\) 在 \((0,0)\) 点不可微。</li></ol></li>
+      <li><span class="lab">43.</span>考虑函数
+\[
+f(x,y)=\begin{cases}(x+y)^{p}\sin\dfrac{1}{\sqrt{x^{2}+y^{2}}}, &amp; (x,y)\neq(0,0),\\[0.5em] 0, &amp; (x,y)=(0,0).\end{cases}
+\]
+请问：
+<ol class="alpha"><li>\(p\) 为何值时，\(f\) 在原点连续？</li><li>\(p\) 为何值时，\(\dfrac{\partial f}{\partial x}\)，\(\dfrac{\partial f}{\partial y}\) 在原点存在？</li><li>\(p\) 为何值时，\(f\in C^{1}(\mathbb{R}^{2})\)？</li></ol></li>
+      <li><span class="lab">44.</span>若 \(f_{x}(x,y)\) 在点 \((x_{0},y_{0})\) 处存在，\(f_{y}(x,y)\) 在点 \((x_{0},y_{0})\) 处连续，证明 \(f(x,y)\) 在点 \((x_{0},y_{0})\) 处可微。
+</li>
+      <li><span class="lab">45.</span>设 \(U\subset\mathbb{R}^{2}\) 为开集，\(f:U\to\mathbb{R}\)，设 \(f\) 关于 \(x\) 连续（对每个固定的 \(y\)，关于 \(x\) 连续）且 \(\dfrac{\partial f}{\partial y}\) 在 \(U\) 上有界，求证 \(f\) 在 \(U\) 上连续。
+</li>
+    </ol>
+    <h4 id="s3-3">3.3 中值定理与一致连续</h4>
+    <ol class="prob">
+      <li><span class="lab">46.</span>设 \(U\subset\mathbb{R}^{2}\) 为凸开集，\(f:U\to\mathbb{R}\) 且 \(\dfrac{\partial f}{\partial x}\)，\(\dfrac{\partial f}{\partial y}\) 在 \(U\) 上有界，求证：\(f\) 在 \(U\) 上一致连续。
+</li>
+    </ol>
+    <h4 id="s3-4">3.4 高阶偏导数与 Taylor 公式</h4>
+    <ol class="prob">
+      <li><span class="lab">47.</span>设 \(f^{\prime}_{x}\)，\(f^{\prime}_{y}\) 与 \(f^{\prime\prime}_{yx}\) 在点 \((x_{0},y_{0})\) 的某开邻域内存在，\(f^{\prime\prime}_{yx}\) 在点 \((x_{0},y_{0})\) 连续。证明：\(f^{\prime\prime}_{xy}(x_{0},y_{0})\) 也存在，且
+\[
+f^{\prime\prime}_{xy}(x_{0},y_{0})=f^{\prime\prime}_{yx}(x_{0},y_{0}).
+\]
+</li>
+      <li><span class="lab">48.</span>求函数 \(f(x,y)=\dfrac{x-y}{x+y}\) 在 \((1,0)\) 附近带 Peano 余项的 Taylor 公式（直到二次项）。
+</li>
+      <li><span class="lab">49.</span>求函数 \(f(x,y)=xe^{x+y}\) 在原点 \((0,0)\) 处的所有四阶偏导数。
+</li>
+    </ol>
+    <h4 id="s3-5">3.5 复合求导、极坐标与 Laplace 算子</h4>
+    <ol class="prob">
+      <li><span class="lab">50.</span>已知 \(u=u(x,y)\) 为可微函数，试求
+\[
+\Bigl(\frac{\partial u}{\partial x}\Bigr)^{2}+\Bigl(\frac{\partial u}{\partial y}\Bigr)^{2}
+\]
+在极坐标下的表达式。
+</li>
+      <li><span class="lab">51.</span>设 \(u=f(r)\) 二阶连续可导，\(r^{2}=x_{1}^{2}+x_{2}^{2}+\dots+x_{n}^{2}\)。证明：
+\[
+\frac{\partial^{2}u}{\partial x_{1}^{2}}+\frac{\partial^{2}u}{\partial x_{2}^{2}}+\dots+\frac{\partial^{2}u}{\partial x_{n}^{2}}=\frac{\mathrm{d}^{2}u}{\mathrm{d}r^{2}}+\frac{n-1}{r}\frac{\mathrm{d}u}{\mathrm{d}r}.
+\]
+</li>
+    </ol>
+    <h4 id="s3-6">3.6 齐次函数与凸函数</h4>
+    <ol class="prob">
+      <li><span class="lab">52.</span>对函数 \(f:D\subset\mathbb{R}^{n}\to\mathbb{R}\)，如果对 \(\forall t&gt;0\)，\(\forall x=(x_{1},\dots,x_{n})\in D\)，有
+\[
+f(tx_{1},\dots,tx_{n})=t^{\alpha}f(x_{1},\dots,x_{n}),
+\]
+我们称 \(f\) 是一个 \(\alpha\) 次齐次函数。求证：
+<ol class="alpha"><li>若 \(f\in C^{1}(D)\)，\(f\) 是一个 \(\alpha\) 次齐次函数当且仅当\[
+\sum_{i=1}^{n}x_{i}\frac{\partial f}{\partial x_{i}}(x)=\alpha f(x);
+\]
+</li><li>若 \(f\in C^{m}(D)\)，\(f\) 是一个 \(\alpha\) 次齐次函数，则\[
+\Bigl(\sum_{i=1}^{n}x_{i}\frac{\partial}{\partial x_{i}}\Bigr)^{m}f=\alpha(\alpha-1)\cdots(\alpha-m+1)f.
+\]
+</li></ol></li>
+      <li><span class="lab">53.</span>设 \(f\) 在凸区域 \(D\) 上定义并且有连续的一阶偏导数，则 \(f\) 在 \(D\) 内为凸函数的必要充分条件是：\(\forall x\neq y\in D\) 有
+\[
+f(y)\ge f(x)+(y-x)\nabla f(x).
+\]
+</li>
+      <li><span class="lab">54.</span>设 \(D\subseteq\mathbb{R}^{n}\) 为凸区域，\(f(x)=f(x_{1},\dots,x_{n})\) 在 \(D\) 上定义，有连续的二阶偏导数，证明 \(f(x)\) 在 \(D\) 上为凸函数的充要条件是 Hessian 矩阵
+\[
+\Bigl(\frac{\partial^{2}f}{\partial x_{i}\partial x_{j}}\Bigr)_{i,j=1}^{n}
+\]
+在 \(D\) 上为半正定的。
+</li>
+    </ol>
+    <h3 id="s4">4 逆映射定理及其应用</h3>
+    <h4 id="s4-1">4.1 复合映射的 Jacobi 矩阵与球坐标</h4>
+    <ol class="prob">
+      <li><span class="lab">55.</span>设 \(u=u(x,y,z)\)，\(v=v(x,y,z)\) 和 \(x=x(s,t)\)，\(y=y(s,t)\)，\(z=z(s,t)\) 都有连续的一阶偏导数。证明：
+\[
+\frac{\partial(u,v)}{\partial(s,t)}=\frac{\partial(u,v)}{\partial(x,y)}\frac{\partial(x,y)}{\partial(s,t)}
++\frac{\partial(u,v)}{\partial(y,z)}\frac{\partial(y,z)}{\partial(s,t)}
++\frac{\partial(u,v)}{\partial(z,x)}\frac{\partial(z,x)}{\partial(s,t)}.
+\]
+</li>
+      <li><span class="lab">56.</span>\(\mathbb{R}^{n}\) 中同一点的 \(n\) 维球坐标到 \(n\) 维直角坐标的映射
+\(\Phi:[0,+\infty)\times[0,\pi]^{n-2}\times[0,2\pi)\to\mathbb{R}^{n}\) 定义为
+\((x_{1},\dots,x_{n})=\Phi(r,\theta_{1},\dots,\theta_{n-1})\)，
+\[
+\begin{cases}
+x_{1}=r\cos\theta_{1}\\
+x_{2}=r\sin\theta_{1}\cos\theta_{2}\\
+\cdots\quad\cdots\\
+x_{n-1}=r\sin\theta_{1}\cdots\sin\theta_{n-2}\cos\theta_{n-1}\\
+x_{n}=r\sin\theta_{1}\cdots\sin\theta_{n-2}\sin\theta_{n-1}
+\end{cases}
+\]
+定义
+\[
+\begin{cases}
+F_{1}(x_{1},\dots,x_{n},r,\theta_{1},\dots,\theta_{n-1})=r^{2}-(x_{1}^{2}+\dots+x_{n}^{2})\\
+F_{2}(x_{1},\dots,x_{n},r,\theta_{1},\dots,\theta_{n-1})=r^{2}\sin^{2}\theta_{1}-(x_{2}^{2}+\dots+x_{n}^{2})\\
+F_{3}(x_{1},\dots,x_{n},r,\theta_{1},\dots,\theta_{n-1})=r^{2}\sin^{2}\theta_{1}\sin^{2}\theta_{2}-(x_{3}^{2}+\dots+x_{n}^{2})\\
+\cdots\quad\cdots\\
+F_{n}(x_{1},\dots,x_{n},r,\theta_{1},\dots,\theta_{n-1})=r^{2}\sin^{2}\theta_{1}\cdots\sin^{2}\theta_{n-1}-x_{n}^{2}
+\end{cases}
+\]
+求证：
+<ol class="alpha"><li>\(F_{i}(x_{1},\dots,x_{n},r,\theta_{1},\dots,\theta_{n-1})\equiv0\)，\(i=1,\dots,n\)；</li><li>直角坐标相对于球坐标的 Jacobi 行列式为\[
+J_{x}(r,\theta)=r^{n-1}\sin^{n-2}\theta_{1}\sin^{n-3}\theta_{2}\cdots\sin\theta_{n-2}.
+\]
+</li></ol></li>
+    </ol>
+    <h4 id="s4-2">4.2 隐函数定理与隐函数的极值</h4>
+    <ol class="prob">
+      <li><span class="lab">57.</span>设 \(z=z(x,y)\) 由方程 \(z^{5}-xz^{4}+yz^{3}=1\) 确定，求
+\[
+\frac{\partial^{2}z}{\partial x\partial y}\Big|_{(0,0)}.
+\]
+</li>
+      <li><span class="lab">58.</span>求由方程
+\[
+2x^{2}+y^{2}+z^{2}+2xy-2x-2y-4z+4=0
+\]
+所确定的函数 \(z=z(x,y)\) 的极值。
+</li>
+    </ol>
+    <h4 id="s4-3">4.3 秩定理与局部标准形</h4>
+    <ol class="prob">
+      <li><span class="lab">59.</span>设 \(U\) 为 \(\mathbb{R}^{n}\) 中的开集，\(f:U\to\mathbb{R}^{m}\) 为 \(C^{k}\) 映射（\(1\le k\le+\infty\)），\(f(0)=0\)，且
+\(\operatorname{rank}\Bigl(\dfrac{\partial f_{i}}{\partial x_{j}}(0)\Bigr)=n\)（\(n\le m\)），则存在一个 \(C^{k}\) 微分同胚 \(g\)，将 \(\mathbb{R}^{m}\) 中 \(0\) 的一个开邻域映成另一个开邻域，且 \(g(0)=0\) 及
+\[
+g\circ f\,(x_{1},x_{2},\dots,x_{n})=(x_{1},x_{2},\dots,x_{n},0,0,\dots,0).
+\]
+</li>
+      <li><span class="lab">60.</span>设 \(U\) 为 \(\mathbb{R}^{n}\) 中的开集，\(f:U\to\mathbb{R}^{m}\) 为 \(C^{k}\) 映射（\(1\le k\le+\infty\)），\(f(0)=0\)，且
+\(\operatorname{rank}\Bigl(\dfrac{\partial f_{i}}{\partial y_{j}}(0)\Bigr)=m\)（\(m\le n\)），则存在一个 \(C^{k}\) 微分同胚 \(h\)，将 \(\mathbb{R}^{n}\) 中 \(0\) 的一个开邻域映成另一个开邻域，使得 \(h(0)=0\) 及
+\[
+f\circ h\,(x_{1},x_{2},\dots,x_{n})=(x_{1},x_{2},\dots,x_{m}).
+\]
+</li>
+      <li><span class="lab">61.</span>设 \(U\) 为 \(\mathbb{R}^{n}\) 中的开集，\(f:U\to\mathbb{R}^{m}\) 为 \(C^{k}\) 映射（\(1\le k\le+\infty\)），\(f(0)=0\)，
+\(\operatorname{rank}\Bigl(\dfrac{\partial f_{i}}{\partial y_{j}}(y)\Bigr)=l\)（\(y\in U\)，\(l\le\min\{m,n\}\)），则存在 \(C^{k}\) 微分同胚 \(h\) 与 \(g\)，它们分别将 \(\mathbb{R}^{n}\) 与 \(\mathbb{R}^{m}\) 的 \(0\) 的一个开邻域映成 \(0\) 的另一个开邻域，使得 \(h(0)=0\)，\(g(0)=0\) 及
+\[
+g\circ f\circ h\,(x_{1},x_{2},\dots,x_{n})=(x_{1},x_{2},\dots,x_{l},0,0,\dots,0).
+\]
+</li>
+    </ol>
+    <h4 id="s4-4">4.4 整体逆映射定理</h4>
+    <ol class="prob">
+      <li><span class="lab">62.</span>设 \(E\) 是维数 \(\ge1\) 的 Euclid 空间。\(f:E\to E\) 是 \(C^{1}\) 类映射，假设：\(\exists\alpha&gt;0\) 使得 \(\forall x,u\in E\)，
+\[
+\langle \mathrm{d}_{x}f(u),u\rangle\ge\alpha\|u\|^{2}.
+\]
+<ol class="alpha"><li>证明 \(\forall a,b\in E\)，\(\langle f(b)-f(a),b-a\rangle\ge\alpha\|b-a\|^{2}\).</li><li>证明 \(f(E)=E\) 及 \(f\) 是 \(C^{1}\) 微分同胚。</li></ol></li>
+    </ol>
+    <h4 id="s4-5">4.5 Lagrange 乘子法与条件极值</h4>
+    <ol class="prob">
+      <li><span class="lab">63.</span>求 \(f(x,y)=xy\) 在圆周 \(S^{1}=\{(x,y)\mid(x-1)^{2}+y^{2}=1\}\) 上的最值与条件极值点。
+</li>
+      <li><span class="lab">64.</span>若 \(x_{0}\) 是对称二次型 \(f(x)=\sum_{i,j=1}^{n}a_{ij}x_{i}x_{j}\)，\(a_{ij}=a_{ji}\) 在 \(x_{1}^{2}+\dots+x_{n}^{2}=1\) 上的极值，求证：\(x_{0}\) 是矩阵 \(A=(a_{ij})\) 的一个特征向量。
+</li>
+      <li><span class="lab">65.</span>椭球面 \(\dfrac{x^{2}}{a^{2}}+\dfrac{y^{2}}{b^{2}}+\dfrac{z^{2}}{c^{2}}=1\)，\(a,b,c\neq0\) 与过原点的平面 \(Ax+By+Cz=0\) 交出一个椭圆。求此椭圆到原点的最大距离和最小距离。
+</li>
+      <li><span class="lab">66.</span>将长为 \(l\) 的铁丝分为三段，分别做成圆、正方形与等边三角形，请问如何分可使围成的总面积最小？
+</li>
+      <li><span class="lab">67.</span>设 \(\triangle ABC\) 为正三角形，边长为 \(a\)，任取 \(\triangle ABC\) 内一点 \(P\)，向三边做垂线，分别交于 \(D,E,F\) 三点，求 \(\triangle DEF\) 面积的最大值。
+</li>
+      <li><span class="lab">68.</span><ol class="alpha"><li>设 \(n\in\mathbb{N}^{*}\) 且 \(a_{1},a_{2},\dots,a_{n}&gt;0\)。证明\[
+\Bigl(\prod_{i=1}^{n}a_{i}\Bigr)^{\frac1n}=\min\Bigl\{\frac1n\sum_{i=1}^{n}a_{i}x_{i}\ \Big|\ (\forall i),\ x_{i}&gt;0\ \text{且}\ \prod_{i=1}^{n}x_{i}=1\Bigr\}.
+\]
+</li><li>由此推出若 \(b_{1},b_{2},\dots,b_{n}&gt;0\)，则有\[
+\Bigl(\prod_{i=1}^{n}a_{i}\Bigr)^{\frac1n}+\Bigl(\prod_{i=1}^{n}b_{i}\Bigr)^{\frac1n}\le\Bigl(\prod_{i=1}^{n}(a_{i}+b_{i})\Bigr)^{\frac1n}.
+\]
+</li></ol></li>
+      <li><span class="lab">69.</span>设 \(n\in\mathbb{N}^{*}\)，\(f:B^{n}\to B\) 定义如下：\(\forall(x_{1},x_{2},\dots,x_{n})\in B^{n}\)，
+\[
+f(x_{1},x_{2},\dots,x_{n})=x_{1}x_{2}\cdots x_{n}.
+\]
+令
+\[
+V=\Bigl\{(x_{1},x_{2},\dots,x_{n})\in\mathbb{R}_{+}^{n}\ \Big|\ \sum_{i=1}^{n}\Bigl(\prod_{j\neq i}x_{j}\Bigr)=1\Bigr\},
+\]
+试找出 \(f\) 在 \(V\) 上的所有极值。
+</li>
+      <li><span class="lab">70.</span>给定 \(n\) 阶行列式 \(A=|a_{ij}|_{n\times n}\)。
+<ol class="alpha"><li>求证：在行向量长有限条件下，即 \(\sum_{j=1}^{n}a_{ij}^{2}=s_{i}\)（\(i=1,\dots,n\)）条件下，使 \(A\) 达到最大值的列向量两两正交；</li><li>求证：\[
+A^{2}\le\prod_{i=1}^{n}\Bigl(\sum_{j=1}^{n}a_{ij}^{2}\Bigr).
+\]
+请给这个不等式一个直观的几何解释。
+</li></ol></li>
+    </ol>
+    <h3 id="s5">5 多元函数的 Riemann 积分</h3>
+    <h4 id="s5-1">5.1 积分与极限交换</h4>
+    <ol class="prob">
+      <li><span class="lab">71.</span>设闭区间 \(I\subset\mathbb{R}^{2}\) 上的连续函数列 \(\{f_{n}\}\) 满足
+\[
+f_{1}\ge f_{2}\ge\cdots\ge f_{n}\ge\cdots,\qquad \lim_{n\to+\infty}f_{n}=f
+\]
+且 \(f\) 连续。证明：
+\[
+\lim_{n\to+\infty}\int_{I}f_{n}=\int_{I}f.
+\]
+</li>
+    </ol>
+    <h4 id="s5-2">5.2 累次积分与积分计算</h4>
+    <ol class="prob">
+      <li><span class="lab">72.</span>计算二重积分
+\[
+\iint_{[0,\pi]\times[0,1]}y\sin(xy)\,\mathrm{d}x\,\mathrm{d}y.
+\]
+</li>
+      <li><span class="lab">73.</span>计算
+\[
+\iint_{\substack{-1\le x\le1\\ 0\le y\le1}}xe^{x^{2}+y^{2}}\,\mathrm{d}x\,\mathrm{d}y.
+\]
+</li>
+      <li><span class="lab">74.</span>计算积分
+\[
+I=\int_{0}^{1}\frac{x-1}{\ln x}\,\mathrm{d}x.
+\]
+</li>
+      <li><span class="lab">75.</span>计算
+\[
+\int_{0}^{1}\mathrm{d}y\int_{y}^{\sqrt{y}}\frac{\sin x}{x}\,\mathrm{d}x.
+\]
+</li>
+    </ol>
+    <h4 id="s5-3">5.3 积分不等式与估值</h4>
+    <ol class="prob">
+      <li><span class="lab">76.</span>证明下列积分不等式：
+<ol class="paren"><li>\(\displaystyle\int_{0}^{a}e^{-\frac{x^{2}}{2}}\,\mathrm{d}x&lt;\Bigl[\frac{\pi}{2}\Bigl(1-e^{-\frac{2a^{2}}{\pi}}\Bigr)\Bigr]^{\frac12}\)；</li><li>\(\displaystyle\frac{\sqrt{\pi}}{2}\sqrt{1-e^{-a^{2}}}&lt;\int_{0}^{a}e^{-x^{2}}\,\mathrm{d}x&lt;\frac{\sqrt{\pi}}{2}\sqrt{1-e^{-\frac{1}{\pi}a^{2}}}\)；</li><li>\(\displaystyle\Bigl(\iint_{x^{2}+y^{2}\le1}e^{x^{2}+y^{2}}\,\mathrm{d}x\,\mathrm{d}y\Bigr)^{\frac12}\le\sqrt{\pi}\int_{0}^{1}e^{\frac{\pi}{4}}\,\mathrm{d}t\)。</li></ol></li>
+    </ol>
+    <h4 id="s5-4">5.4 几何应用：立体的体积</h4>
+    <ol class="prob">
+      <li><span class="lab">77.</span>求由马鞍面 \(z=xy\)，平面 \(x+y+z=1\) 与 \(z=0\) 所围成立体的体积 \(V\)。
+</li>
+    </ol>
+    <h4 id="s5-5">5.5 变量代换</h4>
+    <ol class="prob">
+      <li><span class="lab">78.</span>计算二重积分
+\[
+\iint_{\Omega}\frac{x-y+1}{x+y+2}\,\mathrm{d}x\,\mathrm{d}y,
+\]
+其中 \(\Omega\) 是以 \((-1,0)\)，\((0,-1)\)，\((1,0)\)，\((0,1)\) 为顶点的正方形区域。
+</li>
+      <li><span class="lab">79.</span>设 \(\Omega\) 为由 \(x=0\)，\(y=0\) 与 \(x+y=1\) 所围成的图形，求二重积分
+\[
+\iint_{\Omega}e^{\frac{x-y}{x+y}}\,\mathrm{d}x\,\mathrm{d}y .
+\]
+</li>
+    </ol>
+    <h3 id="s6">6 曲线和曲线积分</h3>
+    <p>本章暂无题源，待补充。</p>
+
+  </article>
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 73Dsi · 最后更新：2026 年 12 月</p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>
