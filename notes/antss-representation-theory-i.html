@@ -65,6 +65,10 @@
     <li><a href="#s3">Lecture 3</a></li>
     <li><a href="#s4">Lecture 4</a></li>
     <li><a href="#s5">Lecture 5</a></li>
+    <li><a href="#s6">Lecture 6</a></li>
+    <li><a href="#s7">Lecture 7</a></li>
+    <li><a href="#s8">Lecture 8</a></li>
+    <li><a href="#s9">Lecture 9</a></li>
   </ol>
 </nav>
 
@@ -283,6 +287,7 @@
         \(\ker P'\) is the required subrepresentation.
       </li>
     </ul>
+   <span class="qed">∎</span>
   </div>
 
   <div class="proof"><span class="env-name">Proof of \(\Leftarrow\).</span>
@@ -299,6 +304,7 @@
     and \(W'\) is a trivial summand, necessarily \(W' = Fe\). On the other hand
     \(f(e) = |G|\). If \(\operatorname{char} F \mid |G|\), then \(f(e) = 0\), hence
     \(e \in \ker f = W\), so \(e \in W \cap W' = \{0\}\), which is a contradiction.
+   <span class="qed">∎</span>
   </div>
 
   <div class="env rem" id="e15"><span class="env-name">1.15. Remark.</span>
@@ -328,6 +334,7 @@
     family \(\{\rho(g) : g \in G\}\) is commuting, hence <strong>simultaneously</strong>
     diagonalizable. An irreducible representation in which every \(\rho(g)\) is
     diagonal is therefore \(1\)-dimensional.
+   <span class="qed">∎</span>
   </div>
 
   <div class="env ex" id="e19"><span class="env-name">1.19. Example.</span>
@@ -410,6 +417,7 @@
     \(f - \lambda\,\mathrm{id}_V\) is not injective. But
     \(f - \lambda\,\mathrm{id}_V \in \operatorname{End}_G(V)\), so by the first part
     \(f - \lambda\,\mathrm{id}_V = 0\).
+   <span class="qed">∎</span>
   </div>
 
   <div class="env thm" id="e23"><span class="env-name">2.3. Corollary.</span>
@@ -419,6 +427,7 @@
   <div class="proof"><span class="env-name">Proof.</span>
     For every \(g\) one has \(\rho(g) \in \operatorname{Hom}_G(V,V) = \{\lambda\,\mathrm{id}_V\}\) by Schur's
     lemma; hence every subspace is stable and \(\dim V = 1\).
+   <span class="qed">∎</span>
   </div>
 
   <div class="env def" id="e24"><span class="env-name">2.4. Definition.</span>
@@ -558,6 +567,7 @@
       \langle\chi_V,\chi_W\rangle = \dim \operatorname{Hom}_G(W,V)
       = \begin{cases}1, & V \simeq W,\\ 0, & V \not\simeq W.\end{cases}
     \]
+   <span class="qed">∎</span>
   </div>
 
   <div class="env thm" id="e32"><span class="env-name">2.12. Corollary.</span>
@@ -597,6 +607,7 @@
       = n_1^{2} + \cdots + n_s^{2},
     \]
     which equals \(1\) exactly when one \(n_i\) equals \(1\) and the others vanish.
+   <span class="qed">∎</span>
   </div>
 
   <div class="env ex" id="e35"><span class="env-name">2.15. Example (\(S_3\) continued).</span>
@@ -644,6 +655,7 @@
       0 = P_f(e_1) = \sum_{g\in G} f(g)\,\rho(g)(e_1) = \sum_{g\in G} f(g)\, e_g ,
     \]
     so \(f(g) = 0\) for all \(g\) (the \(e_g\) are linearly independent). Thus \(f = 0\).
+   <span class="qed">∎</span>
   </div>
 
   <div class="env thm" id="e37"><span class="env-name">2.17. Corollary.</span>
@@ -675,6 +687,7 @@
     where the first equivalence uses \(r = s = \sum_i n_i^{2}\) (both sides equal the
     number \(\#\mathrm{Irr}(G)\)) and the second that \(r = |G|\) forces every conjugacy class
     to have length \(1\).
+   <span class="qed">∎</span>
   </div>
 
   <div class="env rem" id="e39"><span class="env-name">3.2. Remark (Reformulating first orthogonality).</span>
@@ -720,6 +733,7 @@
       = \sum_{V\in\mathrm{Irr}(G)} \frac{|C|}{|G|}\,\overline{\chi_V(C)}\,\chi_V(C'),
     \]
     which is the stated identity.
+   <span class="qed">∎</span>
   </div>
 
   <div class="env ex" id="e41"><span class="env-name">3.4. Example (The quaternion group \(H_8\)).</span>
@@ -835,9 +849,11 @@
       \]
       hence
       \[
-        Z(\mathbb{C}[G]) = \Bigl\{ \sum_g a_g g : a_{g} = a_{hgh^{-1}} \ \forall h\Bigr\}
-        = \operatorname{span}_{\mathbb{C}}\Bigl\{ e_C = \sum_{g\in C} g : C
-        \text{ a conjugacy class}\Bigr\},
+        \begin{aligned}
+          Z(\mathbb{C}[G]) &= \Bigl\{ \sum_g a_g g : a_{g} = a_{hgh^{-1}} \ \forall h\Bigr\} \\
+          &= \operatorname{span}_{\mathbb{C}}\Bigl\{ e_C = \sum_{g\in C} g : C
+          \text{ a conjugacy class}\Bigr\},
+        \end{aligned}
       \]
       and the \(e_C\) are linearly independent (their supports are disjoint). Taking
       dimensions,
@@ -865,6 +881,7 @@
       \[
         |G| = \sum_{i=1}^{s} (\dim V_i)^{2}.
       \]</p>
+   <span class="qed">∎</span>
   </div>
 
   <p>The next statement makes the decomposition \(\mathbb{C}[G] \simeq \prod_{i} \operatorname{End}(V_i)\) explicit and describes the corresponding idempotents \(e_i\).</p>
@@ -910,6 +927,7 @@
       \lambda_j = \frac{|G|}{\dim V_j}\cdot\frac{\dim V_i}{|G|}
       \bigl\langle \overline{\chi_i},\overline{\chi_j}\bigr\rangle = \delta_{ij} .
     \]
+   <span class="qed">∎</span>
   </div>
 
   <div class="env rem" id="e43"><span class="env-name">3.6. Remark.</span>
@@ -975,6 +993,7 @@
     (a sum of products of algebraic integers, \(\overline{\chi_V(C)}\) being a sum of
     roots of unity). Since moreover \(|G|/\dim V \in \mathbb{Q}\), it follows that
     \(|G|/\dim V \in \mathbb{Z}\).
+   <span class="qed">∎</span>
   </div>
 
   <div class="env thm" id="e46"><span class="env-name">4.2. Theorem.</span>
@@ -994,11 +1013,12 @@
     Then \(H\) acts trivially on \(V^{\otimes m}\), so \(V^{\otimes m}\) becomes an
     irreducible representation of \(G^{m}/H\). Since \(|H| = |Z(G)|^{m-1}\), <a href="#e45">Theorem 4.1</a> applied to \(G^{m}/H\) gives
     \[
-      \dim V^{\otimes m} \ \Big|\ \frac{|G|^{m}}{|H|}
-      = \frac{|G|^{m}}{|Z(G)|^{m-1}},
-      \qquad\text{i.e.}\qquad
-      (\dim V)^{m} \ \Big|\ \frac{|G|^{m}}{|Z(G)|^{m-1}}
-      \quad \text{for all } m \in \mathbb{Z}_{+} .
+      \begin{gathered}
+        \dim V^{\otimes m} \ \Big|\ \frac{|G|^{m}}{|H|}
+        = \frac{|G|^{m}}{|Z(G)|^{m-1}}, \\
+        (\dim V)^{m} \ \Big|\ \frac{|G|^{m}}{|Z(G)|^{m-1}}
+        \quad \text{for all } m \in \mathbb{Z}_{+} .
+      \end{gathered}
     \]
     Hence, writing \(z = |Z(G)|\) and \(a = |G|/\dim V\),
     \[
@@ -1010,6 +1030,7 @@
     For a prime \(\ell\) this gives \((m-1)\,v_\ell(z) \le m\,v_\ell(a)\) for every \(m\),
     hence \(v_\ell(z) \le v_\ell(a)\) (divide by \(m\) and let \(m \to \infty\)); thus
     \(z \mid a\), i.e.\ \(\dim V \mid [G:Z(G)]\).
+   <span class="qed">∎</span>
   </div>
 
   <div class="env rem" id="e47"><span class="env-name">4.3. Remark.</span>
@@ -1033,6 +1054,7 @@
     \]
     a contradiction. Hence all \(n_i = 1\), i.e. every irreducible representation is
     \(1\)-dimensional, and \(G\) is abelian.
+   <span class="qed">∎</span>
   </div>
 
   <div class="env rem" id="e49"><span class="env-name">4.5. Remark (Solvable groups).</span>
@@ -1088,6 +1110,7 @@
         \]
         so \(N(x) = 0\) and hence \(x = 0\), i.e.\ \(\chi(C) = 0\).</li>
     </ul>
+   <span class="qed">∎</span>
   </div>
 
   <div class="env thm" id="e53"><span class="env-name">4.9. Corollary.</span>
@@ -1103,6 +1126,7 @@
     \]
     since \(\frac{|C|}{\chi(1)}\chi(C) \in \overline{\mathbb{Z}}\) and
     \(\chi(C) \in \overline{\mathbb{Z}}\). Apply <a href="#e52">Lemma 4.8</a>.
+   <span class="qed">∎</span>
   </div>
 
   <div class="proof"><span class="env-name">Proof of Burnside's theorem (<a href="#e51">Theorem 4.7</a>).</span>
@@ -1141,10 +1165,1370 @@
       </ul>
       By induction, \(|N| < |G|\) and \(|G/N| < |G|\) give \(N\) and \(G/N\) solvable, hence
       \(G\) solvable.</p>
+   <span class="qed">∎</span>
   </div>
 
   <h3 id="s5">Lecture 5</h3>
-  <p class="disclaimer">Pending — these notes are still being organized and will be uploaded later.</p>
+
+  <p>Let \(H \le G\) and \(W \in \mathrm{Rep}(H)\).</p>
+
+  <div class="env def" id="e54"><span class="env-name">5.1. Definition (Induced representation).</span>
+    \[
+      \operatorname{Ind}_H^G W := \mathbb{C}[G]\otimes_{\mathbb{C}[H]} W
+    \]
+    with the left \(\mathbb{C}[G]\)-module structure on the first factor; this is the
+    <strong>induced representation</strong>. Equivalently
+    \[
+      \mathbb{C}[G]\otimes_{\mathbb{C}[H]} W
+      \;\simeq\; \operatorname{Hom}_{\mathbb{C}[H]}\bigl(\mathbb{C}[G], W\bigr)
+      = \bigl\{f \colon G \to W \;:\; f(gh) = h^{-1}f(g)\bigr\},
+    \]
+    the isomorphism sending \(g\otimes w\) to the function
+    \(f(x) = x^{-1}g\,w\); it is supported on the left coset \(gH\) and takes the value
+    \(w\) at \(x = g\).
+  </div>
+
+  <div class="env thm" id="e55"><span class="env-name">5.2. Proposition (Transitivity of induction).</span>
+    For \(K \le H \le G\) and \(V \in \mathrm{Rep}(K)\),
+    \[
+      \operatorname{Ind}_H^G\bigl(\operatorname{Ind}_K^H V\bigr) \simeq \operatorname{Ind}_K^G V .
+    \]
+  </div>
+
+  <div class="env thm" id="e56"><span class="env-name">5.3. Lemma.</span>
+    \(\mathbb{C}[G]\) is a right free \(\mathbb{C}[H]\)-module, with a basis given by the left cosets of
+    \(H\) in \(G\): if \(G = \bigsqcup_i g_i H\), then
+    \[
+      \mathbb{C}[G] = \bigoplus_i g_i\,\mathbb{C}[H] .
+    \]
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Immediate from \(G = \bigsqcup_i g_iH\).
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env thm" id="e57"><span class="env-name">5.4. Proposition.</span>
+    <ol class="paren">
+      <li>The functor \(\operatorname{Ind}_H^G(-)\) is exact.</li>
+      <li>\(\dim \operatorname{Ind}_H^G(W) = [G:H]\cdot\dim W\). More concretely
+        \[
+          \operatorname{Ind}_H^G(W) = \mathbb{C}[G]\otimes_{\mathbb{C}[H]} W
+          = \bigoplus_{i} \bigl(g_i \otimes W\bigr),
+        \]
+        where the \(g_i\) run over representatives of the left cosets \(G/H\)
+        (i.e. \(G = \bigsqcup_i g_iH\)); the action is
+        \(g(g_i\otimes w) = g g_i \otimes w\), and \(g g_i = g_j h\) with \(h \in H\).
+      </li>
+    </ol>
+  </div>
+
+  <div class="env ex" id="e58"><span class="env-name">5.5. Example.</span>
+    \(\operatorname{Ind}_H^G \mathbf{1}_H\) is the permutation representation for the action of \(G\) on
+    \(G/H\). In particular
+    \[
+      \operatorname{Ind}_1^G \mathbf{1} = V_{\mathrm{reg}},
+      \qquad
+      \operatorname{Ind}_{S_{n-1}}^{S_n}\mathbf{1} = \text{the standard permutation representation}.
+    \]
+  </div>
+
+  <div class="env ex" id="e59"><span class="env-name">5.6. Example.</span>
+    \(\operatorname{Ind}_{A_3}^{S_3}\zeta_1 = \mathbb{C} e \oplus \mathbb{C}\,(12)\otimes e\), where
+    \(\zeta_i \colon \mathbb{Z}/3\mathbb{Z} \to \mathbb{C}^{\times}\), \(1 \mapsto \zeta_3^{i}\). With respect to
+    the basis \((e, (12)\otimes e)\) the generators act by
+    \[
+      \begin{aligned}
+        (12) \longmapsto
+        \begin{pmatrix} 0 & 1\\ 1 & 0\end{pmatrix}, \\
+        (123) \longmapsto
+        \begin{pmatrix} \zeta_3 & 0\\ 0 & \zeta_3^{2}\end{pmatrix}
+        \qquad\bigl((12)^{2} = 1,\ (123)(12) = (12)(132)\bigr),
+      \end{aligned}
+    \]
+    so that
+    \[
+      \chi(1) = 2,\qquad \chi(12) = 0,\qquad \chi(123) = -1,
+      \qquad\text{and}\qquad
+      \operatorname{Ind}_{A_3}^{S_3}\zeta_1 \simeq V_{\mathrm{std}} .
+    \]
+  </div>
+
+  <p>Let us compute the character of an induced representation.</p>
+
+  <p>Take a basis \(\mathcal{B}\) of \(W\) and the basis \(g_i \otimes \mathcal{B}\) of
+    \(\operatorname{Ind}_H^G W\). On the \(j\)-th block,
+    \[
+      \rho(g)\bigl(\cdots\ g_i \otimes \mathcal{B}\ \cdots\bigr)
+      = \bigl(\cdots\ g_j \otimes \mathcal{B}\ \cdots\bigr)
+      \cdot\Bigl(\rho_W(g_j^{-1} g\, g_i)\Bigr)_{i,j},
+    \]
+    because \(g(g_i \otimes w) = g g_i \otimes w = g_j h \otimes w
+    = g_j \otimes h w\) where \(g_j^{-1}g g_i = h \in H\). Taking the trace,
+    \[
+      \chi_{\operatorname{Ind}_H^G W}(g)
+      = \sum_{i\ :\ g_i^{-1} g\, g_i \in H}
+      \chi_W\bigl(g_i^{-1} g\, g_i\bigr).
+    \]
+  </p>
+
+  <div class="env thm" id="e60"><span class="env-name">5.7. Theorem (Frobenius reciprocity).</span>
+    Let \(V \in \mathrm{Rep}(G)\) and \(W \in \mathrm{Rep}(H)\). Then
+    <ol class="paren">
+      <li>\(\operatorname{Hom}_G\bigl(\operatorname{Ind}_H^G W,\, V\bigr) \simeq \operatorname{Hom}_H\bigl(W,\, V|_H\bigr)\);</li>
+      <li>\(\operatorname{Hom}_G\bigl(V,\, \operatorname{Ind}_H^G W\bigr) \simeq \operatorname{Hom}_H\bigl(V|_H,\, W\bigr)\).</li>
+    </ol>
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Both statements are special cases of the adjunction between extension and
+    restriction of scalars “from module theory”.
+    <p>(1)
+      \[
+        \begin{gathered}
+          \operatorname{Hom}_G\bigl(\mathbb{C}[G]\otimes_{\mathbb{C}[H]} W,\, V\bigr)
+          \;\simeq\; \operatorname{Hom}_H\bigl(W,\, V\bigr),\\
+          f \longmapsto \bigl[w \mapsto f(1\otimes w)\bigr],
+          \qquad
+          \bigl[g \otimes w \mapsto g\,\varphi(w)\bigr] \;\longleftarrow\; \varphi .
+        \end{gathered}
+      \]</p>
+    <p>(2)
+      \[
+        \begin{gathered}
+          \operatorname{Hom}_G\Bigl(V,\, \operatorname{Hom}_{\mathbb{C}[H]}\bigl(\mathbb{C}[G],W\bigr)\Bigr)
+          \;\simeq\; \operatorname{Hom}_H\bigl(V|_H,\, W\bigr),\\
+          f \longmapsto \bigl[v \mapsto f(v)(1)\bigr],
+          \qquad
+          \bigl[v \mapsto (u \mapsto \varphi(u^{-1}v))\bigr] \;\longleftarrow\; \varphi .
+        \end{gathered}
+      \]</p>
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env thm" id="e61"><span class="env-name">5.8. Corollary.</span>
+    Taking dimensions,
+    \[
+      \bigl\langle \chi_{\operatorname{Ind}_H^G W},\, \chi_V\bigr\rangle_G
+      = \bigl\langle \chi_W,\, \chi_{V|_H}\bigr\rangle_H .
+    \]
+  </div>
+
+  <div class="env ex" id="e62"><span class="env-name">5.9. Example.</span>
+    \(\mathbf{1}_{G/H}\): by Frobenius reciprocity, \(\mathbf{1}_G \hookrightarrow \operatorname{Ind}_H^G \mathbf{1}_H\)
+    (and, for permutation representations, \(\mathbb{C}\sum_{x \in X} e_x\) is a trivial
+    subrepresentation).
+  </div>
+
+  <div class="env thm" id="e63"><span class="env-name">5.10. Proposition.</span>
+    <ol class="paren">
+      <li>For \(V \in \mathrm{Rep}(G)\) and \(W \in \mathrm{Rep}(H)\),
+        \[
+          \operatorname{Ind}_H^G\bigl(W \otimes V|_H\bigr) \simeq \operatorname{Ind}_H^G W \otimes V .
+        \]
+      </li>
+      <li>\(\operatorname{Ind}_H^G(W^{*}) \simeq \bigl(\operatorname{Ind}_H^G W\bigr)^{*}\).
+      </li>
+    </ol>
+  </div>
+
+  <p>We will prove it later.</p>
+
+  <p>We ask when an induced representation is irreducible.</p>
+
+  <p>By <a href="#e61">Corollary 5.8</a>,
+    \[
+      \bigl\langle \chi_{\operatorname{Ind}_H^G W},\, \chi_{\operatorname{Ind}_H^G W'}\bigr\rangle_G
+      = \bigl\langle \chi_W,\, \chi_{(\operatorname{Ind}_H^G W')|_H}\bigr\rangle_H .
+    \]
+  </p>
+
+  <div class="env thm" id="e64"><span class="env-name">5.11. Theorem (Mackey).</span>
+    Let \(K, H \le G\) and \(W \in \mathrm{Rep}(H)\). Then
+    \[
+      \bigl(\operatorname{Ind}_H^G W\bigr)\big|_{K}
+      \;\simeq\;
+      \bigoplus_{s \in K\backslash G/H}
+      \operatorname{Ind}_{K \cap sHs^{-1}}^{K}\Bigl(s \otimes W\big|_{K \cap sHs^{-1}}\Bigr),
+    \]
+    where \(s \otimes W\) denotes the conjugate representation
+    \(h \mapsto \rho_W(s^{-1}hs)\) transported to \(sHs^{-1}\).
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Decompose \(G\) into \((K,H)\)-double cosets,
+    \(G = \bigsqcup_{s \in K\backslash G/H} KsH\); then
+    \(\mathbb{C}[G] = \bigoplus_{s}\mathbb{C}[KsH]\) is a direct sum of \(\mathbb{C}[K]\)-\(\mathbb{C}[H]\)-bimodules, so
+    \[
+      \bigl(\operatorname{Ind}_H^G W\bigr)\big|_{K}
+      = \bigoplus_{s} \Bigl(\mathbb{C}[KsH]\otimes_{\mathbb{C}[H]} W\Bigr).
+    \]
+    Fix \(s\) and put \(K_s := K \cap sHs^{-1}\). Since
+    \(KsH = \bigsqcup_{k \in K/K_s} k\,sH\) as a set of left \(K\)-cosets, and
+    \(sH\otimes_{\mathbb{C}[H]}W \simeq s\otimes W\) is a \(\mathbb{C}[K_s]\)-module (with
+    \(k\,(s\otimes w) = ks \otimes w\) for \(k \in K_s\)), we get
+    \[
+      \mathbb{C}[KsH]\otimes_{\mathbb{C}[H]}W
+      \;\simeq\; \mathbb{C}[K]\otimes_{\mathbb{C}[K_s]}\bigl(s\otimes W\bigr)
+      = \operatorname{Ind}_{K_s}^{K}\Bigl(s\otimes W\big|_{K_s}\Bigr).
+    \]
+    Summing over the (finitely many) double cosets gives the claim.
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env thm" id="e65"><span class="env-name">5.12. Corollary.</span>
+    If \(H \trianglelefteq G\), then
+    \[
+      \bigl(\operatorname{Ind}_H^G W\bigr)\big|_{H}
+      \simeq
+      \bigoplus_{s \in G/H} \bigl(s \otimes W\bigr)
+      \qquad \text{as $H$-representations.}
+    \]
+  </div>
+
+  <div class="env ex" id="e66"><span class="env-name">5.13. Example.</span>
+    \(\bigl(\operatorname{Ind}_{A_3}^{S_3}\zeta_1\bigr)\big|_{A_3}
+    = \zeta_1 \oplus \bigl((12)\otimes \zeta_1\bigr) = \zeta_1 \oplus \zeta_2\).
+  </div>
+
+  <p>Now compute, for \(W, W' \in \mathrm{Rep}(H)\), using Mackey's theorem for \(K = H\) and
+    Frobenius reciprocity (<a href="#e60">Theorem 5.7</a>)(2). Put
+    \(K_s := H\cap sHs^{-1}\).
+    \[
+      \begin{aligned}
+        \bigl\langle \chi_{\operatorname{Ind}_H^G W},\, \chi_{\operatorname{Ind}_H^G W'}\bigr\rangle_G
+        &= \bigl\langle \chi_W,\,
+           \chi_{(\operatorname{Ind}_H^G W')|_H}\bigr\rangle_H
+         = \sum_{s \in H\backslash G/H}
+           \bigl\langle \chi_W,\,
+           \chi_{\operatorname{Ind}_{K_s}^{H}(s \otimes W')}\bigr\rangle_{H} \\
+        &= \sum_{s \in H\backslash G/H}
+           \bigl\langle \chi_{W|_{K_s}},\,
+           \chi_{s\otimes W'|_{K_s}}\bigr\rangle_{K_s} \\
+        &= \underbrace{\bigl\langle \chi_W,\chi_{W'}\bigr\rangle_{H}}_{\text{(1)}}
+         + \sum_{s\ \text{nontrivial}}
+           \underbrace{\bigl\langle \chi_{W|_{K_s}},\,
+           \chi_{s\otimes W'|_{K_s}}\bigr\rangle_{K_s}}_{\text{(2)}} .
+      \end{aligned}
+    \]
+  </p>
+
+  <div class="env thm" id="e67"><span class="env-name">5.14. Proposition.</span>
+    \(\operatorname{Ind}_H^G W\) is irreducible \(\iff\)
+    \(W\) is irreducible, and
+    \(\operatorname{Hom}_{H \cap sHs^{-1}}\bigl(W,\ s\otimes W\bigr) = 0\) for every
+    \(s \notin H\).
+  </div>
+
+  <div class="env thm" id="e68"><span class="env-name">5.15. Corollary.</span>
+    If \(H \trianglelefteq G\), then \(\operatorname{Ind}_H^G W\) is irreducible \(\iff\) \(W\) is irreducible, and \(W \not\simeq s\otimes W\) for every \(s \notin H\).
+  </div>
+
+  <div class="env ex" id="e69"><span class="env-name">5.16. Example.</span>
+    \(\operatorname{Ind}_{A_3}^{S_3}\zeta_1\) is irreducible:
+    <ol>
+      <li>\(\zeta_1\) is irreducible \(\checkmark\)</li>
+      <li>\(\zeta_1 \not\simeq (12)\otimes \zeta_1 = \zeta_2\) \(\checkmark\)</li>
+    </ol>
+    (Compare: \(\operatorname{Ind}_{A_3}^{S_3}\mathbf{1}\) is reducible; and
+    \(\operatorname{Ind}_H^G \mathbf{1}\) is irreducible only if \(H = G\).)
+  </div>
+
+  <h3 id="s6">Lecture 6</h3>
+
+  <div class="env thm" id="e70"><span class="env-name">6.1. Proposition.</span>
+    If \(G\) has an abelian subgroup \(A\), then every irreducible representation of \(G\)
+    has dimension \(\le [G:A]\).
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Let \(V \in \mathrm{Irr}(G)\). Since \(A\) is abelian, \(V|_A = \bigoplus_i \chi_i\) with
+    \(\chi_i\) one-dimensional characters of \(A\) (<a href="#e18">Proposition 1.18</a>). By Frobenius reciprocity,
+    \[
+      \operatorname{Hom}_G\bigl(\operatorname{Ind}_A^G \chi_1,\, V\bigr) \simeq \operatorname{Hom}_A\bigl(\chi_1,\, V|_A\bigr) \neq 0,
+    \]
+    so there is a nonzero (hence surjective) map \(\operatorname{Ind}_A^G\chi_1 \twoheadrightarrow V\);
+    therefore
+    \[
+      \dim V \le \dim \operatorname{Ind}_A^G \chi_1 = [G:A].
+    \]
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env ex" id="e71"><span class="env-name">6.2. Example.</span>
+    \(D_n\) has the cyclic subgroup \(C_n\) of index \(2\); hence all irreducible
+    representations of \(D_n\) have dimension \(\le 2\).
+  </div>
+
+  <div class="env ex" id="e72"><span class="env-name">6.3. Example (Irreducible representations of \(D_n\)).</span>
+    Let
+    \[
+      D_n = \bigl\langle r,s \;\big|\; r^{n} = 1,\ s^{2} = 1,\ srs = r^{-1}\bigr\rangle,
+      \qquad |D_n| = 2n,
+    \]
+    and suppose \(n = 2m\) is even.
+    <p><strong>Step I (conjugacy classes).</strong>
+      \[
+        \{1\},\qquad \{r^{\pm i}\}_{1 \le i \le m},\qquad \{s r^{2k}\},\qquad
+        \{s r^{2k+1}\},
+        \qquad \# = m + 3 .
+      \]</p>
+    <p><strong>Step II (\(1\)-dimensional representations).</strong> Here
+      \(D_n' = \langle r^{2}\rangle\) and
+      \[
+        D_n/D_n' = K_4 = C_2 \times C_2 = \{1,\ [r],\ [s],\ [rs]\},
+        \qquad \# = 4 .
+      \]
+      Hence the number of \(2\)-dimensional irreducibles is
+      \(m + 3 - 4 = m - 1\).</p>
+    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+      <tbody>
+        <tr>
+          <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(\{r^{\pm i}\}_{1\le i \le m}\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(\{sr^{2k}\}\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(\{sr^{2k+1}\}\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(\chi_1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px">\(\chi_2\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(-1\)</td>
+          <td style="padding:2px 7px">\(-1\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px">\(\chi_3\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\((-1)^{i}\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(-1\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(\chi_4\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\((-1)^{i}\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(-1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Step III.</strong> Let \(V\) be \(2\)-dimensional and irreducible, and let
+      \(\zeta_i \colon C_n \to \mathbb{C}^{\times}\) be a character. Then
+      \[
+        \operatorname{Ind}_{C_n}^{D_n}\zeta_i \longrightarrow V
+      \]
+      is nonzero, hence surjective, hence an isomorphism since both sides have
+      dimension \(2\). Thus
+      \[
+        V \simeq \operatorname{Ind}_{C_n}^{D_n}\zeta_i \qquad \text{for some } i .
+      \]</p>
+    <p><strong>Step IV.</strong>
+      <ol class="paren">
+        <li>\(s\otimes \zeta_i \simeq \zeta_{-i}\): the conjugate representation
+          \(s\otimes\zeta_i\) is given by \(x \mapsto \zeta_i(s^{-1}xs)\) on
+          \(sC_ns^{-1} = C_n\), and \(s^{-1}rs = r^{-1}\), so
+          \(r \mapsto \zeta_i(r^{-1}) = \zeta_{-i}(r)\). By the irreducibility
+          criterion (<a href="#e67">Proposition 5.14</a>),
+          \(\operatorname{Ind}_{C_n}^{D_n}\zeta_i\) is reducible \(\iff\) \(i = 0\) or \(i = m\)
+          (the two characters with \(s \otimes \zeta_i \simeq \zeta_i\)).</li>
+        <li>By Mackey (<a href="#e65">Corollary 5.12</a>),
+          \[
+            \Bigl(\operatorname{Ind}_{C_n}^{D_n}\zeta_i\Bigr)\Big|_{C_n}
+            \simeq \zeta_i \oplus \bigl(s \otimes \zeta_i\bigr)
+            = \zeta_i \oplus \zeta_{-i},
+          \]
+          so the \(\operatorname{Ind}_{C_n}^{D_n}\zeta_i\) for \(1 \le i \le m-1\) are pairwise
+          non-isomorphic: if \(\operatorname{Ind}\zeta_i \simeq \operatorname{Ind}\zeta_j\), restricting to
+          \(C_n\) gives \(\{i,-i\} = \{j,-j\}\), i.e. \(j \equiv \pm i \pmod n\), and
+          for \(1 \le i,j \le m-1\) this forces \(j = i\).</li>
+        <li>\(\zeta_{-i} \hookrightarrow \bigl(\operatorname{Ind}_{C_n}^{D_n}\zeta_i\bigr)|_{C_n}\),
+          so by Frobenius reciprocity there is a nonzero map
+          \(\operatorname{Ind}_{C_n}^{D_n}\zeta_{-i} \to \operatorname{Ind}_{C_n}^{D_n}\zeta_i\), which is an
+          isomorphism (both sides irreducible).</li>
+      </ol>
+      Hence the \(2\)-dimensional irreducible representations are
+      \[
+        \Bigl\{\operatorname{Ind}_{C_n}^{D_n}\zeta_i\Bigr\}_{1 \le i \le m-1} .
+      \]</p>
+    <p><strong>Step V (characters).</strong> Put \(\psi_i = \chi_{\operatorname{Ind}_{C_n}^{D_n}\zeta_i}\),
+      so that
+      \[
+        \psi_i(g) = \zeta_i(g) + \zeta_i(s^{-1}gs).
+      \]
+      Then
+      \[
+        \psi_i(r^{j}) = \zeta_i(r^{j}) + \zeta_i(s^{-1}r^{j}s)
+        = \zeta_n^{ij} + \zeta_n^{-ij},
+        \qquad
+        \psi_i(s) = 0 .
+      \]</p>
+    <p>The character table of the \(2\)-dimensional irreducibles is therefore</p>
+    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+      <tbody>
+        <tr>
+          <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(\{r^{\pm j}\}_{1 \le j \le m}\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(\{sr^{2k}\}\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(\{sr^{2k+1}\}\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(\psi_i\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(2\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(\zeta_n^{ij} + \zeta_n^{-ij}\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(0\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(0\)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="env rem" id="e73"><span class="env-name">6.4. Question.</span>
+    For which groups are all irreducible representations induced from
+    \(1\)-dimensional representations? Examples: \(D_n\), \(H_8\), \(A_4\), \(S_4\)
+    \(\checkmark\). What about \(A_5\)?
+  </div>
+
+  <div class="env def" id="e74"><span class="env-name">6.5. Definition (Supersolvable).</span>
+    \(G\) is <strong>supersolvable</strong> if there is a chain
+    \[
+      \{1\} = G_0 \trianglelefteq G_1 \trianglelefteq \cdots \trianglelefteq G_n = G
+      \qquad\text{such that}\qquad G_i \trianglelefteq G
+      \text{ and } G_i/G_{i-1} \text{ is cyclic}.
+    \]
+  </div>
+
+  <div class="env thm" id="e75"><span class="env-name">6.6. Fact.</span>
+    Subgroups and quotients of supersolvable groups are supersolvable.
+  </div>
+
+  <div class="env ex" id="e76"><span class="env-name">6.7. Example.</span>
+    \(D_n\) and \(p\)-groups are supersolvable. \(S_4\) and \(A_4\) are not supersolvable:
+    their only nontrivial proper normal subgroup is \(V_4\), and a supersolvable
+    nonabelian group has a nontrivial <strong>cyclic</strong> normal subgroup.
+  </div>
+
+  <div class="env thm" id="e77"><span class="env-name">6.8. Lemma.</span>
+    If \(G\) is nonabelian and supersolvable, then there is an abelian normal subgroup
+    \(A \trianglelefteq G\) with \(A > Z(G)\).
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    \(G/Z(G)\) is supersolvable and nontrivial, so it has a nontrivial cyclic normal
+    subgroup \(H\); let \(A \trianglelefteq G\) be its inverse image, so \(A/Z(G) = H\).
+    Then \(A\) is normal in \(G\), \(A > Z(G)\), and \(A\) is abelian because \(A/Z(G)\) is
+    cyclic and \(Z(G)\) is central.
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env def" id="e78"><span class="env-name">6.9. Definition (Monomial).</span>
+    \(G\) is <strong>monomial</strong> if every irreducible representation is induced from a
+    \(1\)-dimensional representation of a subgroup.
+  </div>
+
+  <div class="env thm" id="e79"><span class="env-name">6.10. Theorem.</span>
+    Supersolvable \(\Rightarrow\) monomial.
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Let \(V \in \mathrm{Irr}(G)\). Induct on \(|G|\) and assume \(\ker \rho_V = 1\).
+    <p>If \(G\) is abelian, \(\checkmark\). If \(G\) is nonabelian, by <a href="#e77">Lemma 6.8</a> there is an abelian normal subgroup
+      \(A \trianglelefteq G\) with \(A > Z(G)\) (if \(G = D_n\) one may take \(A = C_n\)).</p>
+    <p>Write
+      \[
+        \begin{gathered}
+          V|_A = \bigoplus_{i=1}^{s} V_{\varphi_i},
+          \qquad
+          \varphi_i \text{ a $1$-dimensional rep.\ of } A, \\
+          V_{\varphi_i} = \{v \in V \;:\; a(v) = \varphi_i(a)v\ \ \forall a \in A\}.
+        \end{gathered}
+      \]</p>
+    <p><strong>Claim 1: \(s \ge 2\).</strong> If \(s = 1\), then
+      \(V|_A \simeq \varphi_1^{\oplus n}\), so \(\rho(a)\) is a scalar for every \(a\in A\),
+      i.e. \(\rho(A) \subseteq Z(\rho(G))\); since \(\rho\) is injective, \(A \subseteq Z(G)\)
+      — a contradiction.</p>
+    <p><strong>Claim 2: \(g(V_{\varphi}) = V_{{}^{g}\varphi}\)</strong>, where
+      \({}^{g}\varphi)(a) = \varphi(g^{-1}ag)\). Indeed, if \(v \in V_{\varphi}\), then
+      \[
+        a(gv) = g\,(g^{-1}ag)v = g\,\varphi(g^{-1}ag)\,v = {}^{g}\varphi(a)\,gv .
+      \]</p>
+    <p>Hence \(G\) acts on the set \(\{V_{\varphi_i}\}\), and the action is transitive since
+      \(V\) is irreducible. Therefore
+      \[
+        V|_A = \bigoplus_i g_i\bigl(V_{\varphi_1}\bigr),
+        \qquad
+        V = \operatorname{Ind}_{H}^{G} V_{\varphi_1},
+        \qquad
+        H = \operatorname{Stab}(V_{\varphi_1}) = \{g : g\,V_{\varphi_1} = V_{\varphi_1}\}.
+      \]
+      Since \(s \ge 2\) we have \(H < G\); by the induction hypothesis \(V_{\varphi_1}\) is
+      monomial — here this is immediate, as \(\dim V_{\varphi_1} = 1\) — and transitivity
+      of induction (<a href="#e55">Proposition 5.2</a>) makes
+      \(V = \operatorname{Ind}_H^G V_{\varphi_1}\) monomial.</p>
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env ex" id="e80"><span class="env-name">6.11. Example.</span>
+    \(A_5\) is not monomial: \(V_{\mathrm{perm}} = \mathbf{1} \oplus V_{\mathrm{std}}\) with \(V_{\mathrm{std}}\) of
+    dimension \(4\) irreducible, but \(A_5\) has no subgroup of index \(4\). Equivalently
+    \[
+      \chi_{\mathrm{std}} = \chi_{\mathrm{perm}} - \chi_1
+      = \chi_{\operatorname{Ind}_{A_4}^{A_5}\mathbf{1}} - \chi_1 .
+    \]
+  </div>
+
+  <h3 id="s7">Lecture 7</h3>
+
+  <div class="env thm" id="e81"><span class="env-name">7.1. Theorem (Brauer).</span>
+    For a finite group \(G\) and \(V \in \mathrm{Rep}(G)\),
+    \[
+      \chi_V = \sum_{H} z_H\, \chi_{\operatorname{Ind}_H^G \psi_H},
+      \qquad z_H \in \mathbb{Z},\quad \psi_H \text{ of dimension } 1,
+    \]
+    where \(H\) runs over the <strong>elementary</strong> subgroups of \(G\):
+    <ul>
+      <li>\(p\)-<strong>elementary</strong>: \(C \times P\), with \(C\) cyclic of order prime to
+        \(p\) and \(P\) a \(p\)-group;</li>
+      <li><strong>elementary</strong>: \(p\)-elementary for some prime \(p\).</li>
+    </ul>
+  </div>
+
+  <div class="env rem" id="e82"><span class="env-name">7.2. Remark (Idea of proof).</span>
+    (1) Use cyclic subgroups: this produces a \(\mathbb{Q}\)-linear combination.
+    (2) Then use \(p\)-elementary groups to remove the prime \(p\) from the
+    denominators.
+  </div>
+
+  <div class="env rem" id="e83"><span class="env-name">7.3. Remark (Importance).</span>
+    Brauer's theorem lets one
+    <ul>
+      <li>reduce to \(1\)-dimensional representations;</li>
+      <li>reduce to elementary groups when proving a property.</li>
+    </ul>
+  </div>
+
+  <div class="env ex" id="e84"><span class="env-name">7.4. Example (\(A_5\)).</span>
+    Let \(C_3 \le A_5\) be generated by a \(3\)-cycle and \(C_5 \le A_5\) by a
+    \(5\)-cycle, and set \(\omega = \zeta_3\), \(\zeta = \zeta_5\). The
+    \(4\)-dimensional irreducible character of \(A_5\) is
+    \[
+      \chi_{\mathrm{std}}
+      = \chi_{\operatorname{Ind}_{C_5}^{A_5}\zeta}
+      + \chi_{\operatorname{Ind}_{C_5}^{A_5}\zeta^{2}}
+      - \chi_{\operatorname{Ind}_{C_3}^{A_5}\omega} .
+    \]
+    Check: the degrees are \(12 + 12 - 20 = 4\); on the classes of \(A_5\)
+    (\(1\), \(15\) double transpositions, \(20\) three-cycles, \(12+12\) five-cycles) the
+    three induced characters take the values
+    \[
+      \bigl(12,\,0,\,0,\,-\beta,\,-\alpha\bigr),\qquad
+      \bigl(12,\,0,\,0,\,-\alpha,\,-\beta\bigr),\qquad
+      \bigl(20,\,0,\,-1,\,0,\,0\bigr).
+    \]
+    with \(\alpha+\beta = 1\), \(\alpha\beta = -1\); the combination gives
+    \((4,0,1,-1,-1)\), which is \(\chi_{\mathrm{std}}\) (cf. Lecture 6). Note that
+    \(\operatorname{Ind}_{C_3}^{A_5}\omega\) has the real character \(\omega + \omega^{2} = -1\) on
+    \(3\)-cycles, because \(N_{A_5}(C_3) = S_3\) contributes two cosets.
+  </div>
+
+  <div class="env rem" id="e85"><span class="env-name">7.5. Question.</span>
+    Which properties of \(\mathbb{C}\) have been used?
+  </div>
+
+  <p>Answer (the properties used so far):</p>
+  <ul>
+    <li>\(\operatorname{char} \mathbb{C} \nmid |G|\) \(\Rightarrow\) Maschke's theorem
+      (<a href="#e14">Theorem 1.14</a>);</li>
+    <li>\(\overline{\mathbb{C}} = \mathbb{C}\) \(\Rightarrow\) \(\operatorname{End}_G(V) = \mathbb{C}\,\mathrm{id}_V\) for \(V\)
+      irreducible (Schur's lemma);</li>
+    <li>\(\operatorname{char} \mathbb{C} = 0\) \(\Rightarrow\) a representation is
+      determined by its character (<a href="#e32">Corollary 2.12</a>).</li>
+  </ul>
+
+  <p>Let \(k \subseteq \mathbb{C}\) and consider \(\mathrm{Rep}_k(G)\).</p>
+
+  <p>Maschke holds over \(k\); and \(\chi_V(g) = \operatorname{tr}(\rho_V(g)) \in k \subseteq \mathbb{C}\) for
+    \(V \in \mathrm{Rep}_k(G)\). Also
+    \[
+      \langle \chi_V,\chi_W\rangle = \dim_k \operatorname{Hom}_{k[G]}(W,V).
+    \]
+    If \(\mathrm{Irr}_k(G) = \{V_{1k},\dots,V_{rk}\}\) with characters \(\chi_{ik}\), then by
+    Schur's lemma
+    \[
+      \langle \chi_{ik},\chi_{jk}\rangle =
+      \begin{cases}
+        0, & i \neq j,\\
+        d_i \in \mathbb{Z}_{\ge 1}, & i = j.
+      \end{cases}
+    \]
+  </p>
+
+  <div class="env thm" id="e86"><span class="env-name">7.6. Theorem.</span>
+    Let \(\mathbb{Q}(\zeta_m) \subseteq k \subseteq \mathbb{C}\), where
+    \(m = \operatorname{lcm}\{\operatorname{ord}(g) : g \in G\}\). Let
+    \(V \in \mathrm{Rep}_{\mathbb{C}}(G)\). Then \(V\) is <strong>realizable over \(k\)</strong>: there exists
+    \(V_k \in \mathrm{Rep}_k(G)\) such that
+    \[
+      V \simeq \mathbb{C} \otimes_k V_k .
+    \]
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    A \(1\)-dimensional representation is realizable over \(k\) (this uses
+    \(k \supseteq \mathbb{Q}(\zeta_m)\)).
+    <p>In general one wants to find \(V_k\) with \(\chi_V = \chi_{V_k}\). By Brauer's
+      theorem (<a href="#e81">Theorem 7.1</a>),
+      \[
+        \chi_V = \sum_H n_H\, \chi_{\operatorname{Ind}_H^G \psi_H},
+        \qquad n_H \in \mathbb{Z},
+        \qquad \psi_H \text{ of dimension } 1 .
+      \]
+      Put \(V_H = \operatorname{Ind}_H^G \psi_H\) and \(V_{Hk} = k[G]\otimes_{k[H]}\psi_H\). Each
+      \(\psi_H\) is realizable over \(k\), hence so is \(V_H\), and
+      \(\chi_{V_{Hk}} = \chi_{V_H}\). Thus the virtual \(k\)-representation
+      \[
+        W_k := \sum_H n_H\,[V_{Hk}] \in K_0(k[G])
+      \]
+      has character \(\chi_V\). Decompose \(W_k = \sum_i a_i [V_{ik}]\) in the Grothendieck
+      group of \(k[G]\); since the \(\chi_{ik}\) are orthogonal and
+      \(\langle\chi_{ik},\chi_{ik}\rangle = d_i \neq 0\), the coefficients are
+      determined by the character:
+      \[
+        a_i\,d_i = \langle \chi_V, \chi_{ik}\rangle .
+      \]
+      Because \(V_{ik}\otimes_k\mathbb{C}\) is a \(\mathbb{C}[G]\)-module with character \(\chi_{ik}\), the
+      averaging formula over \(\mathbb{C}\) gives
+      \[
+        \langle \chi_V,\chi_{ik}\rangle
+        = \dim_{\mathbb{C}}\operatorname{Hom}_{\mathbb{C}[G]}\bigl(V,\ V_{ik}\otimes_k \mathbb{C}\bigr) \ \ge\ 0 ,
+      \]
+      so \(a_i \ge 0\). Hence \(V_k := \bigoplus_i V_{ik}^{a_i}\) is an honest
+      \(k[G]\)-module with \(\chi_{V_k} = \chi_V\), and therefore
+      \(V \simeq \mathbb{C}\otimes_k V_k\) (<a href="#e32">Corollary 2.12</a>).</p>
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env rem" id="e87"><span class="env-name">7.7. Remark.</span>
+    For \(k \supseteq \mathbb{Q}(\zeta_m)\), the representation theory of \(G\) over \(k\) is the
+    same as the representation theory of \(G\) over \(\mathbb{C}\).
+  </div>
+
+  <h3 id="s8">Lecture 8</h3>
+
+  <div class="env ex" id="e88"><span class="env-name">8.1. Example (\(F = \mathbb{C}\)).</span>
+    \[
+      \mathbb{C}[G] = \bigoplus_{V \in \mathrm{Irr}(G)} V^{\oplus \dim V} .
+    \]
+  </div>
+
+  <div class="env ex" id="e89"><span class="env-name">8.2. Example (\(F = \mathbb{F}_3\), \(G = S_3\)).</span>
+    Consider \(V_{\mathrm{perm}}\). It has submodules
+    \[
+      V_1 = F(e_1+e_2+e_3) \simeq \mathbf{1},
+      \qquad
+      V_{\mathrm{std}} = \{a e_1 + b e_2 + c e_3 \;:\; a+b+c = 0\}.
+    \]
+    Then \(V_1 \subseteq V_{\mathrm{std}}\) and
+    \[
+      \begin{gathered}
+        V_{\mathrm{std}} / V_1 \simeq \mathrm{sgn},
+        \qquad
+        V_{\mathrm{std}} = (\mathbf{1} - \mathrm{sgn}), \\
+        V_{\mathrm{perm}}/V_{\mathrm{std}} \simeq \mathbf{1},
+        \qquad
+        V_{\mathrm{perm}} = (\mathbf{1} - \mathrm{sgn} - \mathbf{1}),
+      \end{gathered}
+    \]
+    where “\((-)\)” denotes a composition series. Moreover
+    \[
+      F[S_3] = \operatorname{Ind}_1^{S_3}\mathbf{1}
+      = \operatorname{Ind}_{S_2}^{S_3}\bigl(\operatorname{Ind}_1^{S_2}\mathbf{1}\bigr)
+      = \operatorname{Ind}_{S_2}^{S_3}(\mathbf{1}\oplus \mathrm{sgn})
+      = \operatorname{Ind}_{S_2}^{S_3}\mathbf{1} \oplus \bigl(\operatorname{Ind}_{S_2}^{S_3}\mathbf{1}\bigr)\otimes \mathrm{sgn}
+    \]
+    \[
+      = (\mathbf{1} - \mathrm{sgn} - \mathbf{1}) \oplus (\mathrm{sgn} - \mathbf{1} - \mathrm{sgn}).
+    \]
+  </div>
+
+  <p>The case \(\operatorname{char} F = p\) with \(G\) a \(p\)-group is very different from the semisimple situation.</p>
+
+  <div class="env thm" id="e90"><span class="env-name">8.3. Lemma (the \(p\)-group lemma).</span>
+    Let \(G\) be a \(p\)-group and let \(0 \neq V \in \mathrm{Rep}_{\mathbb{F}_p}(G)\). Then
+    \(V^{G} \neq 0\).
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Regard \(V\) as a finite set on which \(G\) acts (\(\dim V = n\) gives
+    \(|V| = p^{n}\), so \(p \mid |V|\)). By the orbit decomposition,
+    \[
+      |V| = |V^{G}| + \sum_{\text{nontrivial orbits}} |\text{orbit}|,
+      \qquad |\text{orbit}| = p^{i},\ i \ge 1 ,
+    \]
+    so \(|V| \equiv |V^{G}| \pmod{p}\). Hence \(p \mid |V^{G}|\), and in particular
+    \(V^{G} \neq 0\).
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env thm" id="e91"><span class="env-name">8.4. Corollary.</span>
+    If \(G\) is a \(p\)-group, then \(\mathrm{Irr}_{\mathbb{F}_p}(G) = \{\mathbf{1}\}\).
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Let \(V \in \mathrm{Irr}_{\mathbb{F}_p}(G)\). By <a href="#e90">Lemma 8.3</a>,
+    \(0 \neq V^{G} \subseteq V\) is a subrepresentation, so \(V = V^{G}\) and \(V\) is
+    trivial: \(V = \mathbf{1}\).
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env ex" id="e92"><span class="env-name">8.5. Example (\(F = \mathbb{F}_p\), \(G = C_p = \langle x\rangle\)).</span>
+    Put \(y = x-1\). In \(F[x]\) one has \(x^{p}-1 = (x-1)^{p} = y^{p}\), so
+    \[
+      F[G] = F[x]\big/\langle x^{p}-1\rangle = F[x]\big/\langle y^{p}\rangle
+      = F[y]\big/\langle y^{p}\rangle .
+    \]
+    The powers \(y^{i}F[G]\) (\(0 \le i \le p\)) form a chain of ideals, hence of
+    \(F[G]\)-submodules,
+    \[
+      0 = y^{p}F[G] \;\subseteq\; y^{p-1}F[G] \;\subseteq\; \cdots \;\subseteq\;
+      y\,F[G] \;\subseteq\; F[G] ,
+    \]
+    and each quotient \(y^{i}/y^{i+1} \simeq F\) is the trivial module. Hence
+    \[
+      F[G] = (\mathbf{1} - \mathbf{1} - \cdots - \mathbf{1}) \qquad (p \text{ copies}),
+      \qquad\text{i.e.}\qquad [F[G]] = p\,[\mathbf{1}] \text{ in } R_F(G),
+    \]
+    and \(F[G]\) is local with simple quotient \(\mathbf{1}\), so \(\mathbf{1}\) is the only simple
+    module and \(F[G] = P(\mathbf{1})\).
+  </div>
+
+  <div class="env rem" id="e93"><span class="env-name">8.6. Remark (Blocks versus projective covers).</span>
+    \(F[G] = \bigoplus_{b} B_b\) decomposes into a direct sum of two-sided ideals
+    \(B_b\), the <strong>blocks</strong>; each irreducible module lies in exactly one block.
+    A block is <strong>not</strong> the projective cover of an irreducible module. The
+    <strong>projective cover</strong> \(P(V)\) of \(V \in \mathrm{Irr}_F(G)\) is the projective
+    indecomposable direct summand \(F[G]\,e_V\) of the regular module; it has a unique
+    irreducible quotient, namely \(V\) (the <strong>head</strong>), and a unique irreducible
+    submodule (the <strong>socle</strong>).
+  </div>
+
+  <div class="env rem" id="e94"><span class="env-name">8.7. Question.</span>
+    <ol class="paren">
+      <li>Is \(F[G] \simeq \bigoplus_{\mathrm{irr}} P(V)^{\oplus \dim V}\)?</li>
+      <li>How many irreducible representations are there?</li>
+      <li>How to characterize them?</li>
+      <li>What is the structure of \(P(V)\)? (Hard.)</li>
+    </ol>
+  </div>
+
+  <div class="env def" id="e95"><span class="env-name">8.8. Definition (Projective envelope).</span>
+    Let \(V \in \mathrm{Irr}_F(G)\). Its <strong>projective envelope</strong> is the unique projective
+    indecomposable \(F[G]\)-module whose unique irreducible quotient is isomorphic to
+    \(V\); it is denoted \(P(V)\) (it is a direct summand of the free module \(F[G]\)).
+  </div>
+
+  <div class="env thm" id="e96"><span class="env-name">8.9. Fact.</span>
+    There is a bijection
+    \[
+      \mathrm{Irr}_F(G) \longleftrightarrow
+      \{\text{projective indecomposable } F[G]\text{-modules}\},
+      \qquad
+      V \longleftrightarrow P(V),
+    \]
+    matching \(V\) with the unique irreducible quotient of \(P(V)\).
+  </div>
+
+  <div class="env thm" id="e97"><span class="env-name">8.10. Fact.</span>
+    For \(V, W \in \mathrm{Irr}_F(G)\),
+    \[
+      \operatorname{Hom}_G\bigl(P(V), W\bigr) \simeq \operatorname{Hom}_G(V,W).
+    \]
+  </div>
+
+  <div class="env thm" id="e98"><span class="env-name">8.11. Theorem.</span>
+    If \(F = \overline{F}\), then
+    \[
+      F[G] \simeq \bigoplus_{V \in \mathrm{Irr}(G)} P(V)^{\oplus \dim V}.
+    \]
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Decompose \(F[G]\) into projective indecomposables:
+    \[
+      F[G] = \bigoplus_{V \in \mathrm{Irr}(G)} P(V)^{\oplus m_V},
+    \]
+    then apply \(\operatorname{Hom}_G(F[G], -)\) and compare dimensions:
+    \[
+      \begin{aligned}
+        \operatorname{Hom}_G\bigl(F[G], W\bigr)
+        &\simeq \bigoplus_{V} \operatorname{Hom}_G\bigl(P(V), W\bigr)^{\oplus m_V} \\
+        &\ \overset{\text{(Fact 8.9)}}{\simeq}\
+          \bigoplus_{V} \operatorname{Hom}_G(V,W)^{\oplus m_V} \\
+        &\ \overset{\text{(Schur)}}{\simeq}\ F^{\oplus m_W}.
+      \end{aligned}
+    \]
+    But \(\operatorname{Hom}_G(F[G],W) \simeq W\), whose dimension is \(\dim W\); hence \(m_W = \dim W\).
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env def" id="e99"><span class="env-name">8.12. Definition (Grothendieck group).</span>
+    Let \(R_F(G)\) be the Grothendieck group of finitely generated \(F[G]\)-modules: the
+    abelian group with generators the isomorphism classes \([M]\) and relations
+    \[
+      [M] = [M'] + [M''] \qquad \text{whenever } 0 \to M' \to M \to M'' \to 0
+      \text{ is exact.}
+    \]
+  </div>
+
+  <div class="env ex" id="e100"><span class="env-name">8.13. Example.</span>
+    <ol class="paren">
+      <li>\([M \oplus N] = [M] + [N]\).</li>
+      <li>\(F = \mathbb{F}_3\), \(G = S_3\): by the composition series computed above,
+        \(\operatorname{Ind}_{S_2}^{S_3}\mathbf{1} = \mathbf{1} + \mathrm{sgn} + \mathbf{1}\) and
+        \(\operatorname{Ind}_{S_2}^{S_3}\mathbf{1}\otimes\mathrm{sgn} = \mathrm{sgn} + \mathbf{1} + \mathrm{sgn}\), hence
+        \[
+          [F[G]] = 3[\mathbf{1}] + 3[\mathrm{sgn}] .
+        \]</li>
+      <li>\([F_p(C_p)] = p\,[\mathbf{1}]\).</li>
+    </ol>
+  </div>
+
+  <div class="env rem" id="e101"><span class="env-name">8.14. Remark.</span>
+    \(R_F(G)\) is free with basis \(\{[V] : V \in \mathrm{Irr}_F(G)\}\).
+  </div>
+
+  <div class="env def" id="e102"><span class="env-name">8.15. Definition (\(P_F(G)\)).</span>
+    \(P_F(G)\) is the group of finitely generated projective \(F[G]\)-modules (with the
+    same kind of relations).
+  </div>
+
+  <div class="env rem" id="e103"><span class="env-name">8.16. Remark.</span>
+    \(P_F(G)\) is free with basis \(\{[P(V)] : V \in \mathrm{Irr}_F(G)\}\), and there is a map
+    \[
+      P_F(G) \longrightarrow R_F(G), \qquad [P] \longmapsto [P] .
+    \]
+  </div>
+
+  <p>To compare representations over \(K\) with those over \(k\), let
+    \((A,\mathfrak{m})\) be a complete discrete valuation ring (local, PID) with
+    fraction field \(K\) and residue field \(k = A/\mathfrak{m}\); assume \(K\) has
+    characteristic \(0\) and \(k\) has characteristic \(p\). Suppose moreover that
+    \(p \nmid m\) and that \(K\) contains a primitive \(m\)-th root of unity \(\zeta_m\);
+    then \(\zeta_m\) is a unit of \(A\) and its residue class is a primitive \(m\)-th root
+    of unity in \(k\), so \(k\) contains one as well.</p>
+
+  <div class="env ex" id="e104"><span class="env-name">8.17. Example.</span>
+    \(A = \mathbb{Z}_p[\zeta_m]\), \quad \(K = \mathbb{Q}_p(\zeta_m)\), \quad \(k = \mathbb{F}_p(\zeta_m)\).
+  </div>
+
+  <div class="env thm" id="e105"><span class="env-name">8.18. Proposition.</span>
+    Let \(V \in \mathrm{Rep}_K(G)\).
+    <ol class="paren">
+      <li>There exists an \(A\)-lattice \(V^{\circ} \subseteq V\) stable under \(G\).
+        (Choose any \(A\)-lattice \(V_0 \subseteq V\), then take
+        \(V^{\circ} = \sum_{g\in G} g(V_0)\).)</li>
+      <li>The class \([V^{\circ}/\mathfrak{m}V^{\circ}] \in R_k(G)\) is independent
+        of the choice of \(V^{\circ}\).</li>
+    </ol>
+  </div>
+
+  <div class="env rem" id="e106"><span class="env-name">8.19. Remark.</span>
+    If \(V^{\circ}/\mathfrak{m}V^{\circ}\) is irreducible, then \(V\) is irreducible.
+    However, if \(V\) is irreducible, \(V^{\circ}/\mathfrak{m}V^{\circ}\) can be
+    reducible.
+  </div>
+
+  <div class="env thm" id="e107"><span class="env-name">8.20. Proposition.</span>
+    Let \(P\) be a projective \(k[G]\)-module. Then there is a projective \(A[G]\)-module
+    \(\widetilde{P}\), unique up to isomorphism, with
+    \[
+      k\otimes_A \widetilde{P} \;\simeq\; \widetilde{P}/\mathfrak{m}\widetilde{P}
+      \;\simeq\; P .
+    \]
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    \(P\) is a direct summand of a free module \(k[G]^{n}\), say \(P = k[G]^{n}e\) with
+    \(e = e^{2} \in \mathrm{M}_n(k[G])\). As \(A[G]\) is \(\mathfrak{m}\)-adically complete, the
+    idempotent \(e\) lifts to an idempotent \(\widetilde{e} \in \mathrm{M}_n(A[G])\), and
+    \(\widetilde{P} := A[G]^{n}\widetilde{e}\) is a projective \(A[G]\)-module with
+    \(\widetilde{P}/\mathfrak{m}\widetilde{P} \simeq P\); any two such lifts are
+    isomorphic.
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env ex" id="e108"><span class="env-name">8.21. Example.</span>
+    <ol class="paren">
+      <li>\(P = k[G]\), \(\widetilde{P} = A[G]\).</li>
+      <li>\(G = S_3\), \(k = \mathbb{F}_3\): \(P(\mathbf{1}_k) = V_{\mathrm{perm}}^{K}\), \(\widetilde{P} = V_{\mathrm{perm}}^{A}\).</li>
+    </ol>
+  </div>
+
+  <p>The three groups \(P_k(G)\), \(R_K(G)\), \(R_k(G)\) fit into the commutative
+    <strong>\(cde\)-triangle</strong></p>
+  <figure><img class="dia-img" src="antss-representation-theory-i/dia/rt1-f2.svg" alt="交换图：左上 P_k(G)、右上 R_k(G)、左下 R_K(G)；横向箭头 c，竖向虚箭头 e，自 R_K(G) 斜向 R_k(G) 的箭头 d"></figure>
+  <p>where, for a lift \(\widetilde{P}\) of \(P\) as in <a href="#e107">Proposition 8.20</a>,
+    \[
+      c([P]) = [k\otimes_A \widetilde{P}] = [\widetilde{P}/\mathfrak{m}\widetilde{P}],
+      \qquad
+      d([V]) = [V^{\circ}/\mathfrak{m}V^{\circ}],
+      \qquad
+      e([P]) = [K\otimes_A \widetilde{P}].
+    \]
+    The source group has to be \(P_k(G)\), not \(P_K(G)\): \(P_k(G)\) has the same rank as
+    \(R_k(G)\), namely \(\#\mathrm{Irr}_k(G)\), and only then is the diagram meaningful.</p>
+
+  <p>With respect to the bases
+    \[
+      \{[P(W)] : W \in \mathrm{Irr}_k(G)\}, \qquad
+      \{[V] : V \in \mathrm{Irr}_k(G)\}, \qquad
+      \{[V] : V \in \mathrm{Irr}_K(G)\},
+    \]
+    the maps \(c,d,e\) are given by matrices \(C\), \(D\), \(E\) of sizes
+    \(n_k\times n_k\), \(n_k\times n_K\), \(n_K\times n_k\) respectively.</p>
+
+  <div class="env thm" id="e109"><span class="env-name">8.22. Lemma (“Maschke” for the pair \((A,k)\)).</span>
+    Assume \(p \nmid |G|\). Then
+    <ol class="paren">
+      <li>every \(k[G]\)-module is projective;</li>
+      <li>every \(A[G]\)-module that is free as an \(A\)-module is projective.</li>
+    </ol>
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    (1) is Maschke over \(k\): the averaging idempotent
+    \(\varepsilon = \frac{1}{|G|}\sum_{g\in G} g \in k[G]\) (here \(1/|G|\) makes sense)
+    splits every \(k[G]\)-linear surjection.
+    (2) Let \(M\) be an \(A[G]\)-module, free over \(A\). The \(A[G]\)-linear surjection
+    \(A[G]\otimes_A M \to M\), \(g\otimes m \mapsto gm\), is split by
+    \(m \mapsto \frac{1}{|G|}\sum_{g\in G} g\otimes g^{-1}m\), so \(M\) is a direct
+    summand of the free \(A[G]\)-module \(A[G]\otimes_A M\) and hence projective.
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env rem" id="e110"><span class="env-name">8.23. Remark.</span>
+    Both statements fail without the hypothesis \(p \nmid |G|\): for \(G = C_p\) and
+    \(A = \mathbb{Z}_p\), the module \(M = A\) (with \(x\) acting by \(1\)) is \(A\)-free, but its
+    reduction \(k\) is not projective — the projective cover of \(\mathbf{1}_k\) is \(k[G]\),
+    of dimension \(p\).
+  </div>
+
+  <div class="env thm" id="e111"><span class="env-name">8.24. Proposition.</span>
+    Assume that every \(k[G]\)-module is projective. Then
+    \[
+      d\circ e = c = \mathrm{id},
+    \]
+    and \(e\circ d = \mathrm{id}\) as well, so that \(d\) and \(e\) are mutually inverse. In
+    particular, in this situation,
+    \[
+      \#\mathrm{Irr}_K(G) = \#\mathrm{Irr}_k(G) =: n,
+      \qquad\text{and}\qquad
+      C = D = E = I_n .
+    \]
+    In other words, <strong>the representation theory of \(G\) over \(k\) is the same as
+    the representation theory of \(G\) over \(K\)</strong>.
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Since \(e\) and \(d\) are computed on the natural bases, and \(c\) factors through
+    \(k\), one has \(d\circ e = c\). For the other composite, by <a href="#e105">Proposition 8.18</a>,
+    \[
+      e\circ d([V]) = e\bigl([V^{\circ}/\mathfrak{m}V^{\circ}]\bigr)
+      = [K\otimes_A V^{\circ}] = [V],
+    \]
+    so \(d\) and \(e\) are inverse to each other. Hence
+    \(\#\mathrm{Irr}_K(G) = \#\mathrm{Irr}_k(G) =: n\); moreover, for \(V \in \mathrm{Irr}_k(G)\) we get
+    \(e(V) \in \mathrm{Irr}_K(G)\), so that \(\{\mathrm{Irr}_k(G)\} \leftrightarrow \{\mathrm{Irr}_K(G)\}\) and
+    the three matrices coincide with the identity.
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env ex" id="e112"><span class="env-name">8.25. Example.</span>
+    \(k = \mathbb{F}_3\), \(G = S_3\); the simple \(k\)-modules are \(\mathbf{1}_k\) and \(\mathrm{sgn}_k\), and
+    \(\mathrm{Irr}_K(G) = \{\mathbf{1}_K,\ \mathrm{sgn}_K,\ V_{\mathrm{std}}^{K}\}\). The lifts of the projective covers are
+    \[
+      \widetilde{P}(\mathbf{1}_k) = V_{\mathrm{perm}}^{A} = V_{\mathrm{perm}}^{K} = \mathbf{1}_K\oplus V_{\mathrm{std}}^{K},
+      \qquad
+      \widetilde{P}(\mathrm{sgn}_k) = V_{\mathrm{perm}}^{K}\otimes V_{\mathrm{sgn}}^{K} = \mathrm{sgn}_K\oplus V_{\mathrm{std}}^{K},
+    \]
+    where \(V_{\mathrm{std}}^{K}\otimes\mathrm{sgn}_K \simeq V_{\mathrm{std}}^{K}\). Hence, on the basis
+    \((\mathbf{1}_K,\mathrm{sgn}_K,V_{\mathrm{std}}^{K})\) of \(R_K(G)\),
+    \[
+      e\bigl(P(\mathbf{1}_k)\bigr) = (1,0,1), \qquad e\bigl(P(\mathrm{sgn}_k)\bigr) = (0,1,1),
+      \qquad
+      E = \begin{pmatrix} 1 & 0\\ 0 & 1\\ 1 & 1\end{pmatrix}.
+    \]
+    Reducing mod \(3\): \(\mathbf{1}_K\mapsto \mathbf{1}_k\), \(\mathrm{sgn}_K \mapsto \mathrm{sgn}_k\) and
+    \(V_{\mathrm{std}}^{K} \mapsto \mathbf{1}_k + \mathrm{sgn}_k\) (the two-dimensional module whose composition
+    series is \(\mathbf{1}_k - \mathrm{sgn}_k\)), so
+    \[
+      D = \begin{pmatrix} 1 & 0 & 1\\ 0 & 1 & 1\end{pmatrix} = E^{T},
+    \]
+    and the Cartan matrix is
+    \[
+      C = D E = \begin{pmatrix} 2 & 1\\ 1 & 2\end{pmatrix}.
+    \]
+  </div>
+
+  <div class="env ex" id="e113"><span class="env-name">8.26. Example.</span>
+    \(k = \mathbb{F}_p\), \(G = C_p\): \(P(\mathbf{1}) = k[G] = [\mathbf{1} - \mathbf{1} - \cdots - \mathbf{1}]\)
+    (\(p\) copies). Then \(d(\mathbf{1}) = \mathbf{1}_k\), and
+    \[
+      K[G] = \bigoplus_{i=0}^{p-1}\zeta^{i}, \qquad
+      E = \begin{pmatrix}1\\ \vdots\\ 1\end{pmatrix}_{p\times 1},
+      \qquad
+      D = \begin{pmatrix}1 & \cdots & 1\end{pmatrix}_{1\times p},
+      \qquad
+      C = DE = p .
+    \]
+  </div>
+
+  <h3 id="s9">Lecture 9</h3>
+
+  <div class="env rem" id="e114"><span class="env-name">9.1. Remark (Observations from the examples).</span>
+    In the examples above \(D = E^{T}\), hence \(C = DE = DD^{T}\) as well; and \(d\) is
+    surjective while \(e\) is injective.
+  </div>
+
+  <div class="env thm" id="e115"><span class="env-name">9.2. Proposition.</span>
+    <ol class="paren">
+      <li>\(E = D^{T}\) (equivalently \(D = E^{T}\)); consequently
+        \(C = DE = DD^{T}\).</li>
+      <li>\(e\) is injective and \(d\) is surjective.</li>
+    </ol>
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    (1) Let \(V \in \mathrm{Irr}_K(G)\) and \(W \in \mathrm{Irr}_k(G)\). The entry \(E_{VW}\) is the
+    multiplicity of \(V\) in \(e(P(W)) = [K\otimes_A\widetilde{P}(W)]\), so
+    \[
+      \begin{aligned}
+        E_{VW} = [V : e(P(W))]
+        &= \dim_K\operatorname{Hom}_K\bigl(V,\, K\otimes_A\widetilde{P}(W)\bigr) \\
+        &= \dim_A\operatorname{Hom}_A\bigl(V^{\circ},\,\widetilde{P}(W)\bigr) .
+      \end{aligned}
+    \]
+    Both \(V^{\circ}\) and \(\widetilde{P}(W)\) are \(A\)-free, so reducing modulo
+    \(\mathfrak{m}\) is exact on these Hom-spaces:
+    \[
+      \begin{aligned}
+        E_{VW}
+        &= \dim_k\operatorname{Hom}_k\bigl(V^{\circ}/\mathfrak{m}V^{\circ},\,
+          \widetilde{P}(W)/\mathfrak{m}\widetilde{P}(W)\bigr) \\
+        &= \dim_k\operatorname{Hom}_k\bigl(d(V),\, P(W)\bigr) = D_{WV} ,
+      \end{aligned}
+    \]
+    the last equality holding because \(P(W)\) is the projective cover of \(W\), so
+    \(\dim_k\operatorname{Hom}_k(X,P(W))\) is the multiplicity of \(W\) in \(X\). Hence \(E = D^{T}\),
+    and then \(C = DE = DD^{T}\).
+    <p>(2) If \(d(W_K) = W_k\), then \(d\bigl(\operatorname{Ind}_H^G W_K\bigr) = \operatorname{Ind}_H^G W_k\); by the
+      modular version of Brauer's theorem it is therefore enough to prove that \(d\) is
+      surjective for \(G\) elementary. So let \(G = P\times P'\) with \(P\) a \(p\)-group and
+      \(P'\) a \(p'\)-group, and let \(V \in \mathrm{Irr}_k(G)\). Then
+      \(0 \neq V^{P} \subseteq V\) is a subrepresentation, so \(V^{P} = V\) and
+      \(V = \mathbf{1}_P\boxtimes W\) for some \(k[P']\)-module \(W\). Since \(p \nmid |P'|\), every
+      \(k[P']\)-module is projective (<a href="#e109">Lemma 8.22</a>) and lifts to
+      \(K[P']\) (<a href="#e107">Proposition 8.20</a>); thus
+      \(V = d\bigl(\mathbf{1}_K\boxtimes \widetilde{W}\bigr)\) lies in the image of \(d\).
+      Finally \(e\) is injective because \(E = D^{T}\) has rank \(n_k\), and \(d\) injective
+      would force \(n_k = n_K\). (In general \(d\) is not injective and \(e\) is not
+      surjective.)</p>
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env ex" id="e116"><span class="env-name">9.3. Example (When \(p \mid |G|\): \(e\) as an identification).</span>
+    \(G = S_3\), \(\operatorname{char} k = 3\):
+    \[
+      P(\mathbf{1}) = V_{\mathrm{perm}}^{K} \xrightarrow{\ e\ } V_{\mathrm{perm}}^{K},
+      \qquad
+      P(\mathrm{sgn}) = V_{\mathrm{perm}}^{K}\otimes V_{\mathrm{sgn}}^{K} \xrightarrow{\ e\ } V_{\mathrm{perm}}^{K} \otimes V_{\mathrm{sgn}}^{K} .
+    \]
+    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+      <tbody>
+        <tr>
+          <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\((12)\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\((123)\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px">\(P(\mathbf{1})\)</td>
+          <td style="padding:2px 7px">\(3\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(0\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(P(\mathrm{sgn})\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(3\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(-1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(0\)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>\(G = C_p\), \(k = \mathbb{F}_p\): \(P(\mathbf{1}) = k[G] \xrightarrow{\ e\ } K[G]\),</p>
+    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+      <tbody>
+        <tr>
+          <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(g\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(g^{2}\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(\cdots\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(g^{p-1}\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(P(\mathbf{1})\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(p\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(0\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(0\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(\cdots\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(0\)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="env def" id="e117"><span class="env-name">9.4. Definition.</span>
+    \[
+      \begin{gathered}
+        G_{\mathrm{reg}} = \{x \in G : p \nmid \operatorname{ord}(x)\}
+        \qquad\text{“regular elements”},\\
+        G_{\mathrm{sing}} = \{x \in G : p \mid \operatorname{ord}(x)\}
+        \qquad\text{“singular elements”}.
+      \end{gathered}
+    \]
+  </div>
+
+  <div class="env thm" id="e118"><span class="env-name">9.5. Proposition.</span>
+    \[
+      \operatorname{Im}(e) = \bigl\{x \in R_K(G) \;:\; \chi_x(g) = 0
+      \text{ for all } g \in G_{\mathrm{sing}}\bigr\},
+    \]
+    where \(\chi_x\) denotes the character (on \(G_{\mathrm{reg}}\), extended by \(0\)) of
+    the virtual \(K\)-representation \(x\).
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    (\(\subseteq\)) Let \(g \in G_{\mathrm{sing}}\) and \(P \in P_k(G)\). One wants
+    \(\chi_{e(P)}(g) = 0\). Since \(P|_{\langle g\rangle}\) is still projective, one may
+    assume that \(G\) is cyclic, say \(G = H_p \times H_{p'}\); then the statement is
+    checked directly.
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env def" id="e119"><span class="env-name">9.6. Definition (Brauer character).</span>
+    Let \(V \in \mathrm{Rep}_k(G)\) and \(g \in G_{\mathrm{reg}}\). The eigenvalues
+    \(\lambda_1,\dots,\lambda_n \in k\) of \(\rho_V(g)\) are roots of unity of order
+    prime to \(p\). Put
+    \[
+      m' = \operatorname{lcm}\{\operatorname{ord}(x) : x \in G_{\mathrm{reg}}\},
+    \]
+    and assume \(\mu_{m'}(k) \subseteq k\), i.e. \(k\) contains a primitive \(m'\)-th
+    root of unity. Let
+    \[
+      \widehat{\cdot}\ \colon\ \mu_{m'}(k) \longrightarrow \mathbb{C}^{\times},
+      \qquad \lambda \longmapsto \widehat{\lambda}
+    \]
+    be the Teichmüller lift: the unique character of \(\mu_{m'}(k)\) whose values are
+    the roots of unity of order prime to \(p\) in \(\mathbb{C}\) (it is inverse to reduction
+    modulo \(p\) on the \(p'\)-th roots of unity). The <strong>Brauer character</strong> of \(V\) is
+    \[
+      \varphi_V(g) = \widehat{\lambda_1} + \cdots + \widehat{\lambda_n} \in \mathbb{C} ,
+      \qquad\text{and } \varphi_V(g) := 0 \text{ for } g \in G_{\mathrm{sing}} .
+    \]
+  </div>
+
+  <div class="env rem" id="e120"><span class="env-name">9.7. Remark.</span>
+    Without the lift the sum \(\sum_i\lambda_i\) would not be a complex number at all:
+    it lies in \(k\), which has characteristic \(p\). For \(V = \widetilde{V}/\mathfrak{m}\)
+    with \(\widetilde{V} \in \mathrm{Rep}_K(G)\) one has
+    \(\varphi_V = \chi_{\widetilde{V}}|_{G_{\mathrm{reg}}}\) (<a href="#e121">Proposition 9.8</a>(5)); this is the reason why Brauer characters can be
+    computed with ordinary characters.
+  </div>
+
+  <div class="env thm" id="e121"><span class="env-name">9.8. Proposition.</span>
+    <ol class="paren">
+      <li>\(\varphi_V(1) = \dim_k V\).</li>
+      <li>\(\varphi_V(ghg^{-1}) = \varphi_V(h)\), so
+        \(\varphi_V \in \mathrm{cf}(G_{\mathrm{reg}}) \subseteq \mathrm{cf}(G)\).</li>
+      <li>From \(0 \to V' \to V \to V'' \to 0\) it follows that
+        \(\varphi_V = \varphi_{V'} + \varphi_{V''}\).</li>
+      <li>\(\varphi_{V\otimes W} = \varphi_V \cdot \varphi_W\).</li>
+      <li>If \(\widetilde{V} \in \mathrm{Rep}_K(G)\) with \(d(\widetilde{V}) = V\), then
+        \(\varphi_V = \chi_{\widetilde{V}}|_{G_{\mathrm{reg}}}\).</li>
+      <li>(Assume \(k \subseteq \mathbb{C}\).) \(\bigl\langle \varphi_{P(V)},\varphi_W\bigr\rangle
+        = \dim \operatorname{Hom}_G\bigl(P(V), W\bigr)\).</li>
+    </ol>
+  </div>
+
+  <div class="env rem" id="e122"><span class="env-name">9.9. Remark (The key inputs).</span>
+    The list above rests on three facts:
+    (i) the analogous statements for ordinary characters in characteristic \(0\);
+    (ii) every \(p\)-regular element, and each of its eigenvalues, lifts to
+    characteristic \(0\) (the Teichmüller lift), which is what makes \(\varphi_V\)
+    computable from an ordinary character;
+    (iii) \(\varphi\) vanishes on \(G_{\mathrm{sing}}\) (<a href="#e118">Proposition 9.5</a>).
+  </div>
+
+  <div class="env thm" id="e123"><span class="env-name">9.10. Corollary.</span>
+    Let \(C = (c_{VW})_{V,W \in \mathrm{Irr}_k(G)}\) be the Cartan matrix and
+    \(B = \bigl(\langle\varphi_V,\varphi_W\rangle\bigr)_{V,W}\). Then
+    \[
+      C\,B = I_{n_k},
+      \qquad\text{hence } C \text{ is invertible and}\qquad
+      B = C^{-1} ;
+    \]
+    in particular the \(\varphi_V\) (\(V \in \mathrm{Irr}_k(G)\)) are linearly independent.
+    They are orthonormal iff every simple \(k[G]\)-module is projective (e.g. if
+    \(p \nmid |G|\)); in general \(\langle\varphi_V,\varphi_V\rangle \neq 1\).
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    Write \([P(V)] = \sum_U c_{VU}[U]\) in \(R_k(G)\). By <a href="#e121">Proposition 9.8</a>(3) and (6),
+    \[
+      \delta_{VW} = \dim\operatorname{Hom}_G\bigl(P(V),W\bigr)
+      = \bigl\langle \varphi_{P(V)},\varphi_W\bigr\rangle
+      = \sum_{U} c_{VU}\,\langle \varphi_U,\varphi_W\rangle ,
+    \]
+    which is the identity \(C\,B = I\).
+    For instance \(G=C_3\), \(p=3\): \(\langle\varphi_{\mathbf{1}},\varphi_{\mathbf{1}}\rangle
+    = \frac{|\{1\}|}{|G|} = \frac13\) while \(C = (3)\); and \(G = S_3\), \(p = 3\):
+    \[
+      C = \begin{pmatrix}2&1\\1&2\end{pmatrix},
+      \qquad
+      B = C^{-1} = \frac13\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+    \]
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env thm" id="e124"><span class="env-name">9.11. Theorem.</span>
+    \(\{\varphi_V : V \in \mathrm{Irr}_k(G)\}\) is a basis of \(\mathrm{cf}(G_{\mathrm{reg}})\). In
+    particular
+    <ol class="paren">
+      <li>\(\#\mathrm{Irr}_k(G) = \#\{\text{conjugacy classes in } G_{\mathrm{reg}}\}\);</li>
+      <li>irreducible representations in characteristic \(p\) are characterized by
+        their Brauer characters.</li>
+    </ol>
+  </div>
+
+  <div class="proof"><span class="env-name">Proof.</span>
+    <ul>
+      <li><strong>Linear independence</strong>: the projective characters give a dual basis,
+        since by <a href="#e121">Proposition 9.8</a>(6)
+        \(\langle \varphi_{P(V)},\varphi_W\rangle = \delta_{VW}\); hence if
+        \(\sum_V a_V\varphi_V = 0\), applying \(\langle\varphi_{P(W)},\cdot\rangle\)
+        yields \(a_W = 0\). (Equivalently, the Gram matrix is the invertible matrix
+        \(C^{-1}\) of <a href="#e123">Corollary 9.10</a>.)</li>
+      <li><strong>They generate the whole space</strong>: take
+        \(f \in \mathrm{cf}(G_{\mathrm{reg}})\) and extend it to
+        \(\widetilde{f} \in \mathrm{cf}(G)\). Then
+        \(\widetilde{f} \in \operatorname{span}\{\chi_V : V \in \mathrm{Irr}_{\mathbb{C}}(G)\}\),
+        hence
+        \[
+          f \in \operatorname{span}\bigl\{\chi_V|_{G_{\mathrm{reg}}} :
+          V \in \mathrm{Irr}_{\mathbb{C}}(G)\bigr\}
+          = \operatorname{span}\bigl\{\varphi_V : V \in \mathrm{Irr}_k(G)\bigr\},
+        \]
+        where one uses \(\chi_V|_{G_{\mathrm{reg}}} = \varphi_{d(V)}\).</li>
+    </ul>
+   <span class="qed">∎</span>
+  </div>
+
+  <div class="env rem" id="e125"><span class="env-name">9.12. Remark.</span>
+    More generally, for \(V \in \mathrm{Rep}_K(G)\), the class \([V] \in R_K(G)\) is determined
+    by \(\varphi_V\).
+  </div>
+
+  <div class="env ex" id="e126"><span class="env-name">9.13. Example (\(S_3\), \(\operatorname{char} k = 3\)).</span>
+    The Brauer character table is
+    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+      <tbody>
+        <tr>
+          <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\((12)\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px">\(\mathbf{1}_k\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(\mathrm{sgn}_k\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(-1\)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="env ex" id="e127"><span class="env-name">9.14. Example (\(C_p\), \(\operatorname{char} k = p\)).</span>
+    The only \(p\)-regular element is \(1\) (every \(g \ne 1\) is singular), so the Brauer
+    character table has a single column:
+    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+      <tbody>
+        <tr>
+          <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(1\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(\mathbf{1}_k\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(1\)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="env ex" id="e128"><span class="env-name">9.15. Example (\(A_4\), \(\operatorname{char} k = 3\)).</span>
+    Here \(m' = 2\), so only \(\mu_2(k) = \{\pm 1\}\) has to be lifted; in particular
+    \(\mu_3(k) = \{1\}\) (as \(3 \nmid 3^{n}-1\)), so \(A_4\) has <strong>two</strong> simple
+    \(k\)-modules, matching the two \(3\)-regular classes \(\{1\}\) and the class of
+    \((12)(34)\):
+    \[
+      \mathbf{1}_k \quad\text{and}\quad
+      V_{\mathrm{std}}^{k} = \operatorname{Ind}_{V_4}^{A_4}\alpha \ (\dim 3,\ \alpha \text{ a nontrivial
+      character of } V_4).
+    \]
+    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+      <tbody>
+        <tr>
+          <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\(1\)</td>
+          <td style="padding:2px 7px;border-top:1px solid currentColor">\((12)(34)\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px">\(\mathbf{1}_k\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+          <td style="padding:2px 7px">\(1\)</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(V_{\mathrm{std}}^{k}\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(3\)</td>
+          <td style="padding:2px 7px;border-bottom:1px solid currentColor">\(-1\)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>The three \(1\)-dimensional characters of \(A_4\) all reduce to \(\mathbf{1}_k\) in
+      characteristic \(3\); with \(\mathrm{Irr}_K(A_4) = \{\mathbf{1},\omega,\overline{\omega},V_{\mathrm{std}}^{K}\}\),
+      \[
+        D = \begin{pmatrix} 1 & 0\\ 1 & 0\\ 1 & 0\\ 0 & 1\end{pmatrix},
+        \qquad
+        E = D^{T},
+        \qquad
+        C = D^{T}D = \begin{pmatrix} 3 & 0\\ 0 & 1\end{pmatrix},
+      \]
+      hence \([P(\mathbf{1}_k)] = 3[\mathbf{1}_k]\) and \([P(V_{\mathrm{std}}^{k})] = [V_{\mathrm{std}}^{k}]\): the module
+      \(V_{\mathrm{std}}^{k} \simeq \operatorname{Ind}_{V_4}^{A_4}\alpha\) is itself projective, being a summand of
+      \(k[A_4] \simeq \operatorname{Ind}_{V_4}^{A_4}k[V_4]\).</p>
+  </div>
 
 </main>
 

@@ -187,7 +187,7 @@
       若\(f(x)\)在\(x_0\)连续，且\(f(x_0)>0\)，则存在\(x_0\)的某邻域，使\(f(x)>0\)对该邻域成立。</div>
 
     <div class="env thm" id="e21"><span class="env-name">定理2.3.</span>
-      若\(f(x)\)、\(g(x)\)在\(x_0\)连续，则\(f\pm g\)、\(f\times g\)、\(f/g\)也在\(x_0\)连续。</div>
+      若\(f(x)\)、\(g(x)\)在\(x_0\)连续，则\(f\pm g\)、\(f\times g\)也在\(x_0\)连续；若又有\(g(x_0)\ne 0\)，则\(f/g\)也在\(x_0\)连续。</div>
 
     <div class="env thm" id="e22"><span class="env-name">定理2.4.</span>
       若\(f(x)\)在\(x_0\)连续，\(g(x)\)在\(f(x_0)\)连续，则\(g(f(x))\)在\(x_0\)连续。</div>
@@ -237,32 +237,32 @@
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e29"><span class="env-name">例题2.11.</span>
-      对任意正整数\(n\)，\(x^n=a\)（\(a>0\)）有唯一零点。</div>
+      对任意正整数\(n\)，方程\(x^n=a\)（\(a>0\)）在\((0,+\infty)\)上有唯一解。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      考虑函数\(F(x)=x^n-a\)，则\(F(0)=-a&lt;0\)，\(\displaystyle \lim_{x\to\infty}F(x)=+\infty\)，因此存在\(b>0\)使得\(f(b)>0\)。根据根的存在性定理，\(F(x)\)有零点。
+      考虑函数\(F(x)=x^n-a\)，则\(F(0)=-a&lt;0\)，\(\displaystyle \lim_{x\to\infty}F(x)=+\infty\)，因此存在\(b>0\)使得\(F(b)>0\)。根据根的存在性定理，\(F(x)\)有零点。
       <p>若\(F(x_1)=F(x_2)=0\)，那么\(x_1^n-a=x_2^n-a\)，即\[(x_1-x_2)(x_1^{n-1}+\cdots+x_2^{n-1})=0,\]只能\(x_1=x_2\)。</p>
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e30"><span class="env-name">推论2.12.</span>
-      若\(f(x)\)在\([a,b]\)连续，\(\mu\)是介于\(f(a)&lt;0\)与\(f(b)>0\)之间的数，则存在\(\xi\in(a,b)\)，使得\(f(\xi)=\mu\)。</div>
+      若\(f(x)\)在\([a,b]\)连续，\(\mu\)是介于\(f(a)\)与\(f(b)\)之间的数，则存在\(\xi\in(a,b)\)，使得\(f(\xi)=\mu\)。</div>
 
     <div class="env thm" id="e31"><span class="env-name">例题2.13.</span>
       若\(f(x)\)在\([a,b]\)连续，\(f([a,b])\subseteq[a,b]\)，则存在\(\xi\in[a,b]\)，使得\(f(\xi)=\xi\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      记\(F(x)=f(x)-x\)，则\(F(a)\geqslant0\)，\(F(b)\leqslant0\)。不妨设\(F(a),F(b)\ne 0\)，则存在\(\xi\in(a,b)\)，使得\(F(\xi)=\mu\)，即\(f(\xi)=\xi\)。
+      记\(F(x)=f(x)-x\)，则\(F(a)\geqslant0\)，\(F(b)\leqslant0\)。不妨设\(F(a),F(b)\ne 0\)，则存在\(\xi\in(a,b)\)，使得\(F(\xi)=0\)，即\(f(\xi)=\xi\)。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e32"><span class="env-name">定义-定理2.14.</span>
       对于\(f(x)\)，考虑
       \[E=\{l\mid x_n\to x_0,\lim_{n\to\infty}f(x_n)=l\},\]
-      显然\(E\ne \varnothing\)。记
+      若\(f\)在\(x_0\)的某空心邻域内有界，则由致密性定理\(E\ne \varnothing\)（下面总假定此条件成立）。记
       \[\limsup_{x\to x_0}=\sup E\geqslant \liminf_{x\to x_0}=\inf E,\]
       分别称为<em>上极限</em>和<em>下极限</em>。则\(\displaystyle \lim_{x\to x_0}f(x)\)存在的充要条件是上下极限相等。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      \(\displaystyle \lim_{x\to0^+}\sin1/x=1\)。</div>
+      \(\displaystyle \limsup_{x\to0^+}\sin1/x=1\)。</div>
 
     <div class="env thm" id="e33"><span class="env-name">例题2.15.</span>
       若\(f(x)\)在\((a,b)\)连续，\(l=\displaystyle \lim_{x\to a^+}f(x)\)，\(L=\displaystyle \lim_{x\to a^+}f(x)\)，则对任意\(\lambda\in[l,L]\)都存在\(x_n\to a^+\)使得\(\displaystyle \lim_{n\to\infty}f(x_n)=\lambda\)。</div>
@@ -282,10 +282,10 @@
       一致连续的函数一定连续；\(f(x)=ax+b\)（\(a\ne 0\)）在\(\mathbb{R}\)上一致连续。</div>
 
     <div class="env thm" id="e35"><span class="env-name">例题2.17.</span>
-      \(f(x)=1/x\)在\(\mathbb{R}\)上不一致连续。</div>
+      \(f(x)=1/x\)在\((0,1)\)上不一致连续。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      取\(\varepsilon_0=1/2\)。对任意\(\delta>0\)，令\(x'=1/n\)、\(x''=1/(2n)\)，满足\(|x'-x''|=1/(2n)&lt;\delta\)，则
+      取\(\varepsilon_0=1/2\)。对任意\(\delta>0\)，取正整数\(n>1/(2\delta)\)，令\(x'=1/n\)、\(x''=1/(2n)\)，则\(|x'-x''|=1/(2n)&lt;\delta\)，而
       \[|f(x')-f(x'')|=n>\frac{1}{2}=\varepsilon_0.\]
       这就证明了不一致连续性。
       <span class="qed">∎</span></div>
@@ -294,8 +294,8 @@
       \(f(x)=x^2\)在\(\mathbb{R}\)上不一致连续。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      取\(\varepsilon_0=1\)。对任意\(\delta>0\)，令\(x'=(1/\delta)+\delta\)、\(x''=(1/\delta)-\delta\)，满足\(|x'-x''|&lt;3\delta\)，则
-      \[|f(x')-f(x'')|=|x'-x''||x'+x''|>4=\varepsilon_0\]
+      取\(\varepsilon_0=1\)。对任意\(\delta>0\)，取正整数\(n>1/\delta\)，令\(x'=n\)、\(x''=n+1/n\)，则\(|x'-x''|=1/n&lt;\delta\)，而
+      \[|f(x')-f(x'')|=|x'-x''||x'+x''|=\frac1n\Bigl(2n+\frac1n\Bigr)=2+\frac{1}{n^2}>2>\varepsilon_0=1\]
       这就证明了不一致连续性。
       <span class="qed">∎</span></div>
 
@@ -333,7 +333,7 @@
     <div class="proof"><span class="env-name">证明.</span>
       对\(\varepsilon>0\)，存在\(\delta_1,\delta_2>0\)，使得当 \(x_1,x_2\in I_1\) 且 \(|x_1-x_2|&lt;\delta_1\) 时、\(x_3,x_4\in I_2\) 且 \(|x_3-x_4|&lt;\delta_2\) 时有
       \[|f(x_1)-f(x_2)|&lt;\frac{\varepsilon}{2},\quad |f(x_3)-f(x_4)|&lt;\frac{\varepsilon}{2}.\]
-      令 \(\delta=\min\{\delta_1,\delta_2\}\)。取 \(x',x''\in I_1\cup I_2\) 且 \(|x-y|&lt;\delta\)。不妨设 \(x\in I_1\setminus I_2\)、\(y\in I_2\setminus I_1\)，且 \(x&lt;y\)。设 \(c\in I_1\cap I_2\) 使得 \(x\leqslant c\leqslant y\)，则
+      令 \(\delta=\min\{\delta_1,\delta_2\}\)。取 \(x,y\in I_1\cup I_2\) 且 \(|x-y|&lt;\delta\)。不妨设 \(x\in I_1\setminus I_2\)、\(y\in I_2\setminus I_1\)，且 \(x&lt;y\)。设 \(c\in I_1\cap I_2\) 使得 \(x\leqslant c\leqslant y\)，则
       \[|x-c|\leqslant |x-y|&lt;\delta\leqslant \delta_1,\quad |c-y|\leqslant|x-y|&lt;\delta\leqslant\delta_2,\]
       则由三角不等式，
       \[|f(x)-f(y)|
@@ -349,9 +349,9 @@
       若\(f\)在\([a,b]\)严格单调且连续，则其反函数\(f^{-1}\)也连续。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      不妨设\(f\)在\([a,b]\)严格递增。只需证明对任意\(\varepsilon>0\)，存在\(\delta>0\)，使得
-      \[|f^{-1}(y)-f^{-1}(y_0)|&lt;\varepsilon,\quad y\in U(y_0,\delta).\]
-      取\(\delta=\min\bigl\{|f(x_0-\varepsilon)-f(x_0)|,|f(x_0+\varepsilon)-f(x_0)|\bigr\}\)，则对任意\(y\in U(y_0,\delta)\)，
+      不妨设\(f\)在\([a,b]\)严格递增。先设\(x_0\in(a,b)\)，记\(y_0=f(x_0)\)。只需证明对任意\(\varepsilon>0\)（不妨设\(\varepsilon&lt;\min\{x_0-a,b-x_0\}\)），存在\(\delta>0\)，使得
+      \[|f^{-1}(y)-x_0|&lt;\varepsilon,\quad y\in U(y_0,\delta).\]
+      取\(\delta=\min\bigl\{f(x_0)-f(x_0-\varepsilon),f(x_0+\varepsilon)-f(x_0)\bigr\}>0\)，则对任意\(y\in U(y_0,\delta)\)，
       \[f^{-1}(y)\in U(x_0,\varepsilon)=U(f^{-1}(y_0),\varepsilon),\]
       即\(|f^{-1}(y)-f^{-1}(y_0)|&lt;\varepsilon\)，得证。
       <span class="qed">∎</span></div>

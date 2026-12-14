@@ -125,8 +125,8 @@
     <div class="proof"><span class="env-name">解.</span>
       当\(x_0\in\mathbb{Q}\)时，\(R(x)\)不连续，自然不可导。当\(x_0\notin\mathbb{Q}\)时，取一列趋于\(x_0\)的无理数\(\{a_n\}\)，差商总为0；取有理数列\(a_n=\lfloor n x_0\rfloor/n\)，则由
       \[x_0\leftarrow \frac{ n x_0-1}{n}&lt;\frac{\lfloor n x_0\rfloor}{n}\leqslant\frac{ n x_0}{n}=x_0\]
-      知\(\{a_n\}\)收敛到\(x_0\)。另一方面，
-      \[\Biggl|\frac{R(a_n)-R(x_0)}{a_n-x_0}\Biggr|=\Biggl|\frac{1/n-0}{\lfloor n x_0\rfloor/n-x_0}\Biggr|=\Biggl|\frac{1}{\lfloor n x_0\rfloor-nx_0}\Biggr|\geqslant 1,\]
+      知\(\{a_n\}\)收敛到\(x_0\)。另一方面，注意\(R(a_n)\geqslant 1/n\)（\(a_n\)的最简分母整除\(n\)），
+      \[\Biggl|\frac{R(a_n)-R(x_0)}{a_n-x_0}\Biggr|=\frac{R(a_n)}{|a_n-x_0|}\geqslant \frac{1/n}{|\lfloor n x_0\rfloor/n-x_0|}=\Biggl|\frac{1}{\lfloor n x_0\rfloor-nx_0}\Biggr|>1,\]
       因此\(R(x)\)在无理数点\(x_0\)也不可导。
       <span class="qed">∎</span></div>
 

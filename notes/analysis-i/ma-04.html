@@ -132,7 +132,7 @@
       证明：\(\displaystyle \lim_{x\to0}\operatorname{sgn}(x)\)不存在。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      考虑\(\varepsilon_0=1/2\)。注意到无论\(A\)取何值，\(|A-1|\ge 1/2\)与\(|A+1|\ge 1/2\)总至少有一个成立，因此对任意\(\delta>0\)，总存在\(x^*\in U^\circ(x_0,\delta)\)，使得\(|f(x^*)-A|\ge1/2\)。证毕。
+      考虑\(\varepsilon_0=1/2\)。注意到无论\(A\)取何值，\(|A-1|\ge 1/2\)与\(|A+1|\ge 1/2\)总至少有一个成立，因此对任意\(\delta>0\)，总存在\(x^*\in U^\circ(0,\delta)\)，使得\(|\operatorname{sgn}(x^*)-A|\ge1/2\)。证毕。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e11"><span class="env-name">例题1.11.</span>
@@ -146,7 +146,7 @@
       那么
       \[\begin{aligned}
         |f(x)-f(x/2^{k+1})|&\le \bigl|f(x)-f(x/2)\bigr|+\bigl|f(x/2)-f(x/4)\bigr|\\
-        &+\cdots+\bigl|f(x/2^n)-f(x/2^{k+1})\bigr|\\
+        &+\cdots+\bigl|f(x/2^k)-f(x/2^{k+1})\bigr|\\
         &\le \varepsilon|x|(2^{-1}+2^{-2}+\cdots+2^{-k-1})\\
         &\le\varepsilon|x|.
       \end{aligned}\]
@@ -224,7 +224,7 @@
       若存在\(\delta>0\)，使对任意\(x\in U^\circ(x_0,\delta)\)有\(f(x)\le g(x)\)，且\(\displaystyle \lim_{x\to x_0}f(x)\)、\(\displaystyle \lim_{x\to x_0}g(x)\)均存在，则\(\displaystyle \lim_{x\to x_0}f(x)\le \displaystyle \lim_{x\to x_0}g(x)\)。</div>
 
     <div class="env thm" id="e22"><span class="env-name">定理2.5（迫敛性）.</span>
-      若存在\(\delta>0\)，使对任意\(x\in U^\circ(x_0,\delta)\)有\(f(x)\le h(x)\le g(x)\)，且\(\displaystyle \lim_{x\to x_0}f(x)=\displaystyle \lim_{x\to x_0}g(x)=A\)，则\(\displaystyle \lim_{x\to x_0}g(x)=A\)。</div>
+      若存在\(\delta>0\)，使对任意\(x\in U^\circ(x_0,\delta)\)有\(f(x)\le h(x)\le g(x)\)，且\(\displaystyle \lim_{x\to x_0}f(x)=\displaystyle \lim_{x\to x_0}g(x)=A\)，则\(\displaystyle \lim_{x\to x_0}h(x)=A\)。</div>
 
     <div class="env thm" id="e23"><span class="env-name">定理2.6（四则运算法则）.</span>
       设\(\displaystyle \lim_{x\to x_0}f(x)\)、\(\displaystyle \lim_{x\to x_0}g(x)\)均存在，则
@@ -232,11 +232,11 @@
         \lim_{x\to x_0}(f(x)\pm g(x))&=\lim_{x\to x_0}f(x)\pm \lim_{x\to x_0}g(x),\quad\\
         \lim_{x\to x_0}(f(x)g(x))&=\lim_{x\to x_0}f(x)\cdot\lim_{x\to x_0}g(x),
       \end{aligned}\]
-      进一步地，若\(g(x)\ne 0\)对\(x_0\)的某空心邻域成立，且\(B\ne 0\)，则
+      进一步地，若\(g(x)\ne 0\)对\(x_0\)的某空心邻域成立，且\(\displaystyle \lim_{x\to x_0}g(x)=:B\ne 0\)，则
       \[\lim_{x\to x_0}\frac{f(x)}{g(x)}=\frac{\displaystyle\lim_{x\to x_0}f(x)}{\displaystyle\lim_{x\to x_0}g(x)}.\]</div>
 
     <div class="env rem" id="e24"><span class="env-name">注记2.7.</span>
-      上述定理表明：对于有限次四则运算，取极限运算具有分配律。但这对无限次四则运算不成立。</div>
+      上述定理表明：对于有限次四则运算，取极限运算与四则运算可交换。但这对无限次四则运算不成立。</div>
 
     <div class="env thm" id="e25"><span class="env-name">例题2.8.</span>
       求极限：\(\displaystyle \lim_{x\to 0}x\lfloor1/x\rfloor\)。</div>
@@ -290,7 +290,7 @@
           1,&u=0,
       \end{cases}\]
       则
-      \[\lim_{x\to 0}f(x)=0,\quad \lim_{u\to 0}g(u)=0,\quad \lim_{x\to x_0}g\bigl(f(x)\bigr)=1.\]</div>
+      \[\lim_{x\to 0}f(x)=0,\quad \lim_{u\to 0}g(u)=0,\quad \lim_{x\to 0}g\bigl(f(x)\bigr)=1.\]</div>
 
     <div class="env thm" id="e31"><span class="env-name">定理2.14（归结原则）.</span>
       \(\displaystyle \lim_{x\to x_0}f(x)\)存在的充要条件是：对任意一个趋于\(x_0\)的数列\(\{x_n\}\)，\(\displaystyle \lim_{n\to\infty}f(x_n)\)都存在（且相等）。</div>
@@ -321,10 +321,10 @@
       下面证明\(f(x)\)是一个反例。\(\displaystyle \lim_{x\to+\infty}f(x)\)显然不存在。
       当\(\alpha\)为有理数时，将\(\alpha\)表示为既约分数\(p/q\)。将\(n\)表示为带余除法\(n=sq+r\)，则
       \[\begin{aligned}
-        \phantom{\text{（这步不对，可能\(q=1\)）}}\quad \lim_{n\to\infty}f(n\alpha)&=\lim_{n\to\infty}f\Bigl(sp+\frac{r}{q}\Bigr)=0;\quad\\
+        \phantom{\text{（这步不对，可能\(q=1\)）}}\quad \lim_{n\to\infty}f(n\alpha)&=\lim_{n\to\infty}f\Bigl(sp+\frac{rp}{q}\Bigr)=0;\quad\\
         &{\color{gray}\text{（这步不对，可能\(q=1\)）}}
       \end{aligned}\]
-      当\(\alpha\)为有理数时，明显\(\displaystyle \lim_{n\to\infty}f(n\alpha)=0\)。</div>
+      当\(\alpha\)为无理数时，明显\(\displaystyle \lim_{n\to\infty}f(n\alpha)=0\)。</div>
 
     <div class="env thm" id="e34"><span class="env-name">例题2.17.</span>
       证明：\(\displaystyle \lim_{x\to0^+}\sin(1/x)\)不存在。</div>
@@ -332,7 +332,7 @@
     <div class="proof"><span class="env-name">证明.</span>
       取\(\overline{x}_n=1/(2n\pi)\)、\(\widetilde{x}_n=1/(2n\pi+\pi/2)\)，则
       \[\sin\frac{1}{\overline{x}_n}=\sin2n\pi=0\to0,\quad
-      \sin\frac{1}{\widetilde{x}_n}=\sin\Bigl(2n\pi+\frac{pi}{2}\Bigr)=1\to1,\]
+      \sin\frac{1}{\widetilde{x}_n}=\sin\Bigl(2n\pi+\frac{\pi}{2}\Bigr)=1\to1,\]
       从而\(\displaystyle \lim_{x\to0^+}\sin(1/x)\)不存在。
       <span class="qed">∎</span></div>
 
@@ -357,7 +357,7 @@
       \[\lim_{x\to x_0^+}f(x)=\inf_{x\in U_+^\circ(x_0)}f(x)=:A.\]
       只需证明对任意\(\varepsilon>0\)，存在\(\delta>0\)，使得
       \[A-\varepsilon&lt;f(x)&lt;A+\varepsilon,\quad x\in U_+^\circ(x_0,\delta).\]
-      由于\(A\)是下确界，因此左边是明显的；且存在\(\overline{x}>x_0\)使\(f(x)&lt;f(x_0)\le A+\varepsilon\)，证毕。
+      由于\(A\)是下确界，因此左边是明显的；又存在\(\overline{x}\in U_+^\circ(x_0)\)使\(f(\overline{x})&lt;A+\varepsilon\)。取\(\delta=\overline{x}-x_0\)，则当\(x\in(x_0,x_0+\delta)\)时\(f(x)\le f(\overline{x})&lt;A+\varepsilon\)，证毕。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e38"><span class="env-name">注记2.21.</span>
@@ -365,10 +365,10 @@
       如果去掉有界的条件，则结论不再成立，比如\(\displaystyle \lim_{x\to 0^+}(1/x)\)不存在。</div>
 
     <div class="env rem" id="e39"><span class="env-name">思考2.22.</span>
-      若\(f(x)\)在\(U^\circ_+(x_0)\)单调，且存在\(\{x_n\}\to x_0^+\)，满足\(\displaystyle \lim_{x\to\infty}f(x_n)\)存在，是否能推出\(\displaystyle \lim_{x\to x_0^+}f(x)\)存在？</div>
+      若\(f(x)\)在\(U^\circ_+(x_0)\)单调，且存在\(\{x_n\}\to x_0^+\)，满足\(\displaystyle \lim_{n\to\infty}f(x_n)\)存在，是否能推出\(\displaystyle \lim_{x\to x_0^+}f(x)\)存在？</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      能。不妨设\(f(x)\)单调递增、\(\{x_n\}\)单调递减，且\(\displaystyle \lim_{x\to\infty}f(x_n)=L\)。对任意 \(x\in(x_0,x_1]\)，存在正整数\(n\)使
+      能。不妨设\(f(x)\)单调递增、\(\{x_n\}\)单调递减，且\(\displaystyle \lim_{n\to\infty}f(x_n)=L\)。对任意 \(x\in(x_0,x_1]\)，存在正整数\(n\)使
       \[x_{n+1}\le x \le x_n,\]
       则
       \[L\le f(x_{n+1})\le f(x)\le f(x_n).\]
@@ -400,11 +400,11 @@
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e42"><span class="env-name">例题3.2.</span>
-      求极限：\(\displaystyle \lim_{x\to 0}(1+\cos x)/x^2\)。</div>
+      求极限：\(\displaystyle \lim_{x\to 0}(1-\cos x)/x^2\)。</div>
 
     <div class="proof"><span class="env-name">解.</span>
       直接计算
-      \[\lim_{x\to 0}\frac{1+\cos x}{x^2}=\frac{1}{4}\lim_{x\to 0}\frac{2\sin^2(x/2)}{(x/2)^2}=\frac{1}{2}.
+      \[\lim_{x\to 0}\frac{1-\cos x}{x^2}=\frac{1}{4}\lim_{x\to 0}\frac{2\sin^2(x/2)}{(x/2)^2}=\frac{1}{2}.
       \]
       <span class="qed">∎</span></div>
 
@@ -425,7 +425,7 @@
     <div class="proof"><span class="env-name">解.</span>
       直接计算
       \[\lim_{x\to\infty}\Bigl(1-\frac{1}{x}\Bigr)^x=
-      \lim_{x\to\infty}\Biggl[1\Bigm/\Bigl(1-\frac{1}{-x}\Bigr)^{-x}\Biggr]=\frac{1}{\mathrm{e}}.
+      \lim_{x\to\infty}\Biggl[1\Bigm/\Bigl(1+\frac{1}{-x}\Bigr)^{-x}\Biggr]=\frac{1}{\mathrm{e}}.
       \]
       <span class="qed">∎</span></div>
 
@@ -461,7 +461,7 @@
 
     <div class="env def" id="e49"><span class="env-name">定义4.4.</span>
       若\(\displaystyle \lim_{x\to x_0}f(x)/g(x)=0\)，则称\(f(x)\)为\(g(x)\)的<em>高阶无穷小</em>，记作
-      \[{\color{emphcolor}f(x)=o\bigl(g(x)\bigr),(x\to x_0)}.\]</div>
+      <em>\[f(x)=o\bigl(g(x)\bigr),\quad (x\to x_0).\]</em></div>
 
     <div class="env rem" id="e50"><span class="env-name">注记4.5.</span>
       记号\(o\bigl(g(x)\bigr)\)表示函数类
@@ -474,7 +474,7 @@
 
     <div class="env def" id="e52"><span class="env-name">定义4.7.</span>
       若存在\(L>0\)，使对任意\(x\in U^\circ (x_0)\)都有\(|f(x)/g(x)|\le L\)，则记
-      \[{\color{emphcolor}f(x)=O\bigl(g(x)\bigr),(x\to x_0)}.\]
+      <em>\[f(x)=O\bigl(g(x)\bigr),\quad (x\to x_0).\]</em>
       特别地，若\(f(x)\)在\(U^\circ (x_0)\)上有界，则记 <em>\(f(x)=O(1),(x\to x_0)\)</em>。</div>
 
     <div class="env rem" id="e53"><span class="env-name">注记4.8.</span>
@@ -514,7 +514,7 @@
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e58"><span class="env-name">注记4.13.</span>
-      等价无穷小不能再加减中使用。在上例中，
+      等价无穷小不能在加减中使用。在上例中，
       \[\lim_{x\to0}\frac{\tan x-\sin x}{\sin x^3}\ne\lim_{x\to0}\frac{x-x}{\sin x^3}=0.\]</div>
 
     <div class="env def" id="e59"><span class="env-name">定义4.14.</span>
