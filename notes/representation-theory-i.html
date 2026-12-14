@@ -104,10 +104,10 @@
       \rho \colon G \longrightarrow \mathrm{GL}(V) \simeq \mathrm{GL}_n(F).
     \]
     If \(\mathcal{B}' = \{e_1',\dots,e_n'\}\) is another basis and
-    \((e_1 \cdots e_n) = (e_1' \cdots e_n')\,Q\), then the matrices are
+    \((e_1' \cdots e_n') = (e_1 \cdots e_n)\,Q\), then the matrices are
     related by
     \[
-      \rho'(g) = Q\,\rho(g)\,Q^{-1}.
+      \rho'(g) = Q^{-1}\,\rho(g)\,Q.
     \]
   </div>
 
@@ -133,25 +133,29 @@
           <li>\(G = \mathbb{Z}/n\mathbb{Z} = C_n\):
             \[
               \widehat{G}
-              = \bigl\{\xi_m \colon G \to \mathbb{C}^{\times},\ 1 \mapsto \zeta_n^{m}\bigr\}_{0 \le a \le n-1}
+              = \bigl\{\xi_m \colon G \to \mathbb{C}^{\times},\ 1 \mapsto \zeta_n^{m}\bigr\}_{0 \le m \le n-1}
               \simeq G ,
             \]
-            where \(\zeta_n\) is a fixed \(n\)-th root of unity.
+            where \(\zeta_n\) is a fixed <em>primitive</em> \(n\)-th root of unity.
           </li>
-          <li>\(G = G_1 \times G_2\) where \(G_1\) and \(G_2\) are cyclic:
+          <li>\(G = G_1 \times G_2\) with \(G_1, G_2\) finite abelian (iterate the previous item):
             \[
               \widehat{G} \simeq \widehat{G}_1 \times \widehat{G}_2
               \simeq G_1 \times G_2 \simeq G
             \]
           </li>
         </ol>
-        Consequently
+        Consequently, over \(F = \mathbb{C}\) (more generally: as soon as \(F\) contains a
+        primitive \(\exp(G)\)-th root of unity),
         \[
           \{\text{1-dim.\ reps}\} \longleftrightarrow \widehat{G}
-          \simeq \widehat{G/G'}\simeq G/G',
+          = \widehat{G/G'}\simeq G/G',
           \qquad\text{so}\qquad
           \#\{\text{1-dim.\ reps}\} = \#\,(G/G').
         \]
+        Without that hypothesis the count fails: for \(F = \mathbb{R}\) and \(G = C_3\) there is
+        only the character \(1 \mapsto 1\) (the other two are not real), while \(G/G'\)
+        still has \(3\) elements.
       </li>
     </ul>
   </div>
@@ -275,7 +279,7 @@
               \in \operatorname{Hom}_G(V,W)
           \qquad \Bigl(\text{uses } \operatorname{char} F \nmid |G|\Bigr).
         \]
-        One checks \(P'|_{W} = \mathrm{id}_W\); hence \(W = W \oplus \ker P'\) and
+        One checks \(P'|_{W} = \mathrm{id}_W\); hence \(V = W \oplus \ker P'\) and
         \(\ker P'\) is the required subrepresentation.
       </li>
     </ul>
@@ -294,7 +298,7 @@
     Since \(F[G]^{G} = Fe\) (the \(G\)-invariants are spanned by \(e = \sum_{g\in G} g\))
     and \(W'\) is a trivial summand, necessarily \(W' = Fe\). On the other hand
     \(f(e) = |G|\). If \(\operatorname{char} F \mid |G|\), then \(f(e) = 0\), hence
-    \(e \in \ker f = W\), so \(e \in W \cap W' = 0\),which is a contradiction.
+    \(e \in \ker f = W\), so \(e \in W \cap W' = \{0\}\), which is a contradiction.
   </div>
 
   <div class="env rem" id="e15"><span class="env-name">1.15. Remark.</span>
@@ -356,8 +360,9 @@
           \rho_{V\otimes W}(g) = \rho_V(g) \otimes \rho_W(g),
           \qquad \dim(V\otimes W) = \dim V \cdot \dim W .
         \]
-        For \(G = \mathbb{Z}/n\mathbb{Z}\) the characters multiply by
-        \(\zeta_a \otimes \zeta_b = \zeta_{a+b}\).
+        For \(G = \mathbb{Z}/n\mathbb{Z}\) the characters
+        (\(\xi_m \colon 1 \mapsto \zeta_n^{m}\)) multiply by
+        \(\xi_a \otimes \xi_b = \xi_{a+b}\).
       </li>
       <li><strong>Dual</strong> \(V^{*}\): for \(f \in V^{*}\) and \(v \in V\),
         \[
@@ -365,7 +370,7 @@
           \qquad
           \rho_{V^{*}}(g) = \bigl(\rho_V(g)^{-1}\bigr)^{\intercal}.
         \]
-        For \(G = \mathbb{Z}/n\mathbb{Z}\): \((\zeta_a)^{*} = \zeta_{-a}\).
+        For \(G = \mathbb{Z}/n\mathbb{Z}\): \((\xi_a)^{*} = \xi_{-a}\).
       </li>
       <li><strong>\(\operatorname{Hom}\)-space</strong>: \(\operatorname{Hom}(V,W) = V^{*} \otimes W\) with
         \[
@@ -401,7 +406,7 @@
     with \(\operatorname{im} f\) a subrepresentation, so
     \(\operatorname{im} f = W\); similarly \(0 \neq \ker f \subseteq V\) gives
     \(\ker f = V\) or \(0\), and \(\ker f = V\) is excluded. Hence \(f\) is an isomorphism.
-    Next let \(f \in \operatorname{End}_G(V)\) and choose an eigenvalue \(\lambda\) of \(f\), i.e.
+    <p>Next let \(f \in \operatorname{End}_G(V)\) and choose an eigenvalue \(\lambda\) of \(f\), i.e.
     \(f - \lambda\,\mathrm{id}_V\) is not injective. But
     \(f - \lambda\,\mathrm{id}_V \in \operatorname{End}_G(V)\), so by the first part
     \(f - \lambda\,\mathrm{id}_V = 0\).
@@ -525,26 +530,32 @@
   </div>
 
   <div class="proof"><span class="env-name">Proof.</span>
-    Compute
+    First compute the character of the \(G\)-module \(\operatorname{Hom}(W,V) = W^{*}\otimes V\):
+    for \(g \in G\),
+    \[
+      \chi_{\operatorname{Hom}(W,V)}(g) = \overline{\chi_W(g)}\,\chi_V(g) ,
+    \]
+    so
     \[
       \langle \chi_V,\chi_W\rangle
-      = \frac{1}{|G|}\sum_{g} \chi_V(g)\overline{\chi_W(g)}
-      = \frac{1}{|G|}\sum_{g\in G} \chi_{\operatorname{Hom}(W,V)}(g)
-      = \dim \operatorname{Hom}_G(W,V),\tag{*}
+      = \frac{1}{|G|}\sum_{g\in G} \chi_V(g)\overline{\chi_W(g)}
+      = \frac{1}{|G|}\sum_{g\in G} \chi_{\operatorname{Hom}(W,V)}(g) . \tag{$*$}
     \]
-    where the last equality comes from the following averaging argument. consider
+    It remains to evaluate \(\frac{1}{|G|}\sum_{g\in G}\chi_H(g)\) for the module
+    \(H := \operatorname{Hom}(W,V)\); <em>the averaging operator has to be applied to \(H\), not to
+    \(V\).</em> Consider
     \[
-      P = \frac{1}{|G|}\sum_{g\in G}\rho(g) \colon V \longrightarrow V^{G}.
+      P = \frac{1}{|G|}\sum_{g\in G}\rho_H(g) \colon H \longrightarrow H^{G}
+      = \operatorname{Hom}_G(W,V).
     \]
-    Since \(P|_{V^{G}} = \mathrm{id}_{V^{G}}\), the map \(P\) is a projection, so \(P^{2} = P\) and
+    Since \(P|_{H^{G}} = \mathrm{id}_{H^{G}}\), the map \(P\) is a projection, so \(P^{2} = P\) and
     its eigenvalues are \(1\) and \(0\); hence
     \[
-      \frac{1}{|G|}\sum_{g\in G}\chi_V(g) = \operatorname{tr} P = \dim V^{G}.
+      \frac{1}{|G|}\sum_{g\in G}\chi_H(g) = \operatorname{tr} P = \dim H^{G} = \dim \operatorname{Hom}_G(W,V).
     \]
-    For \(V\) irreducible, \(\dim V^{G} \in \{0,1\}\) (a \(G\)-invariant line is a
-    subrepresentation), and by Schur's lemma
+    Combining this with \((*)\) and Schur's lemma (<a href="#e22">Lemma 2.2</a>),
     \[
-      (\ast) = \dim \operatorname{Hom}_G(W,V)
+      \langle\chi_V,\chi_W\rangle = \dim \operatorname{Hom}_G(W,V)
       = \begin{cases}1, & V \simeq W,\\ 0, & V \not\simeq W.\end{cases}
     \]
   </div>
@@ -656,12 +667,14 @@
     \[
       \begin{aligned}
         n_i = 1\ \ \forall i
-        &\iff r = |G| \\
-        &\iff \#\,(G/G') = |G| \\
+        &\iff r = \sum_{i=1}^{s} n_i^{2} = |G| \\
         &\iff \text{every conjugacy class is a single element} \\
-        &\iff G \text{ abelian}.
+        &\iff G \text{ abelian},
       \end{aligned}
     \]
+    where the first equivalence uses \(r = s = \sum_i n_i^{2}\) (both sides equal the
+    number \(\#\mathrm{Irr}(G)\)) and the second that \(r = |G|\) forces every conjugacy class
+    to have length \(1\).
   </div>
 
   <div class="env rem" id="e39"><span class="env-name">3.2. Remark (Reformulating first orthogonality).</span>
@@ -691,8 +704,7 @@
     Let \(C, C'\) be conjugacy classes. Then
     \[
       \sum_{i=1}^{r} \chi_i(C)\,\overline{\chi_i(C')}
-      = \frac{|G|}{|C|}\,\delta_{C,C'}
-      \qquad \bigl(C = C' \Rightarrow |C| = |C'|\bigr).
+      = \frac{|G|}{|C|}\,\delta_{C,C'} .
     \]
   </div>
 
@@ -776,7 +788,7 @@
   <p>We shall now prove, using the <strong>group algebra</strong>,</p>
   <ol class="paren">
     <li>\(\#\mathrm{Irr}(G) = \#\{\text{conjugacy classes}\}\),</li>
-    <li>\(\sum_i m_i^{2} = |G|\).</li>
+    <li>\(\sum_i (\dim V_i)^{2} = |G|\).</li>
   </ol>
 
   <div class="proof"><span class="env-name">Proof (via the structure of the group algebra).</span>
@@ -785,43 +797,50 @@
       \mathbb{C}[G] \simeq \bigoplus_{i=1}^{s} \mathrm{M}_{n_i}(\mathbb{C})
       \qquad\text{(as algebras).}
     \]
-    The \(n_i\)'s run over all the possible simple modules, so \(s = \#\mathrm{Irr}(G)\).
-    Also \(m_i = \dim W_i\) for the corresponding simple module \(W_i\).
-    <p><strong>Step I.</strong> Let \(W \in \mathrm{Irr}(\mathbb{C}[G])\). Then \(\mathbb{C}[G] \to W\) is
-      surjective (otherwise the image is a proper submodule, and \(W\) has no
-      submodules): \(1 \mapsto a \neq 0\). By Jordan–Hölder, \(W\) has to be one of the
-      \(W_i\) above.</p>
+    Here \(W_1,\dots,W_s\) are the simple \(\mathbb{C}[G]\)-modules, one for each factor, so
+    \(s = \#\mathrm{Irr}(G)\) and \(\dim W_i = n_i\).
+    <p><strong>Step I.</strong> Every simple \(\mathbb{C}[G]\)-module is isomorphic to one of
+      the \(W_i\). Indeed, for \(0 \neq w \in W\) the map
+      \(\mathbb{C}[G] \to W\), \(a \mapsto aw\), is a nonzero homomorphism of \(\mathbb{C}[G]\)-modules and
+      hence surjective (\(W\) is simple); so \(W\) is a quotient of
+      \(\mathbb{C}[G] \simeq \bigoplus_i W_i^{n_i}\), and by Jordan–Hölder \(W\) is one of the
+      composition factors \(W_i\).</p>
     <p><strong>Step II (matrix algebra decomposition).</strong>
       \[
-        \operatorname{End}_{G}\bigl(\mathbb{C}[G]\bigr)
-        \simeq \operatorname{End}_{G}\Bigl(\bigoplus_{i=1}^{s} W_i^{m_i}\Bigr)
-        \overset{\text{(Schur)}}{\simeq} \prod_{i=1}^{s} \operatorname{End}_{G}\bigl(W_i^{m_i}\bigr)
-        \ \simeq\
-        \prod_{i=1}^{s} \mathrm{M}_{m_i}\bigl(\operatorname{End}_{G}(W_i)\bigr)
-        \overset{\text{(Schur)}}{\simeq} \prod_{i=1}^{s} \mathrm{M}_{m_i}(\mathbb{C}).
+        \begin{aligned}
+          \operatorname{End}_{G}\bigl(\mathbb{C}[G]\bigr)
+          &\simeq \operatorname{End}_{G}\Bigl(\bigoplus_{i=1}^{s} W_i^{n_i}\Bigr)
+          \overset{\text{(Schur)}}{\simeq} \prod_{i=1}^{s} \operatorname{End}_{G}\bigl(W_i^{n_i}\bigr) \\
+          &\simeq \prod_{i=1}^{s} \mathrm{M}_{n_i}\bigl(\operatorname{End}_{G}(W_i)\bigr)
+          \overset{\text{(Schur)}}{\simeq} \prod_{i=1}^{s} \mathrm{M}_{n_i}(\mathbb{C}).
+        \end{aligned}
       \]
-      Taking opposites (the opposite of \(\mathbb{C}[G]\) is \(\mathbb{C}[G]\) itself, the group being
-      finite) one obtains
+      Since \(\operatorname{End}_G(\mathbb{C}[G]) \simeq \mathbb{C}[G]^{\mathrm{op}}\) and
+      \(\mathbb{C}[G]^{\mathrm{op}} \simeq \mathbb{C}[G]\) via \(g \mapsto g^{-1}\), one obtains
       \[
-        \mathbb{C}[G] \simeq \prod_{i=1}^{s} \mathrm{M}_{m_i}(\mathbb{C})^{\mathrm{op}}
-        \simeq \prod_{i=1}^{s}\mathrm{M}_{m_i}(\mathbb{C}^{\mathrm{op}})
-        = \prod_{i=1}^{s}\mathrm{M}_{m_i}(\mathbb{C})
+        \mathbb{C}[G] \simeq \prod_{i=1}^{s} \mathrm{M}_{n_i}(\mathbb{C})
         \qquad \text{(as rings).}
       \]</p>
     <p><strong>Step III.</strong> \(s = r = \#\{\text{conjugacy classes}\}\).
       Take centers:
       \[
-        Z\bigl(\mathbb{C}[G]\bigr) = \prod_{i=1}^{s} Z\bigl(\mathrm{M}_{m_i}(\mathbb{C})\bigr)
+        Z\bigl(\mathbb{C}[G]\bigr) = \prod_{i=1}^{s} Z\bigl(\mathrm{M}_{n_i}(\mathbb{C})\bigr)
         = \prod_{i=1}^{s}\mathbb{C} .
       \]
-      On the other hand
+      On the other hand, for \(z = \sum_g a_g g\) and \(h \in G\),
+      \[
+        hzh^{-1} = z
+        \iff \sum_g a_g\, hgh^{-1} = \sum_g a_g\, g
+        \iff a_{hgh^{-1}} = a_{g} \ \ \text{for all } g ,
+      \]
+      hence
       \[
         Z(\mathbb{C}[G]) = \Bigl\{ \sum_g a_g g : a_{g} = a_{hgh^{-1}} \ \forall h\Bigr\}
         = \operatorname{span}_{\mathbb{C}}\Bigl\{ e_C = \sum_{g\in C} g : C
         \text{ a conjugacy class}\Bigr\},
       \]
-      where one uses \(a\cdot a' = \sum_g a_g a'_g\) together with
-      \(a_{g} = a_{g^{-1}}\). Taking dimensions,
+      and the \(e_C\) are linearly independent (their supports are disjoint). Taking
+      dimensions,
       \[
         \#\{\text{conjugacy classes}\} = s .
       \]</p>
@@ -844,7 +863,7 @@
       from different projections).</p>
     <p><strong>Step V.</strong> Taking dimensions:
       \[
-        |G| = \sum_{i=1}^{s} m_i^{2} = \sum_{i=1}^{s} (\dim V_i)^{2}.
+        |G| = \sum_{i=1}^{s} (\dim V_i)^{2}.
       \]</p>
   </div>
 
@@ -874,17 +893,23 @@
       0 = \Bigl(\sum_g a_g \rho(g)\Bigr)(e_1) = \sum_{g} a_g e_g ,
     \]
     whence \(a_g = 0\) for all \(g\).
-    (2) Take the center: under
+    (2) For \(f \in \mathrm{cf}(G)\) put \(e_f = \sum_{g\in G} f(g)\,g \in Z(\mathbb{C}[G])\). On \(V_j\)
+    the element \(e_f\) acts by the scalar
     \[
-      \mathrm{cf}(G) \xrightarrow{\ \sim\ } Z(\mathbb{C}[G]) \xrightarrow{\ T\ } \prod_{i=1}^{r}\mathbb{C},
-      \qquad
-      f \longmapsto e_f = \sum_{g\in G} f(g)\, g \longmapsto
-      \Bigl(\frac{|G|\,\langle f,\overline\chi_i\rangle}{\dim V_i}\Bigr)_{i},
+      \lambda_j = \frac{1}{\dim V_j}\operatorname{tr}\bigl(\rho_j(e_f)\bigr)
+      = \frac{1}{\dim V_j}\sum_{g\in G} f(g)\,\chi_j(g)
+      = \frac{|G|}{\dim V_j}\,\bigl\langle f,\overline{\chi_j}\bigr\rangle ,
     \]
-    one wants \(\langle f,\chi_i\rangle = 0\) for \(i \neq j\) and
-    \(\langle f,\chi_j\rangle = \tfrac{\dim V_j}{|G|}\) for the function \(f\) which is
-    \(1\) on \(V_j\) and \(0\) elsewhere. Substituting \(f(g) = \overline{\chi_j(g)}\) in
-    \(\sum_{g\in G} f(g)\,g\) gives the claimed formula for \(e_i\).
+    so under \(\mathrm{cf}(G) \xrightarrow{\ \sim\ } Z(\mathbb{C}[G]) \xrightarrow{\ T\ } \prod_{j=1}^{r}\mathbb{C}\)
+    one has \(T(e_f) = (\lambda_j\,\mathrm{id}_{V_j})_{j}\). Hence \(e_f\) is the inverse image
+    of \((0,\dots,0,\mathrm{id}_{V_i},0,\dots,0)\) precisely when \(\lambda_j = \delta_{ij}\)
+    for all \(j\). By the first orthogonality relation this holds for
+    \[
+      f(g) = \frac{\dim V_i}{|G|}\,\overline{\chi_i(g)} ,
+      \qquad\text{since then}\qquad
+      \lambda_j = \frac{|G|}{\dim V_j}\cdot\frac{\dim V_i}{|G|}
+      \bigl\langle \overline{\chi_i},\overline{\chi_j}\bigr\rangle = \delta_{ij} .
+    \]
   </div>
 
   <div class="env rem" id="e43"><span class="env-name">3.6. Remark.</span>
@@ -908,37 +933,33 @@
 
   <h3 id="s4">Lecture 4</h3>
 
-  <p>Recall the identification
+  <p>Recall that \(f \mapsto e_f = \sum_{g\in G} f(g)\,g\) identifies \(\mathrm{cf}(G)\) with
+    \(Z(\mathbb{C}[G])\), and that \(e_f\) acts on an irreducible \(V\) by the scalar
     \[
-      \mathrm{cf}(G) \xrightarrow{\ \sim\ } Z(\mathbb{C}[G]) \xrightarrow{\ \operatorname{tr}\ } \mathbb{C},
-      \qquad
-      f \longmapsto e_f = \sum_{g\in G} f(g)\,g
-      \longmapsto \frac{|G|}{\dim V}\,\langle f,\overline\chi_V\rangle .
-    \]</p>
+      \frac{1}{\dim V}\operatorname{tr}\bigl(\rho_V(e_f)\bigr)
+      = \frac{1}{\dim V}\sum_{g\in G} f(g)\,\chi_V(g)
+      = \frac{|G|}{\dim V}\,\langle f,\overline\chi_V\rangle .
+    \]
+    The assignment \(f \mapsto\) (that scalar) is <em>not</em> a ring homomorphism; it is
+    the value at \(e_f\) of the central character attached to \(V\).</p>
 
   <div class="env thm" id="e45"><span class="env-name">4.1. Theorem.</span>
     Let \(V \in \mathrm{Irr}(G)\). Then \(\dim V\) divides \(|G|\).
   </div>
 
   <div class="proof"><span class="env-name">Proof.</span>
-    The idea is to prove that \(|G|/\dim V\) is an algebraic integer. consider the
-    ring homomorphism
+    The idea is to prove that \(|G|/\dim V\) is an algebraic integer. For a conjugacy
+    class \(C\) put \(e_C = \sum_{g\in C} g \in Z(\mathbb{C}[G])\). On \(V\) the element \(e_C\) acts
+    by the scalar
     \[
-      \operatorname{tr} \colon Z(\mathbb{C}[G]) \longrightarrow \mathbb{C},
-      \qquad
-      \rho_f = \sum_{g} f(g)\, g \longmapsto \frac{|G|}{\dim V}\langle f,\overline\chi_V\rangle .
-    \]
-    For each conjugacy class \(C\) consider
-    \[
-      \mathbf{1}_C \ \longleftrightarrow\ e_C = \sum_{g \in C} g
-      \ \longmapsto\ \frac{|G|}{\dim V}\langle \mathbf{1}_C,\overline\chi_V\rangle
-      = \frac{|G|}{\dim V}\cdot\frac{1}{|G|}\sum_{g\in G}\mathbf{1}_C(g)\chi_V(g)
+      \omega_C = \frac{1}{\dim V}\operatorname{tr}\bigl(\rho_V(e_C)\bigr)
+      = \frac{1}{\dim V}\sum_{g \in C}\chi_V(g)
       = \frac{|C|}{\dim V}\,\chi_V(C).
     \]
-    Now \(e_C \in Z(\mathbb{C}[G])\), which is a finitely generated \(\mathbb{Z}\)-module; hence \(e_C\)
-    is integral over \(\mathbb{Z}\), and so is
+    Now \(Z(\mathbb{C}[G])\) is a finitely generated \(\mathbb{Z}\)-module, so \(e_C\) is integral over
+    \(\mathbb{Z}\), and every eigenvalue of an integral element is integral; hence
     \[
-      \operatorname{tr}(e_C) = \frac{|C|}{\dim V}\,\chi_V(C) \in \overline{\mathbb{Z}}^{\,\mathrm{alg}} .
+      \omega_C = \frac{|C|}{\dim V}\,\chi_V(C) \in \overline{\mathbb{Z}} .
     \]
     Since \(V\) is irreducible, \(\langle \chi_V,\chi_V\rangle = 1\), i.e.
     \[
@@ -949,11 +970,11 @@
     \[
       \frac{|G|}{\dim V}
       = \sum_{C} \frac{|C|}{\dim V}\,\chi_V(C)\,\overline{\chi_V(C)}
-      \in \overline{\mathbb{Z}}^{\,\mathrm{alg}}
+      = \sum_{C} \omega_C\,\overline{\chi_V(C)} \in \overline{\mathbb{Z}}
     \]
-    (a sum of algebraic integers: each factor is the product of an algebraic
-    integer with a root of unity). Since moreover
-    \(|G|/\dim V \in \mathbb{Q}\), it follows that \(|G|/\dim V \in \mathbb{Z}\).
+    (a sum of products of algebraic integers, \(\overline{\chi_V(C)}\) being a sum of
+    roots of unity). Since moreover \(|G|/\dim V \in \mathbb{Q}\), it follows that
+    \(|G|/\dim V \in \mathbb{Z}\).
   </div>
 
   <div class="env thm" id="e46"><span class="env-name">4.2. Theorem.</span>
@@ -979,12 +1000,16 @@
       (\dim V)^{m} \ \Big|\ \frac{|G|^{m}}{|Z(G)|^{m-1}}
       \quad \text{for all } m \in \mathbb{Z}_{+} .
     \]
-    Hence
+    Hence, writing \(z = |Z(G)|\) and \(a = |G|/\dim V\),
     \[
-      \Bigl(\frac{|G|}{|Z(G)|\,\dim V}\Bigr)^{m} \in \frac{1}{|Z(G)|}\,\mathbb{Z}
-      \qquad \forall m ,
+      \Bigl(\frac{a}{z}\Bigr)^{m} \in \frac{1}{z}\,\mathbb{Z}
+      \qquad\Longleftrightarrow\qquad
+      z^{m-1} \mid a^{m} \ \text{ in } \mathbb{Z} ,
+      \qquad \text{for all } m \ge 1 .
     \]
-    forcing \(\dfrac{|G|}{|Z(G)|\dim V} \in \mathbb{Z}\), i.e. \(\dim V \mid [G:Z(G)]\).
+    For a prime \(\ell\) this gives \((m-1)\,v_\ell(z) \le m\,v_\ell(a)\) for every \(m\),
+    hence \(v_\ell(z) \le v_\ell(a)\) (divide by \(m\) and let \(m \to \infty\)); thus
+    \(z \mid a\), i.e.\ \(\dim V \mid [G:Z(G)]\).
   </div>
 
   <div class="env rem" id="e47"><span class="env-name">4.3. Remark.</span>
@@ -1027,14 +1052,15 @@
     A group of order \(p^{a}q^{b}\) is solvable.
   </div>
 
-  <p>The proof uses the following consequence of Lecture 3: for an irreducible
-    character \(\chi\) and a conjugacy class \(C\),
+  <p>The proof uses the following consequence of the previous theorem: for an
+    irreducible character \(\chi\) and a conjugacy class \(C\), the element
+    \(e_C = \sum_{g\in C} g\) acts on the corresponding module by the scalar
     \[
-      \operatorname{tr}(e_C) = \frac{|C|}{\chi(1)}\,\chi(C) \in \overline{\mathbb{Z}}^{\,\mathrm{alg}} .
+      \omega_C = \frac{|C|}{\chi(1)}\,\chi(C) \in \overline{\mathbb{Z}} .
     \]</p>
 
   <div class="env thm" id="e52"><span class="env-name">4.8. Lemma.</span>
-    If \(\dfrac{\chi(C)}{\chi(1)} \in \overline{\mathbb{Z}}^{\,\mathrm{alg}}\), then
+    If \(\dfrac{\chi(C)}{\chi(1)} \in \overline{\mathbb{Z}}\), then
     \(\chi(C) = 0\) or \(\rho(C)\) is a scalar.
   </div>
 
@@ -1047,13 +1073,20 @@
     <ul>
       <li>If \(|\chi(C)| = n = \chi(1)\), then \(\lambda_1 = \cdots = \lambda_n\),
         so \(\rho(C)\) is a scalar.</li>
-      <li>If \(|\chi(C)| < n = \chi(1)\), then, taking the norm from
-        \(\mathbb{Q}(\zeta_{|G|})\) to \(\mathbb{Q}\),
+      <li>If \(|\chi(C)| < n = \chi(1)\), put \(x = \chi(C)/\chi(1)\); we show
+        \(x = 0\). For every embedding
+        \(\sigma \colon \mathbb{Q}(\zeta_{|G|}) \hookrightarrow \mathbb{C}\) the number
+        \(\sigma(\chi(C))\) is again a sum of \(n\) roots of unity, so
+        \(|\sigma(x)| \le 1\); and \(|\sigma(x)| = 1\) would force
+        \(|\chi(C)| = n\), which is excluded. Hence \(|\sigma(x)| < 1\) for
+        <em>every</em> \(\sigma\), and therefore
         \[
-          N_{\mathbb{Q}(\zeta_{|G|})/\mathbb{Q}}\Bigl(\frac{\chi(C)}{\chi(1)}\Bigr)
-          \in \mathbb{Q} \cap \overline{\mathbb{Z}}^{\,\mathrm{alg}} \cap (-1,1) = \{0\},
+          \bigl|N_{\mathbb{Q}(\zeta_{|G|})/\mathbb{Q}}(x)\bigr|
+          = \prod_{\sigma}|\sigma(x)| < 1 ,
+          \qquad
+          N(x) \in \mathbb{Q} \cap \overline{\mathbb{Z}} = \mathbb{Z} ,
         \]
-        so \(\chi(C) = 0\).</li>
+        so \(N(x) = 0\) and hence \(x = 0\), i.e.\ \(\chi(C) = 0\).</li>
     </ul>
   </div>
 
@@ -1066,33 +1099,38 @@
     Choose \(a,b \in \mathbb{Z}\) with \(a|C| + b\chi(1) = 1\). Then
     \[
       \frac{\chi(C)}{\chi(1)}
-      = a\,\frac{|C|}{\chi(1)}\,\chi(C) + b\,\chi(C) \in \overline{\mathbb{Z}}^{\,\mathrm{alg}},
+      = a\,\frac{|C|}{\chi(1)}\,\chi(C) + b\,\chi(C) \in \overline{\mathbb{Z}},
     \]
-    since \(\frac{|C|}{\chi(1)}\chi(C) \in \overline{\mathbb{Z}}^{\,\mathrm{alg}}\) and
-    \(\chi(C) \in \overline{\mathbb{Z}}^{\,\mathrm{alg}}\). Apply <a href="#e52">Lemma 4.8</a>.
+    since \(\frac{|C|}{\chi(1)}\chi(C) \in \overline{\mathbb{Z}}\) and
+    \(\chi(C) \in \overline{\mathbb{Z}}\). Apply <a href="#e52">Lemma 4.8</a>.
   </div>
 
-  <div class="proof"><span class="env-name">Proof (of Burnside's theorem, Theorem 4.7).</span>
+  <div class="proof"><span class="env-name">Proof of Burnside's theorem (<a href="#e51">Theorem 4.7</a>).</span>
     <p><strong>Step I.</strong> We may assume \(Z(G) = 1\): otherwise \(Z(G)\) is abelian, hence
       solvable, and \(G/Z(G)\) is solvable by induction, so \(G\) is solvable.</p>
     <p><strong>Step II.</strong> There exists a conjugacy class \(C \neq \{1\}\) with
-      \(|C| = p^{m}\). Otherwise every nontrivial conjugacy class has length divisible
-      by \(q\); using \(Z(G) = 1\) this leads to a contradiction (the class equation
-      \(|G| = 1 + \sum |C|\) would force \(q \mid 1\)).</p>
+      \(|C| = p^{m}\). Indeed, each \(|C|\) divides \(|G| = p^{a}q^{b}\), so either
+      \(q \nmid |C|\) — and then \(|C| = p^{m}\) — or \(q \mid |C|\). If the second
+      alternative held for <em>every</em> nontrivial class, the class equation
+      \(|G| = 1 + \sum_{C \neq \{1\}}|C|\) would give \(q \mid |G| - 1\), contradicting
+      \(q \mid |G|\).</p>
     <p><strong>Step III.</strong> There exists an irreducible character \(\chi \neq \mathbf{1}\) with
-      \((p,\chi(1)) = 1\) and \(\chi(C) \neq 0\). Indeed, by the second orthogonality
-      relation,
+      \((p,\chi(1)) = 1\) and \(\chi(C) \neq 0\). Indeed, the second orthogonality relation
+      applied to the classes \(C\) and \(\{1\}\) gives
       \[
-        1 + \sum_{\chi \neq \mathbf{1}} \chi(1)\,\chi(C) = 0
-        \quad\Longrightarrow\quad
-        \frac{1}{p} + \sum_{\chi \neq \mathbf{1}} \frac{\chi(1)}{p}\,\chi(C) = 0 .
+        1 + \sum_{\chi \neq \mathbf{1}} \chi(1)\,\overline{\chi(C)} = 0
+        \quad\Longrightarrow\qquad
+        \frac{1}{p} + \sum_{\chi \neq \mathbf{1}} \frac{\chi(1)}{p}\,\overline{\chi(C)} = 0 .
       \]
-      If not, then for every \(\chi \neq \mathbf{1}\) either \(\frac{\chi(1)}{p} \in \mathbb{Z}\) or
-      \(\chi(C) = 0\); both lead to
+      Suppose no such \(\chi\) existed. Then for every \(\chi \neq \mathbf{1}\) either
+      \(p \mid \chi(1)\), so that \(\frac{\chi(1)}{p} \in \mathbb{Z} \subseteq \overline{\mathbb{Z}}\), or
+      \(\chi(C) = 0\); in both cases \(\frac{\chi(1)}{p}\,\overline{\chi(C)} \in
+      \overline{\mathbb{Z}}\), whence
       \[
-        \sum_{\chi \neq \mathbf{1}} \frac{\chi(1)}{p}\,\chi(C) \in \overline{\mathbb{Z}}^{\,\mathrm{alg}},
+        \frac{1}{p} = -\sum_{\chi \neq \mathbf{1}} \frac{\chi(1)}{p}\,\overline{\chi(C)}
+        \in \overline{\mathbb{Z}} ,
       \]
-      i.e. \(\frac{1}{p}\) is an algebraic integer — a contradiction.</p>
+      which is impossible (\(\frac{1}{p} \in \mathbb{Q}\) but \(\frac{1}{p} \notin \mathbb{Z}\)).</p>
     <p><strong>Step IV.</strong> \(G\) has a nontrivial normal subgroup \(N\). By <a href="#e53">Corollary 4.9</a>, \(\rho(C)\) is a scalar, hence
       \(\rho(C) \in Z(\rho(G))\).
       <ul>
