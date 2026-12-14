@@ -1,7 +1,7 @@
 # 笔记页格式约定（notes/）
 
 适用：`homepage/notes/` 下全部笔记页。上新笔记时复制一个现有页面作模板
-（中文笔记任选一页，英文笔记参考 `algebraic-geometry-ii.html`），按下列条目调整。
+（中文笔记任选一页，英文笔记参考 `antss-algebraic-geometry-ii.html`），按下列条目调整。
 所有样式都已在 `homepage/style.css` 里，新笔记只写结构、不写新样式。
 
 ## 1. 页面骨架
