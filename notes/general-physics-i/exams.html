@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基础物理 I（H）· 考试</title>
+<meta name="description" content="基础物理 I（H）考试真题：月考（前三章）、期中（经典力学）、小测（狭义相对论）、期末">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../general-physics-i.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">基础物理 I（H）· 考试</h1>
+    <p class="disclaimer"><span data-lang="zh">试题抄自课程讲义，如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#sm1">月考</a></li>
+    <li><a href="#sm2">期中</a></li>
+    <li><a href="#sm3">小测</a></li>
+    <li><a href="#sm4">期末</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="gp-exams">
+
+    <h3 id="sm1">月考</h3>
+    <p>时间：18:00 - 18:45，2026年10月22日。范围：前三章。</p>
+    <p>假设质量为 \(m\) 的质点 \(A\) 在另一个质量为 \(M\) 的固定质点 \(B\) 产生的万有引力下运动。</p>
+    <ol class="prob">
+      <li><span class="lab">1.</span>（20分）证明 \(A\) 受到的万有引力为保守力。</li>
+      <li><span class="lab">2.</span>（20分）证明 \(A\) 的角动量守恒。</li>
+      <li><span class="lab">3.</span>（20分）将万有引力对应的Newton第二定律写成极坐标形式。在极坐标下将 \(r\) 设为 \(\theta\) 的函数，令 \(u = r^{-1}\)，证明
+      \[\frac{\partial^2 u}{\partial \theta^2} + u = \frac{GM}{\ell^2}.\]
+      其中 \(\ell = |\vec{L}|/m\)，\(\vec{L}\) 为角动量。</li>
+      <li><span class="lab">4.</span>（40分）证明Kepler第一定律：如果质点 \(A\) 做周期运动，则其轨迹为一个椭圆。</li>
+    </ol>
+
+    <h3 id="sm2">期中</h3>
+    <p>时间：18:00 - 19:35，2026年11月26日。范围：经典力学。</p>
+    <ol class="prob">
+      <li><span class="lab">1.</span>（40分）
+      <ol class="cparen">
+        <li>我们考虑地球上由将长为 \(\ell\) 的无质量细杆一端固定另一端系一质量为 \(m\) 的质点组成的单摆。请以与垂直向下方向夹角 \(\theta\) 为变量写出Newton第二定律方程并以固定点为零势能点写出能量的表达式。</li>
+        <li>当能量满足什么条件时单摆做圆周运动？此时旋转一周的周期时间有多长（可用积分表示）？当能量非常大时，能量与周期近似满足什么样的比例关系？</li>
+        <li>假设单摆不做圆周运动，达到最高点时细杆与垂直向下方向夹角为 \(\theta_0\)。此时单摆的周期是多少（可用积分表示）？当 \(\theta_0 \ll 1\) 时，写出周期的近似表示。</li>
+        <li>若细杆为质量均匀刚体，总质量为 \(m\)，请计算细杆的转动惯量并写出此时摆满足的Newton第二定律方程。</li>
+      </ol></li>
+      <li><span class="lab">2.</span>（20分）已知带电粒子在电磁场中受到的Lorentz力 \(\vec{F} = q(\mathbf{E} + \dot{\vec{x}} \times \mathbf{B})\)，其中 \(\mathbf{E}\)，\(\mathbf{B}\) 为电场和磁场。已知真空中Maxwell定律
+      \[\nabla \cdot \mathbf{E} = 0, \quad \nabla \cdot \mathbf{B} = 0, \quad \nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}, \quad \nabla \times \mathbf{B} = \frac{1}{c^2}\frac{\partial \mathbf{E}}{\partial t}.\]
+      <ol class="cparen">
+        <li>请写出静电场与静磁场条件下带电粒子能量的表达式并证明能量守恒。</li>
+        <li>当 \(\mathbf{E} = 0\)，\(\mathbf{B}\) 为常值向量时，若一质量为 \(m\) 带电荷 \(q\) 的粒子在 \(t=0\) 时刻速度大小为 \(v\)，方向与磁场方向垂直，请建立合适坐标系写出此粒子的运动方程。</li>
+      </ol></li>
+      <li><span class="lab">3.</span>（20分）考虑由 \(N\) 个质点组成的质点系，其中第 \(i\) 个粒子质量为 \(m_i\)，位置为 \(\vec{x}_i\)，动量为 \(\vec{p}_i = m_i \dot{\vec{x}}_i\)。记 \(M := \sum_{i=1}^N m_i\) 为系统总质量。
+      <ol class="cparen">
+        <li>请写出质心 \(\vec{R}\) 的表达式，并证明在无外力作用时系统总动量 \(\vec{P} = M\dot{\vec{R}}\) 守恒。</li>
+        <li>假设强Newton第三定律成立，证明无外力时总角动量 \(\vec{J} = \sum_{i=1}^N \vec{x}_i \times \vec{p}_i\) 守恒。</li>
+        <li>当 \(N=2\) 时，记第一个粒子受第二个粒子的内力作用是 \(\vec{F}_{12}\)，记 \(\vec{r} = \vec{x}_1 - \vec{x}_2\)。请写出在无外力作用时 \(\vec{F}_{12}\) 与 \(\vec{r}\) 的关系。</li>
+      </ol></li>
+      <li><span class="lab">4.</span>（20分）
+      <ol class="cparen">
+        <li>假设参考系 \(S: (x,y,z)\) 为惯性系，\(S': (x',y',z')\) 为保持原点不动，以角速度 \(\vec\omega\) 绕 \(z=z'\) 轴旋转的坐标系。请写出质量为 \(m\) 的粒子在旋转参考系 \(S'\) 中的Newton运动方程，并指出离心力、Euler力与Coriolis力对应的项。</li>
+        <li>应用Coriolis力解释北半球台风的旋转方向，并证明地球上纬度为 \(\theta\) 处质量为 \(m\)，速度为 \(v\) 的粒子受到的科里奥利力在水平方向的大小为 \(F = 2m\omega v \sin\theta\)，其中 \(\omega\) 为地球旋转角速度的大小。</li>
+      </ol></li>
+    </ol>
+
+    <h3 id="sm3">小测</h3>
+    <p>时间：18:00 - 18:30，2026年12月17日。范围：狭义相对论。</p>
+    <ol class="prob">
+      <li class="todo">题目待补充。</li>
+    </ol>
+
+    <h3 id="sm4">期末</h3>
+    <p>时间：13:00 - 15:00，2027年1月6日。</p>
+    <ol class="prob">
+      <li class="todo">题目待补充。</li>
+    </ol>
+
+  </article>
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 73Dsi · 最后更新：2026 年 12 月</p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+
+</body>
+</html>

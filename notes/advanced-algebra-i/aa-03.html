@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>高等代数 I · 第三章 线性方程组与行列式 · 笔记</title>
-<meta name="description" content="高等代数 I（H）第三章：线性方程组与行列式——Gauss消元法、行列式的定义、行列式的性质、行列式按某一行（列）展开">
+<meta name="description" content="高等代数 I（H）第三章：线性方程组与行列式——Gauß消元法、行列式的定义、行列式的性质、行列式按某一行（列）展开">
 <script data-base="../../">
   (function () {
     var l = document.createElement('link');
@@ -59,7 +59,7 @@
 <nav class="toc" aria-label="目录">
   <p class="toc-title">目录</p>
   <ol>
-    <li><a href="#s1">1. Gauss消元法</a></li>
+    <li><a href="#s1">1. Gauß消元法</a></li>
     <li><a href="#s2">2. 行列式的定义</a></li>
     <li><a href="#s3">3. 行列式的性质</a></li>
     <li><a href="#s4">4. 行列式按某一行（列）展开</a></li>
@@ -69,7 +69,7 @@
 <main class="container note-body">
   <article class="note-entry" id="aa-ch">
 
-    <h2 id="s1">1. Gauss消元法</h2>
+    <h2 id="s1">1. Gauß消元法</h2>
 
     <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
       形如
@@ -158,7 +158,7 @@
         <li>交换两个方程；</li>
         <li>某个方程乘上非零\(k\)倍。</li>
       </ul>
-      上述算法称为 <em>Gauss消元法</em>。</div>
+      上述算法称为 <em>Gauß消元法</em>。</div>
 
     <div class="env def" id="e4"><span class="env-name">定义1.4.</span>
       将
@@ -761,7 +761,7 @@
       其中分子的行列式为系数行列式的第\(k\)列替换为\(b_1,\ldots,b_n\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      对系数矩阵\(\boldsymbol{A}:=(a_{ij})_{n\times n}\)作初等行变换变为阶梯形矩阵。由于初等变换不改变行列式是否为零，因此变换一定得到一个对角线非零的上三角矩阵。根据Gauss消元法，原方程有唯一解。将诸\(x_i\)代入验证第\(k\)个式子：
+      对系数矩阵\(\boldsymbol{A}:=(a_{ij})_{n\times n}\)作初等行变换变为阶梯形矩阵。由于初等变换不改变行列式是否为零，因此变换一定得到一个对角线非零的上三角矩阵。根据Gauß消元法，原方程有唯一解。将诸\(x_i\)代入验证第\(k\)个式子：
       \[\frac1{|\boldsymbol{A}|}\sum_{i=1}^na_{ki}x_i=\frac1{|\boldsymbol{A}|}\sum_{i=1}^na_{ki}\sum_{j=1}^n b_jA_{ji}=\frac1{|\boldsymbol{A}|}\sum_{j=1}^n b_j\sum_{i=1}^na_{ki}A_{ji}=b_k,
       \]
       其中最后一步是因为之前的推论。

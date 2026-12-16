@@ -335,6 +335,9 @@ li { margin-bottom: 6px; }
 }
 
 
+/* 整行不断行（用户指定的单行句） */
+.nw { white-space: nowrap; }
+
 /* 多本参考教材：无序列表 */
 .ref-list {
   margin: 0.25em 0 0;
@@ -621,5 +624,8 @@ ol.paren > li::before { content: "(" counter(paren) ") "; }
 ol.alpha { list-style: none; margin: 0.4em 0 0.4em 1.6em; padding-left: 0; counter-reset: alpha; }
 ol.alpha > li { counter-increment: alpha; }
 ol.alpha > li::before { content: "(" counter(alpha, lower-alpha) ") "; }
+ol.cparen { list-style: none; margin: 0.4em 0 0.4em 1.6em; padding-left: 0; counter-reset: cparen; }
+ol.cparen > li { counter-increment: cparen; }
+ol.cparen > li::before { content: "（" counter(cparen) "）"; }
 .note-body ol.prob .src { color: var(--muted); font-size: 0.85em; }
 #an3-ex ol.prob { margin-left: 1.6em; }

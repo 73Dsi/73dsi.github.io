@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
-  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}]});"></script>
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 </head>
 <body>
 
@@ -58,20 +58,85 @@
   </div>
 </header>
 
-<main class="container">
+<div class="note-layout">
 
-  <!-- ============================================================
-       每篇笔记一个 <article>：复制整个 article，改 id、标题、日期和内容。
-       公式用 \( ... \) 包裹，会自动渲染。
-       ============================================================ -->
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#c1">第一章 概述与基础知识</a></li>
+    <li><a href="#c2">第二章 解析函数</a></li>
+    <li><a href="#c3">第三章 复积分</a></li>
+    <li><a href="#c4">第四章 复级数理论（上）</a></li>
+    <li><a href="#c5">第五章 复级数理论（下）</a></li>
+    <li><a href="#c6">第六章 留数理论</a></li>
+  </ol>
+</nav>
 
-  <p class="note"><span data-lang="zh">笔记整理中，敬请期待。</span></p>
+<main class="container note-body">
+  <article class="note-entry" id="ca-notes">
 
-  <!-- 示例结构，写好笔记后替换上面那句话：
-  <p class="note">笔记整理中，敬请期待。</p>
-  -->
+    <!-- ============================================================
+         改这里：每章一个 <h3> + 该章各节的 <ul> 链接列表。
+         章页放 complex-analysis/ca-NN.html；新增一章时复制一个
+         <h3> + <ul>，并在章页底部 chap-nav 里同步上/下一章链接。
+         ============================================================ -->
 
+    <p><strong>分析</strong>：研究连续变化（极限，导数，微积分\(\cdots\)）；<span class="nw"><strong>复</strong>：复数，\(a+b\mathrm{i}\)。</span></p>
+    <p>本学期目标：<strong>单变量</strong>重建，从数学分析中类比。</p>
+
+    <h4>0.1 为什么要学？</h4>
+    <p>虚数(imaginary)的引入：解方程\(x^2+1=0\)。将实向量空间
+    \[
+    V=\{a+b\mathrm{i}\mid a,b\in\mathbb{R}\}
+    \]
+    中的向量视为一个数，即在\(V\)上定义乘法，就可以得到复数。复数之所以为「复」，因其是「二维」的。</p>
+    <p>1543年，G. Cardano 建立了三次方程求根公式。</p>
+    <p>19世纪初，人们开始考虑积分对路径的依赖关系。Euler、Cauchy、Gauß、Riemann、Weierstrass等人开始发展独立的复变函数理论。</p>
+
+    <h4>0.2 怎么学？</h4>
+    <p>认真学。</p>
+    <p>建立类比，求同存异。</p>
+
+    <h3 id="c1">第一章 概述与基础知识</h3>
+    <ul>
+      <li><a href="complex-analysis/ca-01.html#s1">1. 复数的代数性质</a></li>
+      <li><a href="complex-analysis/ca-01.html#s2">2. 复数的几何性质</a></li>
+      <li><a href="complex-analysis/ca-01.html#s3">3. 复平面与扩充复平面上的拓扑</a></li>
+      <li><a href="complex-analysis/ca-01.html#s4">4. 复变函数</a></li>
+    </ul>
+
+    <h3 id="c2">第二章 解析函数</h3>
+    <ul>
+      <li><a href="complex-analysis/ca-02.html#s1">1. 可微性</a></li>
+      <li><a href="complex-analysis/ca-02.html#s2">2. Cauchy–Riemann方程与解析函数</a></li>
+      <li><a href="complex-analysis/ca-02.html#s3">3. 初等解析函数</a></li>
+      <li><a href="complex-analysis/ca-02.html#s4">4. 初等多值函数</a></li>
+    </ul>
+
+    <h3 id="c3">第三章 复积分</h3>
+    <ul>
+      <li class="todo">待更新</li>
+    </ul>
+
+    <h3 id="c4">第四章 复级数理论（上）</h3>
+    <ul>
+      <li class="todo">待更新</li>
+    </ul>
+
+    <h3 id="c5">第五章 复级数理论（下）</h3>
+    <ul>
+      <li class="todo">待更新</li>
+    </ul>
+
+    <h3 id="c6">第六章 留数理论</h3>
+    <ul>
+      <li class="todo">待更新</li>
+    </ul>
+
+  </article>
 </main>
+
+</div>
 
 <footer class="site-footer">
   <div class="container">

@@ -660,7 +660,7 @@
       \]
       称为\(v\)的\(\mathcal A\)-<em>轨道表示</em>。</div>
 
-    <div class="env thm" id="e59"><span class="env-name">定理7.15（Lie-Kolchin）.</span>
+    <div class="env thm" id="e59"><span class="env-name">定理7.15（Lie–Kolchin）.</span>
       设\(k\)为零特征域。令\(\boldsymbol A,\boldsymbol B\in\mathrm{M}_n(k)\)，满足\([\boldsymbol A, \boldsymbol B] := \boldsymbol {AB}- \boldsymbol {BA}= \boldsymbol A\)。假设\(\boldsymbol A\)，\(\boldsymbol B\)可以上三角化，那么存在\(\boldsymbol T \in \operatorname{GL}_n(k)\)，使得\(\boldsymbol T^{-1}\boldsymbol {AT}\)，\(\boldsymbol T^{-1}\boldsymbol {BT}\)是上三角阵，称为<em>可同时上三角化</em>。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
@@ -779,16 +779,16 @@
       由上一个定理知，存在一组复标准正交基\(v_1,\ldots,v_n\)与复特征值\(\lambda_1,\ldots,\lambda_n\)，使得
       \[\boldsymbol{A}v_i=\lambda_iv_i,\quad i=1,\ldots,n,
       \]
-      从而\(\boldsymbol{A}\bar v_i=\bar \lambda_i\bar v_i\)也成立。对虚向量\(v_i\)，构造子空间\(W_i=\mathbb{R}\langle \Re v_i,\Im v_i\rangle\)，下面验证\(\boldsymbol{A}(W_i)\subseteq W_i\)：
+      从而\(\boldsymbol{A}\bar v_i=\bar \lambda_i\bar v_i\)也成立。对虚向量\(v_i\)，构造子空间\(W_i=\mathbb{R}\langle \operatorname{Re} v_i,\operatorname{Im} v_i\rangle\)，下面验证\(\boldsymbol{A}(W_i)\subseteq W_i\)：
       \[\begin{aligned}
-        \boldsymbol{A}(\Re v_i)&amp;=\frac{1}{2}\boldsymbol{A}(v_i+\bar v_i)=\frac{\lambda_i v_i+\bar\lambda_i\bar v_i}{2}=\frac{(\lambda_i+\bar\lambda_i) \Re v_i+\mathrm{i} (\lambda_i-\bar\lambda_i) \Im v_i}{2}\in W_i,\\
-        \boldsymbol{A}(\Im v_i)&amp;=\frac{1}{2\mathrm{i}}\boldsymbol{A}(v_i-\bar v_i)=\frac{\lambda_i v_i-\bar\lambda_i\bar v_i}{2\mathrm{i}}=\frac{(\lambda_i-\bar\lambda_i) \Re v_i+\mathrm{i} (\lambda_i+\bar\lambda_i) \Im v_i}{2\mathrm{i}}\in W_i.
+        \boldsymbol{A}(\operatorname{Re} v_i)&amp;=\frac{1}{2}\boldsymbol{A}(v_i+\bar v_i)=\frac{\lambda_i v_i+\bar\lambda_i\bar v_i}{2}=\frac{(\lambda_i+\bar\lambda_i) \operatorname{Re} v_i+\mathrm{i} (\lambda_i-\bar\lambda_i) \operatorname{Im} v_i}{2}\in W_i,\\
+        \boldsymbol{A}(\operatorname{Im} v_i)&amp;=\frac{1}{2\mathrm{i}}\boldsymbol{A}(v_i-\bar v_i)=\frac{\lambda_i v_i-\bar\lambda_i\bar v_i}{2\mathrm{i}}=\frac{(\lambda_i-\bar\lambda_i) \operatorname{Re} v_i+\mathrm{i} (\lambda_i+\bar\lambda_i) \operatorname{Im} v_i}{2\mathrm{i}}\in W_i.
       \end{aligned}\]
-      注意到\(\mathbb{C}\langle\Re v_i,\Im v_i\rangle=\mathbb{C}\langle v_i,\bar v_i\rangle\)二维，因此改变系数域后也有\(\dim_{\mathbb{R}} W_i=2\)。
+      注意到\(\mathbb{C}\langle\operatorname{Re} v_i,\operatorname{Im} v_i\rangle=\mathbb{C}\langle v_i,\bar v_i\rangle\)二维，因此改变系数域后也有\(\dim_{\mathbb{R}} W_i=2\)。
       <p>由于复正交阵的不同特征值对应的特征向量正交（证明与实的情形类似），因此
-      \[0=(v_i,\bar v_i)=(\Re v_i+\mathrm{i}\Im v_i,\Re v_i-\mathrm{i}\Im v_i)=|\Re v_i|^2-|\Im v_i|^2+2\mathrm{i}(\Re v_i,\Im v_i),
+      \[0=(v_i,\bar v_i)=(\operatorname{Re} v_i+\mathrm{i}\operatorname{Im} v_i,\operatorname{Re} v_i-\mathrm{i}\operatorname{Im} v_i)=|\operatorname{Re} v_i|^2-|\operatorname{Im} v_i|^2+2\mathrm{i}(\operatorname{Re} v_i,\operatorname{Im} v_i),
       \]
-      故\((\Re v_i,\Im v_i)=0\)。归一化\(a_i=\Re v_i/|\Re v_i|\)，\(b_i=\Im v_i/|\Im v_i|\)，则\(\{a_i,b_i\}\)是\(W_i\)的标准正交基。所以\(\boldsymbol{A}|_{W_i}\)在这组标准正交基下对应一个2阶实正交阵，容易验证只能为\(\boldsymbol{R}_\theta\)的形式。</p>
+      故\((\operatorname{Re} v_i,\operatorname{Im} v_i)=0\)。归一化\(a_i=\operatorname{Re} v_i/|\operatorname{Re} v_i|\)，\(b_i=\operatorname{Im} v_i/|\operatorname{Im} v_i|\)，则\(\{a_i,b_i\}\)是\(W_i\)的标准正交基。所以\(\boldsymbol{A}|_{W_i}\)在这组标准正交基下对应一个2阶实正交阵，容易验证只能为\(\boldsymbol{R}_\theta\)的形式。</p>
       <p>对实向量\(v_i\)，对应的特征值\(\lambda_i\)也是实数，结合\(|\lambda_iv_i|=|\boldsymbol{A}v_i|=|v_i|\)知\(\lambda=\pm 1\)，对应一个一维不变子空间\(V_i\)。</p>
       <p>重写标准正交基为两两共轭的虚向量\(v_1,\bar v_1;\ldots;v_s,\bar v_s\)与实向量\(v_{s+1},\ldots,v_n\)，则有分解
       \[\mathbb{R}^n=W_1\oplus W_2\oplus\cdots \oplus W_s\oplus V_{s+1}\oplus\cdots\oplus V_n,
@@ -887,7 +887,7 @@
       注意每一项\(u_i(\boldsymbol{A})p_i(\boldsymbol{A})v\in\operatorname{ker}(\lambda_i\boldsymbol{I}-\boldsymbol{A})^{a_i}=\overline{V}_{\lambda_i}\)，得证。
       <span class="qed">∎</span></p></div>
 
-    <div class="env thm" id="e76"><span class="env-name">定理11.7（Cayley - Hamilton）.</span>
+    <div class="env thm" id="e76"><span class="env-name">定理11.7（Cayley–Hamilton）.</span>
       特征多项式是零化多项式。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
@@ -1079,7 +1079,7 @@
       标准基\(e_1,\ldots,e_n\)可以作为\(k^n\)的\(k[x]\)-生成元。</div>
 
     <div class="env thm" id="e110"><span class="env-name">命题13.10.</span>
-      矩阵诱导的模是挠模，因为Cayley-Hamilton定理。</div>
+      矩阵诱导的模是挠模，因为Cayley–Hamilton定理。</div>
 
     <div class="env thm" id="e111"><span class="env-name">定理13.11.</span>
       矩阵\(\boldsymbol{A},\boldsymbol{B}\in\mathrm{M}_n(k)\)在\(k\)上相似当且仅当诱导的\(k[x]\)-模同构，即存在\(\varphi\colon k^n\to k^n\)使得\(\varphi(f(\boldsymbol{A})v)=f(\boldsymbol{B})\varphi(v)\)恒成立。</div>

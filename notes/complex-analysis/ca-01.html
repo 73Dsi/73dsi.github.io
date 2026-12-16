@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复分析 · 第一章 概述与基础知识</title>
+<meta name="description" content="复分析第一章笔记：复数的代数性质、几何性质、复平面与扩充复平面上的拓扑、复变函数">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../complex-analysis.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">复分析 · 第一章 概述与基础知识</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1. 复数的代数性质</a></li>
+    <li><a href="#s2">2. 复数的几何性质</a></li>
+    <li><a href="#s3">3. 复平面与扩充复平面上的拓扑</a></li>
+    <li><a href="#s4">4. 复变函数</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="ca-01">
+
+<h3 id="s1">1. 复数的代数性质</h3>
+
+    <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
+      形如\(z=x+\mathrm{i}y\)的数称为<em>复数</em>，这里\(x\)，\(y\)是实数，\(\mathrm{i}\)是虚数单位，满足\(\mathrm{i}^2=-1\)。
+      这里\(x=\operatorname{Re}(z)\)称为<em>实部</em>，\(y=\operatorname{Im}(z)\)称为<em>虚部</em>。记\(\mathbb{C}\)为复数集。</div>
+
+    <div class="env def" id="e2"><span class="env-name">定义1.2.</span>
+      记\(z_1=x_1+\mathrm{i}y_1\)，\(z_2=x_2+\mathrm{i}y_2\)。定义复数的<em>加减法</em>
+      \[
+      z_1\pm z_2=(x_1\pm x_2)+\mathrm{i}(y_1\pm y_2).
+      \]
+      复数集\(\mathbb{C}\)关于加法构成一个群，单位元是0。定义复数的<em>乘法</em>
+      \[
+      z_1z_2=(x_1x_2-y_1y_2)+\mathrm{i}(x_1y_2+x_2y_1).
+      \]
+      复数集\(\mathbb{C}^\times\)关于乘法构成一个群，单位元是1，乘法逆元
+      \[
+      z^{-1}=\frac{x}{x^2+y^2}-\mathrm{i}\frac{y}{x^2+y^2}.
+      \]
+      复数集\(\mathbb{C}\)关于上述运算构成一个域，称为<em>复数域</em>。</div>
+
+    <div class="env def" id="e3"><span class="env-name">定义1.3.</span>
+      记\(z=x+\mathrm{i}y\)，定义\(z\)的<em>共轭复数</em>\(\bar z=x-\mathrm{i}y\)。</div>
+
+    <div class="env thm" id="e4"><span class="env-name">推论1.4.</span>
+      \[
+      \operatorname{Re}(z)=\frac{z+\bar z}{2},\quad \operatorname{Im}(z)=\frac{z-\bar z}{2\mathrm{i}},\quad z\bar z=x^2+y^2.
+      \]</div>
+
+    <div class="env rem" id="e5"><span class="env-name">注记1.5.</span>
+      取共轭和复数的四则运算交换。</div>
+
+    <h3 id="s2">2. 复数的几何性质</h3>
+
+    <div class="env def" id="e6"><span class="env-name">定义2.1.</span>
+      将复数与平面向量一一对应，得到一个<em>复平面</em>（\(z\)-平面）。
+      <figure><img class="dia-img" src="dia/ca-f1.svg" alt="复平面：x 轴与 y 轴，从原点指向点 Z 的向量，终点标注 z = x + iy"></figure>
+      在上面的对应下，称\(x\)轴为<em>实轴</em>，\(y\)轴为<em>虚轴</em>。</div>
+
+    <div class="env rem" id="e7"><span class="env-name">注记2.2.</span>
+      在复平面中，加减法由平行四边形法则实现，取共轭由关于实轴对称实现。</div>
+
+    <div class="env def" id="e8"><span class="env-name">定义2.3.</span>
+      称\(\sqrt{x^2+y^2}\)为复数\(z=x+\mathrm{i}y\)的<em>模</em>（绝对值），记为\(|z|\)。</div>
+
+    <div class="env thm" id="e9"><span class="env-name">命题2.4.</span>
+      \(|z|=0\in\mathbb{R}\iff z=0\in\mathbb{C}\)。</div>
+
+    <div class="env thm" id="e10"><span class="env-name">定理2.5（三角不等式）.</span>
+      对任意复数\(z_1\)，\(z_2\)，有\(|z_1+z_2|\le |z_1|+|z_2|\)。</div>
+
+    <div class="env def" id="e11"><span class="env-name">定义2.6.</span>
+      复数有<em>三角形式</em>（<em>极坐标表示</em>）\(z=\rho(\cos\theta+\mathrm{i}\sin\theta)\)，其中\(\rho=|z|\)，\(\theta\)是实轴与\(\vec z\)的有向夹角。对于固定的\(z\)，\(\theta\)有无穷多种可能，称为<em>辐角</em>，记为\(\arg z\)。所有辐角组成的集合记为\(\operatorname{Arg}z\)。</div>
+
+    <div class="env rem" id="e12"><span class="env-name">注记2.7.</span>
+      我们不定义\(z=0\)的辐角。</div>
+
+    <div class="env thm" id="e13"><span class="env-name">推论2.8.</span>
+      \(\operatorname{Arg}z=\arg z+2\pi\mathbb{Z}\)。我们常把\(\operatorname{Arg} z\)在\((-\pi,\pi]\)的值称为<em>辐角主值</em>。</div>
+
+    <div class="env thm" id="e14"><span class="env-name">例2.9.</span>
+      \(\operatorname{Arg}\mathrm{i}=\pi/2+2\pi\mathbb{Z}\)；\(\operatorname{Arg}(-1)=\pi+2\pi\mathbb{Z}\)；\(\operatorname{Arg}(1-\mathrm{i})=-\pi/4+2\pi\mathbb{Z}\)。</div>
+
+    <div class="env rem" id="e15"><span class="env-name">注记2.10.</span>
+      我们有\(\operatorname{Arg}(z_1z_2)=\operatorname{Arg}z_1+\operatorname{Arg}z_2\)，但如果取定某族主值，\(\arg (z_1z_2)=\arg z_1+\arg z_2\)总是不一定成立。</div>
+
+    <div class="env def" id="e16"><span class="env-name">定义2.11.</span>
+      若记\(\cos\theta+\mathrm{i}\sin\theta=\mathrm{e}^{\mathrm{i}\theta}\)，就得到复数\(z\)的<em>指数形式</em>\(z=\rho\mathrm{e}^{\mathrm{i}\theta}\)。</div>
+
+    <div class="env thm" id="e17"><span class="env-name">例2.12.</span>
+      \(1+\mathrm{i}=\sqrt{2}\,\mathrm{e}^{\pi\mathrm{i}/4}\)。</div>
+
+    <div class="env thm" id="e18"><span class="env-name">命题2.13.</span>
+      若\(z_1=\rho_1\mathrm{e}^{\mathrm{i}\theta_1}\)，\(z_2=\rho_2\mathrm{e}^{\mathrm{i}\theta_2}\)，则\(z_1\cdot z_2=\rho_1\rho_2\mathrm{e}^{\mathrm{i}(\theta_1+\theta_2)}\)。</div>
+
+    <div class="env thm" id="e19"><span class="env-name">例2.14.</span>
+      求解\(\omega^n=z\)，其中\(z=\rho\mathrm{e}^{\mathrm{i}\theta}\)。</div>
+    <div class="proof"><span class="env-name">解.</span>
+      令\(\omega=\bar\rho\,\mathrm{e}^{\mathrm{i}\bar\theta}\)，则\(\bar\rho^n=\rho\)，\(n\bar\theta=\theta+2k\pi\)，解得
+      \[
+      \bar\rho=\sqrt[n]{\rho},\quad \bar\theta=\frac{\theta}{n}+\frac{2k\pi}{n},\quad k\in\mathbb{Z},
+      \]
+      恰能得到\(n\)个不同的结果。<span class="qed">∎</span></div>
+
+    <h3 id="s3">3. 复平面与扩充复平面上的拓扑</h3>
+
+    <div class="env def" id="e20"><span class="env-name">定义3.1.</span>
+      定义复平面\(\mathbb{C}\)上的拓扑为其作为二维实平面\(\mathbb{R}^2\)的Euclid拓扑。</div>
+
+    <div class="env def" id="e21"><span class="env-name">定义3.2.</span>
+      连通开集\(D\subseteq \mathbb{C}\)称为<em>区域</em>。</div>
+
+    <div class="env thm" id="e22"><span class="env-name">例3.3.</span>
+      区域的例子：
+      单位圆盘\(\{z\mid |z|&lt;1\}\subseteq \mathbb{C}\)；圆环域\(\{z\mid a&lt;|z|&lt;b\}\)；复平面\(\mathbb{C}\)。</div>
+
+    <div class="env rem" id="e23"><span class="env-name">注记3.4.</span>
+      在实射影直线上可以用齐次射影坐标\([a,b]\)表示一个点。特别地当\(b\ne 0\)时，
+      \[
+      [a,b]=\Bigl[\frac{a}{b},1\Bigr]
+      \]
+      对应普通直线上的一点，将\(a/b\)记为该点的仿射坐标。无穷远点就是\([1,0]\)。</div>
+
+    <div class="env def" id="e24"><span class="env-name">定义3.5.</span>
+      类似地，在复射影直线上也可以找到一个<em>无穷远点</em>\(\infty\)，满足\(|\infty|=+\infty\)。这就得到一个新的集合\(\mathbb{C}\cup\{\infty\}\)，称为<em>扩充复平面</em>。这是一个一点紧化的过程。</div>
+
+    <div class="env rem" id="e25"><span class="env-name">注记3.6.</span>
+      类似于实直线的情况，我们可以定义\(\infty\)的邻域，这就在扩充复平面上定义了拓扑。</div>
+
+    <div class="env rem" id="e26"><span class="env-name">注记3.7.</span>
+      通过球极投影，可以将\(\mathbb{C}\cup\{\infty\}\)与球面构成对应，这是一个同胚。</div>
+
+    <h3 id="s4">4. 复变函数</h3>
+
+    <div class="env def" id="e27"><span class="env-name">定义4.1.</span>
+      设\(E\subseteq \mathbb{C}\)是一个复数集。若对于任一复数\(z\in E\)都有唯一复数\(w\)与之对应，则称在\(E\)上确定了一个<em>单值复变函数</em>\(w=f(z)\)，简称<em>复变函数</em>。</div>
+
+    <div class="env rem" id="e28"><span class="env-name">注记4.2.</span>
+      我们也有多值函数的概念，比如考虑辐角。不过这里不涉及这个概念。</div>
+
+    <div class="env thm" id="e29"><span class="env-name">例4.3.</span>
+      \(f(z)=z\)，\(z\in\mathbb{C}\)；\(f(z)=\bar z\)，\(z\in\mathbb{C}\)；\(f(z)=1/z\)，\(z\in\mathbb{C}\setminus\{0\}\)都是复变函数。</div>
+
+    <div class="env rem" id="e30"><span class="env-name">注记4.4.</span>
+      记\(z=x+\mathrm{i}y=\rho\mathrm{e}^{\mathrm{i}\theta}\)，则可以将复变函数分解为二元实函数
+      \[
+      w=f(z)=u_1(x,y)+\mathrm{i}v_1(x,y)=u_2(\rho,\theta)+\mathrm{i}v_2(\rho,\theta).
+      \]</div>
+
+    <div class="env thm" id="e31"><span class="env-name">例4.5.</span>
+      若\(f(z)=1/z\)，则可以分解为
+      \[
+      f(z)=\frac{x}{x^2+y^2}-\mathrm{i}\frac{y}{x^2+y^2}.
+      \]</div>
+
+    <div class="env def" id="e32"><span class="env-name">定义4.6.</span>
+      设\(w=f(z)\)在\(E\subseteq \mathbb{C}\)上定义，\(z_0\)为\(E\)的一个聚点。如果存在\(w_0\in\mathbb{C}\)，使得对任意\(\epsilon&gt;0\)，都存在\(\delta&gt;0\)，满足只要\(0&lt;|z-z_0|&lt;\delta\)就有\(|f(z)-w_0|&lt;\epsilon\)，则称\(f(z)\)在\(z_0\)处有<em>极限</em>\(w_0\)，记为
+      \[
+      \lim_{z\to z_0}f(z)=w_0.
+      \]</div>
+
+    <div class="env rem" id="e33"><span class="env-name">注记4.7.</span>
+      \(z_0\)不一定在\(E\)中；极限存在则必唯一；极限满足四则运算。</div>
+
+    <div class="env rem" id="e34"><span class="env-name">注记4.8.</span>
+      单变量复函数极限与实函数<strong>最大的不同</strong>：极限过程「四面八方」，过程任意。</div>
+
+    <div class="env def" id="e35"><span class="env-name">定义4.9.</span>
+      设\(f(z)\)在\(E\subseteq \mathbb{C}\)有定义，\(z_0\in E\)。如果\(\lim\limits_{z\to z_0}f(z)=f(z_0)\)，则称\(f(z)\)在点\(z_0\)处<em>连续</em>。如果\(f(z)\)在\(E\)上点点连续，则称\(f(z)\)是\(E\)上的<em>连续函数</em>。</div>
+
+    <div class="env thm" id="e36"><span class="env-name">例4.10.</span>
+      这些函数都连续：\(f(z)=z\)，\(z\in\mathbb{C}\)；\(f(z)=\bar z\)，\(z\in\mathbb{C}\)；\(f(z)=1/z\)，\(z\in\mathbb{C}\setminus\{0\}\)。</div>
+
+    <div class="env rem" id="e37"><span class="env-name">注记4.11.</span>
+      类似地，也可以定义其他概念，如<em>一致连续</em>。</div>
+
+    <div class="env thm" id="e38"><span class="env-name">定理4.12.</span>
+      设\(f(z)=u(x,y)+\mathrm{i}v(x,y)\)在\(E\subseteq \mathbb{C}\)有定义，则\(f(z)\)在点\(z_0=x_0+\mathrm{i}y_0\)处连续的充要条件是\(u(x,y)\)和\(v(x,y)\)在点\((x_0,y_0)\)处连续。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      \((\Rightarrow)\) 对任意\(\epsilon&gt;0\)，都存在\(\delta&gt;0\)，满足只要\(0&lt;|z-z_0|&lt;\delta\)就有\(|f(z)-f(z_0)|&lt;\epsilon\)。则当
+      \[
+      \sqrt{(x-x_0)^2+(y-y_0)^2}&lt;\delta
+      \]
+      时，有
+      \[
+      |u(x,y)-u(x_0,y_0)|\le |f(z)-f(z_0)|\le \epsilon,
+      \]
+      从而\(u\)在\((x_0,y_0)\)处连续，同理\(v\)也在\((x_0,y_0)\)处连续。
+      \((\Leftarrow)\) 用三角不等式放缩即可。<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e39"><span class="env-name">命题4.13.</span>
+      若\(f(z)\)在有界闭集\(E\)上连续，则\(|f(z)|\)有最值，且\(f(z)\)在\(E\)上一致连续。</div>
+
+  </article>
+
+  <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
+  <nav class="chap-nav">
+    <a class="next" href="ca-02.html">第二章 解析函数 → 下一章</a>
+  </nav>
+  <!-- ========== 改这里结束 ========== -->
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+
+</body>
+</html>
