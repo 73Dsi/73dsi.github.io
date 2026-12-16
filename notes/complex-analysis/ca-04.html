@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复分析 · 第四章 复级数理论（上）</title>
+<meta name="description" content="复分析第四章笔记：复级数的基本性质、幂级数、Taylor 展式的应用">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../complex-analysis.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">复分析 · 第四章 复级数理论（上）</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1. 复级数的基本性质</a></li>
+    <li><a href="#s2">2. 幂级数</a></li>
+    <li><a href="#s3">3. Taylor展式的应用</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="ca-04">
+
+    <!-- ============================================================
+         改这里：章正文。环境头部『名字 编号.』，编号按节内共享计数器。
+         新增章页时复制本文件并同步目录页与上一章 chap-nav。
+         ============================================================ -->
+
+    <p><em>Please Remember Weierstrass, the father of modern analysis. </em></p>
+
+    <p>目标：若 \(f(z)\) 在 \(z_0\) 处解析，则 \(f(z)\) 可在 \(z_0\) 附近展开为收敛幂级数。这是解析的本质。</p>
+
+    <h3 id="s1">1. 复级数的基本性质</h3>
+
+    <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
+      设 \(\{\alpha_n\}\) 为一个复数列。形如
+      \[
+      \sum_{n=1}^\infty \alpha_n=\alpha_1+\cdots+\alpha_n+\cdots
+      \]
+      称为一个<em>复数项级数</em>。称
+      \[
+      S_n=\alpha_1+\cdots+\alpha_n
+      \]
+      为<em>前 \(n\) 项和</em>，简称<em>部分和</em>。如果 \(\lim\limits_{n\to\infty}S_n=A\ne\infty\)，就称上面的复数项级数<em>收敛</em>于 \(A\)。</div>
+
+    <div class="env thm" id="e2"><span class="env-name">定理1.2.</span>
+      设 \(\alpha_n=a_n+\mathrm{i}b_n\)，那么
+      \[
+      \sum_{n=1}^{\infty}\alpha_n=a+\mathrm{i}b\iff \sum_{n=1}^{\infty}a_n=a,\quad \sum_{n=1}^{\infty}b_n=b.
+      \]</div>
+
+    <div class="env thm" id="e3"><span class="env-name">例1.3.</span>
+      \(\sum_{n=1}^\infty\Bigl(\frac{1}{n^3}+\frac{\mathrm{i}}{n}\Bigr)\) 发散。</div>
+
+    <div class="env thm" id="e4"><span class="env-name">定理1.4（Cauchy收敛准则）.</span>
+      \(\sum_{n=1}^\infty \alpha_n\) 收敛当且仅当对任意 \(\epsilon>0\)，存在 \(N>0\)，使得
+      \[
+      |\alpha_{n+1}+\cdots+\alpha_m|<\epsilon,\quad m>n\ge N.
+      \]</div>
+
+    <div class="env rem" id="e5"><span class="env-name">注记1.5.</span>
+      也能定义<em>绝对收敛</em>与<em>条件收敛</em>的概念。绝对收敛推出收敛。</div>
+
+    <div class="env def" id="e6"><span class="env-name">定义1.6.</span>
+      设 \(\{f_n(z)\}\) 为定义在集合 \(E\subseteq \mathbb{C}\) 上的函数列。形如
+      \[
+      \sum_{n=1}^\infty f_n(z)=f_1(z)+f_2(z)+\cdots+f_n(z)+\cdots
+      \]
+      称为点集 \(E\) 上的一个<em>函数项级数</em>。称 \(S_n(z)\) 为<em>部分和函数</em>。
+      <p>如果数项级数 \(\sum f_n(z_0)\) 对某个 \(z_0\in E\) 收敛，就称 \(z_0\) 为函数项级数的一个<em>收敛点</em>。所有收敛点构成的集合称为<em>收敛域</em>。在收敛域内，记</p>
+      \[
+      f(z)=\sum_{n=1}^\infty f_n(z)
+      \]
+      为定义在收敛域上的<em>和函数</em>。</div>
+
+    <div class="env def" id="e7"><span class="env-name">定义1.7.</span>
+      在上述定义中，若对任意 \(\epsilon>0\)，存在 \(N>0\)，使得对任意 \(n>N\)，有
+      \[
+      |S_n(z)-f(z)|<\epsilon,\quad z\in D,
+      \]
+      其中 \(D\) 是收敛域 \(E\) 的子集，就称函数项级数在 \(D\) 上一致收敛于 \(f(z)\)。</div>
+
+    <div class="env thm" id="e8"><span class="env-name">定理1.8（Cauchy判别）.</span>
+      函数项级数 \(f_n(z)\) 在集合 \(D\) 上一致收敛的充要条件是任意 \(\epsilon>0\)，存在 \(N>0\)，使得对任意 \(m\ge n>N\)，有
+      \[
+      |f_{n+1}(z)+f_{n+2}(z)+\cdots+f_m(z)|<\epsilon,\quad z\in D.
+      \]</div>
+
+    <div class="env thm" id="e9"><span class="env-name">定理1.9（Weierstrass Majorant判别法）.</span>
+      若存在正数列 \(\{M_n\}\) 满足对任意 \(z\in D\) 与 \(n\in\mathbb{N}\)，\(|f_n(z)|\le M_n\)，且 \(\sum M_n\) 收敛，则 \(\sum f_n(z)\) 在 \(D\) 上一致收敛。</div>
+
+    <div class="env rem" id="e10"><span class="env-name">注记1.10.</span>
+      为什么要一致收敛？积分和求和可以交换，这是数学分析II。</div>
+
+    <div class="env thm" id="e11"><span class="env-name">定理1.11（Weierstrass）.</span>
+      若 \(f_n(z)\) 在 \(D\) 内解析，且 \(\sum f_n(z)\) 在 \(D\) 上内闭一致收敛于 \(f(z)\)，则 \(f(z)\) 在 \(D\) 内解析，且逐项求导
+      \[
+      f^{(p)}(z)=\sum_{n=1}^\infty f_n^{(p)}(z),\quad p\in\mathbb{N}.
+      \]</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>对任意 \(z_0\in D\)，取 \(\rho>0\) 使得 \(|z-z_0|\le \rho\) 含于 \(D\) 中。由条件知函数项级数在上述闭圆盘上一致收敛。</p>
+      <p>先证明解析性，用Morera定理。任取周线 \(C\)，有</p>
+      \[
+      \int_C f(z)\,\mathrm{d}z=\int_C\Biggl(\sum_{n=1}^\infty f_n(z)\Biggr)\,\mathrm{d}z=\sum_{n=1}^\infty\int_C f_n(z)\,\mathrm{d}z=\sum_{n=1}^\infty 0=0,
+      \]
+      其中第二个等号是一致收敛，第三个等号是Cauchy积分定理。
+      <p>再证明逐项可导，关键是Cauchy导数公式。</p></div>
+
+    <h3 id="s2">2. 幂级数</h3>
+
+    <div class="env def" id="e12"><span class="env-name">定义2.1.</span>
+      形如
+      \[
+      \sum_{n=0}^\infty a_n(z-a)^n
+      \]
+      的函数项级数称为<em>幂级数</em>。</div>
+
+    <div class="env thm" id="e13"><span class="env-name">命题2.2.</span>
+      对于任何一个幂级数 \(\sum a_n(z-a)^n\)。总存在 \(r\in[0,+\infty]\)，使得幂级数在圆盘 \(|z-a|<r\) 上内闭一致收敛，且幂级数在 \(|z-a|>r\) 上发散。上述 \(r\) 称为<em>收敛半径</em>。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      数学分析II。<span class="qed">∎</span></div>
+
+    <div class="env rem" id="e14"><span class="env-name">注记2.3.</span>
+      收敛半径的求法：
+      \[\begin{aligned}
+      \lim_{n\to\infty}\Bigl|\frac{a_{n+1}}{a_n}\Bigr|=\ell\Longrightarrow r=\frac{1}{\ell},\\
+      \lim_{n\to\infty}\sqrt[n]{|a_n|}=\ell\Longrightarrow r=\frac{1}{\ell},\\
+      \limsup_{n\to\infty}\sqrt[n]{|a_n|}=\ell\Longrightarrow r=\frac{1}{\ell}.
+      \end{aligned}\]</div>
+
+    <div class="env thm" id="e15"><span class="env-name">例2.4.</span>
+      \(\sum z^n\)，\(\sum \frac{z^n}n\)，\(\sum \frac{z^n}{n^2}\) 的收敛半径都是 \(r=1\)，但他们在单位圆上的行为不同。</div>
+
+    <div class="env thm" id="e16"><span class="env-name">定理2.5.</span>
+      幂级数 \(\sum a_n(z-a)^n\) 的和函数在其收敛圆盘上处处解析，且对于该圆盘上的任意一点 \(z\)，和函数可以逐项求导。</div>
+
+    <div class="env rem" id="e17"><span class="env-name">注记2.6.</span>
+      我们证明了幂级数能对应一个解析函数。反过来对吗，即解析函数能对应一个幂级数展开吗？</div>
+
+    <div class="env thm" id="e18"><span class="env-name">定理2.7（Taylor）.</span>
+      设 \(f(z)\) 在 \(D\) 解析，\(a\in D\)，若圆盘 \(K\colon |z-a|<R\) 含于 \(D\) 中，则 \(f(z)\) 可以在 \(K\) 上展开成收敛幂级数
+      \[
+      f(z)=\sum_{n=0}^\infty c_n(z-a)^n,
+      \]
+      其中
+      \[
+      c_n=\frac{1}{2\pi \mathrm{i}}\int_{\Gamma_\rho}\frac{f(z)}{(z-a)^{n+1}}\,\mathrm{d}z=\frac{f^{(n)}(a)}{n!},\quad \Gamma_\rho\colon |z-a|=\rho<R.
+      \]
+      并且这个展开是唯一的。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>先证唯一性。如果另有一个展开 \(f(z)=\sum c'_n(z-a)^n\)，\(c_n'\) 直接算出来就是 \(c_n\)。</p>
+      <p>再证存在性。还是要把数换成积分，用Cauchy积分公式。在 \(\Gamma_\rho\) 上考虑，</p>
+      \[
+      f(z)=\frac{1}{2\pi \mathrm{i}}\int_{\Gamma_\rho}\frac{f(\xi)}{\xi-z}\,\mathrm{d}\xi=\frac{1}{2\pi\mathrm{i}}\int_{\Gamma_\rho}\frac{f(\xi)}{(\xi-a)-(z-a)}\,\mathrm{d}\xi=\frac{1}{2\pi\mathrm{i}}\int_{\Gamma_\rho}\frac{f(\xi)}{(\xi-a)}\sum_{n=0}^\infty\frac{(z-a)^n}{(\xi-a)^n}\,\mathrm{d}\xi.
+      \]
+      由显然的一致收敛性，求和与积分可以交换。所以
+      \[
+      f(z)=\sum_{n=0}^\infty\frac{1}{2\pi\mathrm{i}}\int_{\Gamma_\rho}\frac{f(\xi)}{(\xi-a)^{n+1}}\,\mathrm{d}\xi\cdot (z-a)^n.
+      \]<span class="qed">∎</span></div>
+
+    <div class="env rem" id="e19"><span class="env-name">注记2.8.</span>
+      时光一逝永不回，往事只能回味。核心思想是把数变成积分；被积函数具有级数的形式。</div>
+
+    <div class="env def" id="e20"><span class="env-name">定义2.9.</span>
+      上述幂级数称为 \(f(z)\) 在 \(z=a\) 处的 <em>Taylor展式</em>，\(c_n\) 称为 <em>Taylor系数</em>。</div>
+
+    <div class="env thm" id="e21"><span class="env-name">例2.10（常用的Taylor展开）.</span>
+      \[
+      \mathrm{e}^z=\sum_{n=0}^\infty\frac{z^n}{n!},\ |z|<+\infty;\quad \frac{1}{1-z}=\sum_{n=0}^\infty z^n,\ |z|<1;
+      \]
+      \[
+      \sin z=z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots,\ |z|<+\infty;\quad \cos z=1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots,\ |z|<+\infty;
+      \]</div>
+
+    <div class="env thm" id="e22"><span class="env-name">例2.11.</span>
+      \(f(z)=1/z\) 在 \(z=1\) 处的Taylor展开为
+      \[
+      \frac{1}{z}=\frac{1}{1+(z-1)}=\sum_{n=0}^\infty(-1)^n(z-1)^n,\quad |z-1|<1.
+      \]</div>
+
+    <div class="env rem" id="e23"><span class="env-name">注记2.12.</span>
+      Taylor展开的要点：关于哪一点展开？收敛半径是什么？</div>
+
+    <div class="env rem" id="e24"><span class="env-name">注记2.13.</span>
+      讲一个故事。1916年德国数学家Bieberbach的猜想：设
+      \[
+      f(z)=z+a_2z^2+a_3z^3+\cdots,
+      \]
+      假设 \(f(z)\) 在 \(|z|<1\) 内解析，且是单射。则 \(|a_n|\le n\)。1984年被法国数学家de Branges解决。这个大哥之后就开始证明Riemann猜想，但一直在诈胡。</div>
+
+    <h3 id="s3">3. Taylor展式的应用</h3>
+
+    <div class="env def" id="e25"><span class="env-name">定义3.1.</span>
+      设 \(f(z)\) 在区域 \(D\) 上解析，\(a\in D\)。若 \(f(a)=0\) 则称 \(z=a\) 是 \(f(z)\) 的<em>零点</em>。</div>
+
+    <div class="env def" id="e26"><span class="env-name">定义3.2.</span>
+      设 \(f(z)\) 在 \(|z-a|<R\) 上解析，由Taylor定理，
+      \[
+      f(z)=\sum_{n=0}^\infty c_n(z-a)^n,\quad |z-a|<R,
+      \]
+      记 \(m=\min\{m\mid c_m\ne 0\}\) 为 \(z=a\) 零点的<em>阶数</em>。</div>
+
+    <div class="env thm" id="e27"><span class="env-name">定理3.3.</span>
+      设 \(f(z)\) 在 \(|z-a|<R\) 上解析，不恒为0，则 \(z=a\) 为 \(f(z)\) 的 \(m\) 阶零点等价于 \(f(z)=(z-a)^m\varphi(z)\)，\(|z-a|<R\)，其中 \(\varphi(z)\) 在 \(|z-a|<R\) 解析，且 \(\varphi(z)\ne 0\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      \((\Leftarrow)\) Leibniz 法则。\((\Rightarrow)\) 由Taylor定理，有
+      \[
+      f(z)=\sum_{n=0}^\infty c_n(z-a)^n=(z-a)^m(c_m+c_{m+1}(z-a)+\cdots),
+      \]
+      只需证明 \(\varphi(z)=c_m+c_{m+1}(z-a)+\cdots\) 在 \(|z-a|<R\) 上解析。平凡的。<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e28"><span class="env-name">例3.4.</span>
+      \(f(z)=1-\cos z\) 的零点 \(z=2k\pi\)，都是2阶零点。</div>
+
+    <div class="env thm" id="e29"><span class="env-name">定理3.5（解析函数零点的孤立性）.</span>
+      设 \(f(z)\) 在 \(|z-a|<R\) 上解析，不恒为零。若 \(z=a\) 为 \(f(z)\) 的零点，则存在 \(z=a\) 的一个邻域 \(|z-a|<r\)，使得 \(f(z)\) 在 \(|z-a|<r\) 中无其他零点。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      Straightforward。<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e30"><span class="env-name">推论3.6.</span>
+      设 \(f(z)\) 在 \(|z-a|<R\) 上解析，若 \(z=a\) 为 \(f(z)\) 零点的聚点，则 \(f(z)\) 在 \(|z-a|<R\) 上恒为零。</div>
+
+    <div class="env rem" id="e31"><span class="env-name">注记3.7.</span>
+      非零解析函数的零点也能有聚点，可能聚点处不解析。比如 \(f(z)=\sin 1/z\)。</div>
+
+    <div class="env thm" id="e32"><span class="env-name">定理3.8（唯一性）.</span>
+      设 \(f(z)\) 和 \(g(z)\) 在区域 \(D\) 内解析，\(\{z_n\}\in D\)，满足 \(z_n\to a\in D\)，\(z_n\ne a\)，\(f(z_n)=g(z_n)\) 对任意 \(n\in\mathbb{Z}\)。那么 \(f(z)\) 和 \(g(z)\) 在 \(D\) 处处相等。</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      由连续性可知 \(f(a)=g(a)\)。令 \(h(z)=f(z)-g(z)\)，只需证明 \(h(z)\) 恒为0。对任意 \(b\in D\)，记连接 \(a,b\) 的道路为 \(z(t)\)，设
+      \[
+      S=\{t\in[0,1]\mid h(z(s))=0,\forall s\in[0,t]\}.
+      \]
+      只需证明 \(S=[0,1]\)。令 \(s_0=\sup S\)。
+      <p>由假设知 \(h(z)\) 在 \(z=a\) 附近有无穷多零点，由孤立性定理知 \(h(z)=0\) 在某个包含 \(a\) 的圆盘成立。由 \(z(t)\) 的连续性可知存在 \(t_0>0\) 使得 \(z([0,t_0])\) 包含于上述圆盘，则 \(s_0\ge t_0>0\)。</p>
+      <p>下证 \(s_0=1\)。若 \(s_0<1\)，则存在 \(z(s_0)\) 的 \(r'\) 邻域含于 \(D\) 中。由连续性知 \(h(z(s_0))=0\)，孤立性定理说 \(s_0+r'\in S\)，导致 \(s_0\) 不是上确界。<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e33"><span class="env-name">例3.9.</span>
+      那些在 \(\mathbb{R}\) 上成立的三角恒等式在 \(\mathbb{C}\) 上都对。</div>
+
+    <div class="env thm" id="e34"><span class="env-name">定理3.10（最大模原理）.</span>
+      设 \(f(z)\) 在区域 \(D\) 内解析且不为常值函数。则 \(|f(z)|\) 在 \(D\) 内任一点都取不到最大值，即
+      \[
+      |f(z)|<\sup_{\xi\in D}|f(\xi)|,\quad z\in D.
+      \]</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      反设 \(|f(z)|\) 在 \(z_0\in D\) 取到最大值 \(M\)，则
+      \[
+      M=|f(z_0)|=\Biggl|\frac{1}{2\pi\mathrm{i}}\int_{|z-z_0|=\rho}\frac{f(z)}{z-z_0}\,\mathrm{d}z\Biggr|\le \frac{1}{2\pi}\cdot2\pi \rho\frac{M}{\rho}=M,
+      \]
+      从而取等条件成立，即 \(f(z)\) 在 \(|z-z_0|=\rho\) 这个圆周上是常值。唯一性定理给出 \(f\) 常值。<span class="qed">∎</span></div>
+
+  </article>
+
+  <nav class="chap-nav">
+    <a class="prev" href="ca-03.html">← 上一章：第三章 复积分</a>
+  </nav>
+  <!-- ========== 改这里结束 ========== -->
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+
+</body>
+</html>
