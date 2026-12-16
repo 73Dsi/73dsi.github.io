@@ -81,7 +81,7 @@
               &amp;a_{n1}x_1&amp;+&amp;a_{n2}x_2&amp;+&amp;\cdots&amp;+&amp;a_{nn}x_n&amp;=&amp;b_n
           \end{array}\right.\tag{$*$}
       \]</div>
-      的方程组称为<em>线性方程组</em>。特别地，若\(b_1=b_2=\cdots=b_n=0\)，则称为<em>齐次线性方程组</em>，否则称为<em>非齐次线性方程组</em>。</div>
+      的方程组称为<em>线性方程组</em>。特别地，若 \(b_1=b_2=\cdots=b_n=0\)，则称为<em>齐次线性方程组</em>，否则称为<em>非齐次线性方程组</em>。</div>
 
     <div class="env thm" id="e2"><span class="env-name">例题1.2.</span>
       解线性方程组
@@ -154,9 +154,9 @@
     <div class="env rem" id="e3"><span class="env-name">注记1.3.</span>
       上述过程中用到了三类<em>初等变换</em>：
       <ul>
-        <li>某一方程加上另一方程的\(k\)倍；</li>
+        <li>某一方程加上另一方程的 \(k\) 倍；</li>
         <li>交换两个方程；</li>
-        <li>某个方程乘上非零\(k\)倍。</li>
+        <li>某个方程乘上非零 \(k\) 倍。</li>
       </ul>
       上述算法称为 <em>Gauß消元法</em>。</div>
 
@@ -208,7 +208,7 @@
       \]</div></div>
 
     <div class="proof"><span class="env-name">解.</span>
-      当\(a_{11}a_{22}-a_{12}a_{21}\ne 0\)时，
+      当 \(a_{11}a_{22}-a_{12}a_{21}\ne 0\) 时，
       \[x_1=\frac{a_{11}b_2-a_{21}b_1}{a_{11}a_{22}-a_{12}a_{21}},\quad x_2=\frac{a_{22}b_1-a_{12}b_2}{a_{11}a_{22}-a_{12}a_{21}}.
       \]
       <span class="qed">∎</span></div>
@@ -262,7 +262,7 @@
       \]</div>
 
     <div class="env thm" id="e11"><span class="env-name">命题2.4.</span>
-      在欧氏平面\(\mathbb{R}^2\)上三点\((a_1,b_1)\)、\((a_2,b_2)\)、\((a_3,b_3)\)所确定三角形的面积为
+      在欧氏平面 \(\mathbb{R}^2\) 上三点 \((a_1,b_1)\)、\((a_2,b_2)\)、\((a_3,b_3)\) 所确定三角形的面积为
       \[S=\frac{1}{2}\operatorname{abs}\begin{vmatrix}
           a_1&amp;b_1&amp;1\\
           a_2&amp;b_2&amp;1\\
@@ -271,13 +271,13 @@
       \]</div>
 
     <div class="env def" id="e12"><span class="env-name">定义2.5.</span>
-      考虑置换\(\sigma\in\mathfrak{S}_n\)，其中
+      考虑置换 \(\sigma\in\mathfrak{S}_n\)，其中
       \[\sigma=\left(\begin{array}{cccc}
          1  &amp; 2&amp;\cdots&amp;n \\
          \sigma(1)  &amp; \sigma(2)&amp;\cdots&amp;\sigma(n)
       \end{array}\right),
       \]
-      对于数对\(\bigl(\sigma(k),\sigma(l)\bigr)\)，若\(k&lt;l\)、\(\sigma(k)&gt;\sigma(l)\)，则称其为<em>逆序对</em>。逆序对的个数称为<em>逆序数</em>，记为 <em>\(\ell(\sigma)\)</em>。</div>
+      对于数对 \(\bigl(\sigma(k),\sigma(l)\bigr)\)，若 \(k&lt;l\)、\(\sigma(k)&gt;\sigma(l)\)，则称其为<em>逆序对</em>。逆序对的个数称为<em>逆序数</em>，记为 <em>\(\ell(\sigma)\)</em>。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
       置换
@@ -286,13 +286,13 @@
          3&amp;1&amp;5&amp;2&amp;4
       \end{array}\right)
       \]
-      逆序对为\((3,1)\)、\((3,2)\)、\((5,2)\)、\((5,4)\)，逆序数为\(\ell(\sigma)=4\)。</div>
+      逆序对为 \((3,1)\)、\((3,2)\)、\((5,2)\)、\((5,4)\)，逆序数为 \(\ell(\sigma)=4\)。</div>
 
     <div class="env thm" id="e13"><span class="env-name">命题2.6.</span>
-      置换\((i,j)\sigma\)与\(\sigma\)的奇偶性不同。</div>
+      置换 \((i,j)\sigma\) 与 \(\sigma\) 的奇偶性不同。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      用同一个置换\(\rho\)分别右乘\(\sigma\)与\((i,j)\sigma\)，两者的逆序数同时增加\(\ell(\rho)\)，奇偶性之差不变，故不妨设\(i&gt;j\)，且\(\sigma^{-1}(i)=1\)、\(\sigma^{-1}(j)=n\)，则
+      用同一个置换 \(\rho\) 分别右乘 \(\sigma\) 与 \((i,j)\sigma\)，两者的逆序数同时增加 \(\ell(\rho)\)，奇偶性之差不变，故不妨设 \(i&gt;j\)，且 \(\sigma^{-1}(i)=1\)、\(\sigma^{-1}(j)=n\)，则
       \[\begin{aligned}
       \sigma&amp;=\left(\begin{array}{ccccccc}
          1  &amp; 2&amp;\cdots&amp;n-1&amp;n \\
@@ -303,35 +303,35 @@
          j&amp;\sigma(2)&amp;\cdots&amp;\sigma(n-1)&amp;i
       \end{array}\right).
       \end{aligned}\]
-      注意到对\(\sigma\)来说，\(i\)和\(j\)贡献的逆序对数之和为\((i-1)+(n-j)-1\)（\((i,j)\)本身就是\(\sigma\)的一个逆序对，被重复计算了一次）；对\((i,j)\sigma\)来说，相应之和为\((j-1)+(n-i)\)（此时\((i,j)\)不是逆序对，无需修正），立刻得到奇偶性不同。
+      注意到对 \(\sigma\) 来说，\(i\) 和 \(j\) 贡献的逆序对数之和为 \((i-1)+(n-j)-1\)（\((i,j)\) 本身就是 \(\sigma\) 的一个逆序对，被重复计算了一次）；对 \((i,j)\sigma\) 来说，相应之和为 \((j-1)+(n-i)\)（此时 \((i,j)\) 不是逆序对，无需修正），立刻得到奇偶性不同。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e14"><span class="env-name">定义2.7.</span>
-      若\(\ell(\sigma)\)为奇数，则称\(\sigma\)为<em>奇置换</em>，否则称为<em>偶置换</em>。</div>
+      若 \(\ell(\sigma)\) 为奇数，则称 \(\sigma\) 为<em>奇置换</em>，否则称为<em>偶置换</em>。</div>
 
     <div class="env thm" id="e15"><span class="env-name">定理2.8.</span>
-      置换\(\sigma\)是奇置换的充要条件是\(\sigma\)可被写成奇数个对换的乘积。</div>
+      置换 \(\sigma\) 是奇置换的充要条件是 \(\sigma\) 可被写成奇数个对换的乘积。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       这是前述命题的直接推论。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e16"><span class="env-name">定理2.9.</span>
-      逆序数\(\ell(\sigma)\)是把\(\sigma\)写成最短相邻对换乘积的长度。</div>
+      逆序数 \(\ell(\sigma)\) 是把 \(\sigma\) 写成最短相邻对换乘积的长度。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(s\)是相邻对换，从前述命题的证明中不难得到\(\ell(s\sigma)-\ell(\sigma)=\pm1\)。
-      <p>先证明最小性。设\(\sigma\)可被表为一系列相邻对换\(s_1s_2\cdots s_{k}\)的乘积，则
+      设 \(s\) 是相邻对换，从前述命题的证明中不难得到 \(\ell(s\sigma)-\ell(\sigma)=\pm1\)。
+      <p>先证明最小性。设 \(\sigma\) 可被表为一系列相邻对换 \(s_1s_2\cdots s_{k}\) 的乘积，则
       \[\ell(\sigma)=\ell(s_1s_2\cdots s_{k})\le 1+\ell(s_2\cdots s_{k})\le\cdots\le k.
       \]</p>
-      <p>为证明存在性，对\(\sigma\)进行冒泡排序：若\(\sigma\)中存在相邻逆序对，就右乘一个相邻对换将其消去。由于每步操作恰好使逆序数减少1，因此恰存在\(k:=\ell(\sigma)\)个相邻对换\(s_1,s_2,\ldots,s_{k}\)，使
+      <p>为证明存在性，对 \(\sigma\) 进行冒泡排序：若 \(\sigma\) 中存在相邻逆序对，就右乘一个相邻对换将其消去。由于每步操作恰好使逆序数减少1，因此恰存在 \(k:=\ell(\sigma)\) 个相邻对换 \(s_1,s_2,\ldots,s_{k}\)，使
       \[\sigma=(s_1s_2\cdots s_{k})^{-1}=s_ks_{k-1}\cdots s_1.
       \]
-      其中最后一步是因为对相邻对换\(s\)有\(s^{-1}=s\)。证毕。
+      其中最后一步是因为对相邻对换 \(s\) 有 \(s^{-1}=s\)。证毕。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e17"><span class="env-name">定义2.10.</span>
-      引入 <em>\(n\)阶行列式</em>：
+      引入 <em>\(n\) 阶行列式</em>：
       \[\begin{vmatrix}
           a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n} \\
       a_{21}&amp;a_{22}&amp;\cdots&amp;a_{2n} \\
@@ -392,14 +392,14 @@
           &amp;=\sum_{\tau\in\mathfrak S_n}(-1)^{\ell(\tau\circ(i,j))}a_{1\tau(1)}\cdots a_{i\tau(i)}\cdots a_{j\tau(j)}\cdots a_{n\tau(n)}\\
           &amp;=-\sum_{\tau\in\mathfrak S_n}(-1)^{\ell(\tau)}a_{1\tau(1)}a_{2\tau(2)}\cdots a_{n\tau(n)}=-|a_{ij}|_{n\times n},
       \end{aligned}\]
-      其中第一步把求和指标由\(\sigma\)换为\(\tau=\sigma\circ(i,j)\)（\(\sigma\mapsto\sigma\circ(i,j)\)是\(\mathfrak S_n\)上的双射），此时\(\sigma(j)=\tau(i)\)、\(\sigma(i)=\tau(j)\)；最后一步用了命题2.6（\(\tau\circ(i,j)\)与\(\tau\)奇偶性相反）。
+      其中第一步把求和指标由 \(\sigma\) 换为 \(\tau=\sigma\circ(i,j)\)（\(\sigma\mapsto\sigma\circ(i,j)\) 是 \(\mathfrak S_n\) 上的双射），此时 \(\sigma(j)=\tau(i)\)、\(\sigma(i)=\tau(j)\)；最后一步用了命题2.6（\(\tau\circ(i,j)\) 与 \(\tau\) 奇偶性相反）。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e23"><span class="env-name">推论3.2.</span>
       某两行相等的行列式值为零。</div>
 
     <div class="env thm" id="e24"><span class="env-name">命题3.3.</span>
-      将行列式的某一行乘以\(k\)倍，则行列式的值也变为\(k\)倍。</div>
+      将行列式的某一行乘以 \(k\) 倍，则行列式的值也变为 \(k\) 倍。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       变换后的行列式等于
@@ -446,7 +446,7 @@
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e28"><span class="env-name">推论3.7.</span>
-      行列式的某一行加上另一行的\(k\)倍，行列式的值不变。</div>
+      行列式的某一行加上另一行的 \(k\) 倍，行列式的值不变。</div>
 
     <div class="env def" id="e29"><span class="env-name">定义3.8.</span>
       记矩阵
@@ -459,7 +459,7 @@
       \end{array}
       \right),
       \]
-      定义矩阵\(A\)的<em>转置\(A^{\mathrm T}\)</em>：
+      定义矩阵 \(A\) 的<em>转置 \(A^{\mathrm T}\)</em>：
       \[\boldsymbol{A}^{\intercal}:=(a_{ji})_{n\times m}=\left(
       \begin{array}{cccc}
       a_{11}&amp;a_{21}&amp;\cdots&amp;a_{m1} \\
@@ -480,7 +480,7 @@
       &amp;=\sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma^{-1})}a_{\sigma^{-1}(1)1}a_{\sigma^{-1}(2)2}\cdots a_{\sigma^{-1}(n)n}\\
       &amp;=|\boldsymbol{A}^{\mathrm T}|,
       \end{aligned}\]
-      其中最后一步是因为\(\sigma\)和\(\sigma^{-1}\)奇偶性相同，且\(\sigma\mapsto \sigma^{-1}\)是\(\mathfrak S_n\)到自身的双射。
+      其中最后一步是因为 \(\sigma\) 和 \(\sigma^{-1}\) 奇偶性相同，且 \(\sigma\mapsto \sigma^{-1}\) 是 \(\mathfrak S_n\) 到自身的双射。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e31"><span class="env-name">注记3.10.</span>
@@ -553,7 +553,7 @@
       \]</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      观察到行列式每行之和相等，因此考虑把第2到\(n\)列都加到第1列，得到
+      观察到行列式每行之和相等，因此考虑把第2到 \(n\) 列都加到第1列，得到
       \[\begin{vmatrix}
           k+(n-1)\lambda&amp;\lambda&amp;\cdots&amp;\lambda\\
           k+(n-1)\lambda&amp;k&amp;\cdots&amp;\lambda\\
@@ -566,7 +566,7 @@
           1&amp;\lambda&amp;\cdots&amp;k
       \end{vmatrix}.
       \]
-      把第2到\(n\)行都减去第1行，得到
+      把第2到 \(n\) 行都减去第1行，得到
       \[\bigl(k+(n-1)\lambda\bigr)\begin{vmatrix}
           1&amp;\lambda&amp;\cdots&amp;\lambda\\
           0&amp;k-\lambda&amp;\cdots&amp;0\\
@@ -606,10 +606,10 @@
     <h2 id="s4">4. 行列式按某一行（列）展开</h2>
 
     <div class="env def" id="e33"><span class="env-name">定义4.1.</span>
-      将域\(\mathbb{F}\)上\(m\times n\)矩阵的全体记为\(\mathrm{M}_{m\times n}(\mathbb{F})\)。特别地，记\(\mathrm{M}_n(\mathbb{F})=\mathrm{M}_{n\times n}(\mathbb{F})\)。</div>
+      将域 \(\mathbb{F}\) 上 \(m\times n\) 矩阵的全体记为 \(\mathrm{M}_{m\times n}(\mathbb{F})\)。特别地，记 \(\mathrm{M}_n(\mathbb{F})=\mathrm{M}_{n\times n}(\mathbb{F})\)。</div>
 
     <div class="env def" id="e34"><span class="env-name">定义4.2.</span>
-      设\(\boldsymbol{A}=(a_{ij})_{n\times n}\in\mathrm{M}_{n}(\mathbb{F})\)。记删去第\(i\)行、第\(j\)列的行列式
+      设 \(\boldsymbol{A}=(a_{ij})_{n\times n}\in\mathrm{M}_{n}(\mathbb{F})\)。记删去第 \(i\) 行、第 \(j\) 列的行列式
       \[M_{ij}=\begin{vmatrix}
       a_{11}&amp;\cdots&amp;a_{1,j-1}&amp;a_{1,j+1}&amp;\cdots&amp;a_{1n}\\
       \vdots&amp;&amp;\vdots&amp;\vdots&amp;&amp;\vdots\\
@@ -619,26 +619,26 @@
       a_{n1}&amp;\cdots&amp;a_{n,j-1}&amp;a_{n,j+1}&amp;\cdots&amp;a_{nn}
       \end{vmatrix}
       \]
-      为\(\boldsymbol{A}\)关于\((i,j)\)号元素的<em>余子式</em>（即删去第\(i\)行、第\(j\)列后余下的\((n-1)\)阶行列式）。记\(A_{ij}=(-1)^{i+j}M_{ij}\)为\(\boldsymbol{A}\)关于\((i,j)\)号元素的<em>代数余子式</em>。</div>
+      为 \(\boldsymbol{A}\) 关于 \((i,j)\) 号元素的<em>余子式</em>（即删去第 \(i\) 行、第 \(j\) 列后余下的 \((n-1)\) 阶行列式）。记 \(A_{ij}=(-1)^{i+j}M_{ij}\) 为 \(\boldsymbol{A}\) 关于 \((i,j)\) 号元素的<em>代数余子式</em>。</div>
 
     <div class="env thm" id="e35"><span class="env-name">定理4.3.</span>
-      设\(\boldsymbol{A}=(a_{ij})_{n\times n}\in\mathrm{M}_{n}(\mathbb{F})\)，则
+      设 \(\boldsymbol{A}=(a_{ij})_{n\times n}\in\mathrm{M}_{n}(\mathbb{F})\)，则
       \[\begin{aligned}
           |\boldsymbol A|&amp;=\sum_{k=1}^na_{ik}A_{ik},\quad \forall i=1,2,\ldots,n\\
           &amp;=\sum_{k=1}^na_{kj}A_{kj},\quad \forall j=1,2,\ldots,n.
       \end{aligned}\]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      只证明第一个式子。右边共有\(n\times (n-1)!=n!\)项，与左边相当，且都是每行每列只取一个元素的乘积。因此只需判断每一项前的符号是否对应相同。
-      <p>考虑特殊情况\(a_{nn}A_{nn}=a_{nn}M_{nn}\)中的项。注意
+      只证明第一个式子。右边共有 \(n\times (n-1)!=n!\) 项，与左边相当，且都是每行每列只取一个元素的乘积。因此只需判断每一项前的符号是否对应相同。
+      <p>考虑特殊情况 \(a_{nn}A_{nn}=a_{nn}M_{nn}\) 中的项。注意
       \[a_{nn}A_{nn}=a_{nn}\sum_{\sigma\in\mathfrak S_{n-1}}(-1)^{\ell(\sigma)}a_{1\sigma(1)}\cdots a_{n-1\sigma(n-1)}=\sum_{\substack{\sigma\in\mathfrak S_n\\\sigma(n)=n}}a_{1\sigma(1)}\cdots a_{n-1\sigma(n-1)}a_{nn},
       \]
-      因此\(a_{nn}A_{nn}\)确与\(|\boldsymbol A|\)中对应相同。</p>
-      <p>考虑一般情形\(a_{ik}A_{ik}\)中的项。经过一系列交换相邻两行（列）的操作，可以化归为上种情形。注意到符号变为\((-1)^{(n-i)+(n-j)}=(-1)^{i+j}\)，因此一般情形也成立，证毕。
+      因此 \(a_{nn}A_{nn}\) 确与 \(|\boldsymbol A|\) 中对应相同。</p>
+      <p>考虑一般情形 \(a_{ik}A_{ik}\) 中的项。经过一系列交换相邻两行（列）的操作，可以化归为上种情形。注意到符号变为 \((-1)^{(n-i)+(n-j)}=(-1)^{i+j}\)，因此一般情形也成立，证毕。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e36"><span class="env-name">推论4.4.</span>
-      设\(\boldsymbol{A}=(a_{ij})_{n\times n}\in\mathrm{M}_{n}(\mathbb{F})\)，则
+      设 \(\boldsymbol{A}=(a_{ij})_{n\times n}\in\mathrm{M}_{n}(\mathbb{F})\)，则
       \[\sum_{j=1}^n a_{ij}A_{kj}=\begin{cases}
           |\boldsymbol A|,&amp;i=k,\\
           0,&amp;i\ne k,
@@ -675,7 +675,7 @@
       \]
       <span class="qed">∎</span></div>
 
-    <div class="env def" id="e37"><span class="env-name">定义-定理4.5.</span>
+    <div class="env def" id="e37"><span class="env-name">定义定理4.5.</span>
       定义下面的行列式为 <em>Vandermonde行列式</em>，满足行列式的值为
       \[\begin{vmatrix}
           1&amp;1&amp;1&amp;\cdots&amp;1\\
@@ -687,7 +687,7 @@
       \]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      对任意\(i=2,\ldots,n\)（从最后一行开始往前做），从第\(i\)行减去第\((i-1)\)行的\(a_1\)倍，得到原行列式等于
+      对任意 \(i=2,\ldots,n\)（从最后一行开始往前做），从第 \(i\) 行减去第 \((i-1)\) 行的 \(a_1\) 倍，得到原行列式等于
       \[\begin{vmatrix}
           1&amp;1&amp;1&amp;\cdots&amp;1\\
           0&amp;a_2-a_1&amp;a_3-a_1&amp;\cdots&amp;a_n-a_1\\
@@ -710,10 +710,10 @@
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e38"><span class="env-name">推论4.6.</span>
-      当\(a_1,\ldots,a_n\)两两不同时，Vandermonde行列式不为零；否则行列式为零。</div>
+      当 \(a_1,\ldots,a_n\) 两两不同时，Vandermonde行列式不为零；否则行列式为零。</div>
 
     <div class="env thm" id="e39"><span class="env-name">定理4.7（Laplace）.</span>
-      设\(\boldsymbol{A}=(a_{ij})_{n\times n}\in\mathrm{M}_{n}(\mathbb{F})\)，取定\(k\)行\(i_1&lt;i_2&lt;\cdots&lt;i_k\)。有
+      设 \(\boldsymbol{A}=(a_{ij})_{n\times n}\in\mathrm{M}_{n}(\mathbb{F})\)，取定 \(k\) 行 \(i_1&lt;i_2&lt;\cdots&lt;i_k\)。有
       \[\begin{aligned}
       |\boldsymbol A|=&amp;\sum_{1\leqslant j_1&lt;\cdots&lt;j_k\leqslant n}(-1)^{i_1+\cdots+i_k+j_1+\cdots+j_k}\cdot \boldsymbol A
       \left(\begin{array}{cccc}
@@ -726,14 +726,14 @@
      j_1'&amp;j_2'&amp;\cdots&amp;j_{n-k}'
       \end{array}\right),
       \end{aligned}\]
-      其中：\(i_1'&lt;i_2'&lt;\cdots&lt;i_{n-k}'\)是\(i_1&lt;i_2&lt;\cdots&lt;i_k\)在\(\{1,2,\ldots,n\}\)中的补；
+      其中：\(i_1'&lt;i_2'&lt;\cdots&lt;i_{n-k}'\) 是 \(i_1&lt;i_2&lt;\cdots&lt;i_k\) 在 \(\{1,2,\ldots,n\}\) 中的补；
       \[\boldsymbol A
       \left(\begin{array}{cccc}
      i_1  &amp; i_2&amp;\cdots&amp;i_k \\
      j_1&amp;j_2&amp;\cdots&amp;j_k
       \end{array}\right)
       \]
-      表示\(\boldsymbol{A}\)中取\(i_1,\ldots,i_k\)行与\(j_1,\ldots,j_k\)列交叉处元素的\(k\times k\)行列式（称为\(\boldsymbol{A}\)的一个<em>子式</em>）。</div>
+      表示 \(\boldsymbol{A}\) 中取 \(i_1,\ldots,i_k\) 行与 \(j_1,\ldots,j_k\) 列交叉处元素的 \(k\times k\) 行列式（称为 \(\boldsymbol{A}\) 的一个<em>子式</em>）。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       与按某一行（列）展开的证明大同小异。
@@ -749,7 +749,7 @@
               &amp;a_{n1}x_1&amp;+&amp;a_{n2}x_2&amp;+&amp;\cdots&amp;+&amp;a_{nn}x_n&amp;=&amp;b_n
           \end{array}\right.,
       \]
-      当系数行列式\(|a_{ij}|_{n\times n}\ne 0\)时，方程组有唯一解
+      当系数行列式 \(|a_{ij}|_{n\times n}\ne 0\) 时，方程组有唯一解
       \[x_k=\frac{1}{|a_{ij}|_{n\times n}}\det\left(\begin{array}{ccc}
            \cdots&amp;\overbrace{b_1}^{\text{第}k\text{列}}&amp;\cdots  \\
            \cdots&amp;b_2&amp;\cdots\\
@@ -758,10 +758,10 @@
       \end{array}\right)_{n\times n}
       ,\quad k=1,\ldots,n.
       \]
-      其中分子的行列式为系数行列式的第\(k\)列替换为\(b_1,\ldots,b_n\)。</div>
+      其中分子的行列式为系数行列式的第 \(k\) 列替换为 \(b_1,\ldots,b_n\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      对系数矩阵\(\boldsymbol{A}:=(a_{ij})_{n\times n}\)作初等行变换变为阶梯形矩阵。由于初等变换不改变行列式是否为零，因此变换一定得到一个对角线非零的上三角矩阵。根据Gauß消元法，原方程有唯一解。将诸\(x_i\)代入验证第\(k\)个式子：
+      对系数矩阵 \(\boldsymbol{A}:=(a_{ij})_{n\times n}\) 作初等行变换变为阶梯形矩阵。由于初等变换不改变行列式是否为零，因此变换一定得到一个对角线非零的上三角矩阵。根据Gauß消元法，原方程有唯一解。将诸 \(x_i\) 代入验证第 \(k\) 个式子：
       \[\frac1{|\boldsymbol{A}|}\sum_{i=1}^na_{ki}x_i=\frac1{|\boldsymbol{A}|}\sum_{i=1}^na_{ki}\sum_{j=1}^n b_jA_{ji}=\frac1{|\boldsymbol{A}|}\sum_{j=1}^n b_j\sum_{i=1}^na_{ki}A_{ji}=b_k,
       \]
       其中最后一步是因为之前的推论。

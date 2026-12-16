@@ -72,52 +72,52 @@
     <h3 id="s1">1. 函数极限的概念</h3>
 
     <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
-      设\(f(x)\)是定义在\([a,+\infty)\)上的函数，其中\(a\)是定数。若对任意\(\varepsilon>0\)，存在\(M>0\)，使得
+      设 \(f(x)\) 是定义在 \([a,+\infty)\) 上的函数，其中 \(a\) 是定数。若对任意 \(\varepsilon>0\)，存在 \(M>0\)，使得
       \[|f(x)-A|&lt;\varepsilon,\quad x>M,\]
-      则称当 <em>\(x\to+\infty\)</em> 时，\(f(x)\)以\(A\)为<em>极限</em>，记为\(\displaystyle \lim_{x\to+\infty}f(x)=A\)，或\(f(x)\to A\)（\(x\to+\infty\)）。
-      <p>类似地，可以定义当 <em>\(x\to-\infty\)</em> 时\(f(x)\)的极限。若\(\displaystyle \lim_{x\to+\infty}f(x)=\displaystyle \lim_{x\to-\infty}f(x)=A\)，则称当 <em>\(x\to\infty\)</em> 时，\(f(x)\)以\(A\)为极限。</p></div>
+      则称当 <em>\(x\to+\infty\)</em> 时，\(f(x)\) 以 \(A\) 为<em>极限</em>，记为 \(\displaystyle \lim_{x\to+\infty}f(x)=A\)，或 \(f(x)\to A\)（\(x\to+\infty\)）。
+      <p>类似地，可以定义当 <em>\(x\to-\infty\)</em> 时 \(f(x)\) 的极限。若 \(\displaystyle \lim_{x\to+\infty}f(x)=\displaystyle \lim_{x\to-\infty}f(x)=A\)，则称当 <em>\(x\to\infty\)</em> 时，\(f(x)\) 以 \(A\) 为极限。</p></div>
 
     <p>用图像直观理解：</p>
     <figure><img class="dia-img" src="dia/ma-04-f1.svg" alt="x 趋于正无穷时函数极限的直观图：f(x) 的曲线、水平虚线 A+ε、A、A−ε 与竖直虚线 a、M"></figure>
 
     <div class="env thm" id="e2"><span class="env-name">推论1.2.</span>
-      若\(f(x)\to A\)，\(a_n\to+\infty\)，则\(f(a_n)\to A\)。</div>
+      若 \(f(x)\to A\)，\(a_n\to+\infty\)，则 \(f(a_n)\to A\)。</div>
 
     <div class="env thm" id="e3"><span class="env-name">推论1.3.</span>
       以下命题相互等价：
       <ul>
-        <li>\(f(x)\)当\(x\to+\infty\)时不以\(A\)为极限；</li>
-        <li>存在\(\varepsilon_0>0\)，使得对任意\(M>0\)，存在\(x^*>M\)，使\(|f(x^*)-A|\ge \varepsilon_0\)；</li>
-        <li>存在\(\varepsilon_0>0\)，存在\(\{x_n\}\to+\infty\)，使得\(|f(x_n)-A|\ge \varepsilon_0\)恒成立。</li>
+        <li>\(f(x)\) 当 \(x\to+\infty\) 时不以 \(A\) 为极限；</li>
+        <li>存在 \(\varepsilon_0>0\)，使得对任意 \(M>0\)，存在 \(x^*>M\)，使 \(|f(x^*)-A|\ge \varepsilon_0\)；</li>
+        <li>存在 \(\varepsilon_0>0\)，存在 \(\{x_n\}\to+\infty\)，使得 \(|f(x_n)-A|\ge \varepsilon_0\) 恒成立。</li>
       </ul></div>
 
     <div class="env thm"><span class="env-name">例.</span>
       \(\displaystyle \lim_{x\to+\infty}1/x=0\)。</div>
 
     <div class="env def" id="e4"><span class="env-name">定义1.4.</span>
-      假设\(f(x)\)定义在\(x_0\)的某个空心邻域\(U^\circ(x_0,\delta^*)\)上。若对任意\(\varepsilon>0\)，存在\(\delta>0\)，使得
+      假设 \(f(x)\) 定义在 \(x_0\) 的某个空心邻域 \(U^\circ(x_0,\delta^*)\) 上。若对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使得
       \[|f(x)-A|&lt;\varepsilon,\quad x\in U^\circ(x_0,\delta)\subseteq U^\circ(x_0,\delta^*),\]
-      则称当 <em>\(x\to x_0\)</em> 时，\(f(x)\)以\(A\)为<em>极限</em>，记为\(\displaystyle \lim_{x\to x_0}f(x)=A\)，或\(f(x)\to A\)（\(x\to x_0\)）。</div>
+      则称当 <em>\(x\to x_0\)</em> 时，\(f(x)\) 以 \(A\) 为<em>极限</em>，记为 \(\displaystyle \lim_{x\to x_0}f(x)=A\)，或 \(f(x)\to A\)（\(x\to x_0\)）。</div>
 
     <div class="env rem" id="e5"><span class="env-name">注记1.5.</span>
-      \(f(x)\)在\(x_0\)处的极限与\(f\)在\(x_0\)处的取值无关。</div>
+      \(f(x)\) 在 \(x_0\) 处的极限与 \(f\) 在 \(x_0\) 处的取值无关。</div>
 
     <p>用图像直观理解：</p>
     <figure><img class="dia-img" src="dia/ma-04-f2.svg" alt="x 趋于 x_0 时函数极限的直观图：f(x) 的曲线（在 x_0 处为空心点）、水平虚线 A+ε、A、A−ε 与竖直虚线 x_0−ε、x_0、x_0+ε"></figure>
 
     <div class="env def" id="e6"><span class="env-name">定义1.6.</span>
-      假设\(f(x)\)定义在\(x_0\)的某个右空心邻域\(U_+^\circ(x_0,\delta^*)=(x_0,x_0+\delta^*)\)上。若对任意\(\varepsilon>0\)，存在\(\delta>0\)，使得
+      假设 \(f(x)\) 定义在 \(x_0\) 的某个右空心邻域 \(U_+^\circ(x_0,\delta^*)=(x_0,x_0+\delta^*)\) 上。若对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使得
       \[|f(x)-A|&lt;\varepsilon,\quad x\in U_+^\circ(x_0,\delta)\]
-      则称当 <em>\(x\to x_0\)</em> 时，\(f(x)\)以\(A\)为<em>右极限</em>，记为\(\displaystyle \lim_{x\to x_0^+}f(x)=A\)、\(f(x)\to A\)（\(x\to x_0^+\)）或\(f(x_0+0)=A\)。类似地，可以定义\(f(x)\)的左极限。</div>
+      则称当 <em>\(x\to x_0\)</em> 时，\(f(x)\) 以 \(A\) 为<em>右极限</em>，记为 \(\displaystyle \lim_{x\to x_0^+}f(x)=A\)、\(f(x)\to A\)（\(x\to x_0^+\)）或 \(f(x_0+0)=A\)。类似地，可以定义 \(f(x)\) 的左极限。</div>
 
     <div class="env thm" id="e7"><span class="env-name">推论1.7.</span>
       \(\displaystyle \lim_{x\to x_0}f(x)=A\iff\displaystyle \lim_{x\to x_0^+}f(x)=\displaystyle \lim_{x\to x_0^-}f(x)=A\)。</div>
 
     <div class="env rem" id="e8"><span class="env-name">注记1.8.</span>
-      \(\displaystyle \lim_{x\to x_0^+}f(x)\)与\(\displaystyle \lim_{x\to x_0^-}f(x)\)均存在不能推出\(\displaystyle \lim_{x\to x_0}f(x)\)存在。</div>
+      \(\displaystyle \lim_{x\to x_0^+}f(x)\) 与 \(\displaystyle \lim_{x\to x_0^-}f(x)\) 均存在不能推出 \(\displaystyle \lim_{x\to x_0}f(x)\) 存在。</div>
 
     <div class="env thm" id="e9"><span class="env-name">推论1.9.</span>
-      \(\displaystyle \lim_{x\to x_0}f(x)\ne A\)的充要条件是：存在\(\varepsilon_0>0\)，使对任意\(\delta>0\)，存在\(x^*\in U^\circ(x_0,\delta)\)，使得\(|f(x^*)-A|\ge \varepsilon_0\)。\(\displaystyle \lim_{x\to x_0}f(x)\)不存在的充要条件是\(f(x)\)不以任何\(A\)为极限。</div>
+      \(\displaystyle \lim_{x\to x_0}f(x)\ne A\) 的充要条件是：存在 \(\varepsilon_0>0\)，使对任意 \(\delta>0\)，存在 \(x^*\in U^\circ(x_0,\delta)\)，使得 \(|f(x^*)-A|\ge \varepsilon_0\)。\(\displaystyle \lim_{x\to x_0}f(x)\) 不存在的充要条件是 \(f(x)\) 不以任何 \(A\) 为极限。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
       \[\lim_{x\to2}\frac{x^2-4}{x-2}=4.\]</div>
@@ -129,19 +129,19 @@
         0,&x=0,\\
         -1,&x&lt;0.
       \end{cases}\]
-      证明：\(\displaystyle \lim_{x\to0}\operatorname{sgn}(x)\)不存在。</div>
+      证明：\(\displaystyle \lim_{x\to0}\operatorname{sgn}(x)\) 不存在。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      考虑\(\varepsilon_0=1/2\)。注意到无论\(A\)取何值，\(|A-1|\ge 1/2\)与\(|A+1|\ge 1/2\)总至少有一个成立，因此对任意\(\delta>0\)，总存在\(x^*\in U^\circ(0,\delta)\)，使得\(|\operatorname{sgn}(x^*)-A|\ge1/2\)。证毕。
+      考虑 \(\varepsilon_0=1/2\)。注意到无论 \(A\) 取何值，\(|A-1|\ge 1/2\) 与 \(|A+1|\ge 1/2\) 总至少有一个成立，因此对任意 \(\delta>0\)，总存在 \(x^*\in U^\circ(0,\delta)\)，使得 \(|\operatorname{sgn}(x^*)-A|\ge1/2\)。证毕。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e11"><span class="env-name">例题1.11.</span>
-      设函数\(f(x)\)满足
+      设函数 \(f(x)\) 满足
       \[\lim_{x\to0}f(x)=\lim_{x\to0}\frac{f(2x)-f(x)}{x}=0,\]
       证明：\(\displaystyle \lim_{x\to0}f(x)/x=0\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      由条件知对任意\(\varepsilon>0\)，存在\(\delta>0\)，使得对任意\(x\in U^{\circ}(0,\delta)\)，
+      由条件知对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使得对任意 \(x\in U^{\circ}(0,\delta)\)，
       \[\Bigl|\frac{f(x)-f(x/2)}{x}\Bigr|&lt;\frac{\varepsilon}2,\]
       那么
       \[\begin{aligned}
@@ -150,28 +150,28 @@
         &\le \varepsilon|x|(2^{-1}+2^{-2}+\cdots+2^{-k-1})\\
         &\le\varepsilon|x|.
       \end{aligned}\]
-      两边对\(k\)取极限，得到
+      两边对 \(k\) 取极限，得到
       \[-\varepsilon|x|\le f(x)-\lim_{k\to\infty}f(x/2^{k+1})\le \varepsilon|x|.\]
-      由于\(\displaystyle \lim_{x\to0}f(x)=0\)，因此\(|f(x)|\le \varepsilon|x|\)，根据定义就得到\(\displaystyle \lim_{x\to0}f(x)/x=0\)。
+      由于 \(\displaystyle \lim_{x\to0}f(x)=0\)，因此 \(|f(x)|\le \varepsilon|x|\)，根据定义就得到 \(\displaystyle \lim_{x\to0}f(x)/x=0\)。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e12"><span class="env-name">注记1.12.</span>
       证明的动机是几何意义：相当于两个斜率趋于0，因此考虑不断二分区间。</div>
 
     <div class="env thm" id="e13"><span class="env-name">例题1.13.</span>
-      设\(R(x)\)是Riemann函数，证明：对任意\(x_0\in(0,1)\)，有\(\displaystyle \lim_{x\to x_0}R(x)=0\)。</div>
+      设 \(R(x)\) 是Riemann函数，证明：对任意 \(x_0\in(0,1)\)，有 \(\displaystyle \lim_{x\to x_0}R(x)=0\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      对任意\(x_0\in(0,1)\)，任意给定\(\varepsilon>0\)，则满足\(1/q\ge \varepsilon\)的正整数\(q\)只有有限多个，故以上述\(q\)为分母的真分数也只有有限多个，记为\(b_1,\ldots,b_N\)，不妨设它们都不等于\(x_0\)。取\(\delta=\min\bigl\{|b_1-x_0|,\ldots,|b_N-x_0|\bigr\}>0\)，则对任意\(x\in U^\circ(x_0,\delta)\)，都有\(|R(x)|&lt;\varepsilon\)，得证。
+      对任意 \(x_0\in(0,1)\)，任意给定 \(\varepsilon>0\)，则满足 \(1/q\ge \varepsilon\) 的正整数 \(q\) 只有有限多个，故以上述 \(q\) 为分母的真分数也只有有限多个，记为 \(b_1,\ldots,b_N\)，不妨设它们都不等于 \(x_0\)。取 \(\delta=\min\bigl\{|b_1-x_0|,\ldots,|b_N-x_0|\bigr\}>0\)，则对任意 \(x\in U^\circ(x_0,\delta)\)，都有 \(|R(x)|&lt;\varepsilon\)，得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e14"><span class="env-name">例题1.14.</span>
-      设\(D(x)\)是Dirichlet函数。证明，对任意\(x_0\in\mathbb{R}\)，\(\displaystyle \lim_{x\to x_0}D(x)\)不存在。</div>
+      设 \(D(x)\) 是Dirichlet函数。证明，对任意 \(x_0\in\mathbb{R}\)，\(\displaystyle \lim_{x\to x_0}D(x)\) 不存在。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      只需证明对任意\(x_0\in\mathbb{R}\)，都存在两个极限为\(x_0\)的数列\(\{a_n\}\)、\(\{b_n\}\)，使得
+      只需证明对任意 \(x_0\in\mathbb{R}\)，都存在两个极限为 \(x_0\) 的数列 \(\{a_n\}\)、\(\{b_n\}\)，使得
       \[\lim_{n\to\infty}f(a_n)\ne\lim_{n\to\infty}f(b_n).\]
-      对Dirichlet函数，这是明显的：只需让\(\{a_n\}\)的项均为有理数、\(\{b_n\}\)的项均为无理数即可。
+      对Dirichlet函数，这是明显的：只需让 \(\{a_n\}\) 的项均为有理数、\(\{b_n\}\) 的项均为无理数即可。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e15"><span class="env-name">思考1.15.</span>
@@ -183,56 +183,56 @@
               1/q+1/p,& x=p/q,(p,q)=1\\
               0,&x\in\mathbb{R}\setminus\mathbb{Q}.
           \end{cases}\]
-      对\(x_0\in(0,1)\)，讨论\(R_i(x)\)的极限。</div>
+      对 \(x_0\in(0,1)\)，讨论 \(R_i(x)\) 的极限。</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      对任意\(x_0\in(0,1)\)，\(\displaystyle \lim_{x\to x_0}R_1(x)\)不存在、\(\displaystyle \lim_{x\to x_0}R_2(x)=0\)。
+      对任意 \(x_0\in(0,1)\)，\(\displaystyle \lim_{x\to x_0}R_1(x)\) 不存在、\(\displaystyle \lim_{x\to x_0}R_2(x)=0\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e16"><span class="env-name">例题1.16.</span>
       证明：\(\displaystyle \lim_{x\to x_0}\sin x=\sin x_0\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      对任意\(\varepsilon>0\)，取\(\delta=\varepsilon\)，则对任意\(x\in U^\circ(x_0,\delta)\)，有
+      对任意 \(\varepsilon>0\)，取 \(\delta=\varepsilon\)，则对任意 \(x\in U^\circ(x_0,\delta)\)，有
       \[|\sin x-\sin x_0|=2\Bigl|\sin\frac{x-x_0}{2}\Bigr|\cdot\Bigl|\cos\frac{x+x_0}{2}\Bigr|\le 2\Bigl|\sin\frac{x-x_0}{2}\Bigr|&lt;|x-x_0|&lt;\varepsilon.\]
       其中最后一步是因为单位圆中的面积关系导出的 <em>\(\sin x&lt;x\)，\(x\in(0,+\infty)\)</em>。得证。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e17"><span class="env-name">思考1.17.</span>
       记
-      \[\sin^{(n)}x:=\underbrace{\sin\sin\cdots\sin}_{\text{\(n\)个}}x,\]
-      给定\(x_0\in\mathbb{R}\)，讨论\(\sin^{(n)}x_0\)的收敛性。</div>
+      \[\sin^{(n)}x:=\underbrace{\sin\sin\cdots\sin}_{\text{\(n\) 个}}x,\]
+      给定 \(x_0\in\mathbb{R}\)，讨论 \(\sin^{(n)}x_0\) 的收敛性。</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      由于\(|\sin x|\le|x|\)，因此\(\{|\sin^{(n)}x_0|\}\)单调递减，从而有极限\(s\ge 0\)。由于
+      由于 \(|\sin x|\le|x|\)，因此 \(\{|\sin^{(n)}x_0|\}\) 单调递减，从而有极限 \(s\ge 0\)。由于
       \[|\sin s|=\bigl|\sin\lim\limits_{n\to \infty}|\sin^{(n)}x_0|\bigr|=\lim\limits_{n\to \infty}\bigl|\sin|\sin^{(n)}x_0|\bigr|=\lim\limits_{n\to \infty}|\sin^{(n+1)}x_0|=s,\]
-      因此\(s=0\)。
+      因此 \(s=0\)。
       <span class="qed">∎</span></div>
 
     <h3 id="s2">2. 函数极限的性质</h3>
 
     <div class="env thm" id="e18"><span class="env-name">定理2.1（唯一性）.</span>
-      若\(\displaystyle \lim_{x\to x_0}f(x)\)存在，则极限唯一。</div>
+      若 \(\displaystyle \lim_{x\to x_0}f(x)\) 存在，则极限唯一。</div>
 
     <div class="env thm" id="e19"><span class="env-name">定理2.2（局部有界性）.</span>
-      若\(\displaystyle \lim_{x\to x_0}f(x)\)存在，则\(f(x)\)在\(x_0\)的某空心邻域有界。</div>
+      若 \(\displaystyle \lim_{x\to x_0}f(x)\) 存在，则 \(f(x)\) 在 \(x_0\) 的某空心邻域有界。</div>
 
     <div class="env thm" id="e20"><span class="env-name">定理2.3（局部保号性）.</span>
-      \(\displaystyle \lim_{x\to x_0}f(x)=A>0\)，则对任意\(r>0\)，存在\(x_0\)的某空心邻域，使\(f(x)>r>0\)对该空心邻域成立。\(A&lt;0\)的情况类似，\(A=0\)的情况无法判断。</div>
+      \(\displaystyle \lim_{x\to x_0}f(x)=A>0\)，则对任意 \(r>0\)，存在 \(x_0\) 的某空心邻域，使 \(f(x)>r>0\) 对该空心邻域成立。\(A&lt;0\) 的情况类似，\(A=0\) 的情况无法判断。</div>
 
     <div class="env thm" id="e21"><span class="env-name">定理2.4（保不等式性）.</span>
-      若存在\(\delta>0\)，使对任意\(x\in U^\circ(x_0,\delta)\)有\(f(x)\le g(x)\)，且\(\displaystyle \lim_{x\to x_0}f(x)\)、\(\displaystyle \lim_{x\to x_0}g(x)\)均存在，则\(\displaystyle \lim_{x\to x_0}f(x)\le \displaystyle \lim_{x\to x_0}g(x)\)。</div>
+      若存在 \(\delta>0\)，使对任意 \(x\in U^\circ(x_0,\delta)\) 有 \(f(x)\le g(x)\)，且 \(\displaystyle \lim_{x\to x_0}f(x)\)、\(\displaystyle \lim_{x\to x_0}g(x)\) 均存在，则 \(\displaystyle \lim_{x\to x_0}f(x)\le \displaystyle \lim_{x\to x_0}g(x)\)。</div>
 
     <div class="env thm" id="e22"><span class="env-name">定理2.5（迫敛性）.</span>
-      若存在\(\delta>0\)，使对任意\(x\in U^\circ(x_0,\delta)\)有\(f(x)\le h(x)\le g(x)\)，且\(\displaystyle \lim_{x\to x_0}f(x)=\displaystyle \lim_{x\to x_0}g(x)=A\)，则\(\displaystyle \lim_{x\to x_0}h(x)=A\)。</div>
+      若存在 \(\delta>0\)，使对任意 \(x\in U^\circ(x_0,\delta)\) 有 \(f(x)\le h(x)\le g(x)\)，且 \(\displaystyle \lim_{x\to x_0}f(x)=\displaystyle \lim_{x\to x_0}g(x)=A\)，则 \(\displaystyle \lim_{x\to x_0}h(x)=A\)。</div>
 
     <div class="env thm" id="e23"><span class="env-name">定理2.6（四则运算法则）.</span>
-      设\(\displaystyle \lim_{x\to x_0}f(x)\)、\(\displaystyle \lim_{x\to x_0}g(x)\)均存在，则
+      设 \(\displaystyle \lim_{x\to x_0}f(x)\)、\(\displaystyle \lim_{x\to x_0}g(x)\) 均存在，则
       \[\begin{aligned}
         \lim_{x\to x_0}(f(x)\pm g(x))&=\lim_{x\to x_0}f(x)\pm \lim_{x\to x_0}g(x),\quad\\
         \lim_{x\to x_0}(f(x)g(x))&=\lim_{x\to x_0}f(x)\cdot\lim_{x\to x_0}g(x),
       \end{aligned}\]
-      进一步地，若\(g(x)\ne 0\)对\(x_0\)的某空心邻域成立，且\(\displaystyle \lim_{x\to x_0}g(x)=:B\ne 0\)，则
+      进一步地，若 \(g(x)\ne 0\) 对 \(x_0\) 的某空心邻域成立，且 \(\displaystyle \lim_{x\to x_0}g(x)=:B\ne 0\)，则
       \[\lim_{x\to x_0}\frac{f(x)}{g(x)}=\frac{\displaystyle\lim_{x\to x_0}f(x)}{\displaystyle\lim_{x\to x_0}g(x)}.\]</div>
 
     <div class="env rem" id="e24"><span class="env-name">注记2.7.</span>
@@ -242,9 +242,9 @@
       求极限：\(\displaystyle \lim_{x\to 0}x\lfloor1/x\rfloor\)。</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      当\(x>0\)时，
+      当 \(x>0\) 时，
       \[1\leftarrow 1-x=x\Bigl(\frac{1}{x}-1\Bigr)\le x\Bigl\lfloor\frac{1}{x}\Bigr\rfloor\le x\cdot\frac1x=1,\quad x\to 0^+,\]
-      根据迫敛性知\(\displaystyle \lim_{x\to 0^+}x\lfloor1/x\rfloor=1\)。同理\(\displaystyle \lim_{x\to 0^-}x\lfloor1/x\rfloor=1\)，因此\(\displaystyle \lim_{x\to 0}x\lfloor1/x\rfloor=1\)。
+      根据迫敛性知 \(\displaystyle \lim_{x\to 0^+}x\lfloor1/x\rfloor=1\)。同理 \(\displaystyle \lim_{x\to 0^-}x\lfloor1/x\rfloor=1\)，因此 \(\displaystyle \lim_{x\to 0}x\lfloor1/x\rfloor=1\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e26"><span class="env-name">例题2.9.</span>
@@ -270,21 +270,21 @@
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e28"><span class="env-name">例题2.11.</span>
-      对\(a>1\)，证明：\(\displaystyle \lim_{x\to 0}a^x=1\)。</div>
+      对 \(a>1\)，证明：\(\displaystyle \lim_{x\to 0}a^x=1\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      熟悉数列极限\(\displaystyle \lim_{n\to\infty}a^{1/n}=1\)，因此对任意\(\varepsilon>0\)，存在\(N>0\)，使
+      熟悉数列极限 \(\displaystyle \lim_{n\to\infty}a^{1/n}=1\)，因此对任意 \(\varepsilon>0\)，存在 \(N>0\)，使
       \[|a^{1/n}-1|&lt;\varepsilon,\quad n>N.\]
-      取\(\delta=1/N\)，则
+      取 \(\delta=1/N\)，则
       \[1-\varepsilon&lt;a^x&lt;a^{1/N}&lt;1+\varepsilon,\quad x\in U_+^\circ(0,\delta).\]
-      同理可证上式对\(U_-^\circ(0,\delta)\)也成立，得证。
+      同理可证上式对 \(U_-^\circ(0,\delta)\) 也成立，得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e29"><span class="env-name">定理2.12（复合函数运算法则）.</span>
-      若\(\displaystyle \lim_{x\to x_0}f(x)=u_0\)、\(\displaystyle \lim_{u\to u_0}g(u)=A\)，且在\(U^\circ(x_0,\delta)\)中\(f(x)\ne u_0\)，则\(\displaystyle \lim_{x\to x_0}g\bigl(f(x)\bigr)=A\)。</div>
+      若 \(\displaystyle \lim_{x\to x_0}f(x)=u_0\)、\(\displaystyle \lim_{u\to u_0}g(u)=A\)，且在 \(U^\circ(x_0,\delta)\) 中 \(f(x)\ne u_0\)，则 \(\displaystyle \lim_{x\to x_0}g\bigl(f(x)\bigr)=A\)。</div>
 
     <div class="env rem" id="e30"><span class="env-name">注记2.13.</span>
-      在\(U^\circ(x_0,\delta)\)中\(f(x)\ne u_0\)条件是必要的，反例是取
+      在 \(U^\circ(x_0,\delta)\) 中 \(f(x)\ne u_0\) 条件是必要的，反例是取
       \[f(x)=0,\quad g(u)=\begin{cases}
           0,&u\ne 0,\\
           1,&u=0,
@@ -293,51 +293,51 @@
       \[\lim_{x\to 0}f(x)=0,\quad \lim_{u\to 0}g(u)=0,\quad \lim_{x\to 0}g\bigl(f(x)\bigr)=1.\]</div>
 
     <div class="env thm" id="e31"><span class="env-name">定理2.14（归结原则）.</span>
-      \(\displaystyle \lim_{x\to x_0}f(x)\)存在的充要条件是：对任意一个趋于\(x_0\)的数列\(\{x_n\}\)，\(\displaystyle \lim_{n\to\infty}f(x_n)\)都存在（且相等）。</div>
+      \(\displaystyle \lim_{x\to x_0}f(x)\) 存在的充要条件是：对任意一个趋于 \(x_0\) 的数列 \(\{x_n\}\)，\(\displaystyle \lim_{n\to\infty}f(x_n)\) 都存在（且相等）。</div>
 
     <div class="env rem" id="e32"><span class="env-name">思考2.15.</span>
-      若对任意\(\alpha>0\)都要\(\displaystyle \lim_{n\to\infty}f(n\alpha)=0\)，是否能推出\(\displaystyle \lim_{x\to+\infty}f(x)\)存在？</div>
+      若对任意 \(\alpha>0\) 都要 \(\displaystyle \lim_{n\to\infty}f(n\alpha)=0\)，是否能推出 \(\displaystyle \lim_{x\to+\infty}f(x)\) 存在？</div>
 
     <div class="proof"><span class="env-name">解.</span>
       考虑函数
       \[f(x)=
       \begin{cases}
-      x,&\text{\(x^2\)是素数},\\
+      x,&\text{\(x^2\) 是素数},\\
       0,&\text{其余情形},
       \end{cases}\]
-      下面证明\(f(x)\)是一个反例。\(\displaystyle \lim_{x\to+\infty}f(x)\)显然不存在。
-      <p>只需证明对任意\(\alpha>0\)，至多有一个正整数\(n\)满足\((n\alpha)^2\)是素数。若不然，不妨设存在两个正整数\(n_1&lt;n_2\)和两个素数\(p\)、\(q\)，满足\(n_1\alpha = \sqrt p\)、\(n_2\alpha = \sqrt q\)，相除得到
+      下面证明 \(f(x)\) 是一个反例。\(\displaystyle \lim_{x\to+\infty}f(x)\) 显然不存在。
+      <p>只需证明对任意 \(\alpha>0\)，至多有一个正整数 \(n\) 满足 \((n\alpha)^2\) 是素数。若不然，不妨设存在两个正整数 \(n_1&lt;n_2\) 和两个素数 \(p\)、\(q\)，满足 \(n_1\alpha = \sqrt p\)、\(n_2\alpha = \sqrt q\)，相除得到
       \[\sqrt{\frac{p}{q}}=\frac{n_1}{n_2}\in\mathbb{Q}.\]
-      显然只能\(p=q\)，得到\(n_1=n_2\)，矛盾。我们完成了证明。</p>
+      显然只能 \(p=q\)，得到 \(n_1=n_2\)，矛盾。我们完成了证明。</p>
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e33"><span class="env-name">注记2.16.</span>
       以下的解答是错误的：
       考虑函数
       \[f(x)=\begin{cases}
-          x,&\text{\(x\)是素数},\\
+          x,&\text{\(x\) 是素数},\\
           0,&\text{其余情形},
       \end{cases}\]
-      下面证明\(f(x)\)是一个反例。\(\displaystyle \lim_{x\to+\infty}f(x)\)显然不存在。
-      当\(\alpha\)为有理数时，将\(\alpha\)表示为既约分数\(p/q\)。将\(n\)表示为带余除法\(n=sq+r\)，则
+      下面证明 \(f(x)\) 是一个反例。\(\displaystyle \lim_{x\to+\infty}f(x)\) 显然不存在。
+      当 \(\alpha\) 为有理数时，将 \(\alpha\) 表示为既约分数 \(p/q\)。将 \(n\) 表示为带余除法 \(n=sq+r\)，则
       \[\begin{aligned}
-        \phantom{\text{（这步不对，可能\(q=1\)）}}\quad \lim_{n\to\infty}f(n\alpha)&=\lim_{n\to\infty}f\Bigl(sp+\frac{rp}{q}\Bigr)=0;\quad\\
-        &{\color{gray}\text{（这步不对，可能\(q=1\)）}}
+        \phantom{\text{（这步不对，可能 \(q=1\)）}}\quad \lim_{n\to\infty}f(n\alpha)&=\lim_{n\to\infty}f\Bigl(sp+\frac{rp}{q}\Bigr)=0;\quad\\
+        &{\color{gray}\text{（这步不对，可能 \(q=1\)）}}
       \end{aligned}\]
-      当\(\alpha\)为无理数时，明显\(\displaystyle \lim_{n\to\infty}f(n\alpha)=0\)。</div>
+      当 \(\alpha\) 为无理数时，明显 \(\displaystyle \lim_{n\to\infty}f(n\alpha)=0\)。</div>
 
     <div class="env thm" id="e34"><span class="env-name">例题2.17.</span>
-      证明：\(\displaystyle \lim_{x\to0^+}\sin(1/x)\)不存在。</div>
+      证明：\(\displaystyle \lim_{x\to0^+}\sin(1/x)\) 不存在。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      取\(\overline{x}_n=1/(2n\pi)\)、\(\widetilde{x}_n=1/(2n\pi+\pi/2)\)，则
+      取 \(\overline{x}_n=1/(2n\pi)\)、\(\widetilde{x}_n=1/(2n\pi+\pi/2)\)，则
       \[\sin\frac{1}{\overline{x}_n}=\sin2n\pi=0\to0,\quad
       \sin\frac{1}{\widetilde{x}_n}=\sin\Bigl(2n\pi+\frac{\pi}{2}\Bigr)=1\to1,\]
-      从而\(\displaystyle \lim_{x\to0^+}\sin(1/x)\)不存在。
+      从而 \(\displaystyle \lim_{x\to0^+}\sin(1/x)\) 不存在。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e35"><span class="env-name">例题2.18.</span>
-      证明：对任意正整数\(n\)，\(\displaystyle \lim_{x\to0^+}x^n\sin(1/x)=0\)。</div>
+      证明：对任意正整数 \(n\)，\(\displaystyle \lim_{x\to0^+}x^n\sin(1/x)=0\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       利用迫敛性，
@@ -345,45 +345,45 @@
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e36"><span class="env-name">注记2.19.</span>
-      函数\(y=\sin(1/x)\)与\(y=x\sin(1/x)\)的图像如图所示：
+      函数 \(y=\sin(1/x)\) 与 \(y=x\sin(1/x)\) 的图像如图所示：
       <figure><img class="dia-color" src="dia/ma-04-f3.svg" alt="y=sin(1/x) 的图像：蓝色曲线，x 趋于 0+ 时无限振荡"></figure>
       <figure><img class="dia-color" src="dia/ma-04-f4.svg" alt="y=x·sin(1/x) 的图像：蓝色曲线，振幅随 x 趋于 0 而收窄"></figure></div>
 
     <div class="env thm" id="e37"><span class="env-name">命题2.20.</span>
-      若\(f(x)\)在\(U_+^\circ(x_0)\)单调有界，则\(\displaystyle \lim_{x\to x_0^+}f(x)\)存在。</div>
+      若 \(f(x)\) 在 \(U_+^\circ(x_0)\) 单调有界，则 \(\displaystyle \lim_{x\to x_0^+}f(x)\) 存在。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      不妨设\(f(x)\)单调递增，下证
+      不妨设 \(f(x)\) 单调递增，下证
       \[\lim_{x\to x_0^+}f(x)=\inf_{x\in U_+^\circ(x_0)}f(x)=:A.\]
-      只需证明对任意\(\varepsilon>0\)，存在\(\delta>0\)，使得
+      只需证明对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使得
       \[A-\varepsilon&lt;f(x)&lt;A+\varepsilon,\quad x\in U_+^\circ(x_0,\delta).\]
-      由于\(A\)是下确界，因此左边是明显的；又存在\(\overline{x}\in U_+^\circ(x_0)\)使\(f(\overline{x})&lt;A+\varepsilon\)。取\(\delta=\overline{x}-x_0\)，则当\(x\in(x_0,x_0+\delta)\)时\(f(x)\le f(\overline{x})&lt;A+\varepsilon\)，证毕。
+      由于 \(A\) 是下确界，因此左边是明显的；又存在 \(\overline{x}\in U_+^\circ(x_0)\) 使 \(f(\overline{x})&lt;A+\varepsilon\)。取 \(\delta=\overline{x}-x_0\)，则当 \(x\in(x_0,x_0+\delta)\) 时 \(f(x)\le f(\overline{x})&lt;A+\varepsilon\)，证毕。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e38"><span class="env-name">注记2.21.</span>
-      如果去掉单侧的条件，则结论不再成立，比如\(\displaystyle \lim_{x\to0}\operatorname{sgn}x\)不存在。
-      如果去掉有界的条件，则结论不再成立，比如\(\displaystyle \lim_{x\to 0^+}(1/x)\)不存在。</div>
+      如果去掉单侧的条件，则结论不再成立，比如 \(\displaystyle \lim_{x\to0}\operatorname{sgn}x\) 不存在。
+      如果去掉有界的条件，则结论不再成立，比如 \(\displaystyle \lim_{x\to 0^+}(1/x)\) 不存在。</div>
 
     <div class="env rem" id="e39"><span class="env-name">思考2.22.</span>
-      若\(f(x)\)在\(U^\circ_+(x_0)\)单调，且存在\(\{x_n\}\to x_0^+\)，满足\(\displaystyle \lim_{n\to\infty}f(x_n)\)存在，是否能推出\(\displaystyle \lim_{x\to x_0^+}f(x)\)存在？</div>
+      若 \(f(x)\) 在 \(U^\circ_+(x_0)\) 单调，且存在 \(\{x_n\}\to x_0^+\)，满足 \(\displaystyle \lim_{n\to\infty}f(x_n)\) 存在，是否能推出 \(\displaystyle \lim_{x\to x_0^+}f(x)\) 存在？</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      能。不妨设\(f(x)\)单调递增、\(\{x_n\}\)单调递减，且\(\displaystyle \lim_{n\to\infty}f(x_n)=L\)。对任意 \(x\in(x_0,x_1]\)，存在正整数\(n\)使
+      能。不妨设 \(f(x)\) 单调递增、\(\{x_n\}\) 单调递减，且 \(\displaystyle \lim_{n\to\infty}f(x_n)=L\)。对任意 \(x\in(x_0,x_1]\)，存在正整数 \(n\) 使
       \[x_{n+1}\le x \le x_n,\]
       则
       \[L\le f(x_{n+1})\le f(x)\le f(x_n).\]
-      对任意\(\varepsilon>0\)，存在正整数\(n\)使\(|f(x_n)-L|&lt;\varepsilon\)。取\(\delta=x_n-x_0\)，则当\(x\in(x_0,x_0+\delta)\)时，
+      对任意 \(\varepsilon>0\)，存在正整数 \(n\) 使 \(|f(x_n)-L|&lt;\varepsilon\)。取 \(\delta=x_n-x_0\)，则当 \(x\in(x_0,x_0+\delta)\) 时，
       \[|f(x)-L|\le|f(x_n)-L|&lt;\varepsilon.\]
-      因此\(\displaystyle \lim_{x\to x_0^+}f(x)=L\)。
+      因此 \(\displaystyle \lim_{x\to x_0^+}f(x)=L\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e40"><span class="env-name">定理2.23（Cauchy收敛准则）.</span>
-      \(\displaystyle \lim_{x\to x_0}f(x)\)存在的充要条件是对任意\(\varepsilon>0\)，存在\(\delta>0\)，使对任意\(x',x''\in U^\circ(x_0,\delta)\)，\(|f(x')-f(x'')|&lt;\varepsilon\)。</div>
+      \(\displaystyle \lim_{x\to x_0}f(x)\) 存在的充要条件是对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使对任意 \(x',x''\in U^\circ(x_0,\delta)\)，\(|f(x')-f(x'')|&lt;\varepsilon\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \((\Rightarrow)\) 设极限为\(L\)。对任意\(\varepsilon>0\)，存在\(\delta>0\)，使当\(x\in U^\circ(x_0,\delta)\)时，\(|f(x)-L|&lt;\varepsilon/2\)，则
+      \((\Rightarrow)\) 设极限为 \(L\)。对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使当 \(x\in U^\circ(x_0,\delta)\) 时，\(|f(x)-L|&lt;\varepsilon/2\)，则
       \[|f(x')-f(x'')|\le |f(x')-L|+|f(x'')-L|&lt;\varepsilon,\quad x',x''\in U^\circ(x_0,\delta).\]
-      <p>\((\Leftarrow)\) 只需证明对任意\(\{x_n\}\to x_0\)，\(\{f(x_n)\}\)都是Cauchy列即可。对任意\(\varepsilon>0\)，考虑题设中的\(\delta>0\)。存在\(N>0\)，使当\(n\ge N\)时，\(|x_n-x_0|&lt;\delta\)。那么对任意\(n_1,n_2\ge N\)，有
+      <p>\((\Leftarrow)\) 只需证明对任意 \(\{x_n\}\to x_0\)，\(\{f(x_n)\}\) 都是Cauchy列即可。对任意 \(\varepsilon>0\)，考虑题设中的 \(\delta>0\)。存在 \(N>0\)，使当 \(n\ge N\) 时，\(|x_n-x_0|&lt;\delta\)。那么对任意 \(n_1,n_2\ge N\)，有
       \[|f(x_{n_1})-f(x_{n_2})|&lt;\varepsilon,\]
       得证。</p>
       <span class="qed">∎</span></div>
@@ -394,9 +394,9 @@
       \[\lim_{x\to0}\frac{\sin x}{x}=1.\]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      利用\(0&lt;x&lt;\pi/2\)时的不等式\(\sin x&lt;x&lt;\tan x\)，有
+      利用 \(0&lt;x&lt;\pi/2\) 时的不等式 \(\sin x&lt;x&lt;\tan x\)，有
       \[1\leftarrow \cos x\le \frac{\sin x}{x}\le 1,\quad (x\to 0^+),\]
-      因此\(\displaystyle \lim_{x\to0^+}\sin x/x=1\)，同理可证另一侧。
+      因此 \(\displaystyle \lim_{x\to0^+}\sin x/x=1\)，同理可证另一侧。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e42"><span class="env-name">例题3.2.</span>
@@ -414,7 +414,7 @@
     <div class="proof"><span class="env-name">证明.</span>
       利用迫敛性
       \[\mathrm{e}\leftarrow \Bigl(1+\frac{1}{\lfloor x\rfloor +1}\Bigr)^{\lfloor x\rfloor}\le \Bigl(1+\frac{1}{x}\Bigr)^x\le \Bigl(1+\frac{1}{\lfloor x\rfloor }\Bigr)^{\lfloor x\rfloor +1}\to\mathrm{e},\quad (x\to+\infty),\]
-      因此\(\displaystyle \lim_{x\to+\infty}(1+1/x)^x=\mathrm{e}\)。当\(x\to-\infty\)时，注意到
+      因此 \(\displaystyle \lim_{x\to+\infty}(1+1/x)^x=\mathrm{e}\)。当 \(x\to-\infty\) 时，注意到
       \[\Bigl(1+\frac{1}{x}\Bigr)^x=\Bigl(\frac{-x}{-x-1}\Bigr)^{-x}=\Bigl(1+\frac{1}{-x-1}\Bigr)^{-x-1}\Bigl(1+\frac{1}{-x-1}\Bigr)\to \mathrm{e}.\]
       综上，\(\displaystyle \lim_{x\to\infty}(1+1/x)^x=\mathrm{e}\)。
       <span class="qed">∎</span></div>
@@ -440,46 +440,46 @@
         \Bigl(1+\frac{1}{n}-\frac{1}{n^2}\Bigr)^n&=\Biggl(1+\frac{1}{n^2/(n-1)}\Biggr)^{n^2/(n-1)-n/(n-1)}\\
         &\ge \Biggl(1+\frac{1}{n^2/(n-1)}\Biggr)^{n^2/(n-1)-2}\to \mathrm{e},
       \end{aligned}\]
-      因此根据迫敛性，原极限为\(\mathrm{e}\)。
+      因此根据迫敛性，原极限为 \(\mathrm{e}\)。
       <span class="qed">∎</span></div>
 
     <h3 id="s4">4. 无穷小量与无穷大量</h3>
 
     <div class="env def" id="e46"><span class="env-name">定义4.1.</span>
-      设函数\(f(x)\)在\(U^\circ(x_0)\)上有定义。若\(\displaystyle \lim_{x\to x_0}f(x)=0\)，则称\(f(x)\)为 <em>\(x\to x_0\)时的无穷小量</em>。</div>
+      设函数 \(f(x)\) 在 \(U^\circ(x_0)\) 上有定义。若 \(\displaystyle \lim_{x\to x_0}f(x)=0\)，则称 \(f(x)\) 为 <em>\(x\to x_0\) 时的无穷小量</em>。</div>
 
     <div class="env thm" id="e47"><span class="env-name">推论4.2.</span>
-      若\(f(x)\)为\(x\to x_0\)时的无穷小量，则\(f(x)\)在\(U^\circ(x_0)\)有界，反之不成立。</div>
+      若 \(f(x)\) 为 \(x\to x_0\) 时的无穷小量，则 \(f(x)\) 在 \(U^\circ(x_0)\) 有界，反之不成立。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      \(f(x)=x^\alpha\sin(1/x)\)是\(x\to0\)时的无穷小量，但\(g(x)=\sin(1/x)\)不是。</div>
+      \(f(x)=x^\alpha\sin(1/x)\) 是 \(x\to0\) 时的无穷小量，但 \(g(x)=\sin(1/x)\) 不是。</div>
 
     <div class="env thm" id="e48"><span class="env-name">命题4.3.</span>
-      \(\displaystyle \lim_{x\to x_0}f(x)=A\)的充要条件是\(f(x)-A\)为\(x\to x_0\)时的无穷小量。</div>
+      \(\displaystyle \lim_{x\to x_0}f(x)=A\) 的充要条件是 \(f(x)-A\) 为 \(x\to x_0\) 时的无穷小量。</div>
 
-    <p>下设当\(x\to x_0\)时，\(f(x)\)、\(g(x)\)均为无穷小量。</p>
+    <p>下设当 \(x\to x_0\) 时，\(f(x)\)、\(g(x)\) 均为无穷小量。</p>
 
     <div class="env def" id="e49"><span class="env-name">定义4.4.</span>
-      若\(\displaystyle \lim_{x\to x_0}f(x)/g(x)=0\)，则称\(f(x)\)为\(g(x)\)的<em>高阶无穷小</em>，记作
+      若 \(\displaystyle \lim_{x\to x_0}f(x)/g(x)=0\)，则称 \(f(x)\) 为 \(g(x)\) 的<em>高阶无穷小</em>，记作
       <em>\[f(x)=o\bigl(g(x)\bigr),\quad (x\to x_0).\]</em></div>
 
     <div class="env rem" id="e50"><span class="env-name">注记4.5.</span>
-      记号\(o\bigl(g(x)\bigr)\)表示函数类
+      记号 \(o\bigl(g(x)\bigr)\) 表示函数类
       \[o\bigl(g(x)\bigr)=\Bigl\{h(x)\Bigm|\lim_{x\to x_0}\frac{h(x)}{g(x)}=0\Bigr\}.\]
-      \(f(x)=o\bigl(g(x)\bigr)\)表示的其实是属于关系。</div>
+      \(f(x)=o\bigl(g(x)\bigr)\) 表示的其实是属于关系。</div>
 
     <div class="env def" id="e51"><span class="env-name">定义4.6.</span>
-      若存在正数\(K\)、\(L\)，使对任意\(x\in U^\circ (x_0)\)都有\(K\le |f(x)/g(x)|\le L\)，则称\(f(x)\)为\(g(x)\)的<em>同阶无穷小</em>。
-      特别地，若\(\displaystyle \lim_{x\to x_0}f(x)/g(x)=A\ne 0\)，则\(f(x)\)为\(g(x)\)的同阶无穷小。</div>
+      若存在正数 \(K\)、\(L\)，使对任意 \(x\in U^\circ (x_0)\) 都有 \(K\le |f(x)/g(x)|\le L\)，则称 \(f(x)\) 为 \(g(x)\) 的<em>同阶无穷小</em>。
+      特别地，若 \(\displaystyle \lim_{x\to x_0}f(x)/g(x)=A\ne 0\)，则 \(f(x)\) 为 \(g(x)\) 的同阶无穷小。</div>
 
     <div class="env def" id="e52"><span class="env-name">定义4.7.</span>
-      若存在\(L>0\)，使对任意\(x\in U^\circ (x_0)\)都有\(|f(x)/g(x)|\le L\)，则记
+      若存在 \(L>0\)，使对任意 \(x\in U^\circ (x_0)\) 都有 \(|f(x)/g(x)|\le L\)，则记
       <em>\[f(x)=O\bigl(g(x)\bigr),\quad (x\to x_0).\]</em>
-      特别地，若\(f(x)\)在\(U^\circ (x_0)\)上有界，则记 <em>\(f(x)=O(1),(x\to x_0)\)</em>。</div>
+      特别地，若 \(f(x)\) 在 \(U^\circ (x_0)\) 上有界，则记 <em>\(f(x)=O(1),(x\to x_0)\)</em>。</div>
 
     <div class="env rem" id="e53"><span class="env-name">注记4.8.</span>
-      大\(O\)记号对应的函数囊括了\(\displaystyle \lim_{x\to x_0}f(x)/g(x)\)为0或\(A\)的情况，但不限于此，比如\(f(x)=\sin1/x=O(1),(x\to0)\)。
-      小\(o\)记号比大\(O\)记号精确。同阶无穷小与高阶无穷小有互斥关系。</div>
+      大 \(O\) 记号对应的函数囊括了 \(\displaystyle \lim_{x\to x_0}f(x)/g(x)\) 为0或 \(A\) 的情况，但不限于此，比如 \(f(x)=\sin1/x=O(1),(x\to0)\)。
+      小 \(o\) 记号比大 \(O\) 记号精确。同阶无穷小与高阶无穷小有互斥关系。</div>
 
     <div class="env thm" id="e54"><span class="env-name">命题4.9.</span>
       \[\begin{array}{ccc}
@@ -489,20 +489,20 @@
       \end{array}\]</div>
 
     <div class="env def" id="e55"><span class="env-name">定义4.10.</span>
-      若\(\displaystyle \lim_{x\to x_0}f(x)/g(x)=1\)，则称\(f(x)\)为\(g(x)\)的<em>等价无穷小</em>，记作 <em>\(f(x)\sim g(x)\)</em>。</div>
+      若 \(\displaystyle \lim_{x\to x_0}f(x)/g(x)=1\)，则称 \(f(x)\) 为 \(g(x)\) 的<em>等价无穷小</em>，记作 <em>\(f(x)\sim g(x)\)</em>。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      当\(x\to 0\)时，\(\sin x\sim x\)、\(1-\cos x\sim x^2/2\)。</div>
+      当 \(x\to 0\) 时，\(\sin x\sim x\)、\(1-\cos x\sim x^2/2\)。</div>
 
     <div class="env thm" id="e56"><span class="env-name">命题4.11.</span>
-      若\(f(x)\sim g(x)\)，\(x\to x_0\)，则
+      若 \(f(x)\sim g(x)\)，\(x\to x_0\)，则
       \[\lim_{x\to x_0}f(x)h(x)=
       \lim_{x\to x_0}g(x)h(x),\quad
       \lim_{x\to x_0}\frac{f(x)}{h(x)}=
       \lim_{x\to x_0}\frac{g(x)}{h(x)}.\]</div>
 
     <div class="env thm" id="e57"><span class="env-name">例题4.12.</span>
-      求极限\(\displaystyle \lim_{x\to 0}(\tan x-\sin x)/\sin x^3\)。</div>
+      求极限 \(\displaystyle \lim_{x\to 0}(\tan x-\sin x)/\sin x^3\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       直接计算
@@ -518,13 +518,13 @@
       \[\lim_{x\to0}\frac{\tan x-\sin x}{\sin x^3}\ne\lim_{x\to0}\frac{x-x}{\sin x^3}=0.\]</div>
 
     <div class="env def" id="e59"><span class="env-name">定义4.14.</span>
-      若对任意\(M>0\)，都存在\(\delta>0\)，使当\(x\in U^\circ(x_0,\delta)\)时，\(|f(x)|\ge M\)，则称\(f(x)\)为 <em>\(x\to x_0\)时的无穷大量</em>。</div>
+      若对任意 \(M>0\)，都存在 \(\delta>0\)，使当 \(x\in U^\circ(x_0,\delta)\) 时，\(|f(x)|\ge M\)，则称 \(f(x)\) 为 <em>\(x\to x_0\) 时的无穷大量</em>。</div>
 
     <div class="env thm" id="e60"><span class="env-name">推论4.15.</span>
-      若\(f(x)\)为\(x\to x_0\)时的无穷大量，则\(f(x)\)在\(U^\circ(x_0)\)无界，反之不成立。</div>
+      若 \(f(x)\) 为 \(x\to x_0\) 时的无穷大量，则 \(f(x)\) 在 \(U^\circ(x_0)\) 无界，反之不成立。</div>
 
     <div class="env thm" id="e61"><span class="env-name">命题4.16.</span>
-      若\(f\)是无穷大量，则\(1/f\)是无穷小量；若\(f\)是无穷小量且\(f\ne 0\)，则\(1/f\)是无穷大量。</div>
+      若 \(f\) 是无穷大量，则 \(1/f\) 是无穷小量；若 \(f\) 是无穷小量且 \(f\ne 0\)，则 \(1/f\) 是无穷大量。</div>
 
   </article>
 

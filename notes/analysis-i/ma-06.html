@@ -73,61 +73,61 @@
     <h3 id="s1">1. 导数的概念</h3>
 
     <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
-      记\(\Delta x=x-x_0\)、\(\Delta y=f(x_0+\Delta x)-f(x_0)\)。若
+      记 \(\Delta x=x-x_0\)、\(\Delta y=f(x_0+\Delta x)-f(x_0)\)。若
       \[\frac{\mathrm{d} y}{\mathrm{d} x}\Bigm|_{x=x_0}:=f'(x_0):=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=\lim_{\Delta x\to0}\frac{\Delta y}{\Delta x}\]
-      存在，就称这个极限为\(f\)在\(x_0\)的<em>导数</em>，并称\(f\)在\(x_0\)处<em>可导</em>。</div>
+      存在，就称这个极限为 \(f\) 在 \(x_0\) 的<em>导数</em>，并称 \(f\) 在 \(x_0\) 处<em>可导</em>。</div>
 
     <div class="env rem" id="e2"><span class="env-name">注记1.2.</span>
       上述极限的几何意义是割线的极限。</div>
 
     <div class="env thm" id="e3"><span class="env-name">命题1.3.</span>
-      用小\(o\)记号刻画可导和连续：
+      用小 \(o\) 记号刻画可导和连续：
       <ul>
-        <li>\(f\)在\(x_0\)可导的充要条件是\(\Delta y=f'(x_0)\Delta x+o(\Delta x)\)，\(\Delta x\to0\)；</li>
-        <li>\(f\)在\(x_0\)连续的充要条件是\(\Delta y=o(1)\)，\(\Delta x\to0\)。</li>
+        <li>\(f\) 在 \(x_0\) 可导的充要条件是 \(\Delta y=f'(x_0)\Delta x+o(\Delta x)\)，\(\Delta x\to0\)；</li>
+        <li>\(f\) 在 \(x_0\) 连续的充要条件是 \(\Delta y=o(1)\)，\(\Delta x\to0\)。</li>
       </ul></div>
 
     <div class="env thm" id="e4"><span class="env-name">推论1.4.</span>
-      若\(f\)在\(x_0\)可导，则\(f\)在\(x_0\)连续。</div>
+      若 \(f\) 在 \(x_0\) 可导，则 \(f\) 在 \(x_0\) 连续。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      Dirichlet函数\(D(x)\)处处不可导。</div>
+      Dirichlet函数 \(D(x)\) 处处不可导。</div>
 
     <div class="env thm" id="e5"><span class="env-name">例题1.5.</span>
-      记\(\Delta x_n=1/n\)。若
+      记 \(\Delta x_n=1/n\)。若
       \[\lim_{n\to\infty}\frac{f(x_0+\Delta x_n)-f(x_0)}{\Delta x_n}\]
-      存在，能否推出\(f'(x_0)\)存在？</div>
+      存在，能否推出 \(f'(x_0)\) 存在？</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      不能。考虑\(D(x)\)，注意到\(f(x_0+\Delta x_n)-f(x_0)=0\)，因此
+      不能。考虑 \(D(x)\)，注意到 \(f(x_0+\Delta x_n)-f(x_0)=0\)，因此
       \[\lim_{n\to\infty}\frac{f(x_0+\Delta x_n)-f(x_0)}{\Delta x_n}=0,\]
-      但\(D(x)\)处处不可导。
+      但 \(D(x)\) 处处不可导。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e6"><span class="env-name">例题1.6.</span>
-      讨论\(f(x)=x^2D(x)\)的可导性。</div>
+      讨论 \(f(x)=x^2D(x)\) 的可导性。</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      当\(x_0\ne 0\)时，\(f(x)\)不连续，自然不可导。当\(x_0=0\)时，
+      当 \(x_0\ne 0\) 时，\(f(x)\) 不连续，自然不可导。当 \(x_0=0\) 时，
       \[\frac{\Delta y}{\Delta x}=\begin{cases}\Delta x,&\Delta x\in\mathbb{Q},\\ 0,&\Delta x\notin\mathbb{Q}\end{cases}\to0,\]
-      因此\(f(x)\)在0处可导。
+      因此 \(f(x)\) 在0处可导。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e7"><span class="env-name">推论1.7.</span>
-      \(f\)在\(x_0\)可导不能推出\(f\)在\(U(x_0)\)连续。</div>
+      \(f\) 在 \(x_0\) 可导不能推出 \(f\) 在 \(U(x_0)\) 连续。</div>
 
     <div class="env thm" id="e8"><span class="env-name">推论1.8.</span>
-      存在只在点\(x_1,\ldots,x_n\)可导的函数，也存在只在点\(x_1,\ldots,x_n\)不可导的函数。</div>
+      存在只在点 \(x_1,\ldots,x_n\) 可导的函数，也存在只在点 \(x_1,\ldots,x_n\) 不可导的函数。</div>
 
     <div class="env thm" id="e9"><span class="env-name">例题1.9.</span>
-      讨论Riemann函数\(R(x)\)，\(x\in(0,1)\)的可导性。</div>
+      讨论Riemann函数 \(R(x)\)，\(x\in(0,1)\) 的可导性。</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      当\(x_0\in\mathbb{Q}\)时，\(R(x)\)不连续，自然不可导。当\(x_0\notin\mathbb{Q}\)时，取一列趋于\(x_0\)的无理数\(\{a_n\}\)，差商总为0；取有理数列\(a_n=\lfloor n x_0\rfloor/n\)，则由
+      当 \(x_0\in\mathbb{Q}\) 时，\(R(x)\) 不连续，自然不可导。当 \(x_0\notin\mathbb{Q}\) 时，取一列趋于 \(x_0\) 的无理数 \(\{a_n\}\)，差商总为0；取有理数列 \(a_n=\lfloor n x_0\rfloor/n\)，则由
       \[x_0\leftarrow \frac{ n x_0-1}{n}&lt;\frac{\lfloor n x_0\rfloor}{n}\leqslant\frac{ n x_0}{n}=x_0\]
-      知\(\{a_n\}\)收敛到\(x_0\)。另一方面，注意\(R(a_n)\geqslant 1/n\)（\(a_n\)的最简分母整除\(n\)），
+      知 \(\{a_n\}\) 收敛到 \(x_0\)。另一方面，注意 \(R(a_n)\geqslant 1/n\)（\(a_n\) 的最简分母整除 \(n\)），
       \[\Biggl|\frac{R(a_n)-R(x_0)}{a_n-x_0}\Biggr|=\frac{R(a_n)}{|a_n-x_0|}\geqslant \frac{1/n}{|\lfloor n x_0\rfloor/n-x_0|}=\Biggl|\frac{1}{\lfloor n x_0\rfloor-nx_0}\Biggr|>1,\]
-      因此\(R(x)\)在无理数点\(x_0\)也不可导。
+      因此 \(R(x)\) 在无理数点 \(x_0\) 也不可导。
       <span class="qed">∎</span></div>
 
     <h3 id="s2">2. 求导法则</h3>

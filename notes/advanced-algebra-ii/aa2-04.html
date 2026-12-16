@@ -73,40 +73,40 @@
     <h3 id="s1">1. 双线性函数</h3>
 
     <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
-      若\(f\colon V\times V\to \mathbb{F}\)满足：
+      若 \(f\colon V\times V\to \mathbb{F}\) 满足：
       <ul>
-        <li>\(f(k_1\alpha_1+k_2\alpha_2,\beta)=k_1f(\alpha_1,\beta)+k_2f(\alpha_2,\beta)\)关于第一个变量线性；</li>
-        <li>\(f(\alpha,k_1\beta_1+k_2\beta_2)=k_1f(\alpha,\beta_1)+k_2f(\alpha,\beta_2)\)关于第二个变量线性，</li>
+        <li>\(f(k_1\alpha_1+k_2\alpha_2,\beta)=k_1f(\alpha_1,\beta)+k_2f(\alpha_2,\beta)\) 关于第一个变量线性；</li>
+        <li>\(f(\alpha,k_1\beta_1+k_2\beta_2)=k_1f(\alpha,\beta_1)+k_2f(\alpha,\beta_2)\) 关于第二个变量线性，</li>
       </ul>
-      就称\(f\)是\(V\)上的一个<em>双线性函数</em>，或<em>双线性型(bilinear form)</em>。</div>
+      就称 \(f\) 是 \(V\) 上的一个<em>双线性函数</em>，或<em>双线性型(bilinear form)</em>。</div>
 
     <div class="env thm" id="e2"><span class="env-name">命题1.2.</span>
-      \(V\)上的双线性函数\(f\)由它在\(V\)的一组基上的取值唯一确定。</div>
+      \(V\) 上的双线性函数 \(f\) 由它在 \(V\) 的一组基上的取值唯一确定。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      取\(V\)的一组基\(\eta_1,\ldots,\eta_n\)，\(\alpha=k_1\eta_1+\cdots+k_n\eta_n\)，\(\beta=\ell_1\eta_1+\cdots+\ell_n\eta_n\)，则
+      取 \(V\) 的一组基 \(\eta_1,\ldots,\eta_n\)，\(\alpha=k_1\eta_1+\cdots+k_n\eta_n\)，\(\beta=\ell_1\eta_1+\cdots+\ell_n\eta_n\)，则
       \[f(\alpha,\beta)=f\left(\sum_{i=1}^nk_i\eta_i,\sum_{j=1}^n\ell_j\eta_j\right)=\sum_{1\leqslant i,j\leqslant n}k_i\ell_jf(\eta_i,\eta_j)\]
-      被所有\(f(\eta_i,\eta_j)\)唯一确定。
+      被所有 \(f(\eta_i,\eta_j)\) 唯一确定。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e3"><span class="env-name">定义1.3.</span>
-      记\(\boldsymbol{M}=\bigl(f(\eta_i,\eta_j)\bigr)\in\mathrm{M}_n(\mathbb{F})\)为\(f\)的<em>度量矩阵</em>。度量矩阵依赖于基的选取。</div>
+      记 \(\boldsymbol{M}=\bigl(f(\eta_i,\eta_j)\bigr)\in\mathrm{M}_n(\mathbb{F})\) 为 \(f\) 的<em>度量矩阵</em>。度量矩阵依赖于基的选取。</div>
 
     <div class="env thm" id="e4"><span class="env-name">命题1.4.</span>
-      取\(\alpha=(\eta_1,\ldots,\eta_n)\boldsymbol{X}\)，\(\beta=(\eta_1,\ldots,\eta_n)\boldsymbol{Y}\)，则\(f(\alpha,\beta)={\boldsymbol{X}}^{\intercal}\boldsymbol{MY}\)。</div>
+      取 \(\alpha=(\eta_1,\ldots,\eta_n)\boldsymbol{X}\)，\(\beta=(\eta_1,\ldots,\eta_n)\boldsymbol{Y}\)，则 \(f(\alpha,\beta)={\boldsymbol{X}}^{\intercal}\boldsymbol{MY}\)。</div>
 
     <div class="env thm" id="e5"><span class="env-name">命题1.5.</span>
-      取\(V\)上双线性函数\(f\)在基\(\eta_1,\ldots,\eta_n\)下的度量矩阵为\(\boldsymbol{M}\)，另取一组基
+      取 \(V\) 上双线性函数 \(f\) 在基 \(\eta_1,\ldots,\eta_n\) 下的度量矩阵为 \(\boldsymbol{M}\)，另取一组基
       \[(\xi_1,\ldots,\xi_n)=(\eta_1,\ldots,\eta_n)\boldsymbol{P},\]
-      记\(f\)在这组基下的度量矩阵为\(\boldsymbol{M}'\)，则\(\boldsymbol{M}'={\boldsymbol{P}}^{\intercal}\boldsymbol{MP}\)。即不同基下的度量矩阵彼此相合。</div>
+      记 \(f\) 在这组基下的度量矩阵为 \(\boldsymbol{M}'\)，则 \(\boldsymbol{M}'={\boldsymbol{P}}^{\intercal}\boldsymbol{MP}\)。即不同基下的度量矩阵彼此相合。</div>
 
     <div class="env def" id="e6"><span class="env-name">定义1.6.</span>
-      称\(\operatorname{rank} \boldsymbol{M}\)为\(f\)的<em>矩阵秩</em>，记为\(\operatorname{rank}_mf\)。定义合理，因为秩是相合不变量。</div>
+      称 \(\operatorname{rank} \boldsymbol{M}\) 为 \(f\) 的<em>矩阵秩</em>，记为 \(\operatorname{rank}_mf\)。定义合理，因为秩是相合不变量。</div>
 
     <div class="env def" id="e7"><span class="env-name">定义1.7.</span>
-      对任意\(\alpha,\beta\in V\)，定义\(V^*\)中的元素
+      对任意 \(\alpha,\beta\in V\)，定义 \(V^*\) 中的元素
       \[\alpha_L:=f(\alpha,\cdot)\colon V\to\mathbb{F},\ v\mapsto f(\alpha,v),\quad \beta_R:=f(\cdot,\beta)\colon V\to\mathbb{F},\ v\mapsto f(v,\beta).\]
-      称\(\operatorname{span}\{\alpha_L,\beta_R\mid \alpha,\beta\in V\}\)为\(f\)的<em>秩空间</em>，称其维数为<em>秩</em>，记为\(\operatorname{rank} f\)。</div>
+      称 \(\operatorname{span}\{\alpha_L,\beta_R\mid \alpha,\beta\in V\}\) 为 \(f\) 的<em>秩空间</em>，称其维数为<em>秩</em>，记为 \(\operatorname{rank} f\)。</div>
 
     <div class="env def" id="e8"><span class="env-name">定义1.8.</span>
       分别称
@@ -114,63 +114,63 @@
         \operatorname{rad}_Lf&:=\{\alpha\in V\mid f(\alpha,\beta)=0,\forall\beta\in V\},\\
         \operatorname{rad}_Rf&:=\{\alpha\in V\mid f(\beta,\alpha)=0,\forall\beta\in V\}
       \end{aligned}\]
-      为\(f\)的<em>左根(left-radical)</em> 和<em>右根(right-radical)</em>。</div>
+      为 \(f\) 的<em>左根(left-radical)</em> 和<em>右根(right-radical)</em>。</div>
 
     <div class="env rem" id="e9"><span class="env-name">注记1.9.</span>
       华东师范大学陈志杰教授译 <em>radical</em> 为<em>根基</em>。</div>
 
     <div class="env def" id="e10"><span class="env-name">定义1.10.</span>
-      若\(\operatorname{rad}_Lf=\operatorname{rad}_Rf=0\)，则称\(f\)是<em>非退化的</em>。</div>
+      若 \(\operatorname{rad}_Lf=\operatorname{rad}_Rf=0\)，则称 \(f\) 是<em>非退化的</em>。</div>
 
     <div class="env thm" id="e11"><span class="env-name">命题1.11.</span>
-      \(f\)非退化等价于\(f\)的度量矩阵满秩，也等价于左右根基中一个为零。</div>
+      \(f\) 非退化等价于 \(f\) 的度量矩阵满秩，也等价于左右根基中一个为零。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(\alpha\)对应向量\(\boldsymbol{X}\)。注意\(\alpha\in\operatorname{rad}_Lf\)等价于\({\boldsymbol{X}}^{\intercal}\boldsymbol{MY}=0\)对任意向量\(\boldsymbol{Y}\)，也等价于\({\boldsymbol{X}}^{\intercal}\boldsymbol{M}=0\)，所以\(\operatorname{rad}_Lf=0\)等价于\({\boldsymbol{X}}^{\intercal}\boldsymbol{M}=0\)只有零解，也等价于\(\boldsymbol{M}\)满秩。同理，\(\operatorname{rad}_Rf=0\)也等价于\(\boldsymbol{M}\)满秩。
+      设 \(\alpha\) 对应向量 \(\boldsymbol{X}\)。注意 \(\alpha\in\operatorname{rad}_Lf\) 等价于 \({\boldsymbol{X}}^{\intercal}\boldsymbol{MY}=0\) 对任意向量 \(\boldsymbol{Y}\)，也等价于 \({\boldsymbol{X}}^{\intercal}\boldsymbol{M}=0\)，所以 \(\operatorname{rad}_Lf=0\) 等价于 \({\boldsymbol{X}}^{\intercal}\boldsymbol{M}=0\) 只有零解，也等价于 \(\boldsymbol{M}\) 满秩。同理，\(\operatorname{rad}_Rf=0\) 也等价于 \(\boldsymbol{M}\) 满秩。
       <span class="qed">∎</span></div>
 
     <h3 id="s2">2. 对称与反对称双线性函数</h3>
 
-    <p>本节中涉及（反）对称的论述时，约定\(\operatorname{char}\mathbb{F}\ne 2\)。</p>
+    <p>本节中涉及（反）对称的论述时，约定 \(\operatorname{char}\mathbb{F}\ne 2\)。</p>
 
     <div class="env def" id="e12"><span class="env-name">定义2.1.</span>
-      若双线性型\(f\colon V\times V\to \mathbb{F}\)满足\(f(\alpha,\beta)=f(\beta,\alpha)\)，则称\(f\)是<em>对称双线性型</em>；若满足\(f(\alpha,\beta)=-f(\beta,\alpha)\)，则称\(f\)是<em>反对称双线性型</em>。</div>
+      若双线性型 \(f\colon V\times V\to \mathbb{F}\) 满足 \(f(\alpha,\beta)=f(\beta,\alpha)\)，则称 \(f\) 是<em>对称双线性型</em>；若满足 \(f(\alpha,\beta)=-f(\beta,\alpha)\)，则称 \(f\) 是<em>反对称双线性型</em>。</div>
 
     <div class="env thm" id="e13"><span class="env-name">命题2.2.</span>
-      \(f\)是（反）对称双线性型等价于度量矩阵\(\boldsymbol{M}\)是（反）对称矩阵。</div>
+      \(f\) 是（反）对称双线性型等价于度量矩阵 \(\boldsymbol{M}\) 是（反）对称矩阵。</div>
 
     <div class="env thm" id="e14"><span class="env-name">定理2.3.</span>
-      \(V\)上的对称双线性函数一定存在一个对角度量矩阵。</div>
+      \(V\) 上的对称双线性函数一定存在一个对角度量矩阵。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      对\(n=\dim V\)施数学归纳法。归纳奠基平凡，以下假设结论对维数小于\(n\)时成立。
-      <p>\(f=0\)时结论平凡，以下假设\(f\ne 0\)，即存在\(\alpha_1,\beta\in V\)，使得\(f(\alpha_1,\beta)\ne 0\)。又因为恒等式
+      对 \(n=\dim V\) 施数学归纳法。归纳奠基平凡，以下假设结论对维数小于 \(n\) 时成立。
+      <p>\(f=0\) 时结论平凡，以下假设 \(f\ne 0\)，即存在 \(\alpha_1,\beta\in V\)，使得 \(f(\alpha_1,\beta)\ne 0\)。又因为恒等式
       \[f(\alpha_1,\beta)=\frac{f(\alpha_1+\beta,\alpha_1+\beta)-f(\alpha_1,\alpha_1)-f(\beta,\beta)}{2},\]
-      因此可取\(0\ne\alpha_1\in V\)使得\(f(\alpha_1,\alpha_1)\ne 0\)。由\(\alpha_1\)扩充成\(V\)的一组基\(\alpha_1,\beta_2,\ldots,\beta_n\)。令\[\gamma_i=\beta_i-\frac{f(\alpha_1,\beta_i)}{f(\alpha_1,\alpha_1)}\alpha_1,\quad i=2,\ldots,n\]
-      则\(f(\alpha_1,\gamma_i)=0\)，且\(\alpha_1,\gamma_2,\ldots,\gamma_n\)也是\(V\)的一组基。
-      所以\(f\)关于上述基的度量矩阵为\(\operatorname{diag}\{f(\alpha_1,\alpha_1),(f(\gamma_i,\gamma_j))\}\)。记\(W=\operatorname{span}\{\gamma_2,\ldots,\gamma_n\}\)，考虑\(f|_{W\times W}\)仍是对称双线性型。由归纳假设知存在\(W\)的一组基\(\alpha_2,\ldots,\alpha_n\)使得\(f|_{W\times W}\)在这组基下有对角度量矩阵。因此\(f\)在基\(\alpha_1,\ldots,\alpha_n\)下有对角度量矩阵。
+      因此可取 \(0\ne\alpha_1\in V\) 使得 \(f(\alpha_1,\alpha_1)\ne 0\)。由 \(\alpha_1\) 扩充成 \(V\) 的一组基 \(\alpha_1,\beta_2,\ldots,\beta_n\)。令 \[\gamma_i=\beta_i-\frac{f(\alpha_1,\beta_i)}{f(\alpha_1,\alpha_1)}\alpha_1,\quad i=2,\ldots,n\]
+      则 \(f(\alpha_1,\gamma_i)=0\)，且 \(\alpha_1,\gamma_2,\ldots,\gamma_n\) 也是 \(V\) 的一组基。
+      所以 \(f\) 关于上述基的度量矩阵为 \(\operatorname{diag}\{f(\alpha_1,\alpha_1),(f(\gamma_i,\gamma_j))\}\)。记 \(W=\operatorname{span}\{\gamma_2,\ldots,\gamma_n\}\)，考虑 \(f|_{W\times W}\) 仍是对称双线性型。由归纳假设知存在 \(W\) 的一组基 \(\alpha_2,\ldots,\alpha_n\) 使得 \(f|_{W\times W}\) 在这组基下有对角度量矩阵。因此 \(f\) 在基 \(\alpha_1,\ldots,\alpha_n\) 下有对角度量矩阵。
       </p><span class="qed">∎</span></div>
 
     <div class="env thm" id="e15"><span class="env-name">定理2.4.</span>
-      \(V\)上的反对称双线性函数一定存在一个度量矩阵有形式
+      \(V\) 上的反对称双线性函数一定存在一个度量矩阵有形式
       \[\operatorname{diag}\left\{\begin{pmatrix}
 0&amp;1\\-1&amp;0\end{pmatrix},\ldots,\begin{pmatrix}
 0&amp;1\\-1&amp;0
   \end{pmatrix},0,\ldots,0\right\}.\]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      对\(n=\dim V\)施数学归纳法。归纳奠基平凡，以下假设结论对维数小于\(n\)时成立。
-      <p>\(f=0\)时结论平凡，以下假设\(f\ne 0\)，即存在线性无关的\(\alpha_1,\alpha_2\in V\)，使得\(f(\alpha_1,\alpha_2)=1\)。
-      由\(\alpha_1,\alpha_2\)扩充成\(V\)的一组基\(\alpha_1,\alpha_2,\beta_3,\ldots,\beta_n\)，令
+      对 \(n=\dim V\) 施数学归纳法。归纳奠基平凡，以下假设结论对维数小于 \(n\) 时成立。
+      <p>\(f=0\) 时结论平凡，以下假设 \(f\ne 0\)，即存在线性无关的 \(\alpha_1,\alpha_2\in V\)，使得 \(f(\alpha_1,\alpha_2)=1\)。
+      由 \(\alpha_1,\alpha_2\) 扩充成 \(V\) 的一组基 \(\alpha_1,\alpha_2,\beta_3,\ldots,\beta_n\)，令
       \[\gamma_i=\beta_i+f(\alpha_2,\beta_i)\alpha_1-f(\alpha_1,\beta_i)\alpha_2,\quad i=3,\ldots,n\]
-      则\(f(\alpha_1,\gamma_i)=f(\alpha_2,\gamma_i)=0\)，且\(\alpha_1,\alpha_2,\gamma_3,\ldots,\gamma_n\)也是\(V\)的一组基。所以\(f\)关于上述基的度量矩阵为
+      则 \(f(\alpha_1,\gamma_i)=f(\alpha_2,\gamma_i)=0\)，且 \(\alpha_1,\alpha_2,\gamma_3,\ldots,\gamma_n\) 也是 \(V\) 的一组基。所以 \(f\) 关于上述基的度量矩阵为
       \[\operatorname{diag}\left\{\begin{pmatrix}
 0&amp;1\\-1&amp;0\end{pmatrix},(f(\gamma_i,\gamma_j))\right\}.\]
-      记\(W=\operatorname{span}\{\gamma_3,\ldots,\gamma_n\}\)，考虑\(f|_{W\times W}\)仍是反对称双线性型。由归纳假设知存在\(W\)的一组基\(\alpha_3,\ldots,\alpha_n\)使得\(f|_{W\times W}\)在这组基下有如上形式的度量矩阵。因此\(f\)在基\(\alpha_1,\ldots,\alpha_n\)下有如上形式的度量矩阵。
+      记 \(W=\operatorname{span}\{\gamma_3,\ldots,\gamma_n\}\)，考虑 \(f|_{W\times W}\) 仍是反对称双线性型。由归纳假设知存在 \(W\) 的一组基 \(\alpha_3,\ldots,\alpha_n\) 使得 \(f|_{W\times W}\) 在这组基下有如上形式的度量矩阵。因此 \(f\) 在基 \(\alpha_1,\ldots,\alpha_n\) 下有如上形式的度量矩阵。
       </p><span class="qed">∎</span></div>
 
     <div class="env thm" id="e16"><span class="env-name">推论2.5.</span>
-      若反对称双线性型\(f\)非退化，则\(\dim V\)为偶数。</div>
+      若反对称双线性型 \(f\) 非退化，则 \(\dim V\) 为偶数。</div>
 
     <div class="env thm" id="e17"><span class="env-name">命题2.6.</span>
       任意双线性型可以唯一分解为一个对称双线性型和一个反对称双线性型之和。</div>
@@ -178,86 +178,86 @@
     <div class="proof"><span class="env-name">证明.</span>
       直接分解
       \[f(\alpha,\beta)=\underbrace{\frac{f(\alpha,\beta)+f(\beta,\alpha)}{2}}_{\text{对称}}+\underbrace{\frac{f(\alpha,\beta)-f(\beta,\alpha)}{2}}_{\text{反对称}}\]
-      给出存在性。若有两个分解\(f=h+g=h'+g'\)，则\(h-h'=g'-g\)既对称又反对称，只能为零。这就证明了唯一性。
+      给出存在性。若有两个分解 \(f=h+g=h'+g'\)，则 \(h-h'=g'-g\) 既对称又反对称，只能为零。这就证明了唯一性。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e18"><span class="env-name">定义2.7.</span>
-      记\(T_2(V)\)、\(S_2(V)\)、\(\Lambda_2(V)\)分别为\(V\)上的<em>双线性函数空间</em>，<em>对称双线性函数空间</em>，<em>反对称双线性函数空间</em>。</div>
+      记 \(T_2(V)\)、\(S_2(V)\)、\(\Lambda_2(V)\) 分别为 \(V\) 上的<em>双线性函数空间</em>，<em>对称双线性函数空间</em>，<em>反对称双线性函数空间</em>。</div>
 
     <div class="env thm" id="e19"><span class="env-name">推论2.8.</span>
       \(T_2(V)=S_2(V)\oplus\Lambda_2(V)\)。</div>
 
     <div class="env rem" id="e20"><span class="env-name">注记2.9.</span>
-      \(T_2(V)\)中的\(T\)意指 <em>tensor</em>，即张量；\(S_2(V)\)中的\(S\)意指 <em>symmetric</em>；\(\Lambda_2(V)\)中的\(\Lambda\)意指 <em>wedge</em>，即外积。</div>
+      \(T_2(V)\) 中的 \(T\) 意指 <em>tensor</em>，即张量；\(S_2(V)\) 中的 \(S\) 意指 <em>symmetric</em>；\(\Lambda_2(V)\) 中的 \(\Lambda\) 意指 <em>wedge</em>，即外积。</div>
 
     <h3 id="s3">3. 张量</h3>
 
     <div class="env def" id="e21"><span class="env-name">定义3.1.</span>
-      设\(V\)，\(W\)是\(\mathbb{F}\)上的线性空间，定义<em>张量积</em>为自由线性空间的商空间
+      设 \(V\)，\(W\) 是 \(\mathbb{F}\) 上的线性空间，定义<em>张量积</em>为自由线性空间的商空间
       \[V\otimes W:=\mathbb{F}^{V\times W}/\!\!\sim,\]
       其中等价关系要求
       \[(k\alpha,\beta)\sim(\alpha,k\beta)\sim k(\alpha,\beta)\]
       与
       \[(\alpha_1+\alpha_2,\beta)\sim(\alpha_1,\beta)+(\alpha_2,\beta),\quad (\alpha,\beta_1+\beta_2)\sim(\alpha,\beta_1)+(\alpha,\beta_2).\]
-      记\((\alpha,\beta)\)的像为\(\alpha\otimes \beta\)。</div>
+      记 \((\alpha,\beta)\) 的像为 \(\alpha\otimes \beta\)。</div>
 
     <div class="env thm" id="e22"><span class="env-name">引理3.2.</span>
-      分别取\(V\)、\(W\)的基\(\eta_1,\ldots,\eta_n\)、\(\xi_1,\ldots,\xi_m\)，则\(\{\eta_i\otimes \xi_j\}_{i,j}\)构成\(V\otimes W\)的基。</div>
+      分别取 \(V\)、\(W\) 的基 \(\eta_1,\ldots,\eta_n\)、\(\xi_1,\ldots,\xi_m\)，则 \(\{\eta_i\otimes \xi_j\}_{i,j}\) 构成 \(V\otimes W\) 的基。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      首先明显地，有\(V\otimes W=\operatorname{span}\{\eta_i\otimes \xi_j\}_{i,j}\)，因此只需要证明\(\{\eta_i\otimes \xi_j\}_{i,j}\)线性无关。
-      <p>考虑\(V^*\)、\(W^*\)上的对偶基\(f_1,\ldots,f_n\)、\(g_1,\ldots,g_m\)。设
+      首先明显地，有 \(V\otimes W=\operatorname{span}\{\eta_i\otimes \xi_j\}_{i,j}\)，因此只需要证明 \(\{\eta_i\otimes \xi_j\}_{i,j}\) 线性无关。
+      <p>考虑 \(V^*\)、\(W^*\) 上的对偶基 \(f_1,\ldots,f_n\)、\(g_1,\ldots,g_m\)。设
       \[\sum_{i=1}^n\sum_{j=1}^mc_{ij}\eta_i\otimes \xi_j=0,\]
-      对任意\(k,\ell\)，考虑双线性函数\((v,w)\mapsto f_k(v)g_{\ell}(w)\)诱导的线性函数\(\varphi_{k\ell}\colon V\otimes W\to \mathbb{F}\)，就有
+      对任意 \(k,\ell\)，考虑双线性函数 \((v,w)\mapsto f_k(v)g_{\ell}(w)\) 诱导的线性函数 \(\varphi_{k\ell}\colon V\otimes W\to \mathbb{F}\)，就有
       \[0=\varphi_{k\ell}\left(\sum_{i=1}^n\sum_{j=1}^mc_{ij}\eta_i\otimes \xi_j\right)=\sum_{i=1}^n\sum_{j=1}^mc_{ij}f_k(\eta_i)g_\ell(\xi_j)=c_{k\ell}.\]
       得证。
       </p><span class="qed">∎</span></div>
 
     <div class="env def" id="e23"><span class="env-name">定义3.3.</span>
-      记\(T^k(V)=\underbrace{V\otimes\cdots\otimes V}_k\)，\(T_k(V)=\underbrace{V^*\otimes\cdots\otimes V^*}_k\)。</div>
+      记 \(T^k(V)=\underbrace{V\otimes\cdots\otimes V}_k\)，\(T_k(V)=\underbrace{V^*\otimes\cdots\otimes V^*}_k\)。</div>
 
     <div class="env rem" id="e24"><span class="env-name">注记3.4.</span>
       可以证明张量满足结合约束，因此上面的定义是合理的。</div>
 
     <div class="env thm" id="e25"><span class="env-name">命题3.5.</span>
-      特别地，上述\(T_2(V)\)的定义与双线性函数空间的定义不矛盾。</div>
+      特别地，上述 \(T_2(V)\) 的定义与双线性函数空间的定义不矛盾。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      记\(T_2(V)\)为双线性函数空间，\(V^*\otimes V^*\)为对偶空间的张量积。我们要建立同构。
+      记 \(T_2(V)\) 为双线性函数空间，\(V^*\otimes V^*\) 为对偶空间的张量积。我们要建立同构。
       考虑
       \[\Phi\colon\quad V^*\otimes V^*\to T_2(V),\quad f\otimes g\mapsto \bigl[(\alpha,\beta)\mapsto f(\alpha)g(\beta)\bigr],\]
       下面证明这是一个一一的线性映射。
-      首先在基上定义的对象很明显是双线性函数；基上定义的映射可以唯一地延拓为线性空间\(\mathbb{F}^{V^*\times V^*}\)上的线性映射，只需证明映射在等价关系下不变。这很容易验证，所以\(\Phi\)确实是定义合理的线性映射。因此只需要证明这是一个双射。
-      前面的引理给出\(\dim V^*\otimes V^*=n^2\)，结合明显的\(\dim T_2(V)=n^2\)，因此只需证明单射。
-      考虑\(V\)的一组基\(\eta_1,\ldots,\eta_n\)，对应\(V^*\)的一组基\(f_1,\ldots,f_n\)，只需证明\(\{\Phi(f_i\otimes f_j)\}_{i,j}\)线性无关，这用之前引理的手法是明显的。
+      首先在基上定义的对象很明显是双线性函数；基上定义的映射可以唯一地延拓为线性空间 \(\mathbb{F}^{V^*\times V^*}\) 上的线性映射，只需证明映射在等价关系下不变。这很容易验证，所以 \(\Phi\) 确实是定义合理的线性映射。因此只需要证明这是一个双射。
+      前面的引理给出 \(\dim V^*\otimes V^*=n^2\)，结合明显的 \(\dim T_2(V)=n^2\)，因此只需证明单射。
+      考虑 \(V\) 的一组基 \(\eta_1,\ldots,\eta_n\)，对应 \(V^*\) 的一组基 \(f_1,\ldots,f_n\)，只需证明 \(\{\Phi(f_i\otimes f_j)\}_{i,j}\) 线性无关，这用之前引理的手法是明显的。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e26"><span class="env-name">推论3.6.</span>
-      \(V^*\otimes V^*\cong (V\otimes V)^*\)。\(V\)上的双线性函数与\(V\otimes V\)上的线性函数一一对应。</div>
+      \(V^*\otimes V^*\cong (V\otimes V)^*\)。\(V\) 上的双线性函数与 \(V\otimes V\) 上的线性函数一一对应。</div>
 
     <div class="env thm" id="e27"><span class="env-name">引理3.7.</span>
-      若\(f\in T_2(V)\)可表为\(\psi_i\otimes \psi_j\)（\(1\leqslant i,j\leqslant s\)）的线性组合，则\(\operatorname{rank} f\leqslant s\)。</div>
+      若 \(f\in T_2(V)\) 可表为 \(\psi_i\otimes \psi_j\)（\(1\leqslant i,j\leqslant s\)）的线性组合，则 \(\operatorname{rank} f\leqslant s\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      只需证明\(f\)的秩空间包含于\(\operatorname{span}\{\psi_1,\ldots,\psi_s\}\)。对任意\(\alpha,\beta\in V\)，有
+      只需证明 \(f\) 的秩空间包含于 \(\operatorname{span}\{\psi_1,\ldots,\psi_s\}\)。对任意 \(\alpha,\beta\in V\)，有
       \[\alpha_L(\beta)=f(\alpha,\beta)=\left(\sum_{1\leqslant i,j\leqslant s}k_{ij}\psi_i\otimes \psi_j\right)(\alpha,\beta)=\left(\sum_{1\leqslant i,j\leqslant s}k_{ij}\psi_i(\alpha)\psi_j\right)(\beta),\]
-      这就给出\(\alpha_L\in\operatorname{span}\{\psi_1,\ldots,\psi_s\}\)，同理\(\beta_R\in\operatorname{span}\{\psi_1,\ldots,\psi_s\}\)，得证。
+      这就给出 \(\alpha_L\in\operatorname{span}\{\psi_1,\ldots,\psi_s\}\)，同理 \(\beta_R\in\operatorname{span}\{\psi_1,\ldots,\psi_s\}\)，得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e28"><span class="env-name">定理3.8.</span>
-      对任意双线性型\(f\)，有\(\operatorname{rank}_mf\leqslant \operatorname{rank} f\)。</div>
+      对任意双线性型 \(f\)，有 \(\operatorname{rank}_mf\leqslant \operatorname{rank} f\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(\operatorname{rank} f=r\)，任取\(f\)秩空间的一组基\(\eta_1,\ldots,\eta_r\)，扩充成\(V^*\)的一组基\(\eta_1,\ldots,\eta_n\)，并设其在\(V\)中对应的对偶基为\(\alpha_1,\ldots,\alpha_n\)。注意\(\alpha_L\)，\(\beta_R\)可写为\(\eta_1,\ldots,\eta_r\)的线性组合，因此
+      设 \(\operatorname{rank} f=r\)，任取 \(f\) 秩空间的一组基 \(\eta_1,\ldots,\eta_r\)，扩充成 \(V^*\) 的一组基 \(\eta_1,\ldots,\eta_n\)，并设其在 \(V\) 中对应的对偶基为 \(\alpha_1,\ldots,\alpha_n\)。注意 \(\alpha_L\)，\(\beta_R\) 可写为 \(\eta_1,\ldots,\eta_r\) 的线性组合，因此
       \[f(\alpha,\alpha_i)=\alpha_L(\alpha_i)=0,\quad f(\alpha_i,\beta)=\beta_R(\alpha_i)=0,\quad i&gt;r.\]
-      从而\(f\)在\(\alpha_1,\ldots,\alpha_n\)下的度量矩阵是\(\operatorname{diag}\{\boldsymbol{A}_{r\times r},0\}\)，故\(\operatorname{rank}_mf=\operatorname{rank}\boldsymbol{A}\leqslant \operatorname{rank} f\)。
+      从而 \(f\) 在 \(\alpha_1,\ldots,\alpha_n\) 下的度量矩阵是 \(\operatorname{diag}\{\boldsymbol{A}_{r\times r},0\}\)，故 \(\operatorname{rank}_mf=\operatorname{rank}\boldsymbol{A}\leqslant \operatorname{rank} f\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e29"><span class="env-name">命题3.9.</span>
-      对（反）对称双线性型\(f\)，有\(\operatorname{rank}_mf=\operatorname{rank} f\)。</div>
+      对（反）对称双线性型 \(f\)，有 \(\operatorname{rank}_mf=\operatorname{rank} f\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      考虑秩空间\(\operatorname{span}\{\alpha_L,\beta_R\mid \alpha,\beta\in V\}=\{\alpha_L\mid \alpha\in V\}\)。取\(V\)的基\(\alpha_1,\ldots,\alpha_n\)，对应\(V^*\)的对偶基\(f_1,\ldots,f_n\)，就有
+      考虑秩空间 \(\operatorname{span}\{\alpha_L,\beta_R\mid \alpha,\beta\in V\}=\{\alpha_L\mid \alpha\in V\}\)。取 \(V\) 的基 \(\alpha_1,\ldots,\alpha_n\)，对应 \(V^*\) 的对偶基 \(f_1,\ldots,f_n\)，就有
       \[\alpha_{jL}=\sum_{i=1}^n\alpha_{jL}(\alpha_i)f_i=\sum_{i=1}^nf(\alpha_j,\alpha_i)f_i,\]
       因此考虑秩空间在对偶基下的表示，就有
       \[\operatorname{rank} f=\operatorname{rank}\{\alpha_{1L},\ldots,\alpha_{nL}\}=\operatorname{rank}\begin{pmatrix}
@@ -269,123 +269,123 @@ f(\alpha_n,\alpha_1)&amp;\cdots&amp;f(\alpha_n,\alpha_n)
 
     <h3 id="s4">4. 实内积空间</h3>
 
-    <p>本节中\(V\)是实线性空间。</p>
+    <p>本节中 \(V\) 是实线性空间。</p>
 
     <div class="env def" id="e30"><span class="env-name">定义4.1.</span>
-      称\(f\in T_2(V)\) <em>正定</em>，若对任意\(\alpha\in V\)有\(f(\alpha,\alpha)\geqslant 0\)，且取等当且仅当\(\alpha=0\)。</div>
+      称 \(f\in T_2(V)\) <em>正定</em>，若对任意 \(\alpha\in V\) 有 \(f(\alpha,\alpha)\geqslant 0\)，且取等当且仅当 \(\alpha=0\)。</div>
 
     <div class="env thm" id="e31"><span class="env-name">引理4.2.</span>
-      \(f\)正定当且仅当其度量矩阵是正定矩阵。</div>
+      \(f\) 正定当且仅当其度量矩阵是正定矩阵。</div>
 
     <div class="env def" id="e32"><span class="env-name">定义4.3.</span>
-      若\(V\)（可以是无限维线性空间）上存在一个正定对称双线性型
+      若 \(V\)（可以是无限维线性空间）上存在一个正定对称双线性型
       \[(\cdot,\cdot)\colon\quad V\times V\to\mathbb{R},\]
-      就称\(\bigl(V,(\cdot,\cdot)\bigr)\)是一个<em>实内积空间</em>。也可直接称\(V\)是实内积空间。
+      就称 \(\bigl(V,(\cdot,\cdot)\bigr)\) 是一个<em>实内积空间</em>。也可直接称 \(V\) 是实内积空间。
       特别地，有限维实内积空间称为 <em>Euclid</em> 空间。</div>
 
     <div class="env thm" id="e33"><span class="env-name">定理4.4（Riesz）.</span>
-      设\(V\)是Euclid空间。对任意\(f\in V^*\)，存在唯一的\(\alpha\in V\)，使\(f=\alpha_L\)。</div>
+      设 \(V\) 是Euclid空间。对任意 \(f\in V^*\)，存在唯一的 \(\alpha\in V\)，使 \(f=\alpha_L\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      取\(V\)的一组标准正交基\(\eta_1,\ldots,\eta_n\)，其在\(V^*\)中的对偶基记为\(f_1,\ldots,f_n\)。
-      <p>先证明存在性。对任意\(f=k_1f_1+\cdots+k_nf_n\in V^*\)，考虑\(\alpha=k_1\eta_1+\cdots+k_n\eta_n\)，则
+      取 \(V\) 的一组标准正交基 \(\eta_1,\ldots,\eta_n\)，其在 \(V^*\) 中的对偶基记为 \(f_1,\ldots,f_n\)。
+      <p>先证明存在性。对任意 \(f=k_1f_1+\cdots+k_nf_n\in V^*\)，考虑 \(\alpha=k_1\eta_1+\cdots+k_n\eta_n\)，则
       \[f(\beta)=\sum_{i=1}^nk_if_i(\beta)=\sum_{i=1}^nk_i(\eta_i,\beta)=(\alpha,\beta)=\alpha_L(\beta),\quad \beta\in V,\]
-      其中\(f_i(\beta)=(\eta_i,\beta)\)是因为在基上验证\(f_i(\eta_j)=(\eta_i,\eta_j)\)都成立。
-      </p><p>再证明唯一性，若\(\alpha_L=f=\alpha_L'\)，则
+      其中 \(f_i(\beta)=(\eta_i,\beta)\) 是因为在基上验证 \(f_i(\eta_j)=(\eta_i,\eta_j)\) 都成立。
+      </p><p>再证明唯一性，若 \(\alpha_L=f=\alpha_L'\)，则
       \[(\alpha-\alpha',\beta)=(\alpha,\beta)-(\alpha',\beta)=f(\beta)-f(\beta)=0,\quad \beta\in V.\]
-      特别地，取\(\beta=\alpha-\alpha'\)，就有\(|\alpha-\alpha'|=0\)，得\(\alpha=\alpha'\)。
+      特别地，取 \(\beta=\alpha-\alpha'\)，就有 \(|\alpha-\alpha'|=0\)，得 \(\alpha=\alpha'\)。
       </p><span class="qed">∎</span></div>
 
     <div class="env thm" id="e34"><span class="env-name">推论4.5.</span>
-      在上述记号下成立\(\beta=(\beta,\eta_1)\eta_1+\cdots+(\beta,\eta_n)\eta_n\)，称为\(\beta\)的 <em>Fourier</em> 展开。</div>
+      在上述记号下成立 \(\beta=(\beta,\eta_1)\eta_1+\cdots+(\beta,\eta_n)\eta_n\)，称为 \(\beta\) 的 <em>Fourier</em> 展开。</div>
 
     <div class="env thm" id="e35"><span class="env-name">命题4.6.</span>
-      设\(V\)，\(W\)是Euclid空间。如果\(\mathcal A\colon V\to W\)满足
+      设 \(V\)，\(W\) 是Euclid空间。如果 \(\mathcal A\colon V\to W\) 满足
       \[(\alpha,\beta)=(\mathcal A(\alpha),\mathcal A(\beta)),\quad \alpha,\beta\in V,\]
-      就称\(\mathcal A\)是<em>保持内积的映射</em>，它一定是线性单射，且保持长度不变。</div>
+      就称 \(\mathcal A\) 是<em>保持内积的映射</em>，它一定是线性单射，且保持长度不变。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      保持长度不变是显然的。先验证\(\mathcal A(\alpha+\beta)=\mathcal A(\alpha)+\mathcal A(\beta)\)。这是因为
+      保持长度不变是显然的。先验证 \(\mathcal A(\alpha+\beta)=\mathcal A(\alpha)+\mathcal A(\beta)\)。这是因为
       \[\begin{aligned}
         |\mathcal A(\alpha+\beta)-\mathcal A(\alpha)-\mathcal A(\beta)|^2&=\bigl(\mathcal A(\alpha+\beta)-\mathcal A(\alpha)-\mathcal A(\beta),\\
         &\mathcal A(\alpha+\beta)-\mathcal A(\alpha)-\mathcal A(\beta)\bigr)\\
         &=0,
       \end{aligned}\]
-      其中最后一步展开立刻得到。类似地可以验证\(\mathcal A(k\alpha)=k\mathcal A(\alpha)\)。
-      <p>若\(\alpha\in\ker\mathcal A\)，则\(0=|\mathcal A(\alpha)|^2=(\alpha,\alpha)\)，从而\(\ker\mathcal A=0\)，即\(\mathcal A\)是单射。
+      其中最后一步展开立刻得到。类似地可以验证 \(\mathcal A(k\alpha)=k\mathcal A(\alpha)\)。
+      <p>若 \(\alpha\in\ker\mathcal A\)，则 \(0=|\mathcal A(\alpha)|^2=(\alpha,\alpha)\)，从而 \(\ker\mathcal A=0\)，即 \(\mathcal A\) 是单射。
       </p><span class="qed">∎</span></div>
 
     <div class="env def" id="e36"><span class="env-name">定义4.7.</span>
-      设\(V\)，\(W\)是Euclid空间。若存在保持内积的双射\(\mathcal A\colon V\to W\)，就称\(V\)和\(W\)作为Euclid空间是<em>同构</em>的，\(\mathcal A\)称为\(V\)到\(W\)的<em>同构映射</em>。</div>
+      设 \(V\)，\(W\) 是Euclid空间。若存在保持内积的双射 \(\mathcal A\colon V\to W\)，就称 \(V\) 和 \(W\) 作为Euclid空间是<em>同构</em>的，\(\mathcal A\) 称为 \(V\) 到 \(W\) 的<em>同构映射</em>。</div>
 
     <div class="env thm" id="e37"><span class="env-name">推论4.8.</span>
-      若满射\(\mathcal A\colon V\to W\)保持内积，则\(\mathcal A\)是\(V\)到\(W\)的同构映射。</div>
+      若满射 \(\mathcal A\colon V\to W\) 保持内积，则 \(\mathcal A\) 是 \(V\) 到 \(W\) 的同构映射。</div>
 
     <div class="env thm" id="e38"><span class="env-name">推论4.9.</span>
-      若\(\dim V=\dim W\)，且\(\mathcal A\colon V\to W\)保持内积，则\(\mathcal A\)是\(V\)到\(W\)的同构映射。</div>
+      若 \(\dim V=\dim W\)，且 \(\mathcal A\colon V\to W\) 保持内积，则 \(\mathcal A\) 是 \(V\) 到 \(W\) 的同构映射。</div>
 
     <div class="env thm" id="e39"><span class="env-name">定理4.10.</span>
-      设\(V\)和\(W\)是Euclid空间，则\(V\)和\(W\)作为Euclid空间同构等价于它们作为线性空间同构。</div>
+      设 \(V\) 和 \(W\) 是Euclid空间，则 \(V\) 和 \(W\) 作为Euclid空间同构等价于它们作为线性空间同构。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \((\Rightarrow)\) 显然，下面考虑\((\Leftarrow)\) 的证明。取定\(V\)，\(W\)的标准正交基\(\alpha_1,\ldots,\alpha_n\)；\(\beta_1,\ldots,\beta_n\)，下证线性同构\(\mathcal A\colon\alpha_i\mapsto\beta_i\)保持内积。设\(x=k_1\alpha_1+\cdots+k_n\alpha_n\)，\(y=\ell_1\alpha_1+\cdots+\ell_n\alpha_n\)，则
+      \((\Rightarrow)\) 显然，下面考虑 \((\Leftarrow)\) 的证明。取定 \(V\)，\(W\) 的标准正交基 \(\alpha_1,\ldots,\alpha_n\)；\(\beta_1,\ldots,\beta_n\)，下证线性同构 \(\mathcal A\colon\alpha_i\mapsto\beta_i\) 保持内积。设 \(x=k_1\alpha_1+\cdots+k_n\alpha_n\)，\(y=\ell_1\alpha_1+\cdots+\ell_n\alpha_n\)，则
       \[(x,y)=\sum_{1\leqslant i,j\leqslant n}k_i\ell_j(\alpha_i,\alpha_j)=\sum_{1\leqslant i,j\leqslant n}k_i\ell_j(\beta_i,\beta_j)=(\mathcal A(x),\mathcal A(y)).\]
       得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e40"><span class="env-name">推论4.11.</span>
-      \(\mathcal A\colon V\to W\)保持内积等价于\(\mathcal A\)把\(V\)的一组标准正交基映成\(W\)中的标准正交向量组。</div>
+      \(\mathcal A\colon V\to W\) 保持内积等价于 \(\mathcal A\) 把 \(V\) 的一组标准正交基映成 \(W\) 中的标准正交向量组。</div>
 
     <div class="env thm" id="e41"><span class="env-name">推论4.12.</span>
       维数是Euclid空间同构的完全不变量。</div>
 
     <div class="env def" id="e42"><span class="env-name">定义4.13.</span>
-      设\(V\)是Euclid空间，\(W\)是\(V\)的子空间，记
+      设 \(V\) 是Euclid空间，\(W\) 是 \(V\) 的子空间，记
       \[W^\perp=\{\alpha\in V\mid (\alpha,\beta)=0,\beta\in W\},\]
-      则\(W^\perp\)是\(V\)的一个子空间，称为\(W\)在\(V\)中的<em>正交补空间(orthogonal complement)</em>。</div>
+      则 \(W^\perp\) 是 \(V\) 的一个子空间，称为 \(W\) 在 \(V\) 中的<em>正交补空间(orthogonal complement)</em>。</div>
 
     <div class="env rem" id="e43"><span class="env-name">注记4.14.</span>
-      \(W\)是\(V\)的子线性空间和\(W\)是\(V\)的子Euclid空间等价。</div>
+      \(W\) 是 \(V\) 的子线性空间和 \(W\) 是 \(V\) 的子Euclid空间等价。</div>
 
     <div class="env thm" id="e44"><span class="env-name">引理4.15.</span>
       \(V=W\oplus W^\perp\)，且正交的补空间是唯一的。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      首先若\(\alpha\in W\cap W^\perp\)，则\((\alpha,\alpha)=0\)，得\(\alpha=0\)，所以\(W\cap W^\perp=\{0\}\)；
-      <p>任取\(W\)的一组标准正交基\(\eta_1,\ldots,\eta_s\)，由此扩充成\(V\)的一组标准正交基\(\eta_1,\ldots,\eta_n\)。注意
+      首先若 \(\alpha\in W\cap W^\perp\)，则 \((\alpha,\alpha)=0\)，得 \(\alpha=0\)，所以 \(W\cap W^\perp=\{0\}\)；
+      <p>任取 \(W\) 的一组标准正交基 \(\eta_1,\ldots,\eta_s\)，由此扩充成 \(V\) 的一组标准正交基 \(\eta_1,\ldots,\eta_n\)。注意
       \[\alpha=\sum_{i=1}^nk_i\eta_i\in W^\perp\ \iff\ \left(\sum_{i=1}^nk_i\eta_i,\eta_j\right)=0,j=1,\ldots,s\ \iff\ \alpha=\sum_{i=s+1}^nk_i\eta_i,\]
-      因此\(W^\perp=\operatorname{span}\{\eta_{s+1},\ldots,\eta_n\}\)，从而\(\dim V=\dim W+\dim W^\perp\)。唯一性由定义给出。
+      因此 \(W^\perp=\operatorname{span}\{\eta_{s+1},\ldots,\eta_n\}\)，从而 \(\dim V=\dim W+\dim W^\perp\)。唯一性由定义给出。
       </p><span class="qed">∎</span></div>
 
     <div class="env def" id="e45"><span class="env-name">定义4.16.</span>
-      设\(V=W\oplus W^\perp\)，则任意\(\alpha\)可以唯一地表达成\(\alpha=\beta+\gamma\)。称\(\beta\)为\(\alpha\)在\(W\)上的<em>正交投影(orthogonal projection)</em>。</div>
+      设 \(V=W\oplus W^\perp\)，则任意 \(\alpha\) 可以唯一地表达成 \(\alpha=\beta+\gamma\)。称 \(\beta\) 为 \(\alpha\) 在 \(W\) 上的<em>正交投影(orthogonal projection)</em>。</div>
 
     <div class="env thm" id="e46"><span class="env-name">命题4.17.</span>
-      已知\(\beta\)是\(\alpha\)在\(W\)上的正交投影，则对任意\(\gamma\in W\)一定有\(|\alpha-\beta|\leqslant |\alpha-\gamma|\)。</div>
+      已知 \(\beta\) 是 \(\alpha\) 在 \(W\) 上的正交投影，则对任意 \(\gamma\in W\) 一定有 \(|\alpha-\beta|\leqslant |\alpha-\gamma|\)。</div>
 
     <div class="env def" id="e47"><span class="env-name">定义4.18.</span>
-      设\(V\)是实内积空间。若映射\(\mathcal A\colon V\to V\)是保持内积的双射，则称\(\mathcal A\)是\(V\)上的<em>正交变换(orthogonal transformation)</em>。</div>
+      设 \(V\) 是实内积空间。若映射 \(\mathcal A\colon V\to V\) 是保持内积的双射，则称 \(\mathcal A\) 是 \(V\) 上的<em>正交变换(orthogonal transformation)</em>。</div>
 
     <div class="env rem" id="e48"><span class="env-name">注记4.19.</span>
-      正交变换一定是线性的；正交变换是\(V\)作为实内积空间的自同构映射。</div>
+      正交变换一定是线性的；正交变换是 \(V\) 作为实内积空间的自同构映射。</div>
 
     <div class="env def" id="e49"><span class="env-name">定义4.20.</span>
-      实内积空间上的所有正交变换在映射复合下构成一个群，称为\(V\)上的<em>正交群(orthogonal group)</em>。特别地，Euclid空间\(V\)上的正交群记为\(\mathrm{O}(V)\)或\(\mathrm O_n(\mathbb{R})\)。</div>
+      实内积空间上的所有正交变换在映射复合下构成一个群，称为 \(V\) 上的<em>正交群(orthogonal group)</em>。特别地，Euclid空间 \(V\) 上的正交群记为 \(\mathrm{O}(V)\) 或 \(\mathrm O_n(\mathbb{R})\)。</div>
 
     <div class="env thm" id="e50"><span class="env-name">命题4.21.</span>
-      Euclid空间上的正交变换对应矩阵的行列式一定为\(\pm 1\)。</div>
+      Euclid空间上的正交变换对应矩阵的行列式一定为 \(\pm 1\)。</div>
 
     <div class="env def" id="e51"><span class="env-name">定义4.22.</span>
-      行列式为1的正交变换构成\(\mathrm O(V)\)的一个子群，称为<em>特殊正交群</em>，记为\(\mathrm{SO}(V)\)或\(\mathrm{SO}_n(\mathbb{R})\)。</div>
+      行列式为1的正交变换构成 \(\mathrm O(V)\) 的一个子群，称为<em>特殊正交群</em>，记为 \(\mathrm{SO}(V)\) 或 \(\mathrm{SO}_n(\mathbb{R})\)。</div>
 
     <div class="env rem" id="e52"><span class="env-name">注记4.23.</span>
-      \(\mathrm O(V)\)不是<em>连通群</em>，\(\mathrm{SO}(V)\)是它的一个连通分支。</div>
+      \(\mathrm O(V)\) 不是<em>连通群</em>，\(\mathrm{SO}(V)\) 是它的一个连通分支。</div>
 
     <div class="env thm" id="e53"><span class="env-name">命题4.24.</span>
-      设\(\mathcal A\colon V\to V\)正交，\(W\)是\(\mathcal A\)-不变子空间，则\(W^\perp\)也是\(\mathcal A\)-不变子空间。</div>
+      设 \(\mathcal A\colon V\to V\) 正交，\(W\) 是 \(\mathcal A\)-不变子空间，则 \(W^\perp\) 也是 \(\mathcal A\)-不变子空间。</div>
 
     <div class="env def" id="e54"><span class="env-name">定义4.25.</span>
-      设\(V\)是Euclid空间。若线性变换\(\mathcal A\colon V\to V\)满足\((\mathcal A(\alpha),\beta)=(\alpha,\mathcal A(\beta))\)，则称\(\mathcal A\)是\(V\)上的一个<em>对称变换</em>。线性变换的条件其实不必要。</div>
+      设 \(V\) 是Euclid空间。若线性变换 \(\mathcal A\colon V\to V\) 满足 \((\mathcal A(\alpha),\beta)=(\alpha,\mathcal A(\beta))\)，则称 \(\mathcal A\) 是 \(V\) 上的一个<em>对称变换</em>。线性变换的条件其实不必要。</div>
 
     <h3 id="s5">5. 带度量的线性空间拾遗</h3>
 
@@ -396,10 +396,10 @@ f(\alpha_n,\alpha_1)&amp;\cdots&amp;f(\alpha_n,\alpha_n)
       辛空间一定是偶数维的。</div>
 
     <div class="env def" id="e57"><span class="env-name">定义5.3.</span>
-      定义<em>辛基</em>：\(\eta_1,\ldots,\eta_{2n}\)满足\((\eta_i,\eta_{n+i})=-(\eta_{n+i},\eta_i)=1\)，其余为零。</div>
+      定义<em>辛基</em>：\(\eta_1,\ldots,\eta_{2n}\) 满足 \((\eta_i,\eta_{n+i})=-(\eta_{n+i},\eta_i)=1\)，其余为零。</div>
 
     <div class="env def" id="e58"><span class="env-name">定义5.4.</span>
-      若复空间\(V\)上有一个映射\((\cdot,\cdot)\colon V\times V\to\mathbb{C}\)满足正定性，对第一个变量线性，与 <em>Hermite性</em> \((\alpha,\beta)=\overline{(\beta,\alpha)}\)，就称\((\cdot,\cdot)\)是\(V\)上的一个 <em>Hermite型</em>，称\((V,(\cdot,\cdot))\)为<em>酉空间(unitary space)</em>。</div>
+      若复空间 \(V\) 上有一个映射 \((\cdot,\cdot)\colon V\times V\to\mathbb{C}\) 满足正定性，对第一个变量线性，与 <em>Hermite性</em> \((\alpha,\beta)=\overline{(\beta,\alpha)}\)，就称 \((\cdot,\cdot)\) 是 \(V\) 上的一个 <em>Hermite型</em>，称 \((V,(\cdot,\cdot))\) 为<em>酉空间(unitary space)</em>。</div>
 
     <div class="env rem" id="e59"><span class="env-name">注记5.5.</span>
       Hermite型对第二个变量满足<em>共轭线性</em>。</div>
@@ -415,12 +415,12 @@ f(\alpha_n,\alpha_1)&amp;\cdots&amp;f(\alpha_n,\alpha_n)
           <tr><td style="border:1px solid currentColor;padding:2px 7px">映射</td><td style="border:1px solid currentColor;padding:2px 7px">线性映射</td><td style="border:1px solid currentColor;padding:2px 7px">保持内积</td><td style="border:1px solid currentColor;padding:2px 7px">保持辛内积</td><td style="border:1px solid currentColor;padding:2px 7px">保持Hermite内积</td></tr>
           <tr><td style="border:1px solid currentColor;padding:2px 7px">双射</td><td style="border:1px solid currentColor;padding:2px 7px">同构</td><td style="border:1px solid currentColor;padding:2px 7px">同构</td><td style="border:1px solid currentColor;padding:2px 7px">同构</td><td style="border:1px solid currentColor;padding:2px 7px">同构</td></tr>
           <tr><td style="border:1px solid currentColor;padding:2px 7px">自双射</td><td style="border:1px solid currentColor;padding:2px 7px">自同构</td><td style="border:1px solid currentColor;padding:2px 7px">正交变换</td><td style="border:1px solid currentColor;padding:2px 7px">辛变换</td><td style="border:1px solid currentColor;padding:2px 7px">酉变换</td></tr>
-          <tr><td style="border:1px solid currentColor;padding:2px 7px"></td><td style="border:1px solid currentColor;padding:2px 7px">特殊线性群\(\operatorname{SL}_n(\mathbb{F})\)</td><td style="border:1px solid currentColor;padding:2px 7px">特殊正交群\(\mathrm{SO}_n(\mathbb{R})\)</td><td style="border:1px solid currentColor;padding:2px 7px">辛群\(\mathrm{Sp}_{2n}(\mathbb{F})\)</td><td style="border:1px solid currentColor;padding:2px 7px">特殊酉群\(\mathrm{SU}_n(\mathbb{C})\)</td></tr>
+          <tr><td style="border:1px solid currentColor;padding:2px 7px"></td><td style="border:1px solid currentColor;padding:2px 7px">特殊线性群 \(\operatorname{SL}_n(\mathbb{F})\)</td><td style="border:1px solid currentColor;padding:2px 7px">特殊正交群 \(\mathrm{SO}_n(\mathbb{R})\)</td><td style="border:1px solid currentColor;padding:2px 7px">辛群 \(\mathrm{Sp}_{2n}(\mathbb{F})\)</td><td style="border:1px solid currentColor;padding:2px 7px">特殊酉群 \(\mathrm{SU}_n(\mathbb{C})\)</td></tr>
         </tbody>
       </table></div>
 
     <div class="env rem" id="e62"><span class="env-name">注记5.8.</span>
-      \(\mathrm{SU}_{n+1}(\mathbb{C})\)，\(\mathrm{SO}_{2n+1}(\mathbb{R})\)，\(\mathrm{Sp}_{2n}(\mathbb{F})\)，\(\mathrm{SO}_{2n}(\mathbb{C})\)分别是 <em>A，B，C，D类典型群</em>。</div>
+      \(\mathrm{SU}_{n+1}(\mathbb{C})\)，\(\mathrm{SO}_{2n+1}(\mathbb{R})\)，\(\mathrm{Sp}_{2n}(\mathbb{F})\)，\(\mathrm{SO}_{2n}(\mathbb{C})\) 分别是 <em>A，B，C，D类典型群</em>。</div>
 
   </article>
 

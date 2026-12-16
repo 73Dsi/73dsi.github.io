@@ -73,17 +73,17 @@
     <h3 id="s1">1. 数列极限的概念</h3>
 
     <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
-      若\(f\)是定义在\(\mathbb{N}_+\)上的函数，则称
+      若 \(f\) 是定义在 \(\mathbb{N}_+\) 上的函数，则称
       \[f(1),\ f(2),\ \ldots,\ f(n),\ \ldots\]
-      为一个<em>数列</em>，通常记为\(a_1,a_2,\ldots,a_n,\ldots\)或\(\{a_n\}\)（或\(\{a_n\}_{n=1}^\infty\)）。</div>
+      为一个<em>数列</em>，通常记为 \(a_1,a_2,\ldots,a_n,\ldots\) 或 \(\{a_n\}\)（或 \(\{a_n\}_{n=1}^\infty\)）。</div>
 
     <div class="env def" id="e2"><span class="env-name">定义1.2.</span>
-      称数列\(\{a_n\}\) <em>收敛于\(a\)</em>，如果对任意\(\varepsilon>0\)，存在正整数\(N\)，使得
+      称数列 \(\{a_n\}\) <em>收敛于 \(a\)</em>，如果对任意 \(\varepsilon>0\)，存在正整数 \(N\)，使得
       \[|a_n-a|&lt;\varepsilon,\quad n>N.\]
-      记为\(\displaystyle \lim_{n\to\infty}a_n=a\)。</div>
+      记为 \(\displaystyle \lim_{n\to\infty}a_n=a\)。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      设\(a_n=1/n\)，则\(\{a_n\}\)收敛于0。</div>
+      设 \(a_n=1/n\)，则 \(\{a_n\}\) 收敛于0。</div>
 
     <div class="env def" id="e3"><span class="env-name">定义1.3.</span>
       <em>邻域</em>：\(U(a,\varepsilon)=(a-\varepsilon,a+\varepsilon)\)；<em>空心邻域</em>：\(U^\circ(a,\varepsilon)=(a-\varepsilon,a)\cup(a,a+\varepsilon)\)。</div>
@@ -91,70 +91,70 @@
     <div class="env thm" id="e4"><span class="env-name">推论1.4.</span>
       以下命题相互等价：
       <ul>
-        <li>数列\(\{a_n\}\)收敛于\(a\)；</li>
-        <li>对任意\(\varepsilon>0\)，存在正整数\(N\)，使得对任意\(n>N\)，\(a_n\in U(a,\varepsilon)\)。</li>
-        <li>对任意\(\varepsilon>0\)，在\(U(a,\varepsilon)\)外只有\(\{a_n\}\)的有限项。</li>
+        <li>数列 \(\{a_n\}\) 收敛于 \(a\)；</li>
+        <li>对任意 \(\varepsilon>0\)，存在正整数 \(N\)，使得对任意 \(n>N\)，\(a_n\in U(a,\varepsilon)\)。</li>
+        <li>对任意 \(\varepsilon>0\)，在 \(U(a,\varepsilon)\) 外只有 \(\{a_n\}\) 的有限项。</li>
       </ul></div>
 
     <div class="env thm" id="e5"><span class="env-name">推论1.5.</span>
       以下命题相互等价：
       <ul>
-        <li>数列\(\{a_n\}\)不收敛于\(a\)；</li>
-        <li>存在\(\varepsilon_0>0\)，使得对任意正整数\(N\)，都存在\(n_0>N\)，使得\(|a_{n_0}-a|\ge \varepsilon_0\)；</li>
-        <li>存在\(U(a,\varepsilon_0)\)，使得对任意正整数\(N\)，都存在\(n_0>N\)，使得\(a_{n_0}\notin U(a,\varepsilon_0)\)；</li>
-        <li>存在\(U(a,\varepsilon_0)\)，使得\(U(a,\varepsilon_0)\)外有\(\{a_n\}\)的无限项。</li>
+        <li>数列 \(\{a_n\}\) 不收敛于 \(a\)；</li>
+        <li>存在 \(\varepsilon_0>0\)，使得对任意正整数 \(N\)，都存在 \(n_0>N\)，使得 \(|a_{n_0}-a|\ge \varepsilon_0\)；</li>
+        <li>存在 \(U(a,\varepsilon_0)\)，使得对任意正整数 \(N\)，都存在 \(n_0>N\)，使得 \(a_{n_0}\notin U(a,\varepsilon_0)\)；</li>
+        <li>存在 \(U(a,\varepsilon_0)\)，使得 \(U(a,\varepsilon_0)\) 外有 \(\{a_n\}\) 的无限项。</li>
       </ul></div>
 
     <div class="env thm" id="e6"><span class="env-name">命题1.6.</span>
-      极限定义中的邻域大小实际上可以改为任意的\(f(\varepsilon)\)（需满足\(\displaystyle \lim_{\varepsilon\to0}f(\varepsilon)=0\)）。但它不能与\(N\)有关。例如将定义中的\(|a_n-a|&lt;\varepsilon\)改为\(|a_n-a|&lt;N\varepsilon\)就是错误的。</div>
+      极限定义中的邻域大小实际上可以改为任意的 \(f(\varepsilon)\)（需满足 \(\displaystyle \lim_{\varepsilon\to0}f(\varepsilon)=0\)）。但它不能与 \(N\) 有关。例如将定义中的 \(|a_n-a|&lt;\varepsilon\) 改为 \(|a_n-a|&lt;N\varepsilon\) 就是错误的。</div>
 
     <div class="env thm" id="e7"><span class="env-name">例题1.7.</span>
       证明：\(\displaystyle \lim_{n\to\infty}{3n^2}/{(n^2-3)}=3\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      对任意\(\varepsilon>0\)，取\(N=\max\{9/\varepsilon,100\}\)，当\(n>N\)时，
+      对任意 \(\varepsilon>0\)，取 \(N=\max\{9/\varepsilon,100\}\)，当 \(n>N\) 时，
       \[\Bigl|\frac{3n^2}{n^2-3}-3\Bigr|=\Bigl|\frac{9}{n^2-3}\Bigr|&lt;\frac{9}{n}&lt;\varepsilon,\]
       得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e8"><span class="env-name">引理1.8（Bernoulli）.</span>
-      设\(h>-1\)，\(n\in\mathbb{N}_+\)，则\((1+h)^n\ge 1+nh\)。</div>
+      设 \(h>-1\)，\(n\in\mathbb{N}_+\)，则 \((1+h)^n\ge 1+nh\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       二项式展开，立刻得到结论。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e9"><span class="env-name">例题1.9.</span>
-      证明：\(\displaystyle \lim_{n\to\infty}q^n=0\)，其中\(|q|&lt;1\)。</div>
+      证明：\(\displaystyle \lim_{n\to\infty}q^n=0\)，其中 \(|q|&lt;1\)。</div>
 
     <div class="proof"><span class="env-name">证明一.</span>
-      当\(q=0\)时显然成立；当\(q\ne 0\)时，对任意\(\varepsilon>0\)，取\(N=\log_{|q|}\varepsilon\)，当\(n>N\)时，
+      当 \(q=0\) 时显然成立；当 \(q\ne 0\) 时，对任意 \(\varepsilon>0\)，取 \(N=\log_{|q|}\varepsilon\)，当 \(n>N\) 时，
       \[|q^n-0|=|q|^n&lt;\varepsilon.\]
-      综合二者知\(\displaystyle \lim_{n\to\infty}q^n=0\)。
+      综合二者知 \(\displaystyle \lim_{n\to\infty}q^n=0\)。
       <span class="qed">∎</span></div>
 
     <div class="proof"><span class="env-name">证明二.</span>
-      当\(q=0\)时显然成立；当\(q\ne 0\)时，可设\(q=1/(1+h)\)，\(h>0\)。
-      <p>对任意\(\varepsilon>0\)，取\(N=1/(\varepsilon h)\)，当\(n>N\)时，
+      当 \(q=0\) 时显然成立；当 \(q\ne 0\) 时，可设 \(q=1/(1+h)\)，\(h>0\)。
+      <p>对任意 \(\varepsilon>0\)，取 \(N=1/(\varepsilon h)\)，当 \(n>N\) 时，
       \[|q^n|=\frac{1}{(1+h)^n}\le \frac{1}{1+nh}&lt;\frac{1}{nh}&lt;\varepsilon.\]
-      综合二者知\(\displaystyle \lim_{n\to\infty}q^n=0\)。
+      综合二者知 \(\displaystyle \lim_{n\to\infty}q^n=0\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e10"><span class="env-name">例题1.10.</span>
       证明：\(\displaystyle \lim_{n\to\infty}\sqrt[n]{n}=1\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      记\(y_n=\sqrt[n]{n}-1>0\)。对任意\(\varepsilon>0\)，设\(N=2/\varepsilon^2\)，下证当\(n>N\)时，\(|y_n|&lt;\varepsilon\)。
+      记 \(y_n=\sqrt[n]{n}-1>0\)。对任意 \(\varepsilon>0\)，设 \(N=2/\varepsilon^2\)，下证当 \(n>N\) 时，\(|y_n|&lt;\varepsilon\)。
       <p>由于
       \[n=(1+y_n)^n=\sum_{k=0}^n\mathrm C_n^k1^{n-k}y_n^k\ge 1+\frac{n(n-1)}{2}y_n^2,\]
-      因此\(|y_n|\le \sqrt{2/n}&lt;\varepsilon\)，得证。
+      因此 \(|y_n|\le \sqrt{2/n}&lt;\varepsilon\)，得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e11"><span class="env-name">例题1.11.</span>
-      证明：\(\displaystyle \lim_{n\to\infty}{a^n}/{n!}=0\)，其中\(a>1\)。</div>
+      证明：\(\displaystyle \lim_{n\to\infty}{a^n}/{n!}=0\)，其中 \(a>1\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      取整数\(k\)使得\(k\le a&lt;k+1\)。对任意\(\varepsilon>0\)，取\(N=\max\{k,Ka/\varepsilon\}\)，当\(n>N\)时，
+      取整数 \(k\) 使得 \(k\le a&lt;k+1\)。对任意 \(\varepsilon>0\)，取 \(N=\max\{k,Ka/\varepsilon\}\)，当 \(n>N\) 时，
       \[0&lt;\frac{a^n}{n!}=\underbrace{\frac{a\cdot a\cdots a}{1\cdot 2\cdots k}}_{\text{记为}K}\cdot \underbrace{\frac{a\cdot a\cdots a}{(k+1)\cdot (k+2)\cdots (n-1)}}_{&lt;1}\cdot\frac{a}{n}&lt;\frac{Ka}{n}&lt;\varepsilon.\]
       得证。
       <span class="qed">∎</span></div>
@@ -163,24 +163,24 @@
       \(\displaystyle \lim_{n\to\infty}{1}/{\sqrt[n]{n!}}=0\)。</div>
 
     <div class="env thm" id="e13"><span class="env-name">例题1.13.</span>
-      设\(S\)是非空有上界的数集。证明：存在\(\{a_n\}\subset S\)，使得\(\displaystyle \lim_{n\to\infty}a_n=\sup S\)。</div>
+      设 \(S\) 是非空有上界的数集。证明：存在 \(\{a_n\}\subset S\)，使得 \(\displaystyle \lim_{n\to\infty}a_n=\sup S\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(\alpha=\sup S\)，则存在\(a_n\in S\)，使得\(\alpha-1/n&lt;a_n\le \alpha\)，得到一个数列\(\{a_n\}\subset S\)。下证\(\displaystyle \lim_{n\to\infty}a_n\)存在且等于\(\alpha\)。
-      <p>对任意\(\varepsilon>0\)，设\(N=1/\varepsilon\)，则\(|a_n-\alpha|&lt;1/n&lt;\varepsilon\)。因此\(\displaystyle \lim_{n\to\infty}a_n=\alpha=\sup S\)。
+      设 \(\alpha=\sup S\)，则存在 \(a_n\in S\)，使得 \(\alpha-1/n&lt;a_n\le \alpha\)，得到一个数列 \(\{a_n\}\subset S\)。下证 \(\displaystyle \lim_{n\to\infty}a_n\) 存在且等于 \(\alpha\)。
+      <p>对任意 \(\varepsilon>0\)，设 \(N=1/\varepsilon\)，则 \(|a_n-\alpha|&lt;1/n&lt;\varepsilon\)。因此 \(\displaystyle \lim_{n\to\infty}a_n=\alpha=\sup S\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e14"><span class="env-name">例题1.14.</span>
-      证明：\(\displaystyle \lim_{n\to\infty}{n^c}/{c^n}=0\)，其中\(c>1\)。</div>
+      证明：\(\displaystyle \lim_{n\to\infty}{n^c}/{c^n}=0\)，其中 \(c>1\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(m=\lfloor c\rfloor+1\)，\(h=\sqrt[m] c-1\)，对任意\(\varepsilon>0\)，取\(N=2/(h^2\varepsilon^{1/m})+1\)，当\(n>N\)时，
+      设 \(m=\lfloor c\rfloor+1\)，\(h=\sqrt[m] c-1\)，对任意 \(\varepsilon>0\)，取 \(N=2/(h^2\varepsilon^{1/m})+1\)，当 \(n>N\) 时，
       \[\begin{aligned}
         \frac{n^m}{c^n}=\Biggl(\frac{n}{\bigl(\sqrt[m]c\bigr)^n}\Biggr)^m=\biggl(\frac{n}{(1+h)^n}\biggr)^m
         &=\biggl(n\biggl/{\sum_{k=0}^n\mathrm C_n^kh^k}\biggr)^m\\
         &\le \biggl(\frac{n}{{n(n-1)}h^2/2}\biggr)^m=\biggl(\frac{2}{(n-1)h^2}\biggr)^m&lt;\varepsilon,
       \end{aligned}\]
-      结合\(n^c\le n^m\)，就有\(|n^c/c^n|&lt;\varepsilon\)，得证。
+      结合 \(n^c\le n^m\)，就有 \(|n^c/c^n|&lt;\varepsilon\)，得证。
       <span class="qed">∎</span></div>
 
     <h3 id="s2">2. 收敛数列的性质</h3>
@@ -189,13 +189,13 @@
       收敛数列都有界，反之不一定成立。</div>
 
     <div class="env thm" id="e16"><span class="env-name">例题2.2.</span>
-      对数列\(\{a_n\}\)、\(\{b_n\}\)，若\(\displaystyle \lim_{n\to\infty}a_n=a\)、\(\displaystyle \lim_{n\to\infty}b_n=b\)，证明：
+      对数列 \(\{a_n\}\)、\(\{b_n\}\)，若 \(\displaystyle \lim_{n\to\infty}a_n=a\)、\(\displaystyle \lim_{n\to\infty}b_n=b\)，证明：
       \[\lim_{n\to\infty}\frac{a_0b_n+a_1b_{n-1}+\cdots+a_{n-1}b_1+a_nb_0}{n}=ab.\]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      由条件知存在\(M>0\)使\(|a_n|\le M\)与\(|b_n|\le M\)恒成立；对任意\(\varepsilon>0\)，存在\(N_1>0\)，使对任意\(n>N_1\)，有\(|a_n-a|&lt;\varepsilon\)与\(|b_n-b|&lt;\varepsilon\)。对任意\(\varepsilon>0\)，取
+      由条件知存在 \(M>0\) 使 \(|a_n|\le M\) 与 \(|b_n|\le M\) 恒成立；对任意 \(\varepsilon>0\)，存在 \(N_1>0\)，使对任意 \(n>N_1\)，有 \(|a_n-a|&lt;\varepsilon\) 与 \(|b_n-b|&lt;\varepsilon\)。对任意 \(\varepsilon>0\)，取
       \[N=\frac{M(2N_1+2)}{\varepsilon}\max_{1\le n\le N_1}\{|a_n-a|,|b_n-b|\}+\frac{|ab|}{\varepsilon},\]
-      则当\(n>N\)时，
+      则当 \(n>N\) 时，
       \[\begin{aligned}
         \biggl|\frac1n\sum_{k=0}^{n}a_kb_{n-k}-ab\biggr|
         &=\biggl|\frac1n\sum_{k=0}^{n}(a_kb_{n-k}-ab)+\frac{ab}{n}\biggr|\\
@@ -212,34 +212,34 @@
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e17"><span class="env-name">注记2.3.</span>
-      若上述命题中令\(b_n=1\)，则上述命题变为
+      若上述命题中令 \(b_n=1\)，则上述命题变为
       \[a_n\to a\quad \implies\quad \frac{a_1+a_2+\cdots+a_n}{n}\to a.\]</div>
 
     <div class="env thm" id="e18"><span class="env-name">例题2.4.</span>
-      对数列\(\{a_n\}\)改变其中有限项得到\(\{b_n\}\)。若\(a_n\to a\)，则\(b_n\to a\)。
+      对数列 \(\{a_n\}\) 改变其中有限项得到 \(\{b_n\}\)。若 \(a_n\to a\)，则 \(b_n\to a\)。
       <p>在这里改变指增加、减少、调换位置、改变数值。</p></div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      由于\(a_n\to a\)，则对任意\(\delta>0\)，在\(U(a,\delta)\)外只有\(\{a_n\}\)的有限项，从而也只有\(\{b_n\}\)的有限项，因此\(b_n\to a\)。
+      由于 \(a_n\to a\)，则对任意 \(\delta>0\)，在 \(U(a,\delta)\) 外只有 \(\{a_n\}\) 的有限项，从而也只有 \(\{b_n\}\) 的有限项，因此 \(b_n\to a\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e19"><span class="env-name">定理2.5（唯一性）.</span>
       若数列收敛，则其极限唯一。</div>
 
     <div class="env thm" id="e20"><span class="env-name">例题2.6.</span>
-      设\(\{a_n\}\)收敛到\(a\)、\(\{b_n\}\)收敛到\(b\)。记\(\{c_n\}\colon a_1,b_1,a_2,b_2,\ldots\)。
-      <p>证明：\(\{c_n\}\)收敛的充要条件是\(a=b\)。</p></div>
+      设 \(\{a_n\}\) 收敛到 \(a\)、\(\{b_n\}\) 收敛到 \(b\)。记 \(\{c_n\}\colon a_1,b_1,a_2,b_2,\ldots\)。
+      <p>证明：\(\{c_n\}\) 收敛的充要条件是 \(a=b\)。</p></div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \((\Rightarrow)\) 若\(c_n\to c\)，则对任意\(\varepsilon>0\)，在\(U(c,\varepsilon)\)外只有\(\{c_n\}\)的有限项，从而也只有\(\{a_n\}\)和\(\{b_n\}\)的有限项。因此\(a_n\to c\)、\(b_n\to c\)，从而\(a=b=c\)。
-      <p>\((\Leftarrow)\) 若\(a_n\to a=b\leftarrow b_n\)，则对任意\(\varepsilon>0\)，存在正整数\(N_1\)，使\(|a_n-a|&lt;\varepsilon\)对\(n>N_1\)成立；存在正整数\(N_2\)，使\(|b_n-a|&lt;\varepsilon\)对\(n>N_2\)成立。因此存在正整数\(N=N_1+N_2\)，使得当\(n>N\)时，\(|a_n-a|&lt;\varepsilon\)与\(|b_n-a|&lt;\varepsilon\)同时成立，即\(|c_n-a|&lt;\varepsilon\)。因此\(c_n\to a\)。
+      \((\Rightarrow)\) 若 \(c_n\to c\)，则对任意 \(\varepsilon>0\)，在 \(U(c,\varepsilon)\) 外只有 \(\{c_n\}\) 的有限项，从而也只有 \(\{a_n\}\) 和 \(\{b_n\}\) 的有限项。因此 \(a_n\to c\)、\(b_n\to c\)，从而 \(a=b=c\)。
+      <p>\((\Leftarrow)\) 若 \(a_n\to a=b\leftarrow b_n\)，则对任意 \(\varepsilon>0\)，存在正整数 \(N_1\)，使 \(|a_n-a|&lt;\varepsilon\) 对 \(n>N_1\) 成立；存在正整数 \(N_2\)，使 \(|b_n-a|&lt;\varepsilon\) 对 \(n>N_2\) 成立。因此存在正整数 \(N=N_1+N_2\)，使得当 \(n>N\) 时，\(|a_n-a|&lt;\varepsilon\) 与 \(|b_n-a|&lt;\varepsilon\) 同时成立，即 \(|c_n-a|&lt;\varepsilon\)。因此 \(c_n\to a\)。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e21"><span class="env-name">注记2.7.</span>
-      上例说明了数列\(\{x_n\}\)的奇偶子列\(\{x_{2n}\}\)、\(\{x_{2n-1}\}\)分别收敛不足以推出原数列收敛，但加上\(\{x_{3n}\}\)收敛的条件就够了（不需要给出三个子列收敛到同一个值的条件）。</div>
+      上例说明了数列 \(\{x_n\}\) 的奇偶子列 \(\{x_{2n}\}\)、\(\{x_{2n-1}\}\) 分别收敛不足以推出原数列收敛，但加上 \(\{x_{3n}\}\) 收敛的条件就够了（不需要给出三个子列收敛到同一个值的条件）。</div>
 
     <div class="env rem" id="e22"><span class="env-name">思考2.8.</span>
-      “对任意素数\(p\)，\(\{z_{pn}\}\)收敛”是否能够推出“\(\{z_n\}\)收敛”？</div>
+      “对任意素数 \(p\)，\(\{z_{pn}\}\) 收敛”是否能够推出“\(\{z_n\}\) 收敛”？</div>
 
     <div class="proof"><span class="env-name">解.</span>
       不能。考虑
@@ -247,16 +247,16 @@
         1,&n\text{是素数},\\
         0,&n\text{是合数或}n=1,
       \end{cases}\]
-      则显然所有\(z_{pn}\to 0\)，但\(\{z_n\}\)发散。
+      则显然所有 \(z_{pn}\to 0\)，但 \(\{z_n\}\) 发散。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e23"><span class="env-name">定义2.9.</span>
-      若存在\(M>0\)，使得\(|a_n|\le M\)恒成立，则称\(\{a_n\}\) <em>有界</em>。
-      <p>若对任意\(M>0\)，都存在\(N_0\)与\(n_0>N_0\)，使得\(|a_{n_0}|\ge M\)，则称\(\{a_n\}\) <em>无界</em>。</p></div>
+      若存在 \(M>0\)，使得 \(|a_n|\le M\) 恒成立，则称 \(\{a_n\}\) <em>有界</em>。
+      <p>若对任意 \(M>0\)，都存在 \(N_0\) 与 \(n_0>N_0\)，使得 \(|a_{n_0}|\ge M\)，则称 \(\{a_n\}\) <em>无界</em>。</p></div>
 
     <div class="env def" id="e24"><span class="env-name">定义2.10.</span>
-      若\(a_n\to 0\)，则称\(\{a_n\}\)为<em>无穷小数列</em>。
-      <p>若对任意\(M>0\)，都存在\(N>0\)，使得\(|a_n|\ge M\)对\(n>N\)成立，则称\(\{a_n\}\)为<em>无穷大数列</em>，记作\(a_n\to\infty\)。若进一步有\(a_n\ge M\)恒成立，则称为<em>正无穷大数列</em>，记作\(a_n\to+\infty\)；若有\(a_n\le -M\)恒成立，则称为<em>负无穷大数列</em>，记作\(a_n\to-\infty\)。</p></div>
+      若 \(a_n\to 0\)，则称 \(\{a_n\}\) 为<em>无穷小数列</em>。
+      <p>若对任意 \(M>0\)，都存在 \(N>0\)，使得 \(|a_n|\ge M\) 对 \(n>N\) 成立，则称 \(\{a_n\}\) 为<em>无穷大数列</em>，记作 \(a_n\to\infty\)。若进一步有 \(a_n\ge M\) 恒成立，则称为<em>正无穷大数列</em>，记作 \(a_n\to+\infty\)；若有 \(a_n\le -M\) 恒成立，则称为<em>负无穷大数列</em>，记作 \(a_n\to-\infty\)。</p></div>
 
     <div class="env thm" id="e25"><span class="env-name">命题2.11.</span>
       无穷小数列一定是有界数列，无穷大数列一定是无界数列，反之均不然。</div>
@@ -275,55 +275,55 @@
       </ul></div>
 
     <div class="env thm" id="e27"><span class="env-name">定理2.13（保号性）.</span>
-      若\(a_n\to a>0\)，则对任意\(a'\in(0,a)\)，存在\(N>0\)，使得\(a_n>a'\)对\(n>N\)成立。对\(a_n\to a&lt;0\)也有类似的结论。</div>
+      若 \(a_n\to a>0\)，则对任意 \(a'\in(0,a)\)，存在 \(N>0\)，使得 \(a_n>a'\) 对 \(n>N\) 成立。对 \(a_n\to a&lt;0\) 也有类似的结论。</div>
 
     <div class="env thm" id="e28"><span class="env-name">定理2.14（保不等式性）.</span>
-      设\(\{a_n\}\)与\(\{b_n\}\)均收敛。若存在\(N>0\)，使当\(n>N\)时\(a_n>b_n\)，则\(\displaystyle \lim_{n\to\infty}a_n\ge \displaystyle \lim_{n\to\infty}b_n\)。</div>
+      设 \(\{a_n\}\) 与 \(\{b_n\}\) 均收敛。若存在 \(N>0\)，使当 \(n>N\) 时 \(a_n>b_n\)，则 \(\displaystyle \lim_{n\to\infty}a_n\ge \displaystyle \lim_{n\to\infty}b_n\)。</div>
 
     <div class="env thm" id="e29"><span class="env-name">定理2.15（迫敛性）.</span>
-      设\(\{a_n\}\)与\(\{b_n\}\)都收敛且极限为\(a\)。若存在\(N>0\)，使\(a_n\le c_n\le b_n\)对\(n>N\)成立，则\(c_n\to a\)。</div>
+      设 \(\{a_n\}\) 与 \(\{b_n\}\) 都收敛且极限为 \(a\)。若存在 \(N>0\)，使 \(a_n\le c_n\le b_n\) 对 \(n>N\) 成立，则 \(c_n\to a\)。</div>
 
     <div class="env thm" id="e30"><span class="env-name">例题2.16.</span>
-      设\(\{a_n\}\)满足\(a_n\ge 0\)且\(\displaystyle \lim_{n\to\infty}a_n=a\)。证明：\(\displaystyle \lim_{n\to\infty}\sqrt{a_n}=\sqrt a\)。</div>
+      设 \(\{a_n\}\) 满足 \(a_n\ge 0\) 且 \(\displaystyle \lim_{n\to\infty}a_n=a\)。证明：\(\displaystyle \lim_{n\to\infty}\sqrt{a_n}=\sqrt a\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      若\(a=0\)，则对任意\(\varepsilon>0\)，存在\(N>0\)，使得\(a_n&lt;\varepsilon^2\)，即\(\sqrt{a_n}&lt;\varepsilon\)对\(n>N\)成立，故\(\sqrt{a_n}\to 0\)。
-      <p>若\(a>0\)，则对任意\(\varepsilon>0\)，存在\(N>0\)，使得\(|a_n-a|&lt;\sqrt{a}\varepsilon\)，那么
+      若 \(a=0\)，则对任意 \(\varepsilon>0\)，存在 \(N>0\)，使得 \(a_n&lt;\varepsilon^2\)，即 \(\sqrt{a_n}&lt;\varepsilon\) 对 \(n>N\) 成立，故 \(\sqrt{a_n}\to 0\)。
+      <p>若 \(a>0\)，则对任意 \(\varepsilon>0\)，存在 \(N>0\)，使得 \(|a_n-a|&lt;\sqrt{a}\varepsilon\)，那么
       \[|\sqrt{a_n}-\sqrt{a}|=\frac{|a_n-a|}{\sqrt{a_n}+\sqrt{a}}\le \frac{|a_n-a|}{\sqrt{a}}&lt;\varepsilon.\]
-      综合二者，可知\(\displaystyle \lim_{n\to\infty}\sqrt{a_n}=\sqrt a\)。
+      综合二者，可知 \(\displaystyle \lim_{n\to\infty}\sqrt{a_n}=\sqrt a\)。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e31"><span class="env-name">定义2.17.</span>
-      若\(a_n\le a_{n+1}\)恒成立，则称\(\{a_n\}\)为<em>递增数列</em>，类似地可定义<em>递减数列</em>。递增数列与递减数列统称为<em>单调数列</em>。</div>
+      若 \(a_n\le a_{n+1}\) 恒成立，则称 \(\{a_n\}\) 为<em>递增数列</em>，类似地可定义<em>递减数列</em>。递增数列与递减数列统称为<em>单调数列</em>。</div>
 
     <div class="env thm" id="e32"><span class="env-name">例题2.18.</span>
-      设非负数列\(\{a_n\}\)递增，且对任意\(m,n\in\mathbb{N}_+\)，成立\(a_{mn}\ge ma_n\)。设\(c=\sup\{a_n/n\}\ne+\infty\)，证明：\(\displaystyle \lim_{n\to\infty}a_n/n\)存在且等于\(c\)。</div>
+      设非负数列 \(\{a_n\}\) 递增，且对任意 \(m,n\in\mathbb{N}_+\)，成立 \(a_{mn}\ge ma_n\)。设 \(c=\sup\{a_n/n\}\ne+\infty\)，证明：\(\displaystyle \lim_{n\to\infty}a_n/n\) 存在且等于 \(c\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      若\(c=0\)，结论平凡；若\(c>0\)，由条件可知对任意\(\varepsilon>0\)，存在正整数\(n_0\)，使得
+      若 \(c=0\)，结论平凡；若 \(c>0\)，由条件可知对任意 \(\varepsilon>0\)，存在正整数 \(n_0\)，使得
       \[c-\varepsilon&lt;\frac{a_{n_0}}{n_0}=\frac{ma_{n_0}}{mn_0}\le \frac{a_{mn_0}}{mn_0}\le c,\quad m\in\mathbb{N}_+.\]
-      对任意\(n\)，存在正整数\(m\)，使得\(mn_0\le n&lt;(m+1)n_0\)。那么当\(n>(c/\varepsilon-2)n_0\)时，
+      对任意 \(n\)，存在正整数 \(m\)，使得 \(mn_0\le n&lt;(m+1)n_0\)。那么当 \(n>(c/\varepsilon-2)n_0\) 时，
       \[c-2\varepsilon&lt;\frac{m}{m+1}(c-\varepsilon)&lt;\frac{m}{m+1}\cdot\frac{a_{mn_0}}{mn_0}=\frac{a_{mn_0}}{(m+1)n_0}\le \frac{a_n}{n}\le c\]
       根据迫敛性，\(a_n/n\to c\)。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e33"><span class="env-name">思考2.19.</span>
-      \(a_n=\sqrt[n!!]{n!}\)是否收敛？</div>
+      \(a_n=\sqrt[n!!]{n!}\) 是否收敛？</div>
 
     <div class="proof"><span class="env-name">解.</span>
       注意到
       \[0&lt;\frac{\ln n!}{n!!}&lt;\frac{\ln n!}{n^2}\le\frac{n\ln n}{n^2}=\frac{\ln n}{n}\to 0,\]
-      两边\(\exp\)就得到\(\sqrt[n!!]{n!}\to1\)。
+      两边 \(\exp\) 就得到 \(\sqrt[n!!]{n!}\to1\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e34"><span class="env-name">定理2.20（四则运算法则）.</span>
-      若\(\{a_n\}\)与\(\{b_n\}\)为收敛数列，则下述极限均存在，且
+      若 \(\{a_n\}\) 与 \(\{b_n\}\) 为收敛数列，则下述极限均存在，且
       \[\lim_{n\to\infty}(a_n\pm b_n)=\lim_{n\to\infty}a_n\pm \lim_{n\to\infty}b_n,\quad \lim_{n\to\infty}(a_n\cdot b_n)=\lim_{n\to\infty}a_n\cdot \lim_{n\to\infty}b_n,\]
-      进一步地，若一切\(b_n\ne 0\)、\(\displaystyle \lim_{n\to\infty}b_n\ne 0\)，则有
+      进一步地，若一切 \(b_n\ne 0\)、\(\displaystyle \lim_{n\to\infty}b_n\ne 0\)，则有
       \[\lim_{n\to\infty}\frac{a_n}{b_n}=\lim_{n\to\infty}a_n\Bigm/\lim_{n\to\infty}b_n.\]</div>
 
     <div class="env rem" id="e35"><span class="env-name">注记2.21.</span>
-      上述四则运算法则只能对固定有限个项成立，项数不能与\(n\)有关。例如令\(a_n=1/n\)，则
+      上述四则运算法则只能对固定有限个项成立，项数不能与 \(n\) 有关。例如令 \(a_n=1/n\)，则
       \[1=\lim_{n\to\infty}(\underbrace{a_n+a_n+\cdots+a_n}_{n\text{个}})\ne \underbrace{\lim_{n\to\infty}a_n+\lim_{n\to\infty}a_n+\cdots+\lim_{n\to\infty}a_n}_{n\text{个}}=0.\]</div>
 
     <div class="env thm" id="e36"><span class="env-name">例题2.22.</span>
@@ -331,37 +331,37 @@
       \[\lim_{n\to\infty}\frac{a_mn^m+a_{m-1}n^{m-1}+\cdots+a_1n+a_0}{b_kn^k+b_{k-1}n^{k-1}+\cdots+b_1n+b_0}.\]</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      若\(m=k\)，则原式即为
+      若 \(m=k\)，则原式即为
       \[\begin{aligned}
         &\phantom{=}\ \ \lim_{n\to\infty}\frac{a_m+a_{m-1}n^{-1}+\cdots+a_1n^{1-m}+a_0n^{-m}}{b_k+b_{k-1}n^{-1}+\cdots+b_1n^{1-m}+b_0n^{-m}}\\
         &=\frac{\displaystyle\lim_{n\to\infty}(a_m+a_{m-1}n^{-1}+\cdots+a_1n^{1-m}+a_0n^{-m})}{\displaystyle\lim_{n\to\infty}(b_k+b_{k-1}n^{-1}+\cdots+b_1n^{1-m}+b_0n^{-m})}=\frac{a_m}{b_k};
       \end{aligned}\]
-      同理可得：若\(m>k\)，则极限为\(\infty\)；若\(m&lt;k\)，则极限为0。
+      同理可得：若 \(m>k\)，则极限为 \(\infty\)；若 \(m&lt;k\)，则极限为0。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e37"><span class="env-name">推论2.23.</span>
-      若\(a_n\to0\)，则\(1/a_n\to\infty\)。</div>
+      若 \(a_n\to0\)，则 \(1/a_n\to\infty\)。</div>
 
     <div class="env def" id="e38"><span class="env-name">定义2.24.</span>
-      考虑递增数列\(\{n_k\}\subseteq\mathbb{N}_+\)，则称\(\{a_{n_k}\}\)为数列\(\{a_n\}\)的一个<em>子列</em>。进一步地，若\(\mathbb{N}_+\setminus \{n_k\}\)是无限集，则称\(\{a_{n_k}\}\)为数列\(\{a_n\}\)的一个<em>真子列</em>。</div>
+      考虑递增数列 \(\{n_k\}\subseteq\mathbb{N}_+\)，则称 \(\{a_{n_k}\}\) 为数列 \(\{a_n\}\) 的一个<em>子列</em>。进一步地，若 \(\mathbb{N}_+\setminus \{n_k\}\) 是无限集，则称 \(\{a_{n_k}\}\) 为数列 \(\{a_n\}\) 的一个<em>真子列</em>。</div>
 
     <div class="env rem" id="e39"><span class="env-name">思考2.25.</span>
-      \(\{a_n\}\)收敛的充要条件是\(\{a_n\}\)的任何真子列都收敛。</div>
+      \(\{a_n\}\) 收敛的充要条件是 \(\{a_n\}\) 的任何真子列都收敛。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \((\Rightarrow)\) 若\(a_n\to a\)，则对任意\(\varepsilon>0\)，\(U(a,\varepsilon)\)外都只有\(\{a_n\}\)的有限项，从而对任意真子列，也只有其有限项，从而真子列收敛。\((\Leftarrow)\) 是注记2.7的推论。
+      \((\Rightarrow)\) 若 \(a_n\to a\)，则对任意 \(\varepsilon>0\)，\(U(a,\varepsilon)\) 外都只有 \(\{a_n\}\) 的有限项，从而对任意真子列，也只有其有限项，从而真子列收敛。\((\Leftarrow)\) 是注记2.7的推论。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e40"><span class="env-name">推论2.26.</span>
-      \(\{a_n\}\)不收敛的充要条件是它存在两个（广义）收敛到不同数的子列。</div>
+      \(\{a_n\}\) 不收敛的充要条件是它存在两个（广义）收敛到不同数的子列。</div>
 
     <h3 id="s3">3. 数列极限存在的条件</h3>
 
     <div class="env thm" id="e41"><span class="env-name">定理3.1（单调有界定理）.</span>
-      若\(\{a_n\}\)单调有界，则\(\{a_n\}\)收敛。</div>
+      若 \(\{a_n\}\) 单调有界，则 \(\{a_n\}\) 收敛。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      用确界原理，证明若\(\{a_n\}\)单调递增，则极限为\(\sup\{a_n\}\)。
+      用确界原理，证明若 \(\{a_n\}\) 单调递增，则极限为 \(\sup\{a_n\}\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e42"><span class="env-name">例题3.2.</span>
@@ -370,23 +370,23 @@
       收敛，并求其极限。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设题设数列为\(\{a_n\}\)，显然其单调递增，下面用数学归纳法证明\(a_n&lt;2\)。
-      <p>首先\(a_1=\sqrt{2}&lt;2\)。假设\(a_n&lt;2\)，则\(a_{n+1}=\sqrt{2+a_n}&lt;2\)，得证。</p>
-      <p>因此\(\{a_n\}\)单调有界，从而收敛，设极限为\(a\)。对\(a_{n+1}^2=2+a_n\)两边求极限，得\(a^2=2+a\)，解得\(a=2\)或\(a=-1\)。由于\(a_n>0\)，因此\(\displaystyle \lim_{n\to\infty}a_n=2\)。
+      设题设数列为 \(\{a_n\}\)，显然其单调递增，下面用数学归纳法证明 \(a_n&lt;2\)。
+      <p>首先 \(a_1=\sqrt{2}&lt;2\)。假设 \(a_n&lt;2\)，则 \(a_{n+1}=\sqrt{2+a_n}&lt;2\)，得证。</p>
+      <p>因此 \(\{a_n\}\) 单调有界，从而收敛，设极限为 \(a\)。对 \(a_{n+1}^2=2+a_n\) 两边求极限，得 \(a^2=2+a\)，解得 \(a=2\) 或 \(a=-1\)。由于 \(a_n>0\)，因此 \(\displaystyle \lim_{n\to\infty}a_n=2\)。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e43"><span class="env-name">注记3.3.</span>
-      推而广之，对一般的\(a_1 = \sqrt{c}\)（\(c>0\)），\(a_{n+1} = \sqrt{c + a_n}\)，\(\{a_n\}\)都收敛，极限为\((1+\sqrt{4c+1})/2\)。</div>
+      推而广之，对一般的 \(a_1 = \sqrt{c}\)（\(c>0\)），\(a_{n+1} = \sqrt{c + a_n}\)，\(\{a_n\}\) 都收敛，极限为 \((1+\sqrt{4c+1})/2\)。</div>
 
     <div class="env rem" id="e44"><span class="env-name">思考3.4.</span>
-      设数列\(\{a_n\}_{\ge 0}\)满足
+      设数列 \(\{a_n\}_{\ge 0}\) 满足
       \[a_n=\varepsilon_0\sqrt{2+\varepsilon_1\sqrt{2+\varepsilon_2\sqrt{2+\cdots+\varepsilon_n\sqrt{2}}}},\]
-      其中\(\varepsilon_i\in\{-1,0,1\}\)。讨论\(\{a_n\}\)的敛散性。</div>
+      其中 \(\varepsilon_i\in\{-1,0,1\}\)。讨论 \(\{a_n\}\) 的敛散性。</div>
 
     <div class="proof"><span class="env-name">解.</span>
       我们断言：
       \[a_n=2\sin \biggl(\frac{\pi }{4}\sum _{i=0}^n\frac{\varepsilon _0\varepsilon _1\cdots \varepsilon _i}{2^i}\biggr).\]
-      用归纳法证明。\(n=0\)时显然成立。假设结论对\(n-1\)成立，下面证明对\(n\)也成立。这是因为
+      用归纳法证明。\(n=0\) 时显然成立。假设结论对 \(n-1\) 成立，下面证明对 \(n\) 也成立。这是因为
       \[\begin{aligned}
         a_n&=\varepsilon_0\sqrt{2+2\sin \biggl(\frac{\pi }{4}\sum _{i=1}^n\frac{\varepsilon _1\cdots \varepsilon _i}{2^{i-1}}\biggr)}\\
         &=\varepsilon_0\Biggl|2\sin\frac12\biggl(\frac{\pi }{4}\sum _{i=1}^n\frac{\varepsilon _1\cdots \varepsilon _i}{2^{i-1}}+\frac{\pi}{2}\biggr)\Biggr|\\
@@ -396,47 +396,47 @@
       \[S_n:=\sum _{i=0}^n\frac{\varepsilon _0\varepsilon _1\cdots \varepsilon _i}{2^i}\]
       的敛散性。由于
       \[\sum _{i=0}^n\Bigl|\frac{\varepsilon _0\varepsilon _1\cdots \varepsilon _i}{2^i}\Bigr|\le \sum_{i=0}^n\frac{1}{2^i}=2&lt;+\infty,\]
-      因此\(S_n\)绝对收敛，即对一切\(\{\varepsilon_n\}\)，数列\(\{a_n\}\)都收敛。
+      因此 \(S_n\) 绝对收敛，即对一切 \(\{\varepsilon_n\}\)，数列 \(\{a_n\}\) 都收敛。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e45"><span class="env-name">例题3.5.</span>
-      设数列\(\{a_n\}\)满足\((2-a_n)a_{n+1}=1\)，问\(\{a_n\}\)是否收敛？若收敛，求其极限。</div>
+      设数列 \(\{a_n\}\) 满足 \((2-a_n)a_{n+1}=1\)，问 \(\{a_n\}\) 是否收敛？若收敛，求其极限。</div>
 
     <div class="proof"><span class="env-name">解.</span>
       由条件知
       \[a_{n+1}-a_n=\frac{1}{2-a_n}-a_n=\frac{(1-a_n)^2}{2-a_n}.\]
-      <p>若\(a_n>1\)恒成立，则\(a_n=2-1/a_{n+1}&lt;2\)也恒成立，则\(a_{n+1}-a_n>0\)，\(\{a_n\}\)单调递增且有界，故收敛，设极限为\(a\)。对\((2-a_n)a_{n+1}=1\)两边取极限，解得\(a=1\)。但由保不等式性，\(\displaystyle \lim_{n\to\infty}a_n\ge a_1>1\)，矛盾。</p>
-      <p>因此数列\(\{a_n\}\)存在某项\(a_k\le 1\)，从而当\(n\ge k\)时，有
+      <p>若 \(a_n>1\) 恒成立，则 \(a_n=2-1/a_{n+1}&lt;2\) 也恒成立，则 \(a_{n+1}-a_n>0\)，\(\{a_n\}\) 单调递增且有界，故收敛，设极限为 \(a\)。对 \((2-a_n)a_{n+1}=1\) 两边取极限，解得 \(a=1\)。但由保不等式性，\(\displaystyle \lim_{n\to\infty}a_n\ge a_1>1\)，矛盾。</p>
+      <p>因此数列 \(\{a_n\}\) 存在某项 \(a_k\le 1\)，从而当 \(n\ge k\) 时，有
       \[a_{n+1}-a_n>0,\quad a_{n+1}=\frac{1}{2-a_n}\le 1,\]
-      所以\(\{a_n\}_{n>k}\)单调有界，故收敛，设极限为\(a\)。对\((2-a_n)a_{n+1}=1\)两边取极限，解得\(a=1\)。
+      所以 \(\{a_n\}_{n>k}\) 单调有界，故收敛，设极限为 \(a\)。对 \((2-a_n)a_{n+1}=1\) 两边取极限，解得 \(a=1\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e46"><span class="env-name">例题3.6.</span>
-      设数列\(\{a_n\}\)满足
+      设数列 \(\{a_n\}\) 满足
       \[a_n=1+\frac{1}{2^\alpha}+\cdots+\frac{1}{n^\alpha},\]
-      其中\(\alpha>1\)。证明：\(\{a_n\}\)收敛。</div>
+      其中 \(\alpha>1\)。证明：\(\{a_n\}\) 收敛。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      显然\(\{a_n\}\)单调递增，下证有界性。这是因为
+      显然 \(\{a_n\}\) 单调递增，下证有界性。这是因为
       \[\begin{aligned}
         a_n&lt;a_{2n}&=1+\frac{1}{2^\alpha}+\cdots+\frac{1}{n^\alpha}+\cdots+\frac{1}{(2n)^\alpha}\\
         &=1+\frac{1}{3^\alpha}+\frac{1}{5^\alpha}+\cdots+\frac{1}{(2n-1)^\alpha}+\frac{1}{2^\alpha}+\frac{1}{4^\alpha}+\cdots+\frac{1}{(2n)^\alpha}\\
         &amp;&lt;1+2\Bigl(\frac{1}{2^\alpha}+\frac{1}{4^\alpha}+\cdots+\frac{1}{(2n)^\alpha}\Bigr)\\
         &=1+\frac{2}{2^\alpha}a_n.
       \end{aligned}\]
-      因此\(a_n&lt;1/(1-2^{1-\alpha})\)，得证。
+      因此 \(a_n&lt;1/(1-2^{1-\alpha})\)，得证。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e47"><span class="env-name">注记3.7.</span>
-      若\(\alpha=1\)，则\(1/(1-2^{1-\alpha})=\infty\)，导致证明失效。</div>
+      若 \(\alpha=1\)，则 \(1/(1-2^{1-\alpha})=\infty\)，导致证明失效。</div>
 
-    <div class="env def" id="e48"><span class="env-name">定义-定理3.8.</span>
+    <div class="env def" id="e48"><span class="env-name">定义定理3.8.</span>
       极限
       \[\lim_{n\to\infty}\Bigl(1+\frac{1}{n}\Bigr)^n\]
-      存在，用 <em>\(\mathrm{e}\)</em> 表示。\(\mathrm{e}\)的前9位数字为\(\mathrm{e}\approx 2.718281828\ldots\)。以\(\mathrm{e}\)为底的对数称为<em>自然对数</em>。</div>
+      存在，用 <em>\(\mathrm{e}\)</em> 表示。\(\mathrm{e}\) 的前9位数字为 \(\mathrm{e}\approx 2.718281828\ldots\)。以 \(\mathrm{e}\) 为底的对数称为<em>自然对数</em>。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      记题设中数列为\(\{a_n\}\)。首先，由于
+      记题设中数列为 \(\{a_n\}\)。首先，由于
       <div class="eqw" id="eq-star">\[\begin{aligned}
         a_n=\Bigl(1+\frac{1}{n}\Bigr)^n&=\sum_{k=0}^n\mathrm C_n^k\frac{1}{n^k}\\
         &=1+1+\sum_{k=2}^{n}\frac{n(n-1)\cdots (n-k+1)}{k!}\frac{1}{n^k}\\
@@ -444,9 +444,9 @@
         &amp;&lt;2+\sum_{k=2}^{n}\frac{1}{k!}\Bigl(1-\frac{1}{n+1}\Bigr)\cdots\Bigl(1-\frac{k-1}{n+1}\Bigr)\\
         &amp;&lt;2+\sum_{k=2}^{n+1}\frac{1}{k!}\Bigl(1-\frac{1}{n+1}\Bigr)\cdots\Bigl(1-\frac{k-1}{n+1}\Bigr)=a_{n+1},
       \end{aligned}\]</div>
-      故\(\{a_n\}\)单调递增。另一方面，由<a class="eqref" href="#eq-star">\((*)\)</a>可知
+      故 \(\{a_n\}\) 单调递增。另一方面，由<a class="eqref" href="#eq-star">\((*)\)</a>可知
       \[a_n&lt;2+\frac{1}{2!}+\frac{1}{3!}+\cdots+\frac{1}{n!}&lt;2+\frac{1}{2\times 1}+\frac{1}{3\times 2}+\cdots+\frac{1}{n(n-1)}=3-\frac{1}{n}&lt;3,\]
-      故\(\{a_n\}\)单调有界，所以收敛。
+      故 \(\{a_n\}\) 单调有界，所以收敛。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e49"><span class="env-name">注记3.9.</span>
@@ -454,99 +454,99 @@
       \[\lim_{n\to\infty}\Bigl(1+\frac{1}{n}\Bigr)^n=\mathrm{e}=\sum_{k=0}^\infty\frac{1}{k!}.\]</div>
 
     <div class="env rem" id="e50"><span class="env-name">思考3.10.</span>
-      设数列\(\{c_n\}\)满足
+      设数列 \(\{c_n\}\) 满足
       \[c_n=\sqrt{a_1+b_1\sqrt{a_2+b_2\sqrt{a_3+\cdots+b_{n-1}\sqrt{a_n}}}},\]
-      其中\(a_n,b_n>0\)。讨论\(\{c_n\}\)的敛散性。</div>
+      其中 \(a_n,b_n>0\)。讨论 \(\{c_n\}\) 的敛散性。</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      我们断言：\(\{c_n\}\)收敛当且仅当判别列\(\{\delta_n\}\)有界，其中
+      我们断言：\(\{c_n\}\) 收敛当且仅当判别列 \(\{\delta_n\}\) 有界，其中
       \[\delta_n:=2^{-n}\ln a_n+\sum_{k=1}^{n-1}2^{-k}\ln b_k.\]
-      先将\(c_n\)进行变形：
+      先将 \(c_n\) 进行变形：
       \[\begin{aligned}
         c_n&=\sqrt{a_1+\sqrt{b_1^2a_2+b_1^2b_2\sqrt{a_3+\cdots+b_{n-1}\sqrt{a_n}}}}\\
         &=\sqrt{a_1+\sqrt{b_1^2a_2+\sqrt{b_1^4b_2^2a_3+\cdots+b_{n-1}\sqrt{a_n}}}}\\
         &=\cdots\\
         &:=\sqrt{x_1+\sqrt{x_2+\cdots+\sqrt{x_n}}},
       \end{aligned}\]
-      其中诸\(x_i\)可以递归地得到。特殊地，
+      其中诸 \(x_i\) 可以递归地得到。特殊地，
       \[x_n=b_1^{2^{n-1}}b_2^{2^{n-2}}\cdots b_{n-1}^{2}a_n.\]
-      <p>我们来看转化后的情形。由于\(\{c_n\}\)显然递增，因此其收敛等价于其有界。</p>
-      <p>\((\Rightarrow)\) 设\(\{c_n\}\)有上界\(M\)，则\(M\ge c_n\ge x_n^{1/2^n}\)，即
+      <p>我们来看转化后的情形。由于 \(\{c_n\}\) 显然递增，因此其收敛等价于其有界。</p>
+      <p>\((\Rightarrow)\) 设 \(\{c_n\}\) 有上界 \(M\)，则 \(M\ge c_n\ge x_n^{1/2^n}\)，即
       \[\frac{\ln x_n}{2^n}=2^{-n}\ln a_n+\sum_{k=1}^{n-1}2^{-k}\ln b_k=\delta_n\]
       有界。</p>
-      <p>\((\Leftarrow)\) 设\(\delta_n=\ln x_n/2^n\)有上界\(M\)，则\(x_n\le M^{2^n}\)，从而
+      <p>\((\Leftarrow)\) 设 \(\delta_n=\ln x_n/2^n\) 有上界 \(M\)，则 \(x_n\le M^{2^n}\)，从而
       \[c_n\le\sqrt{M^2+\sqrt{M^{2^2}+\cdots+\sqrt{M^{2^n}}}}\le M\sqrt{1+\sqrt{1+\cdots}}\le \frac{\sqrt{5}+1}{2}M\]
       有界，其中最后一步是因为注记3.3。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e51"><span class="env-name">例题3.11.</span>
-      设\(x_n\) 是方程 \(x+x^2+\cdots+x^n=1\) 在 \([0,1]\) 中的根。证明：\(\{x_n\}\)收敛，并求其极限。</div>
+      设 \(x_n\) 是方程 \(x+x^2+\cdots+x^n=1\) 在 \([0,1]\) 中的根。证明：\(\{x_n\}\) 收敛，并求其极限。</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      若\(x_n\le x_{n+1}\)，则
+      若 \(x_n\le x_{n+1}\)，则
       \[1=x_n+x_n^2+\cdots+x_n^n&lt;x_{n+1}+x_{n+1}^2+\cdots+x_{n+1}^n+x_{n+1}^{n+1}=1,\]
-      矛盾。因此\(x_n>x_{n+1}\)恒成立，即\(\{x_n\}\)单调递减。结合\(x_n>0\)，得\(\{x_n\}\)收敛，设极限为\(a\)。
+      矛盾。因此 \(x_n>x_{n+1}\) 恒成立，即 \(\{x_n\}\) 单调递减。结合 \(x_n>0\)，得 \(\{x_n\}\) 收敛，设极限为 \(a\)。
       <p>对递推式两边取极限，得
       \[1=\lim_{n\to\infty}(x_n+x_n^2+\cdots+x_n^n)=\lim_{n\to\infty}\frac{x_n(1-x_n^n)}{1-x_n}=\frac{a(1-0)}{1-a}\ \implies \ a=\frac{1}{2},\]
-      其中\(x_n^n\to 0\)是因为\(0&lt;x_n^n&lt;x_2^n\to0\)与迫敛性。
+      其中 \(x_n^n\to 0\) 是因为 \(0&lt;x_n^n&lt;x_2^n\to0\) 与迫敛性。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e52"><span class="env-name">注记3.12.</span>
-      上述证明中\(x_n^n\to0\)的论证是必要的。换句话说，虽然\(0&lt;a&lt;1\)能推出\(a^n\to 0\)，但\(0&lt;a_n&lt;1\)并不能推出\(a_n^n\to 0\)。比如令\(a_n=1-1/n\)，但熟知\(a_n^n\to\mathrm{e}^{-1}\)。</div>
+      上述证明中 \(x_n^n\to0\) 的论证是必要的。换句话说，虽然 \(0&lt;a&lt;1\) 能推出 \(a^n\to 0\)，但 \(0&lt;a_n&lt;1\) 并不能推出 \(a_n^n\to 0\)。比如令 \(a_n=1-1/n\)，但熟知 \(a_n^n\to\mathrm{e}^{-1}\)。</div>
 
     <div class="env thm" id="e53"><span class="env-name">例题3.13.</span>
-      设\(E\)是非空有上界的数集，且\(\sup E\notin E\)。证明：存在单调递增的数列\(\{a_n\}\subset E\)，使得\(\displaystyle \lim_{n\to\infty}a_n=\sup E\)。</div>
+      设 \(E\) 是非空有上界的数集，且 \(\sup E\notin E\)。证明：存在单调递增的数列 \(\{a_n\}\subset E\)，使得 \(\displaystyle \lim_{n\to\infty}a_n=\sup E\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      记\(a=\sup E\)。我们递归地确定\(a_n\)：记\(\varepsilon_1=1\)，存在\(a_1\in E\)使得\(a-1&lt;a_1&lt;a\)；假设前\(n-1\)项已经取定，记\(\varepsilon_n=\min\{1/n,a-a_{n-1}\}\)，取\(a_n\in E\)满足
+      记 \(a=\sup E\)。我们递归地确定 \(a_n\)：记 \(\varepsilon_1=1\)，存在 \(a_1\in E\) 使得 \(a-1&lt;a_1&lt;a\)；假设前 \(n-1\) 项已经取定，记 \(\varepsilon_n=\min\{1/n,a-a_{n-1}\}\)，取 \(a_n\in E\) 满足
       \[a-\varepsilon_n&lt;a_n&lt;a,\]
-      很明显，得到的\(\{a_n\}\)单调递增，且\(a_n\to a\)。
+      很明显，得到的 \(\{a_n\}\) 单调递增，且 \(a_n\to a\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e54"><span class="env-name">命题3.14.</span>
-      任意数列\(\{a_n\}\)都存在单调子列。</div>
+      任意数列 \(\{a_n\}\) 都存在单调子列。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      若存在某个正整数\(k\)，使得\(\{a_{n+k}\}\)无最大项，则取\(n_1=k+1\)，总存在\(n_2>n_1\)，使得\(a_{n_2}>a_{n_1}\)，同理可以取出整个子列\(\{a_{n_k}\}\)，它单调递增。
-      <p>若对任意正整数\(k\)，\(\{a_{n+k}\}\)都有最大项，则取\(a_{n_1}\)为\(\{a_{n+1}\}\)的最大项，\(a_{n_2}\)为\(\{a_{n+n_1}\}\)中的最大项，以此类推取出整个子列\(\{a_{n_k}\}\)，它单调递减。
+      若存在某个正整数 \(k\)，使得 \(\{a_{n+k}\}\) 无最大项，则取 \(n_1=k+1\)，总存在 \(n_2>n_1\)，使得 \(a_{n_2}>a_{n_1}\)，同理可以取出整个子列 \(\{a_{n_k}\}\)，它单调递增。
+      <p>若对任意正整数 \(k\)，\(\{a_{n+k}\}\) 都有最大项，则取 \(a_{n_1}\) 为 \(\{a_{n+1}\}\) 的最大项，\(a_{n_2}\) 为 \(\{a_{n+n_1}\}\) 中的最大项，以此类推取出整个子列 \(\{a_{n_k}\}\)，它单调递减。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e55"><span class="env-name">定理3.15（致密性定理）.</span>
       有界数列必存在收敛子列。</div>
 
     <div class="env def" id="e56"><span class="env-name">定义3.16.</span>
-      对数列\(\{a_n\}\)，若对任意\(\varepsilon>0\)，都存在\(N>0\)，使得对任意\(m,n>N\)，都有
+      对数列 \(\{a_n\}\)，若对任意 \(\varepsilon>0\)，都存在 \(N>0\)，使得对任意 \(m,n>N\)，都有
       \[|a_n-a_m|&lt;\varepsilon,\]
-      则称\(\{a_n\}\)为 <em>Cauchy列</em>。</div>
+      则称 \(\{a_n\}\) 为 <em>Cauchy列</em>。</div>
 
     <div class="env thm" id="e57"><span class="env-name">定理3.17（Cauchy收敛准则）.</span>
-      \(\{a_n\}\)收敛的充要条件是\(\{a_n\}\)为Cauchy列。</div>
+      \(\{a_n\}\) 收敛的充要条件是 \(\{a_n\}\) 为Cauchy列。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \((\Rightarrow)\) 若\(a_n\to a\)，则对任意\(\varepsilon>0\)，存在\(N>0\)，使得对任意\(m,n>N\)，有
+      \((\Rightarrow)\) 若 \(a_n\to a\)，则对任意 \(\varepsilon>0\)，存在 \(N>0\)，使得对任意 \(m,n>N\)，有
       \[|a_m-a|&lt;\frac{\varepsilon}{2},\quad |a_n-a|&lt;\frac{\varepsilon}{2},\]
       因此
       \[|a_n-a_m|\le |a_m-a|+|a_n-a|&lt;\varepsilon,\]
-      从而\(\{a_n\}\)是 Cauchy列。
-      <p>\((\Leftarrow)\) 由条件知对任意\(\varepsilon>0\)，都存在\(N>0\)，使得对任意\(n>N\)，都有\(|a_n-a_{N+1}|&lt;\varepsilon\)。取
+      从而 \(\{a_n\}\) 是 Cauchy列。
+      <p>\((\Leftarrow)\) 由条件知对任意 \(\varepsilon>0\)，都存在 \(N>0\)，使得对任意 \(n>N\)，都有 \(|a_n-a_{N+1}|&lt;\varepsilon\)。取
       \[M=|a_1|+\cdots+|a_N|+|a_{N+1}|+\varepsilon,\]
-      则\(|a_n|\le M\)恒成立，从而\(\{a_n\}\)有界，有一个收敛子列\(\{a_{n_k}\}\)，设\(a_{n_k}\to a\)。由条件知对\(n>N\)，
+      则 \(|a_n|\le M\) 恒成立，从而 \(\{a_n\}\) 有界，有一个收敛子列 \(\{a_{n_k}\}\)，设 \(a_{n_k}\to a\)。由条件知对 \(n>N\)，
       \[a_{n_k}-\varepsilon&lt;a_n&lt;a_{n_k}+\varepsilon,\]
-      其中\(n_k>N\)。两边对\(k\)取极限，得到\(|a_n-a|&lt;\varepsilon\)，因此\(\{a_n\}\to a\)，得证。
+      其中 \(n_k>N\)。两边对 \(k\) 取极限，得到 \(|a_n-a|&lt;\varepsilon\)，因此 \(\{a_n\}\to a\)，得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e58"><span class="env-name">推论3.18.</span>
-      \(\{a_n\}\)不收敛的充要条件是存在\(\varepsilon_0>0\)，使得对任意\(N>0\)，存在\(m,n>N\)，使得\(|a_n-a_m|\ge \varepsilon_0\)。</div>
+      \(\{a_n\}\) 不收敛的充要条件是存在 \(\varepsilon_0>0\)，使得对任意 \(N>0\)，存在 \(m,n>N\)，使得 \(|a_n-a_m|\ge \varepsilon_0\)。</div>
 
     <h3 id="s4">4. 数列极限补遗</h3>
 
     <h4 id="s4-1">4.1 Stolz定理</h4>
 
     <div class="env thm" id="e59"><span class="env-name">定理4.1（Stolz）.</span>
-      设\(\{a_n\}\)、\(\{b_n\}\)满足以下两个条件之一：
+      设 \(\{a_n\}\)、\(\{b_n\}\) 满足以下两个条件之一：
       <ul>
-        <li><strong>\(0/0\)型</strong>&#8195;\(\{a_n\}\)、\(\{b_n\}\)都是无穷小数列，其中\(\{a_n\}\)严格单调递减；</li>
-        <li><strong>\(*/\infty\)型</strong>&#8195;\(\{a_n\}\)为递增的无穷大数列。</li>
+        <li><strong>\(0/0\) 型</strong>&#8195;\(\{a_n\}\)、\(\{b_n\}\) 都是无穷小数列，其中 \(\{a_n\}\) 严格单调递减；</li>
+        <li><strong>\(*/\infty\) 型</strong>&#8195;\(\{a_n\}\) 为递增的无穷大数列。</li>
       </ul>
       若又存在
       \[\lim_{n\to\infty}\frac{b_{n+1}-b_n}{a_{n+1}-a_n}=L,\]
@@ -554,10 +554,10 @@
       \[\lim_{n\to\infty}\frac{b_n}{a_n}=L.\]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      只证明\(*/\infty\)型。我们证明
+      只证明 \(*/\infty\) 型。我们证明
       \[\liminf_{n\to\infty}\frac{b_{n+1}-b_n}{a_{n+1}-a_n}\le \liminf_{n\to\infty}\frac{b_n}{a_n}\le\limsup_{n\to\infty}\frac{b_n}{a_n}\le \limsup_{n\to\infty}\frac{b_{n+1}-b_n}{a_{n+1}-a_n}.\]
-      只证明最左侧的不等式。设\(\displaystyle \liminf_{n\to\infty}(b_{n+1}-b_n)/(a_{n+1}-a_n)=m\)，下证对任意\(\varepsilon>0\)都有\[\liminf_{n\to\infty}\frac{b_n}{a_n}\ge m-\varepsilon.\]
-      <p>任意\(\varepsilon>0\)都存在正整数\(N\)，使得\((b_{n+1}-b_n)/(a_{n+1}-a_n)>m-\varepsilon\)对\(n\ge N\)成立。那么
+      只证明最左侧的不等式。设 \(\displaystyle \liminf_{n\to\infty}(b_{n+1}-b_n)/(a_{n+1}-a_n)=m\)，下证对任意 \(\varepsilon>0\) 都有 \[\liminf_{n\to\infty}\frac{b_n}{a_n}\ge m-\varepsilon.\]
+      <p>任意 \(\varepsilon>0\) 都存在正整数 \(N\)，使得 \((b_{n+1}-b_n)/(a_{n+1}-a_n)>m-\varepsilon\) 对 \(n\ge N\) 成立。那么
       \[b_{n+1}-(m-\varepsilon)a_{n+1}>b_n-(m-\varepsilon)a_n>\cdots>b_N-(m-\varepsilon)a_N.\]
       因此
       \[\frac{b_n}{a_n}>\frac{b_N-(m-\varepsilon)a_N}{a_n}+(m-\varepsilon),\]
@@ -565,11 +565,11 @@
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e60"><span class="env-name">例题4.2.</span>
-      对数列\(\{a_n\}\)、\(\{b_n\}\)，若\(\displaystyle \lim_{n\to\infty}a_n=a\)、\(\displaystyle \lim_{n\to\infty}b_n=b\)，证明：
+      对数列 \(\{a_n\}\)、\(\{b_n\}\)，若 \(\displaystyle \lim_{n\to\infty}a_n=a\)、\(\displaystyle \lim_{n\to\infty}b_n=b\)，证明：
       \[\lim_{n\to\infty}\frac{a_0b_n+a_1b_{n-1}+\cdots+a_{n-1}b_1+a_nb_0}{n}=ab.\]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(a_n=a+a'_n\)，则\(a'_n\to0\)。记\(\{b_n\}\)有正的上界\(M\)，则
+      设 \(a_n=a+a'_n\)，则 \(a'_n\to0\)。记 \(\{b_n\}\) 有正的上界 \(M\)，则
       \[\begin{aligned}
         &\phantom{=}\ \ \Bigl|\frac{a_1 b_n + a_2 b_{n-1} + \cdots + a_n b_1}{n}-ab\Bigr|\\
         &\le \Bigl|a\cdot \frac{b_n +b_{n-1} + \cdots +b_1}{n}-ab\Bigr|+\Bigl|\frac{a'_1 b_n + a'_2 b_{n-1} + \cdots + a'_n b_1}{n}\Bigr|\\
@@ -582,46 +582,46 @@
     <h4 id="s4-2">4.2 压缩映射原理</h4>
 
     <div class="env def" id="e61"><span class="env-name">定义4.3.</span>
-      若定义域为\(D\)的函数\(f(x)\)与常数\(\gamma\in(0,1)\)满足
+      若定义域为 \(D\) 的函数 \(f(x)\) 与常数 \(\gamma\in(0,1)\) 满足
       \[|f(x)-f(y)|\le \gamma|x-y|,\quad x,y\in D.\]
-      则称\(f(x)\)为一个<em>压缩映射</em>，\(\gamma\)称为<em>压缩常数</em>。</div>
+      则称 \(f(x)\) 为一个<em>压缩映射</em>，\(\gamma\) 称为<em>压缩常数</em>。</div>
 
     <div class="env thm" id="e62"><span class="env-name">定理4.4（Banach）.</span>
-      设定义在闭区间上的函数\(f(x)\)为压缩映射，则
+      设定义在闭区间上的函数 \(f(x)\) 为压缩映射，则
       <ul>
-        <li>\(f(x)\)有唯一的不动点\(\xi=f(\xi)\)；</li>
-        <li>对任何初值\(x_0\)，由递推式\(x_{n+1}=f(x_n)\)确定的数列收敛到\(\xi\)；</li>
-        <li>设\(\gamma\)为压缩常数，则有<em>先验估计</em>和<em>事后估计</em>
+        <li>\(f(x)\) 有唯一的不动点 \(\xi=f(\xi)\)；</li>
+        <li>对任何初值 \(x_0\)，由递推式 \(x_{n+1}=f(x_n)\) 确定的数列收敛到 \(\xi\)；</li>
+        <li>设 \(\gamma\) 为压缩常数，则有<em>先验估计</em>和<em>事后估计</em>
         \[|x_k-\xi|\le \frac{\gamma^k}{1-\gamma}|x_1-x_0|,\quad |x_k-\xi|\le \frac{\gamma}{1-\gamma}|x_k-x_{k-1}|.\]</li>
       </ul></div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      若\(f\)有两个不动点\(\xi\)、\(\xi'\)，则\(|\xi-\xi'|=|f(\xi)-f(\xi')|\le \gamma|\xi-\xi'|\le |\xi-\xi'|\)，要求\(\xi=\xi'\)。
-      <p>考虑定理中的数列\(\{x_n\}\)，则\(|x_{n+1}-x_n|=|f(x_n)-f(x_{n-1})|\le \gamma|x_n-x_{n-1}|\)，归纳知
+      若 \(f\) 有两个不动点 \(\xi\)、\(\xi'\)，则 \(|\xi-\xi'|=|f(\xi)-f(\xi')|\le \gamma|\xi-\xi'|\le |\xi-\xi'|\)，要求 \(\xi=\xi'\)。
+      <p>考虑定理中的数列 \(\{x_n\}\)，则 \(|x_{n+1}-x_n|=|f(x_n)-f(x_{n-1})|\le \gamma|x_n-x_{n-1}|\)，归纳知
       \[|x_{n+1}-x_n|\le \gamma^{n-k}|x_{k+1}-x_k|,\quad n>k\ge 0.\]
-      因此对\(n>k\ge 0\)，
+      因此对 \(n>k\ge 0\)，
       \[\begin{aligned}
         |x_n-x_k|&\le |x_n-x_{n-1}|+|x_{n-1}-x_{n-2}|+\cdots+|x_{k+1}-x_k|\\
         &\le (\gamma^{n-k-1}+\gamma^{n-k-2}+\cdots+1)|x_{k+1}-x_k|\\
         &=\frac{1-\gamma^{n-k}}{1-\gamma}|x_{k+1}-x_k|,
       \end{aligned}\]
-      由于\(|x_{k+1}-x_k|\le \gamma^k|x_1-x_0|\)，因此
+      由于 \(|x_{k+1}-x_k|\le \gamma^k|x_1-x_0|\)，因此
       \[|x_n-x_k|\le \frac{\gamma^k-\gamma^{n}}{1-\gamma}|x_{1}-x_0|\le \frac{\gamma^k}{1-\gamma}|x_{1}-x_0|,\quad n>k\ge 0.\]
-      根据Cauchy收敛准则，\(\{x_n\}\)收敛，不难发现其极限\(\xi\)就是\(f(x)\)的不动点。
-      <p>对上面两个不等式两端取极限\(n\to\infty\)，得到
+      根据Cauchy收敛准则，\(\{x_n\}\) 收敛，不难发现其极限 \(\xi\) 就是 \(f(x)\) 的不动点。
+      <p>对上面两个不等式两端取极限 \(n\to\infty\)，得到
       \[|x_k-\xi|\le \frac{\gamma^k}{1-\gamma}|x_1-x_0|;\quad |x_k-\xi|\le \frac{1}{1-\gamma}|x_{k+1}-x_k|\le \frac{\gamma}{1-\gamma}|x_k-x_{k-1}|,\]
       所有结论证毕。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e63"><span class="env-name">定理4.5.</span>
-      如果将压缩映射定义中的\(\le \)改为\(&lt;\)，则压缩常数\(\gamma=1\)时，命题也正确。</div>
+      如果将压缩映射定义中的 \(\le \) 改为 \(&lt;\)，则压缩常数 \(\gamma=1\) 时，命题也正确。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      若\(f\)有两个不动点\(\xi\)、\(\xi'\)，则\(|\xi-\xi'|=|f(\xi)-f(\xi')|&lt;|\xi-\xi'|\)，要求\(\xi=\xi'\)。考虑到\(f(a)-a\ge 0\ge f(b)-b\)，因此\(f\)有唯一不动点\(\xi\)。所以
+      若 \(f\) 有两个不动点 \(\xi\)、\(\xi'\)，则 \(|\xi-\xi'|=|f(\xi)-f(\xi')|&lt;|\xi-\xi'|\)，要求 \(\xi=\xi'\)。考虑到 \(f(a)-a\ge 0\ge f(b)-b\)，因此 \(f\) 有唯一不动点 \(\xi\)。所以
       \[0\le |x_{n+1}-\xi|=|f(x_n)-f(\xi)|\le |x_n-\xi|,\]
-      导致\(\bigl\{|x_n-\xi|\bigr\}\)收敛，设极限为\(r\)。由条件知\(\{x_n\}\)有收敛子列\(x_{n_k}\to x^*\)，则\(|x^*-\xi|=r\)。但
+      导致 \(\bigl\{|x_n-\xi|\bigr\}\) 收敛，设极限为 \(r\)。由条件知 \(\{x_n\}\) 有收敛子列 \(x_{n_k}\to x^*\)，则 \(|x^*-\xi|=r\)。但
       \[r=\lim_{k\to\infty}|x_{n_k+1}-\xi|=|f(x^*)-f(\xi)|&lt;|x^*-\xi|=r,\]
-      取等条件成立，要求\(x^*=\xi\)。所以\(r=0\)，从而\(\{x_n\}\)收敛到\(\xi\)。
+      取等条件成立，要求 \(x^*=\xi\)。所以 \(r=0\)，从而 \(\{x_n\}\) 收敛到 \(\xi\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e64"><span class="env-name">例题4.6.</span>
@@ -630,27 +630,27 @@
       收敛，并求其极限。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      考虑函数\(f(x)=\sqrt{2+x}\)，我们来验证压缩映射条件：
+      考虑函数 \(f(x)=\sqrt{2+x}\)，我们来验证压缩映射条件：
       \[|f(x)-f(y)|=|\sqrt{2+x}-\sqrt{2+y}|=\frac{|x-y|}{\sqrt{2+x}+\sqrt{2+y}}&lt;\frac{|x-y|}{2\sqrt{2}},\]
-      因此\(f(x)\)是以\(\gamma=1/2\sqrt{2}\)为压缩常数的压缩映射。考虑闭区间\([0,2]\)，所以原数列收敛，极限为\(f(x)\)的唯一不动点2。
+      因此 \(f(x)\) 是以 \(\gamma=1/2\sqrt{2}\) 为压缩常数的压缩映射。考虑闭区间 \([0,2]\)，所以原数列收敛，极限为 \(f(x)\) 的唯一不动点2。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e65"><span class="env-name">例题4.7.</span>
-      给定闭区间\([a,b]\)，函数\(f(x)\colon [a,b]\to[a,b]\)满足
+      给定闭区间 \([a,b]\)，函数 \(f(x)\colon [a,b]\to[a,b]\) 满足
       \[|f(x)-f(y)|\le |x-y|,\]
-      考虑递推式\(x_{n+1}=(x_n+f(x_n))/2\)，证明：对任意初值\(x_1\in[a,b]\)，\(\{x_n\}\)极限存在。</div>
+      考虑递推式 \(x_{n+1}=(x_n+f(x_n))/2\)，证明：对任意初值 \(x_1\in[a,b]\)，\(\{x_n\}\) 极限存在。</div>
 
     <div class="env rem" id="e66"><span class="env-name">注记4.8.</span>
-      考虑函数\(g(x)=(x+f(x))/2\)，它是否满足压缩映射条件？
+      考虑函数 \(g(x)=(x+f(x))/2\)，它是否满足压缩映射条件？
       \[|g(x)-g(y)|=\Bigl|\frac{x+f(x)}{2}-\frac{y+f(y)}{2}\Bigr|\le \frac{1}{2}|x-y|+\frac{1}{2}|f(x)-f(y)|\le |x-y|.\]
-      但这里压缩常数\(\gamma=1\)，不符合条件。事实上，若令\(f(x)=x\)，则\(g(x)=x\)，不存在更小的压缩常数。因此压缩映射在这里不适用，必须另辟蹊径。</div>
+      但这里压缩常数 \(\gamma=1\)，不符合条件。事实上，若令 \(f(x)=x\)，则 \(g(x)=x\)，不存在更小的压缩常数。因此压缩映射在这里不适用，必须另辟蹊径。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       由于
       \[x_{n+1}-x_n=\frac12(x_n-x_{n-1})+\frac12 \bigl(f(x_n)-f(x_{n-1})\bigr),\]
       结合
       \[|f(x)-f(y)|\le |x-y|\]
-      可知\(x_{n+1}-x_n\)与\(x_n-x_{n-1}\)同号，因此\(\{x_n\}\)单调，结合明显的\(a\le x_n\le b\)知极限存在。
+      可知 \(x_{n+1}-x_n\) 与 \(x_n-x_{n-1}\) 同号，因此 \(\{x_n\}\) 单调，结合明显的 \(a\le x_n\le b\) 知极限存在。
       <span class="qed">∎</span></div>
 
   </article>

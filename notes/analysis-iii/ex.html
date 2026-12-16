@@ -116,7 +116,7 @@
     <h4 id="s1-1">1.1 内积、范数与等价范数</h4>
     <ol class="prob">
       <li><span class="lab">1.</span>对于 \(\mathbb{R}^{n}\) 中的 Euclid 范数，
-<ol class="alpha"><li>求证 \(x,y\in\mathbb{R}^{n}\) 正向平行当且仅当 \(\|x+y\|=\|x\|+\|y\|\).</li><li>求证 \(\bigl|\|x\|-\|y\|\bigr|\le\|x-y\|\).</li><li>若 \(\langle x,y\rangle=0\)，我们称 \(x,y\) 正交。证明下面的“Pythagorean 定理”：若 \(x,y\) 正交，则\[
+<ol class="alpha"><li>求证 \(x,y\in\mathbb{R}^{n}\) 正向平行当且仅当 \(\|x+y\|=\|x\|+\|y\|\).</li><li>求证 \(\bigl|\|x\|-\|y\|\bigr|\le\|x-y\|\).</li><li>若 \(\langle x,y\rangle=0\)，我们称 \(x,y\) 正交。证明下面的“Pythagorean 定理”：若 \(x,y\) 正交，则 \[
 \|x+y\|^{2}=\|x\|^{2}+\|y\|^{2}.
 \]
 </li><li>证明“平行四边形定理”：\[
@@ -216,14 +216,14 @@ g(x,y)=\frac{|x|^{\alpha}|y|^{\beta}}{x^{4}+y^{2}},
       <li><span class="lab">28.</span>设 \(f_{k}:D\subset\mathbb{R}^{n}\to\mathbb{R}^{m}\)，\(k\in\mathbb{N}^{*}\) 为一列连续映射。求证：若 \(\{f_{k}\}\) 一致收敛，则极限函数在 \(D\) 上连续。
 </li>
       <li><span class="lab">29.</span>设 \(f(x,y):D\subset\mathbb{R}^{2}\to\mathbb{R}\) 分别关于 \(x\) 和 \(y\) 连续，求证：
-<ol class="alpha"><li>若 \(f(x,y)\) 关于 \(x\) 对 \(y\) 一致连续，即\[
+<ol class="alpha"><li>若 \(f(x,y)\) 关于 \(x\) 对 \(y\) 一致连续，即 \[
 \begin{gathered}
 \forall x_{0},\ \forall\varepsilon&gt;0,\ \exists\delta&gt;0,\ \text{使得}\ \forall y,\ (x_{0},y),(x,y)\in D,\\
 \text{当}\ |x-x_{0}|&lt;\delta\ \text{时},\ |f(x,y)-f(x_{0},y)|&lt;\varepsilon,
 \end{gathered}
 \]
 则 \(f:D\to\mathbb{R}\) 连续；
-</li><li>若 \(f\) 在 \(D\) 上对于 \(x\) 局部满足关于 \(y\) 一致的 Lipschitz 条件\[
+</li><li>若 \(f\) 在 \(D\) 上对于 \(x\) 局部满足关于 \(y\) 一致的 Lipschitz 条件 \[
 \begin{gathered}
 \forall(x_{0},y_{0})\in D,\ \exists r&gt;0,\ L&gt;0,\ \text{使得}\\
 \forall(x_{1},y),(x_{2},y)\in D\cap B_{r}\bigl((x_{0},y_{0})\bigr),\\
@@ -342,10 +342,10 @@ f^{\prime\prime}_{xy}(x_{0},y_{0})=f^{\prime\prime}_{yx}(x_{0},y_{0}).
 f(tx_{1},\dots,tx_{n})=t^{\alpha}f(x_{1},\dots,x_{n}),
 \]
 我们称 \(f\) 是一个 \(\alpha\) 次齐次函数。求证：
-<ol class="alpha"><li>若 \(f\in C^{1}(D)\)，\(f\) 是一个 \(\alpha\) 次齐次函数当且仅当\[
+<ol class="alpha"><li>若 \(f\in C^{1}(D)\)，\(f\) 是一个 \(\alpha\) 次齐次函数当且仅当 \[
 \sum_{i=1}^{n}x_{i}\frac{\partial f}{\partial x_{i}}(x)=\alpha f(x);
 \]
-</li><li>若 \(f\in C^{m}(D)\)，\(f\) 是一个 \(\alpha\) 次齐次函数，则\[
+</li><li>若 \(f\in C^{m}(D)\)，\(f\) 是一个 \(\alpha\) 次齐次函数，则 \[
 \Bigl(\sum_{i=1}^{n}x_{i}\frac{\partial}{\partial x_{i}}\Bigr)^{m}f=\alpha(\alpha-1)\cdots(\alpha-m+1)f.
 \]
 </li></ol></li>
@@ -394,7 +394,7 @@ F_{n}(x_{1},\dots,x_{n},r,\theta_{1},\dots,\theta_{n-1})=r^{2}\sin^{2}\theta_{1}
 \end{cases}
 \]
 求证：
-<ol class="alpha"><li>\(F_{i}(x_{1},\dots,x_{n},r,\theta_{1},\dots,\theta_{n-1})\equiv0\)，\(i=1,\dots,n\)；</li><li>直角坐标相对于球坐标的 Jacobi 行列式为\[
+<ol class="alpha"><li>\(F_{i}(x_{1},\dots,x_{n},r,\theta_{1},\dots,\theta_{n-1})\equiv0\)，\(i=1,\dots,n\)；</li><li>直角坐标相对于球坐标的 Jacobi 行列式为 \[
 J_{x}(r,\theta)=r^{n-1}\sin^{n-2}\theta_{1}\sin^{n-3}\theta_{2}\cdots\sin\theta_{n-2}.
 \]
 </li></ol></li>
@@ -454,10 +454,10 @@ g\circ f\circ h\,(x_{1},x_{2},\dots,x_{n})=(x_{1},x_{2},\dots,x_{l},0,0,\dots,0)
 </li>
       <li><span class="lab">67.</span>设 \(\triangle ABC\) 为正三角形，边长为 \(a\)，任取 \(\triangle ABC\) 内一点 \(P\)，向三边做垂线，分别交于 \(D,E,F\) 三点，求 \(\triangle DEF\) 面积的最大值。
 </li>
-      <li><span class="lab">68.</span><ol class="alpha"><li>设 \(n\in\mathbb{N}^{*}\) 且 \(a_{1},a_{2},\dots,a_{n}&gt;0\)。证明\[
+      <li><span class="lab">68.</span><ol class="alpha"><li>设 \(n\in\mathbb{N}^{*}\) 且 \(a_{1},a_{2},\dots,a_{n}&gt;0\)。证明 \[
 \Bigl(\prod_{i=1}^{n}a_{i}\Bigr)^{\frac1n}=\min\Bigl\{\frac1n\sum_{i=1}^{n}a_{i}x_{i}\ \Big|\ (\forall i),\ x_{i}&gt;0\ \text{且}\ \prod_{i=1}^{n}x_{i}=1\Bigr\}.
 \]
-</li><li>由此推出若 \(b_{1},b_{2},\dots,b_{n}&gt;0\)，则有\[
+</li><li>由此推出若 \(b_{1},b_{2},\dots,b_{n}&gt;0\)，则有 \[
 \Bigl(\prod_{i=1}^{n}a_{i}\Bigr)^{\frac1n}+\Bigl(\prod_{i=1}^{n}b_{i}\Bigr)^{\frac1n}\le\Bigl(\prod_{i=1}^{n}(a_{i}+b_{i})\Bigr)^{\frac1n}.
 \]
 </li></ol></li>

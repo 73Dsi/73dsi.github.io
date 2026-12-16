@@ -81,80 +81,80 @@
     <h3 id="s1">1. 线性空间及其子空间</h3>
 
     <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
-      设\(\mathbb{F}\)是一个域，\(V\)是非空集合。如果\(V\)上有两个运算（称为加法和数乘）
+      设 \(\mathbb{F}\) 是一个域，\(V\) 是非空集合。如果 \(V\) 上有两个运算（称为加法和数乘）
       \[+\colon V\times V\to V,\quad \cdot\colon \mathbb{F}\times V\to V,\]
       满足
       <ul>
-        <li>\((V,+)\)是交换群；</li>
-        <li><strong>规范性</strong> 设\(\alpha\in V\)，则\(1\cdot \alpha=\alpha\)。</li>
-        <li><strong>数乘相容性</strong> 设\(k,l\in \mathbb{F}\)，\(\alpha\in V\)，则\(k\cdot(l\cdot\alpha)=(k\cdot l)\cdot\alpha\)。</li>
-        <li><strong>分配律之一</strong> 设\(k,l\in \mathbb{F}\)，\(\alpha\in V\)，则\((k+l)\cdot\alpha=k\cdot\alpha+l\cdot\alpha\)；</li>
-        <li><strong>分配律之二</strong> 设\(k\in \mathbb{F}\)，\(\alpha,\beta\in V\)，则\(k\cdot(\alpha+\beta)=k\cdot\alpha+k\cdot\beta\)，</li>
+        <li>\((V,+)\) 是交换群；</li>
+        <li><strong>规范性</strong> 设 \(\alpha\in V\)，则 \(1\cdot \alpha=\alpha\)。</li>
+        <li><strong>数乘相容性</strong> 设 \(k,l\in \mathbb{F}\)，\(\alpha\in V\)，则 \(k\cdot(l\cdot\alpha)=(k\cdot l)\cdot\alpha\)。</li>
+        <li><strong>分配律之一</strong> 设 \(k,l\in \mathbb{F}\)，\(\alpha\in V\)，则 \((k+l)\cdot\alpha=k\cdot\alpha+l\cdot\alpha\)；</li>
+        <li><strong>分配律之二</strong> 设 \(k\in \mathbb{F}\)，\(\alpha,\beta\in V\)，则 \(k\cdot(\alpha+\beta)=k\cdot\alpha+k\cdot\beta\)，</li>
       </ul>
-      则称\((V,+,\cdot)\)是\(\mathbb{F}\)上的一个<em>线性空间(linear space)</em>。不致混淆时，也可直接称\(V\)是\(\mathbb{F}\)上的一个线性空间。</div>
+      则称 \((V,+,\cdot)\) 是 \(\mathbb{F}\) 上的一个<em>线性空间(linear space)</em>。不致混淆时，也可直接称 \(V\) 是 \(\mathbb{F}\) 上的一个线性空间。</div>
 
     <div class="env rem" id="e2"><span class="env-name">注记1.2.</span>
       线性空间有以下性质：
       <ul>
         <li>加法零元是唯一的，记为0；</li>
-        <li>对任意\(\alpha\in V\)，它的加法负元是唯一的，记为\(-\alpha\)；</li>
-        <li>对任意\(\alpha\in V\)，\(0\cdot\alpha=0\)；</li>
-        <li>对任意\(\alpha\in V\)，\(-1\cdot\alpha=-\alpha\)；</li>
-        <li>对任意\(k\in \mathbb{F}\)，\(k\cdot0=0\)。</li>
+        <li>对任意 \(\alpha\in V\)，它的加法负元是唯一的，记为 \(-\alpha\)；</li>
+        <li>对任意 \(\alpha\in V\)，\(0\cdot\alpha=0\)；</li>
+        <li>对任意 \(\alpha\in V\)，\(-1\cdot\alpha=-\alpha\)；</li>
+        <li>对任意 \(k\in \mathbb{F}\)，\(k\cdot0=0\)。</li>
       </ul></div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      \(\mathbb{F}\)是\(\mathbb{F}\)上的线性空间。\(\mathbb{F}^n\)是\(\mathbb{F}\)上的线性空间，其中加法和数乘都是逐分量运算。</div>
+      \(\mathbb{F}\) 是 \(\mathbb{F}\) 上的线性空间。\(\mathbb{F}^n\) 是 \(\mathbb{F}\) 上的线性空间，其中加法和数乘都是逐分量运算。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      若\(\mathbb{F}=\mathbb{C}\)，\(V=\mathbb{R}^2\)，在\(\mathbb{R}^2\)上定义加法和数乘
+      若 \(\mathbb{F}=\mathbb{C}\)，\(V=\mathbb{R}^2\)，在 \(\mathbb{R}^2\) 上定义加法和数乘
       \[\begin{aligned}
         +\colon \quad\mathbb{R}^2&amp;\to\mathbb{R}^2,\quad &amp;(a_1,b_1)+(a_2,b_2)=(a_1+a_2,b_1+b_2),\\
         \cdot\colon \quad\mathbb{C}\times\mathbb{R}^2&amp;\to\mathbb{R}^2,\quad &amp;(x+y\mathrm{i})(a,b)=(ax-by,ay+bx),
       \end{aligned}\]
-      可验证\(\mathbb{R}^2\)在上述加法和数乘下构成\(\mathbb{C}\)上的线性空间。这与\(\mathbb{R}^2\)作为\(\mathbb{R}\)上的线性空间不是同一个线性空间结构。</div>
+      可验证 \(\mathbb{R}^2\) 在上述加法和数乘下构成 \(\mathbb{C}\) 上的线性空间。这与 \(\mathbb{R}^2\) 作为 \(\mathbb{R}\) 上的线性空间不是同一个线性空间结构。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      记\(L^2[a,b]\)为\([a,b]\)上平方可积函数的集合。
+      记 \(L^2[a,b]\) 为 \([a,b]\) 上平方可积函数的集合。
       \[L^2[a,b]:=\Bigl\{f\colon [a,b]\to\mathbb{C}\Bigm|\int_a^b|f(x)|^2\,\mathrm{d}x&lt;\infty\Bigr\}\]
-      则\(L^2[a,b]\)是\(\mathbb{C}\)上的线性空间。</div>
+      则 \(L^2[a,b]\) 是 \(\mathbb{C}\) 上的线性空间。</div>
 
     <div class="env def" id="e3"><span class="env-name">定义1.3.</span>
-      设\(V\)是\(\mathbb{F}\)上的一个线性空间，如果非空子集\(W\subseteq V\)在\(V\)中的加法和数乘下也构成一个线性空间，则称\(W\)是\(V\)的一个<em>子空间(subspace)</em>。</div>
+      设 \(V\) 是 \(\mathbb{F}\) 上的一个线性空间，如果非空子集 \(W\subseteq V\) 在 \(V\) 中的加法和数乘下也构成一个线性空间，则称 \(W\) 是 \(V\) 的一个<em>子空间(subspace)</em>。</div>
 
     <div class="env rem" id="e4"><span class="env-name">注记1.4.</span>
-      要验证\(W\)是\(V\)的子空间，只需要验证3条：\(W\)非空、加法封闭、数乘封闭。</div>
+      要验证 \(W\) 是 \(V\) 的子空间，只需要验证3条：\(W\) 非空、加法封闭、数乘封闭。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      设\(V\)是\(\mathbb{F}\)上的线性空间。任取定\(\alpha_1,\ldots,\alpha_s\in V\)，记
+      设 \(V\) 是 \(\mathbb{F}\) 上的线性空间。任取定 \(\alpha_1,\ldots,\alpha_s\in V\)，记
       \[\operatorname{span}\{\alpha_1,\ldots\alpha_s\}=\{k_1\alpha_1+\cdots+k_s\alpha_s\mid k_1,\ldots,k_s\in\mathbb{F}\}.
       \]
-      可验证\(\operatorname{span}\{\alpha_1,\ldots\alpha_s\}\)是\(V\)的一个子空间，称为\(\alpha_1,\ldots\alpha_s\) <em>张成的子空间</em>。</div>
+      可验证 \(\operatorname{span}\{\alpha_1,\ldots\alpha_s\}\) 是 \(V\) 的一个子空间，称为 \(\alpha_1,\ldots\alpha_s\) <em>张成的子空间</em>。</div>
 
     <div class="env thm" id="e5"><span class="env-name">命题1.5（张成子空间的泛性）.</span>
-      \(\operatorname{span}\{\alpha_1,\ldots\alpha_s\}\)是包含\(\alpha_1,\ldots\alpha_s\)的最小的子空间。</div>
+      \(\operatorname{span}\{\alpha_1,\ldots\alpha_s\}\) 是包含 \(\alpha_1,\ldots\alpha_s\) 的最小的子空间。</div>
 
     <div class="env def" id="e6"><span class="env-name">定义1.6.</span>
-      若\(\alpha=k_1\alpha_1+\cdots+k_s\alpha_s\)，则称\(\alpha\)可由\(\alpha_1,\ldots\alpha_s\) <em>线性表出</em>。</div>
+      若 \(\alpha=k_1\alpha_1+\cdots+k_s\alpha_s\)，则称 \(\alpha\) 可由 \(\alpha_1,\ldots\alpha_s\) <em>线性表出</em>。</div>
 
     <div class="env def" id="e7"><span class="env-name">定义1.7.</span>
-      设\(\mathbb{F}\)是一个数域，则\(\mathbb{F}^n\)是\(\mathbb{F}\)上的线性空间，也称\(\mathbb{F}^n\)是\(\mathbb{F}\)上的<em>向量空间(vector space)</em>。因此线性空间中的元素都可称为向量。</div>
+      设 \(\mathbb{F}\) 是一个数域，则 \(\mathbb{F}^n\) 是 \(\mathbb{F}\) 上的线性空间，也称 \(\mathbb{F}^n\) 是 \(\mathbb{F}\) 上的<em>向量空间(vector space)</em>。因此线性空间中的元素都可称为向量。</div>
 
-    <p>若无特殊说明，后文中向量空间\(\mathbb{F}^n\)中的元素都写成列向量的形式，即
+    <p>若无特殊说明，后文中向量空间 \(\mathbb{F}^n\) 中的元素都写成列向量的形式，即
     \[\mathbb{F}^n=\{(a_1,\ldots,a_n)^{\intercal}\mid a_1,\ldots,a_n\in\mathbb{F}\}.\]</p>
 
     <h3 id="s2">2. 线性相关与线性无关</h3>
 
     <div class="env def" id="e8"><span class="env-name">定义2.1.</span>
-      给定向量\(\alpha_1,\ldots,\alpha_s\)。如果存在不全为零的数\(k_1,\ldots,k_s\in\mathbb{F}\)，使得
+      给定向量 \(\alpha_1,\ldots,\alpha_s\)。如果存在不全为零的数 \(k_1,\ldots,k_s\in\mathbb{F}\)，使得
       \[k_1\alpha_1+\cdots+k_s\alpha_s=0,\]
-      则称\(\alpha_1,\ldots,\alpha_s\)是<em>线性相关</em>的，否则称为<em>线性无关</em>的。</div>
+      则称 \(\alpha_1,\ldots,\alpha_s\) 是<em>线性相关</em>的，否则称为<em>线性无关</em>的。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      含有零向量的向量组一定线性相关；单个向量\(\alpha\)线性无关\(\iff\)\(\alpha\ne 0\)。</div>
+      含有零向量的向量组一定线性相关；单个向量 \(\alpha\) 线性无关 \(\iff\)\(\alpha\ne 0\)。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      在\(\mathbb{F}^n\)中，
+      在 \(\mathbb{F}^n\) 中，
       \[\varepsilon_1=\left(\begin{array}{c}
       1\\
       0\\
@@ -174,18 +174,18 @@
       线性无关。</div>
 
     <div class="env thm" id="e9"><span class="env-name">命题2.2.</span>
-      如果\(\alpha_1,\ldots,\alpha_s\)线性相关，则一定存在某个\(\alpha_i\)，使得\(\alpha_i\)可被其他\(s-1\)个向量线性表出。</div>
+      如果 \(\alpha_1,\ldots,\alpha_s\) 线性相关，则一定存在某个 \(\alpha_i\)，使得 \(\alpha_i\) 可被其他 \(s-1\) 个向量线性表出。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      存在不全为零的数\(k_1,\ldots,k_s\in\mathbb{F}\)，使得
+      存在不全为零的数 \(k_1,\ldots,k_s\in\mathbb{F}\)，使得
       \[k_1\alpha_1+\cdots+k_s\alpha_s=0,\]
-      不妨设\(k_i\ne 0\)，则
+      不妨设 \(k_i\ne 0\)，则
       \[\alpha_i=-\frac{k_1}{k_i}\alpha_1-\cdots-\frac{k_{i-1}}{k_i}\alpha_{i-1}-\frac{k_{i+1}}{k_i}\alpha_{i+1}-\cdots-\frac{k_s}{k_i}\alpha_s,\]
       得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e10"><span class="env-name">命题2.3.</span>
-      \(\mathbb{F}^n\)中\(\alpha_1,\ldots,\alpha_s\)线性相关（无关）\(\iff\)齐次线性方程组\(x_1\alpha_1+\cdots+x_s\alpha_s=0\)有非零解（只有零解）。</div>
+      \(\mathbb{F}^n\) 中 \(\alpha_1,\ldots,\alpha_s\) 线性相关（无关）\(\iff\) 齐次线性方程组 \(x_1\alpha_1+\cdots+x_s\alpha_s=0\) 有非零解（只有零解）。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       展开一目了然。
@@ -212,27 +212,27 @@
       线性相关（无关）\(\iff\)\(\det(\alpha_1,\ldots,\alpha_n)=|a_{ij}|_{n\times n}=0\)（\(\ne 0\)）。</div>
 
     <div class="env thm" id="e12"><span class="env-name">命题2.5.</span>
-      已知\(\beta\)可被\(\alpha_1,\ldots,\alpha_s\)线性表出。则\(\alpha_1,\ldots,\alpha_s\)线性无关（相关）\(\iff\)\(\beta\)关于\(\alpha_1,\ldots,\alpha_s\)的线性表达式唯一（有无穷多）。</div>
+      已知 \(\beta\) 可被 \(\alpha_1,\ldots,\alpha_s\) 线性表出。则 \(\alpha_1,\ldots,\alpha_s\) 线性无关（相关）\(\iff\)\(\beta\) 关于 \(\alpha_1,\ldots,\alpha_s\) 的线性表达式唯一（有无穷多）。</div>
 
     <div class="env thm" id="e13"><span class="env-name">命题2.6.</span>
-      若\(\alpha_1,\ldots,\alpha_s\)的部分组线性相关，则\(\alpha_1,\ldots,\alpha_s\)线性相关。</div>
+      若 \(\alpha_1,\ldots,\alpha_s\) 的部分组线性相关，则 \(\alpha_1,\ldots,\alpha_s\) 线性相关。</div>
 
     <div class="env thm" id="e14"><span class="env-name">命题2.7.</span>
-      若\(\mathbb{F}^n\)中\(\alpha_1,\ldots,\alpha_s\)线性无关，则在每个向量的对应位置添上分量，得到的延伸组也线性无关。</div>
+      若 \(\mathbb{F}^n\) 中 \(\alpha_1,\ldots,\alpha_s\) 线性无关，则在每个向量的对应位置添上分量，得到的延伸组也线性无关。</div>
 
     <div class="env thm" id="e15"><span class="env-name">命题2.8.</span>
-      若\(\alpha_1,\ldots,\alpha_s\)线性无关，则\(\beta\)可由\(\alpha_1,\ldots,\alpha_s\)线性表出的充要条件是\(\alpha_1,\ldots,\alpha_s,\beta\)线性相关。</div>
+      若 \(\alpha_1,\ldots,\alpha_s\) 线性无关，则 \(\beta\) 可由 \(\alpha_1,\ldots,\alpha_s\) 线性表出的充要条件是 \(\alpha_1,\ldots,\alpha_s,\beta\) 线性相关。</div>
 
     <h3 id="s3">3. 极大线性无关组与向量组的秩</h3>
 
     <div class="env def" id="e16"><span class="env-name">定义3.1.</span>
       设I\(\colon \alpha_1,\ldots,\alpha_s\)。
-      若\(\alpha_{i_1},\ldots,\alpha_{i_t}\)（\(1\leqslant i_1&lt;\cdots&lt;i_t\leqslant s\)）是线性无关的，则称\(\alpha_{i_1},\ldots,\alpha_{i_t}\)是I的<em>线性无关组</em>。进一步地，若\(\alpha_{i_1},\ldots,\alpha_{i_t}\)中添加任一向量都线性相关，则称\(\alpha_{i_1},\ldots,\alpha_{i_t}\)为I的<em>极大线性无关组</em>。</div>
+      若 \(\alpha_{i_1},\ldots,\alpha_{i_t}\)（\(1\leqslant i_1&lt;\cdots&lt;i_t\leqslant s\)）是线性无关的，则称 \(\alpha_{i_1},\ldots,\alpha_{i_t}\) 是I的<em>线性无关组</em>。进一步地，若 \(\alpha_{i_1},\ldots,\alpha_{i_t}\) 中添加任一向量都线性相关，则称 \(\alpha_{i_1},\ldots,\alpha_{i_t}\) 为I的<em>极大线性无关组</em>。</div>
 
     <div class="env rem" id="e17"><span class="env-name">注记3.2.</span>
-      极大线性无关组未必唯一。如\(\alpha=(1,0)\)、\(\beta=(2,0)\)，则\(\{\alpha\}\)与\(\{\beta\}\)都是\(\{\alpha,\beta\}\)的极大线性无关组。</div>
+      极大线性无关组未必唯一。如 \(\alpha=(1,0)\)、\(\beta=(2,0)\)，则 \(\{\alpha\}\) 与 \(\{\beta\}\) 都是 \(\{\alpha,\beta\}\) 的极大线性无关组。</div>
 
-    <div class="env def" id="e18"><span class="env-name">定义-定理3.3.</span>
+    <div class="env def" id="e18"><span class="env-name">定义定理3.3.</span>
       有两个向量组I和II。如果I中每个向量都可由II中的向量线性表出，且II中每个向量也都可由I中的向量线性表出（即两个向量组互相线性表出），则称向量组I、II是<em>等价</em>的。这是一个等价关系。</div>
 
     <div class="env thm" id="e19"><span class="env-name">引理3.4.</span>
@@ -245,32 +245,32 @@
       向量组的所有极大线性无关组彼此等价。</div>
 
     <div class="env thm" id="e22"><span class="env-name">引理3.7.</span>
-      若\(\alpha_1,\ldots,\alpha_r\)都可被\(\beta_1,\ldots,\beta_s\)线性表出，且\(r&gt;s\)，则\(\alpha_1,\ldots,\alpha_r\)线性相关。
-      等价地，若线性无关的\(\alpha_1,\ldots,\alpha_r\)可被\(\beta_1,\ldots,\beta_s\)线性表出，则\(r\leqslant s\)。</div>
+      若 \(\alpha_1,\ldots,\alpha_r\) 都可被 \(\beta_1,\ldots,\beta_s\) 线性表出，且 \(r&gt;s\)，则 \(\alpha_1,\ldots,\alpha_r\) 线性相关。
+      等价地，若线性无关的 \(\alpha_1,\ldots,\alpha_r\) 可被 \(\beta_1,\ldots,\beta_s\) 线性表出，则 \(r\leqslant s\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(k_1\alpha_1+\cdots+k_r\alpha_r=0\)，不妨设
+      设 \(k_1\alpha_1+\cdots+k_r\alpha_r=0\)，不妨设
       \[\begin{aligned}
         a_{11}\beta_1+a_{12}\beta_2+\cdots+a_{1s}\beta_s&amp;=\alpha_1,\\
         a_{21}\beta_1+a_{22}\beta_2+\cdots+a_{2s}\beta_s&amp;=\alpha_2,\\
         &amp;\ \vdots\\
         a_{r1}\beta_1+a_{r2}\beta_2+\cdots+a_{rs}\beta_s&amp;=\alpha_r,
       \end{aligned}\]
-      代入得到\((a_{11}k_1+a_{21}k_2+\cdots+a_{r1}k_r)\beta_1+\cdots+(a_{1s}k_1+a_{2s}k_2+\cdots+a_{rs}k_r)\beta_s=0\)。
-      <p>考虑系数对应的关于\(k_i\)的齐次线性方程组，它有\(s\)个方程、\(r\)个变元。由于\(s&lt;r\)，因此化为简化阶梯形矩阵后，主元个数不超过方程数。故方程组有无穷解。特别地，方程组有非零解，导致\(\alpha_1,\ldots,\alpha_r\)线性相关。</p>
+      代入得到 \((a_{11}k_1+a_{21}k_2+\cdots+a_{r1}k_r)\beta_1+\cdots+(a_{1s}k_1+a_{2s}k_2+\cdots+a_{rs}k_r)\beta_s=0\)。
+      <p>考虑系数对应的关于 \(k_i\) 的齐次线性方程组，它有 \(s\) 个方程、\(r\) 个变元。由于 \(s&lt;r\)，因此化为简化阶梯形矩阵后，主元个数不超过方程数。故方程组有无穷解。特别地，方程组有非零解，导致 \(\alpha_1,\ldots,\alpha_r\) 线性相关。</p>
       <span class="qed">∎</span></div>
 
-    <div class="env def" id="e23"><span class="env-name">定义-定理3.8.</span>
+    <div class="env def" id="e23"><span class="env-name">定义定理3.8.</span>
       向量组的任一极大线性无关组所含元素个数唯一确定，不依赖于极大线性无关组的选取。称这个不变量为向量组的<em>秩(rank)</em>。</div>
 
     <div class="env thm" id="e24"><span class="env-name">推论3.9.</span>
-      \(\alpha_1,\ldots,\alpha_r\)线性无关\(\iff\)\(\operatorname{rank}(\alpha_1,\ldots,\alpha_r)=r\)。</div>
+      \(\alpha_1,\ldots,\alpha_r\) 线性无关 \(\iff\)\(\operatorname{rank}(\alpha_1,\ldots,\alpha_r)=r\)。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      求\(\alpha_1=(3,0,-1)^{\mathrm T}\)、\(\alpha_2=(-2,5,4)^{\mathrm T}\)、\(\alpha_3=(6,15,8)^{\mathrm T}\)的极大线性无关组和秩。</div>
+      求 \(\alpha_1=(3,0,-1)^{\mathrm T}\)、\(\alpha_2=(-2,5,4)^{\mathrm T}\)、\(\alpha_3=(6,15,8)^{\mathrm T}\) 的极大线性无关组和秩。</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      对\((\alpha_1,\alpha_2,\alpha_3)\)施初等行变换，变为简化的阶梯形矩阵：
+      对 \((\alpha_1,\alpha_2,\alpha_3)\) 施初等行变换，变为简化的阶梯形矩阵：
       \[(\alpha_1,\alpha_2,\alpha_3)=\left(\begin{array}{ccc}
          3&amp;-2&amp;6\\
          0&amp;5&amp;15\\
@@ -281,68 +281,68 @@
          0&amp;0&amp;0
       \end{array}\right),
       \]
-      因此极大线性无关组可取\(\alpha_1,\alpha_2\)，\(\operatorname{rank}(\alpha_1,\alpha_2,\alpha_3)=2\)。
+      因此极大线性无关组可取 \(\alpha_1,\alpha_2\)，\(\operatorname{rank}(\alpha_1,\alpha_2,\alpha_3)=2\)。
       <span class="qed">∎</span></div>
 
     <h3 id="s4">4. 线性空间的基与维数</h3>
 
     <div class="env def" id="e25"><span class="env-name">定义4.1.</span>
-      已知\(V\)是\(\mathbb{F}\)上的线性空间，若一系列向量\(\{\alpha_i\}\subseteq V\)满足：
+      已知 \(V\) 是 \(\mathbb{F}\) 上的线性空间，若一系列向量 \(\{\alpha_i\}\subseteq V\) 满足：
       <ul>
-        <li>任意有限多个\(\alpha_i\)都是线性无关的；</li>
-        <li>\(V\)中任意的元素都可由有限多个\(\alpha_i\)线性表出，</li>
+        <li>任意有限多个 \(\alpha_i\) 都是线性无关的；</li>
+        <li>\(V\) 中任意的元素都可由有限多个 \(\alpha_i\) 线性表出，</li>
       </ul>
-      则称\(\{\alpha_i\}\)是\(V\)的一组<em>基(basis)</em>。特别约定零空间的基为\(\varnothing\)。</div>
+      则称 \(\{\alpha_i\}\) 是 \(V\) 的一组<em>基(basis)</em>。特别约定零空间的基为 \(\varnothing\)。</div>
 
     <div class="env rem" id="e26"><span class="env-name">注记4.2.</span>
       <em>basis</em> 的复数形式为 <em>bases</em>。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      \(\{1,x,x^2,\ldots,\}\)是\(\mathbb{F}[x]\)的一组基。</div>
+      \(\{1,x,x^2,\ldots,\}\) 是 \(\mathbb{F}[x]\) 的一组基。</div>
 
-    <div class="env def" id="e27"><span class="env-name">定义-定理4.3.</span>
-      \(\varepsilon_1,\varepsilon_2,\ldots,\varepsilon_n\)是\(\mathbb{F}^n\)的一组基，称为\(\mathbb{F}^n\)的<em>标准基(standard basis)</em>。</div>
+    <div class="env def" id="e27"><span class="env-name">定义定理4.3.</span>
+      \(\varepsilon_1,\varepsilon_2,\ldots,\varepsilon_n\) 是 \(\mathbb{F}^n\) 的一组基，称为 \(\mathbb{F}^n\) 的<em>标准基(standard basis)</em>。</div>
 
     <div class="env thm" id="e28"><span class="env-name">定理4.4.</span>
       任意线性空间都有基。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      不妨设线性空间\(V\)非零，任取\(0\ne \alpha_1\in V\)。若\(V\)中任意元素都可由\(\alpha_1\)线性表出，则\(\alpha_1\)是\(V\)一组基。否则存在\(0\ne \alpha_2\in V\)，使得\(\alpha_1,\alpha_2\)线性无关。
-      <p>若\(V\)中任意元素都可由\(\alpha_1,\alpha_2\)线性表出，则\(\alpha_1,\alpha_2\)是\(V\)一组基。否则存在\(0\ne \alpha_3\in V\)，使得\(\alpha_1,\alpha_2,\alpha_3\)线性无关。</p>
+      不妨设线性空间 \(V\) 非零，任取 \(0\ne \alpha_1\in V\)。若 \(V\) 中任意元素都可由 \(\alpha_1\) 线性表出，则 \(\alpha_1\) 是 \(V\) 一组基。否则存在 \(0\ne \alpha_2\in V\)，使得 \(\alpha_1,\alpha_2\) 线性无关。
+      <p>若 \(V\) 中任意元素都可由 \(\alpha_1,\alpha_2\) 线性表出，则 \(\alpha_1,\alpha_2\) 是 \(V\) 一组基。否则存在 \(0\ne \alpha_3\in V\)，使得 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关。</p>
       <p>重复上述过程，如果在有限步内结束，就得到了一组基；对有限步内无法结束的过程，根据<em>选择公理</em>，也可以找出一组基。</p>
       <span class="qed">∎</span></div>
 
     <p>若无特殊说明，我们总默认线性空间基元素个数有限，称为<em>有限维线性空间</em>。</p>
 
-    <div class="env def" id="e29"><span class="env-name">定义-定理4.5.</span>
-      基中元素的个数是唯一的，不依赖于基的选取。称这个不变量为线性空间\(V\)的<em>维数(dimension)</em>，记为 <em>\(\dim V\)</em>。</div>
+    <div class="env def" id="e29"><span class="env-name">定义定理4.5.</span>
+      基中元素的个数是唯一的，不依赖于基的选取。称这个不变量为线性空间 \(V\) 的<em>维数(dimension)</em>，记为 <em>\(\dim V\)</em>。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       两组基都线性无关，且可以互相线性表出，根据之前命题就知元素个数唯一。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e30"><span class="env-name">命题4.6.</span>
-      向量组\(a_1,\ldots,a_s\)的秩\(\operatorname{rank}(a_1,\ldots,a_s)=\dim\operatorname{span}\{a_1,\ldots,a_s\}\)。</div>
+      向量组 \(a_1,\ldots,a_s\) 的秩 \(\operatorname{rank}(a_1,\ldots,a_s)=\dim\operatorname{span}\{a_1,\ldots,a_s\}\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      实际上，\(a_1,\ldots,a_s\)的一个极大线性无关组是\(\operatorname{span}\{a_1,\ldots,a_s\}\)的一个基。
+      实际上，\(a_1,\ldots,a_s\) 的一个极大线性无关组是 \(\operatorname{span}\{a_1,\ldots,a_s\}\) 的一个基。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e31"><span class="env-name">命题4.7.</span>
-      若\(W\subseteq V\)是子空间，则\(\dim W\leqslant \dim V\)，当且仅当\(W=V\)时取到等号。</div>
+      若 \(W\subseteq V\) 是子空间，则 \(\dim W\leqslant \dim V\)，当且仅当 \(W=V\) 时取到等号。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \(\dim W\leqslant \dim V\)很明显。如果\(\dim W=\dim V\)，取\(W\)的一组基，它就是\(V\)的基，从而\(W=V\)。
+      \(\dim W\leqslant \dim V\) 很明显。如果 \(\dim W=\dim V\)，取 \(W\) 的一组基，它就是 \(V\) 的基，从而 \(W=V\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e32"><span class="env-name">命题4.8.</span>
-      若\(W\subseteq V\)是子空间，则从\(W\)的任何一个基出发可以扩充成\(V\)的一个基。</div>
+      若 \(W\subseteq V\) 是子空间，则从 \(W\) 的任何一个基出发可以扩充成 \(V\) 的一个基。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      如果\(W\)的基\(\alpha_1,\ldots,\alpha_s\)就是\(V\)的基，则得证；否则从\(V\setminus\operatorname{span}\{\alpha_1,\ldots,\alpha_s\}\)中选取一个元素记为\(a_{s+1}\)，重新进行上述判断。显然操作在有限次内结束，这就得到了\(V\)的基。
+      如果 \(W\) 的基 \(\alpha_1,\ldots,\alpha_s\) 就是 \(V\) 的基，则得证；否则从 \(V\setminus\operatorname{span}\{\alpha_1,\ldots,\alpha_s\}\) 中选取一个元素记为 \(a_{s+1}\)，重新进行上述判断。显然操作在有限次内结束，这就得到了 \(V\) 的基。
       <span class="qed">∎</span></div>
 
-    <div class="env def" id="e33"><span class="env-name">定义-定理4.9.</span>
+    <div class="env def" id="e33"><span class="env-name">定义定理4.9.</span>
       线性空间中任何元素都被一个基唯一地线性表出，称对应的系数（列）向量为这个元素在这个基下的<em>坐标(coordinate)</em>。</div>
 
     <div class="env rem" id="e34"><span class="env-name">注记4.10.</span>
@@ -350,7 +350,7 @@
 
     <h3 id="s5">5. 矩阵的秩</h3>
 
-    <div class="env def" id="e35"><span class="env-name">定义-定理5.1.</span>
+    <div class="env def" id="e35"><span class="env-name">定义定理5.1.</span>
       对矩阵
       \[\boldsymbol{A}=\left(\begin{array}{cccc}
       a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n} \\
@@ -366,9 +366,9 @@
     \beta_{m}
       \end{array}\right),
       \]
-      记向量组\(\alpha_1,\ldots,\alpha_n\)的秩为矩阵\(\boldsymbol{A}\)的<em>列秩</em>，
-      向量组\(\beta_1,\ldots,\beta_m\)的秩为矩阵\(\boldsymbol{A}\)的<em>行秩</em>。
-      <p>矩阵的行秩总等于列秩，统记为矩阵的<em>秩</em>，记为\(\operatorname{rank}\boldsymbol{A}\)。</p></div>
+      记向量组 \(\alpha_1,\ldots,\alpha_n\) 的秩为矩阵 \(\boldsymbol{A}\) 的<em>列秩</em>，
+      向量组 \(\beta_1,\ldots,\beta_m\) 的秩为矩阵 \(\boldsymbol{A}\) 的<em>行秩</em>。
+      <p>矩阵的行秩总等于列秩，统记为矩阵的<em>秩</em>，记为 \(\operatorname{rank}\boldsymbol{A}\)。</p></div>
 
     <div class="proof"><span class="env-name">证明.</span>
       对简化的阶梯形矩阵，结论一眼看穿：行秩和列秩都等于主元的个数。
@@ -376,22 +376,22 @@
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e36"><span class="env-name">定理5.2.</span>
-      矩阵\(\boldsymbol{A}\in\mathrm{M}_{m\times n}(\mathbb{F})\)的秩为\(r\)的充要条件是存在一个\(r\)阶子式不为零，且所有\((r+1)\)阶子式全为零。</div>
+      矩阵 \(\boldsymbol{A}\in\mathrm{M}_{m\times n}(\mathbb{F})\) 的秩为 \(r\) 的充要条件是存在一个 \(r\) 阶子式不为零，且所有 \((r+1)\) 阶子式全为零。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \((\Rightarrow)\) 如果\(\boldsymbol{A}\)的秩为\(r\)，那么\(\boldsymbol{A}\)有\(r\)行线性无关，组成一个新的矩阵，该矩阵的秩也为\(r\)。那么该矩阵有\(r\)列线性无关，组成一个新的矩阵，这是\(\boldsymbol{A}\)的一个非零\(r\)阶子式。
-      <p>若\(\boldsymbol{A}\)有一个\((r+1)\)阶子式不为零，那么该子式的列向量线性无关，从而该子式所在列线性无关，矛盾。</p>
-      <p>\((\Leftarrow)\) 由于存在一个\(r\)阶子式不为零，所以\(\operatorname{rank}(\boldsymbol{A})\geqslant r\)。若\(\operatorname{rank} A&gt;r\)，那么有一个更高阶的子式不为零，矛盾。</p>
+      \((\Rightarrow)\) 如果 \(\boldsymbol{A}\) 的秩为 \(r\)，那么 \(\boldsymbol{A}\) 有 \(r\) 行线性无关，组成一个新的矩阵，该矩阵的秩也为 \(r\)。那么该矩阵有 \(r\) 列线性无关，组成一个新的矩阵，这是 \(\boldsymbol{A}\) 的一个非零 \(r\) 阶子式。
+      <p>若 \(\boldsymbol{A}\) 有一个 \((r+1)\) 阶子式不为零，那么该子式的列向量线性无关，从而该子式所在列线性无关，矛盾。</p>
+      <p>\((\Leftarrow)\) 由于存在一个 \(r\) 阶子式不为零，所以 \(\operatorname{rank}(\boldsymbol{A})\geqslant r\)。若 \(\operatorname{rank} A&gt;r\)，那么有一个更高阶的子式不为零，矛盾。</p>
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e37"><span class="env-name">定义5.3.</span>
-      若\(\operatorname{rank}\boldsymbol{A}\)等于\(\boldsymbol{A}\)的行（列）数，就称\(\boldsymbol{A}\)是行（列）<em>满秩</em>的，简称为满秩的。</div>
+      若 \(\operatorname{rank}\boldsymbol{A}\) 等于 \(\boldsymbol{A}\) 的行（列）数，就称 \(\boldsymbol{A}\) 是行（列）<em>满秩</em>的，简称为满秩的。</div>
 
     <div class="env thm" id="e38"><span class="env-name">推论5.4.</span>
-      方阵满秩\(\iff\)行列式不为零。</div>
+      方阵满秩 \(\iff\) 行列式不为零。</div>
 
     <div class="env thm" id="e39"><span class="env-name">定理5.5.</span>
-      考虑\(n\)元线性方程组
+      考虑 \(n\) 元线性方程组
       <div class="eqw" id="eq-star-5">\[\left\{\!\!\!
       \begin{array}{cccccccccc}
           &amp;a_{11}x_1&amp;+&amp;a_{12}x_2&amp;+&amp;\cdots&amp;+&amp;a_{1n}x_n&amp;=&amp;b_1,\\
@@ -402,8 +402,8 @@
       </div>的解：
       <ul>
         <li>若系数矩阵的秩小于增广矩阵的秩，则<a class="eqref" href="#eq-star-5">\((*)\)</a>无解；</li>
-        <li>若系数矩阵的秩等于增广矩阵的秩，都等于\(n\)，则<a class="eqref" href="#eq-star-5">\((*)\)</a>有唯一解；</li>
-        <li>若系数矩阵的秩等于增广矩阵的秩，都小于\(n\)，则<a class="eqref" href="#eq-star-5">\((*)\)</a>有无穷解。</li>
+        <li>若系数矩阵的秩等于增广矩阵的秩，都等于 \(n\)，则<a class="eqref" href="#eq-star-5">\((*)\)</a>有唯一解；</li>
+        <li>若系数矩阵的秩等于增广矩阵的秩，都小于 \(n\)，则<a class="eqref" href="#eq-star-5">\((*)\)</a>有无穷解。</li>
       </ul></div>
 
     <div class="env thm" id="e40"><span class="env-name">定理5.6.</span>
@@ -414,7 +414,7 @@
     <h4 id="s6-1">6.1 齐次线性方程组</h4>
 
     <div class="env thm" id="e41"><span class="env-name">命题6.1.</span>
-      考虑\(n\)元齐次线性方程组
+      考虑 \(n\) 元齐次线性方程组
       <div class="eqw" id="eq-star-6">\[\left\{\!\!\!
       \begin{array}{cccccccccc}
           &amp;a_{11}x_1&amp;+&amp;a_{12}x_2&amp;+&amp;\cdots&amp;+&amp;a_{1n}x_n&amp;=&amp;0,\\
@@ -428,11 +428,11 @@
         <li>若系数矩阵的秩小于未知数个数，则<a class="eqref" href="#eq-star-6">\((*)\)</a>有非零解。</li>
       </ul></div>
 
-    <div class="env def" id="e42"><span class="env-name">定义-定理6.2.</span>
-      <a class="eqref" href="#eq-star-6">\((*)\)</a>的解集作为\(\mathbb{F}^n\)的子集，是\(\mathbb{F}^n\)的一个子空间，称为<a class="eqref" href="#eq-star-6">\((*)\)</a>的<em>解空间</em>。解空间的一组基称为<em>基础解系</em>。</div>
+    <div class="env def" id="e42"><span class="env-name">定义定理6.2.</span>
+      <a class="eqref" href="#eq-star-6">\((*)\)</a>的解集作为 \(\mathbb{F}^n\) 的子集，是 \(\mathbb{F}^n\) 的一个子空间，称为<a class="eqref" href="#eq-star-6">\((*)\)</a>的<em>解空间</em>。解空间的一组基称为<em>基础解系</em>。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      解集显然非空。任取两个解\(X=(x_1,\ldots,x_n)^{\intercal}\)、\(Y=(y_1,\ldots,y_n)^{\intercal}\)，显然
+      解集显然非空。任取两个解 \(X=(x_1,\ldots,x_n)^{\intercal}\)、\(Y=(y_1,\ldots,y_n)^{\intercal}\)，显然
       \[X+Y=\left(\begin{array}{c}
       x_1+y_1\\
       \cdots\\
@@ -491,7 +491,7 @@
       对齐次线性方程组，解空间的维数等于未知数个数减系数矩阵的秩。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      用初等行变换将原方程组的系数矩阵变为简化阶梯形矩阵。通过调换未知数位置，不妨让主元在前\(r\)列：
+      用初等行变换将原方程组的系数矩阵变为简化阶梯形矩阵。通过调换未知数位置，不妨让主元在前 \(r\) 列：
       \[\left(\begin{array}{ccccccccc}
       1&amp;0&amp;0&amp;\cdots&amp;0&amp;b_{1,r+1}&amp;b_{1,r+2}&amp;\cdots&amp;b_{1,n}\\
       0&amp;1&amp;0&amp;\cdots&amp;0&amp;b_{2,r+1}&amp;b_{2,r+2}&amp;\cdots&amp;b_{2,n}\\
@@ -535,13 +535,13 @@
        -1
       \end{array}\right).
       \]
-      基础解系中元素个数\((n-r)\)等于未知数个数\(n\)减系数矩阵的秩\(r\)，得证。
+      基础解系中元素个数 \((n-r)\) 等于未知数个数 \(n\) 减系数矩阵的秩 \(r\)，得证。
       <span class="qed">∎</span></div>
 
     <h4 id="s6-2">6.2 非齐次线性方程组</h4>
 
     <div class="env thm" id="e44"><span class="env-name">定理6.4.</span>
-      考虑\(n\)元非齐次线性方程组
+      考虑 \(n\) 元非齐次线性方程组
       <div class="eqw" id="eq-tri">\[\left\{\!\!\!
       \begin{array}{cccccccccc}
           &amp;a_{11}x_1&amp;+&amp;a_{12}x_2&amp;+&amp;\cdots&amp;+&amp;a_{1n}x_n&amp;=&amp;b_1,\\
@@ -550,11 +550,11 @@
           &amp;a_{n1}x_1&amp;+&amp;a_{n2}x_2&amp;+&amp;\cdots&amp;+&amp;a_{nn}x_n&amp;=&amp;b_n,
       \end{array}\right.\tag{$\triangle$}\]
       </div>
-      其中\(b_1,\ldots,b_n\)不全为零。
+      其中 \(b_1,\ldots,b_n\) 不全为零。
       <p>如果<a class="eqref" href="#eq-tri">\((\triangle)\)</a>有解，则通解为
       \[X=\eta+k_1\xi_1+k_2\xi_2+\cdots+k_d\xi_d,
       \]
-      其中\(\eta\)是<a class="eqref" href="#eq-tri">\((\triangle)\)</a>的一个特解，\(\xi_1,\ldots,\xi_d\)是对应齐次线性方程组（称为<em>导出组</em>）的一个基础解系。</p></div>
+      其中 \(\eta\) 是<a class="eqref" href="#eq-tri">\((\triangle)\)</a>的一个特解，\(\xi_1,\ldots,\xi_d\) 是对应齐次线性方程组（称为<em>导出组</em>）的一个基础解系。</p></div>
 
     <div class="env thm"><span class="env-name">例.</span>
       解方程
@@ -582,7 +582,7 @@
       0&amp;0&amp;0&amp;0&amp;0
       \end{array}\right),
       \]
-      令自由变量都为零，得到一组特解\(\eta=(-1,-2,0,0)^{\intercal}\)。基础解系
+      令自由变量都为零，得到一组特解 \(\eta=(-1,-2,0,0)^{\intercal}\)。基础解系
       \[\xi_1=\left(\begin{array}{c}
       -1\\
       2\\
@@ -595,7 +595,7 @@
       1
       \end{array}\right).
       \]
-      因此通解为\(\eta+k_1\xi_1+k_2\xi_2\)。
+      因此通解为 \(\eta+k_1\xi_1+k_2\xi_2\)。
       <span class="qed">∎</span></div>
 
     <p class="centered"><em>天地有正氣，雜然賦流形。</em></p>
@@ -604,7 +604,7 @@
     <p class="centered" style="text-align:right"><em>——《易經》</em></p>
 
     <div class="env def" id="e45"><span class="env-name">定义6.5.</span>
-      给定线性空间\(W\)。我们将集合\(\{\eta+x\mid x\in W\}\)称为\(W\)型的<em>线性流形</em>。</div>
+      给定线性空间 \(W\)。我们将集合 \(\{\eta+x\mid x\in W\}\) 称为 \(W\) 型的<em>线性流形</em>。</div>
 
     <div class="env rem" id="e46"><span class="env-name">注记6.6.</span>
       <em>流形</em>在英语中对应 <em>manifold</em>；在日语中对应<em>多様体</em>。</div>
@@ -612,53 +612,53 @@
     <h3 id="s7">7. 线性映射与矩阵的运算</h3>
 
     <div class="env def" id="e47"><span class="env-name">定义7.1.</span>
-      设\(V\)、\(W\)都是\(\mathbb{F}\)上的线性空间。如果\(\mathcal A\colon V\to W\)满足：
+      设 \(V\)、\(W\) 都是 \(\mathbb{F}\) 上的线性空间。如果 \(\mathcal A\colon V\to W\) 满足：
       <ul>
-        <li>对\(\alpha,\beta\in V\)，有\(\mathcal A(\alpha+\beta)=\mathcal A(\alpha)+\mathcal A(\beta)\)；</li>
-        <li>对\(\alpha\in V\)，\(k\in\mathbb{F}\)，有\(\mathcal A(k\alpha)=k\mathcal A(\alpha)\)，</li>
+        <li>对 \(\alpha,\beta\in V\)，有 \(\mathcal A(\alpha+\beta)=\mathcal A(\alpha)+\mathcal A(\beta)\)；</li>
+        <li>对 \(\alpha\in V\)，\(k\in\mathbb{F}\)，有 \(\mathcal A(k\alpha)=k\mathcal A(\alpha)\)，</li>
       </ul>
-      则称\(\mathcal A\)是\(V\)到\(W\)的一个<em>线性映射(linear map)</em>。特别地，\(V\)到自身的线性映射称为<em>线性变换(linear transformation)</em>。
-      \(V\)到\(W\)的所有线性映射的全体，记为 <em>\(\operatorname{Hom}_{\mathbb{F}}(V,W)\)</em> 或 <em>\(\operatorname{Hom}(V,W)\)</em>。\(V\)的所有线性变换的全体，记为 <em>\(\operatorname{End}_{\mathbb{F}}(V)\)</em> 或 <em>\(\operatorname{End}(V)\)</em>。</div>
+      则称 \(\mathcal A\) 是 \(V\) 到 \(W\) 的一个<em>线性映射(linear map)</em>。特别地，\(V\) 到自身的线性映射称为<em>线性变换(linear transformation)</em>。
+      \(V\) 到 \(W\) 的所有线性映射的全体，记为 <em>\(\operatorname{Hom}_{\mathbb{F}}(V,W)\)</em> 或 <em>\(\operatorname{Hom}(V,W)\)</em>。\(V\) 的所有线性变换的全体，记为 <em>\(\operatorname{End}_{\mathbb{F}}(V)\)</em> 或 <em>\(\operatorname{End}(V)\)</em>。</div>
 
     <div class="env rem" id="e48"><span class="env-name">注记7.2.</span>
       Hom是<em>同态</em>的英语 <em>Homomorphism</em> 的缩写；End是<em>自同态</em>的英语 <em>Endomorphism</em> 的缩写。</div>
 
     <div class="env thm" id="e49"><span class="env-name">推论7.3.</span>
-      线性映射\(\mathcal{A}\in\operatorname{Hom}(V,W)\)由其在\(V\)的一组基上的取值唯一确定。</div>
+      线性映射 \(\mathcal{A}\in\operatorname{Hom}(V,W)\) 由其在 \(V\) 的一组基上的取值唯一确定。</div>
 
     <div class="env rem" id="e50"><span class="env-name">注记7.4.</span>
-      给定\(V\)中的一组基\(\eta_1,\ldots,\eta_n\)以及\(W\)中的任意\(n\)个元素\(\beta_1,\ldots,\beta_n\)，则
-      \(\eta_i\mapsto \beta_i\)可唯一扩充成\(\operatorname{Hom}(V,W)\)中的映射。</div>
+      给定 \(V\) 中的一组基 \(\eta_1,\ldots,\eta_n\) 以及 \(W\) 中的任意 \(n\) 个元素 \(\beta_1,\ldots,\beta_n\)，则
+      \(\eta_i\mapsto \beta_i\) 可唯一扩充成 \(\operatorname{Hom}(V,W)\) 中的映射。</div>
 
     <div class="env thm" id="e51"><span class="env-name">定理7.5.</span>
-      设线性空间\(V\)和\(W\)分别带有取定的基\(\eta_1,\ldots,\eta_n\)和\(\xi_1,\ldots,\xi_m\)，就有双射
+      设线性空间 \(V\) 和 \(W\) 分别带有取定的基 \(\eta_1,\ldots,\eta_n\) 和 \(\xi_1,\ldots,\xi_m\)，就有双射
       <figure style="text-align:center"><img class="dia-img" src="dia/aa-04-f1.svg" alt="线性映射与矩阵的双射示意图：Hom(V,W) 与 M_{m×n}(F) 之间 1:1 对应">.</figure></div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      取定\(\mathcal A\in\operatorname{Hom}(V,W)\)。设
+      取定 \(\mathcal A\in\operatorname{Hom}(V,W)\)。设
       \[\mathcal A(\eta_i)=a_{1i}\xi_1+a_{2i}\xi_2+\cdots+a_{mi}\xi_m,\quad i=1,\ldots,n,
       \]
-      则\(\mathcal A\)由矩阵\(\boldsymbol{A}=(a_{ij})_{m\times n}\)唯一确定。
+      则 \(\mathcal A\) 由矩阵 \(\boldsymbol{A}=(a_{ij})_{m\times n}\) 唯一确定。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e52"><span class="env-name">注记7.6.</span>
-      上述唯一确定的过程可用矩阵乘法表示为\(\mathcal A(\eta_1,\ldots,\eta_n)=(\xi_1,\ldots,\xi_m) \boldsymbol{A}\)。</div>
+      上述唯一确定的过程可用矩阵乘法表示为 \(\mathcal A(\eta_1,\ldots,\eta_n)=(\xi_1,\ldots,\xi_m) \boldsymbol{A}\)。</div>
 
     <div class="env rem" id="e53"><span class="env-name">注记7.7.</span>
       上述同构依赖于基的选取。换言之，不同的基将得到不同的同构。</div>
 
     <div class="env def" id="e54"><span class="env-name">定义7.8.</span>
-      对\(\mathcal{A}\in\operatorname{Hom}(V,W)\)，定义\(\operatorname{im}\mathcal{A}=\{\mathcal{A}(\alpha)\mid \alpha\in V\}\)为\(\mathcal A\)的<em>像(image)</em>；定义\(\ker\mathcal{A}=\{\alpha\in V\mid \mathcal{A}(\alpha)=0\}\)为\(\mathcal A\)的<em>核(kernel)</em>。</div>
+      对 \(\mathcal{A}\in\operatorname{Hom}(V,W)\)，定义 \(\operatorname{im}\mathcal{A}=\{\mathcal{A}(\alpha)\mid \alpha\in V\}\) 为 \(\mathcal A\) 的<em>像(image)</em>；定义 \(\ker\mathcal{A}=\{\alpha\in V\mid \mathcal{A}(\alpha)=0\}\) 为 \(\mathcal A\) 的<em>核(kernel)</em>。</div>
 
     <div class="env thm" id="e55"><span class="env-name">推论7.9.</span>
-      \(\operatorname{im}\mathcal A\)是\(W\)的子空间；\(\ker\mathcal A\)是\(V\)的子空间。</div>
+      \(\operatorname{im}\mathcal A\) 是 \(W\) 的子空间；\(\ker\mathcal A\) 是 \(V\) 的子空间。</div>
 
     <div class="env thm" id="e56"><span class="env-name">定理7.10.</span>
-      \(\dim V=\dim\operatorname{im} \mathcal A+\dim\ker\mathcal A\)。特别地，若\(\mathcal{A}\)是满射，则\(\dim\ker\mathcal{A}=\dim V-\dim W\)。</div>
+      \(\dim V=\dim\operatorname{im} \mathcal A+\dim\ker\mathcal A\)。特别地，若 \(\mathcal{A}\) 是满射，则 \(\dim\ker\mathcal{A}=\dim V-\dim W\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      任取\(V\)的一组基\(\eta_1,\ldots,\eta_n\)，\(W\)的一组基\(\xi_1,\ldots,\xi_m\)。设\(\mathcal{A}\)对应的矩阵为\(\boldsymbol{A}\)。
-      对任意\(\alpha=(\eta_1,\ldots,\eta_n){(x_1,\ldots,x_n)}^{\intercal}\)，有
+      任取 \(V\) 的一组基 \(\eta_1,\ldots,\eta_n\)，\(W\) 的一组基 \(\xi_1,\ldots,\xi_m\)。设 \(\mathcal{A}\) 对应的矩阵为 \(\boldsymbol{A}\)。
+      对任意 \(\alpha=(\eta_1,\ldots,\eta_n){(x_1,\ldots,x_n)}^{\intercal}\)，有
       \[\alpha\in\ker\mathcal{A}\iff \mathcal A(\alpha)=(\xi_1,\xi_2,\ldots,\xi_m)\boldsymbol{A}\left(\begin{array}{c}
       x_1\\
       x_2\\
@@ -666,10 +666,10 @@
       x_n
       \end{array}\right)=0,
       \]
-      即\(\ker\mathcal{A}\)是线性方程组\(\boldsymbol{A}{(x_1,\ldots,x_n)}^{\intercal}=0\)的解空间。注意
+      即 \(\ker\mathcal{A}\) 是线性方程组 \(\boldsymbol{A}{(x_1,\ldots,x_n)}^{\intercal}=0\) 的解空间。注意
       \[\dim\operatorname{im}\mathcal{A}=\dim\operatorname{span}\{\mathcal{A}(\eta_1),\ldots,\mathcal{A}(\eta_n)\}=\operatorname{rank}(\mathcal{A}(\eta_1),\ldots,\mathcal{A}(\eta_n))=\operatorname{rank}\boldsymbol{A},
       \]
-      结合\(\dim V\)是该线性方程组未知数个数，得证。
+      结合 \(\dim V\) 是该线性方程组未知数个数，得证。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e57"><span class="env-name">注记7.11.</span>
@@ -678,13 +678,13 @@
     <h4 id="s7-1">7.1 矩阵的加法与数乘</h4>
 
     <div class="env thm" id="e58"><span class="env-name">定理7.12.</span>
-      在\(\operatorname{Hom}(V,W)\)中引入加法和数乘
+      在 \(\operatorname{Hom}(V,W)\) 中引入加法和数乘
       \[(\mathcal A+\mathcal B)(\alpha):=\mathcal A(\alpha)+\mathcal B(\alpha),\quad (k\mathcal A)(\alpha):=k\mathcal A(\alpha),
       \]
-      构成一个\(\mathbb{F}\)-线性空间。</div>
+      构成一个 \(\mathbb{F}\)-线性空间。</div>
 
     <div class="env def" id="e59"><span class="env-name">定义7.13.</span>
-      若\(\boldsymbol{A}=(a_{ij})_{m\times n}\)、\(\boldsymbol{B}=(b_{ij})_{m\times n}\)，则定义矩阵的加法与数乘：
+      若 \(\boldsymbol{A}=(a_{ij})_{m\times n}\)、\(\boldsymbol{B}=(b_{ij})_{m\times n}\)，则定义矩阵的加法与数乘：
       \[\boldsymbol A+\boldsymbol B:=(a_{ij}+b_{ij})_{m\times n},\quad k\boldsymbol{A}:=(ka_{ij})_{m\times n}.
       \]</div>
 
@@ -696,10 +696,10 @@
       \[\begin{aligned}(\mathcal A+\mathcal B)(\eta_1,\ldots,\eta_n)&=(\xi_1,\ldots,\xi_m) (\boldsymbol A+\boldsymbol B),\\ (k\mathcal A)(\eta_1,\ldots,\eta_n)&=(\xi_1,\ldots,\xi_m) (k\boldsymbol A).\end{aligned}\]</div>
 
     <div class="env thm" id="e61"><span class="env-name">推论7.15.</span>
-      \(\mathrm{M}_{m\times n}(\mathbb{F})\)在加法和数乘下构成一个\(\mathbb{F}\)-线性空间，称为<em>全矩阵空间</em>。</div>
+      \(\mathrm{M}_{m\times n}(\mathbb{F})\) 在加法和数乘下构成一个 \(\mathbb{F}\)-线性空间，称为<em>全矩阵空间</em>。</div>
 
     <div class="env thm" id="e62"><span class="env-name">命题7.16.</span>
-      记\(\boldsymbol E_{ij}\in\mathrm{M}_{m\times n}(\mathbb{F})\)为\((i,j)\)号元素为1、其余为0的矩阵，则所有的\(\boldsymbol E_{ij}\)是\(\mathrm{M}_{m\times n}(\mathbb{F})\)的一组基，称为全矩阵空间的<em>标准基</em>。</div>
+      记 \(\boldsymbol E_{ij}\in\mathrm{M}_{m\times n}(\mathbb{F})\) 为 \((i,j)\) 号元素为1、其余为0的矩阵，则所有的 \(\boldsymbol E_{ij}\) 是 \(\mathrm{M}_{m\times n}(\mathbb{F})\) 的一组基，称为全矩阵空间的<em>标准基</em>。</div>
 
     <div class="env thm" id="e63"><span class="env-name">推论7.17.</span>
       \(\dim\mathrm{M}_{m\times n}(\mathbb{F})=mn\)；\(\dim\operatorname{Hom}(V,W)=\dim(V)\cdot\dim(W)\)。</div>
@@ -710,26 +710,26 @@
     <h4 id="s7-2">7.2 矩阵的乘法</h4>
 
     <div class="env thm" id="e65"><span class="env-name">引理7.19.</span>
-      设\(V\)、\(W\)、\(U\)是线性空间，\(\mathcal{B}\in\operatorname{Hom}(V,W)\)、\(\mathcal{A}\in\operatorname{Hom}(W,U)\)，那么
+      设 \(V\)、\(W\)、\(U\) 是线性空间，\(\mathcal{B}\in\operatorname{Hom}(V,W)\)、\(\mathcal{A}\in\operatorname{Hom}(W,U)\)，那么
       <figure><img class="dia-img" src="dia/aa-04-f2.svg" alt="线性映射复合示意图：V 经 B 到 W，W 经 A 到 U"></figure>
-      导出的复合映射\(\mathcal{A}\circ\mathcal{B}\)也是一个线性映射，属于\(\operatorname{Hom}(V,U)\)。</div>
+      导出的复合映射 \(\mathcal{A}\circ\mathcal{B}\) 也是一个线性映射，属于 \(\operatorname{Hom}(V,U)\)。</div>
 
     <div class="env def" id="e66"><span class="env-name">定义7.20.</span>
-      设\(\mathcal{B}\in\operatorname{Hom}(V,W)\)、\(\mathcal A\in\operatorname{Hom}(W,U)\)与\(\boldsymbol{B}\in\mathrm{M}_{m\times n}(\mathbb{F})\)、\(\boldsymbol{A}\in\mathrm{M}_{l\times m}(\mathbb{F})\)，
+      设 \(\mathcal{B}\in\operatorname{Hom}(V,W)\)、\(\mathcal A\in\operatorname{Hom}(W,U)\) 与 \(\boldsymbol{B}\in\mathrm{M}_{m\times n}(\mathbb{F})\)、\(\boldsymbol{A}\in\mathrm{M}_{l\times m}(\mathbb{F})\)，
       \[\mathcal A(\xi_1,\ldots,\xi_m)=(\zeta_1,\ldots,\zeta_l) \boldsymbol{A},\quad\mathcal B(\eta_1,\ldots,\eta_n)=(\xi_1,\ldots,\xi_m) \boldsymbol{B},
       \]
       定义线性变换对应的矩阵为矩阵的<em>乘法</em> \(\boldsymbol{A}\boldsymbol{B}\in\mathrm{M}_{l\times n}(\mathbb{F})\)：
       \[(\mathcal A\circ\mathcal B)(\eta_1,\ldots,\eta_n)=(\zeta_1,\ldots,\zeta_l) (\boldsymbol A\boldsymbol B).\]</div>
 
     <div class="env thm" id="e67"><span class="env-name">定理7.21.</span>
-      设\(\boldsymbol{B}=(b_{ij})_{m\times n}\)、\(\boldsymbol{A}=(a_{ij})_{l\times m}\)，则矩阵乘法
+      设 \(\boldsymbol{B}=(b_{ij})_{m\times n}\)、\(\boldsymbol{A}=(a_{ij})_{l\times m}\)，则矩阵乘法
       \[\boldsymbol A\boldsymbol B=\left(\sum_{k=1}^ma_{ik}b_{kj}\right)_{l\times n}.
       \]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       考虑
       \[\begin{aligned}(\mathcal A\circ\mathcal B)(\eta_j)&=\mathcal A\left(\sum_{k=1}^m b_{kj}\xi_k\right)=\sum_{k=1}^m b_{kj}\mathcal{A}(\xi_k)\\&=\sum_{k=1}^m b_{kj}\left(\sum_{i=1}^l a_{ik}\zeta_i\right)=\sum_{i=1}^l\sum_{k=1}^m a_{ik}b_{kj}\zeta_i,\end{aligned}\]
-      那么\(\boldsymbol A\boldsymbol B\)的\((i,j)\)-号元素为\(a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{im}b_{mj}\)，得证。
+      那么 \(\boldsymbol A\boldsymbol B\) 的 \((i,j)\)号元素为 \(a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{im}b_{mj}\)，得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm"><span class="env-name">例.</span>
@@ -761,14 +761,14 @@
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e68"><span class="env-name">推论7.22.</span>
-      记\(\boldsymbol{A}=(a_{ij})_{n\times n}\)，\(\boldsymbol{B}\)是<em>对角矩阵</em> \(\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)，则
+      记 \(\boldsymbol{A}=(a_{ij})_{n\times n}\)，\(\boldsymbol{B}\) 是<em>对角矩阵</em> \(\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)，则
       \[\boldsymbol{AB}=(\lambda_j a_{ij})_{n\times n},\quad \boldsymbol{BA}=(\lambda_i a_{ij})_{n\times n}.\]</div>
 
     <div class="env thm" id="e69"><span class="env-name">定理7.23.</span>
-      \(\mathrm{M}_{n\times n}(\mathbb{F})\)及加法和乘法构成一个含幺环，但一般不是交换环。</div>
+      \(\mathrm{M}_{n\times n}(\mathbb{F})\) 及加法和乘法构成一个含幺环，但一般不是交换环。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      矩阵乘法对应线性映射的复合，自然满足结合律；乘法幺元为\(\operatorname{diag}(1,\ldots,1)\)，称为\(n\)阶<em>单位矩阵</em>，记作\(\boldsymbol{I}_n\)；考虑
+      矩阵乘法对应线性映射的复合，自然满足结合律；乘法幺元为 \(\operatorname{diag}(1,\ldots,1)\)，称为 \(n\) 阶<em>单位矩阵</em>，记作 \(\boldsymbol{I}_n\)；考虑
       \[\left(\begin{array}{cc}
        1  &amp; 1 \\
        1  &amp; 1
@@ -794,28 +794,28 @@
        1  &amp; 1
       \end{array}\right),
       \]
-      因此乘法一般不交换；加法零元为\(\operatorname{diag}(0,\ldots,0)\)，记为\(\boldsymbol{O}_n\)；最后验证分配律
+      因此乘法一般不交换；加法零元为 \(\operatorname{diag}(0,\ldots,0)\)，记为 \(\boldsymbol{O}_n\)；最后验证分配律
       \[\begin{aligned}(\boldsymbol{A}+\boldsymbol{B})\boldsymbol{C}&=(a_{ij}+b_{ij})(c_{ij})=\left(\sum_k(a_{ik}+b_{ik})c_{kj}\right)\\&=\left(\sum_ka_{ik}c_{kj}\right)+\left(\sum_kb_{ik}c_{kj}\right)=\boldsymbol{AC}+\boldsymbol{BC},\end{aligned}\]
       另一边同理。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e70"><span class="env-name">定义7.24.</span>
-      若一个\(\mathbb{F}\)-线性空间上还配备了含幺环结构，且环上的乘法与线性空间上的数乘相容，即对任意\(k\in\mathbb{F}\)与\(\alpha,\beta\)有\(k(\alpha\beta)=(k\alpha)\beta=\alpha(k\beta)\)，则称其为 <em>\(\mathbb{F}\)-代数</em>，简称<em>代数</em>，或<em>结合代数(associative algebra)</em>。</div>
+      若一个 \(\mathbb{F}\)-线性空间上还配备了含幺环结构，且环上的乘法与线性空间上的数乘相容，即对任意 \(k\in\mathbb{F}\) 与 \(\alpha,\beta\) 有 \(k(\alpha\beta)=(k\alpha)\beta=\alpha(k\beta)\)，则称其为 <em>\(\mathbb{F}\)-代数</em>，简称<em>代数</em>，或<em>结合代数(associative algebra)</em>。</div>
 
     <div class="env thm" id="e71"><span class="env-name">推论7.25.</span>
-      \(\mathrm{M}_{n\times n}(\mathbb{F})\)是一个\(\mathbb{F}\)-代数。</div>
+      \(\mathrm{M}_{n\times n}(\mathbb{F})\) 是一个 \(\mathbb{F}\)-代数。</div>
 
     <div class="env thm" id="e72"><span class="env-name">命题7.26.</span>
       {(\boldsymbol{AB})}^{\intercal}={\boldsymbol{B}}^{\intercal}{\boldsymbol{A}}^{\intercal}。</div>
 
     <div class="env def" id="e73"><span class="env-name">定义7.27.</span>
-      可以定义<em>方阵的幂</em> \(\boldsymbol{A}^k\)（约定\(\boldsymbol{A}^0=\boldsymbol{I}\)），且不难发现\(\boldsymbol{A}^l\boldsymbol{A}^k=\boldsymbol{A}^k\boldsymbol{A}^l\)。对多项式\(f(x)=a_nx^n+\cdots+a_1x^1+a_0x^0\)，定义\(f(\boldsymbol{A})=a_n\boldsymbol{A}^n+\cdots+a_1\boldsymbol{A}+a_0\boldsymbol{I}\)为<em>方阵的多项式</em>。</div>
+      可以定义<em>方阵的幂</em> \(\boldsymbol{A}^k\)（约定 \(\boldsymbol{A}^0=\boldsymbol{I}\)），且不难发现 \(\boldsymbol{A}^l\boldsymbol{A}^k=\boldsymbol{A}^k\boldsymbol{A}^l\)。对多项式 \(f(x)=a_nx^n+\cdots+a_1x^1+a_0x^0\)，定义 \(f(\boldsymbol{A})=a_n\boldsymbol{A}^n+\cdots+a_1\boldsymbol{A}+a_0\boldsymbol{I}\) 为<em>方阵的多项式</em>。</div>
 
     <div class="env thm" id="e74"><span class="env-name">命题7.28.</span>
       同一个方阵的两个多项式彼此交换。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      设\(\boldsymbol{A}=(a_{ij})_{m\times n}\)为某线性方程组的系数矩阵，\(\boldsymbol{X}={(x_1,\ldots,x_n)}^{\intercal},\beta={(b_1,\ldots,b_m)}^{\intercal}\)，则该线性方程组可被简单记为\(\boldsymbol{AX}=\beta\)。</div>
+      设 \(\boldsymbol{A}=(a_{ij})_{m\times n}\) 为某线性方程组的系数矩阵，\(\boldsymbol{X}={(x_1,\ldots,x_n)}^{\intercal},\beta={(b_1,\ldots,b_m)}^{\intercal}\)，则该线性方程组可被简单记为 \(\boldsymbol{AX}=\beta\)。</div>
 
     <div class="env thm" id="e75"><span class="env-name">命题7.29.</span>
       \(|\boldsymbol{AB}|=|\boldsymbol{A}||\boldsymbol{B}|\)。</div>
@@ -827,21 +827,21 @@
        -\boldsymbol{I}  &amp; \boldsymbol{B}
       \end{array}\right).
       \]
-      一方面，按\(n\)行展开，其行列式为\(|\boldsymbol{A}||\boldsymbol{B}|\)；另一方面，作初等行变换，用\(-\boldsymbol{I}\)将\(\boldsymbol{A}\)约去，得
+      一方面，按 \(n\) 行展开，其行列式为 \(|\boldsymbol{A}||\boldsymbol{B}|\)；另一方面，作初等行变换，用 \(-\boldsymbol{I}\) 将 \(\boldsymbol{A}\) 约去，得
       \[|\boldsymbol{A}||\boldsymbol{B}|
       =\begin{vmatrix}
        \boldsymbol{O}  &amp; \boldsymbol{AB} \\
        -\boldsymbol{I}  &amp; \boldsymbol{B}
       \end{vmatrix}=(-1)^{n(2n+1)}|\boldsymbol{AB}|(-1)^n=|\boldsymbol{AB}|.
       \]
-      其中最后也是用了按\(n\)行展开的Laplace定理。
+      其中最后也是用了按 \(n\) 行展开的Laplace定理。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e76"><span class="env-name">注记7.30.</span>
-      对\(\boldsymbol{A}\in\mathrm{M}_{n\times n}(\mathbb{F})\)，有\(|k\boldsymbol{A}|=k^n|\boldsymbol{A}|\)，不要误记为\(k|\boldsymbol{A}|\)。</div>
+      对 \(\boldsymbol{A}\in\mathrm{M}_{n\times n}(\mathbb{F})\)，有 \(|k\boldsymbol{A}|=k^n|\boldsymbol{A}|\)，不要误记为 \(k|\boldsymbol{A}|\)。</div>
 
     <div class="env thm" id="e77"><span class="env-name">定理7.31（Cauchy–Binet）.</span>
-      设\(\boldsymbol{A}=(a_{ij})_{m\times n}\)、\(\boldsymbol{B}=(b_{ij})_{n\times m}\)，则
+      设 \(\boldsymbol{A}=(a_{ij})_{m\times n}\)、\(\boldsymbol{B}=(b_{ij})_{n\times m}\)，则
       \[\begin{aligned}|\boldsymbol{AB}|&=\begin{cases}
       0,&amp;m&gt;n,\\
       \begin{aligned}\sum_{1\leqslant j_1&lt;\cdots&lt;j_m\leqslant n}&amp;\boldsymbol A
@@ -861,26 +861,26 @@
       \(\operatorname{rank}\boldsymbol{AB}\leqslant \min\{\operatorname{rank}\boldsymbol{A},\operatorname{rank}\boldsymbol{B}\}\)。</div>
 
     <div class="proof"><span class="env-name">证明一.</span>
-      令\(\boldsymbol{A}=(\alpha_1,\ldots,\alpha_n)\)、\(\boldsymbol{B}=(b_{ij})_{n\times p}\)，则\(\operatorname{rank}\boldsymbol{A}=\operatorname{rank}\{\alpha_1,\ldots,\alpha_n\}\)。考虑
+      令 \(\boldsymbol{A}=(\alpha_1,\ldots,\alpha_n)\)、\(\boldsymbol{B}=(b_{ij})_{n\times p}\)，则 \(\operatorname{rank}\boldsymbol{A}=\operatorname{rank}\{\alpha_1,\ldots,\alpha_n\}\)。考虑
       \[\boldsymbol{AB}=(b_{11}\alpha_1+\cdots+b_{n1}\alpha_n,\quad \ldots,\quad b_{1p}\alpha_1+\cdots+b_{np}\alpha_n),
       \]
-      则\(\operatorname{rank}\boldsymbol{AB}\leqslant \operatorname{rank}\boldsymbol{A}\)。同理考虑矩阵的行向量组，得\(\operatorname{rank}\boldsymbol{AB}\leqslant \operatorname{rank}\boldsymbol{B}\)。
+      则 \(\operatorname{rank}\boldsymbol{AB}\leqslant \operatorname{rank}\boldsymbol{A}\)。同理考虑矩阵的行向量组，得 \(\operatorname{rank}\boldsymbol{AB}\leqslant \operatorname{rank}\boldsymbol{B}\)。
       <span class="qed">∎</span></div>
 
     <div class="proof"><span class="env-name">证明二.</span>
-      考虑两个齐次线性方程组\(\boldsymbol{ABX}=\boldsymbol{0}\)与\(\boldsymbol{BX}=\boldsymbol{0}\)，显然后者的解一定是前者的解，从而后者的解空间维数不超过前者的解空间维数。记\(n\)为\(\boldsymbol{B}\)的列数，则
+      考虑两个齐次线性方程组 \(\boldsymbol{ABX}=\boldsymbol{0}\) 与 \(\boldsymbol{BX}=\boldsymbol{0}\)，显然后者的解一定是前者的解，从而后者的解空间维数不超过前者的解空间维数。记 \(n\) 为 \(\boldsymbol{B}\) 的列数，则
       \[n-\operatorname{rank}\boldsymbol{B}\leqslant n-\operatorname{rank}\boldsymbol{AB},
       \]
       得证。用转置可以证明另一边。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e79"><span class="env-name">命题7.33.</span>
-      已知\(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{R})\)，则\(\operatorname{rank} \boldsymbol{A}=\operatorname{rank}{\boldsymbol{A}^{\intercal}}\boldsymbol{A}\)。</div>
+      已知 \(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{R})\)，则 \(\operatorname{rank} \boldsymbol{A}=\operatorname{rank}{\boldsymbol{A}^{\intercal}}\boldsymbol{A}\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      考虑两个齐次线性方程组\({\boldsymbol{A}^{\intercal}}\boldsymbol{A}\boldsymbol{X}=\boldsymbol{0}\)与\(\boldsymbol{AX}=\boldsymbol{0}\)，显然后者的解一定是前者的解，只需证明前者的解也是后者的解。任取前者的解\(\boldsymbol{X}=\boldsymbol{X}_0\)。记\(\boldsymbol{AX}_0={(y_1,\ldots,y_m)}^{\intercal}\)，则
+      考虑两个齐次线性方程组 \({\boldsymbol{A}^{\intercal}}\boldsymbol{A}\boldsymbol{X}=\boldsymbol{0}\) 与 \(\boldsymbol{AX}=\boldsymbol{0}\)，显然后者的解一定是前者的解，只需证明前者的解也是后者的解。任取前者的解 \(\boldsymbol{X}=\boldsymbol{X}_0\)。记 \(\boldsymbol{AX}_0={(y_1,\ldots,y_m)}^{\intercal}\)，则
       \[\sum_{k=1}^my_k^2={(\boldsymbol{AX}_0)}^{\intercal}\boldsymbol{AX}_0={\boldsymbol{X}_0}^{\intercal}{\boldsymbol{A}}^{\intercal}\boldsymbol{AX}_0=\boldsymbol{0},\]
-      得到诸\(y_k=0\)，即\(\boldsymbol{AX}_0=\boldsymbol{0}\)。
+      得到诸 \(y_k=0\)，即 \(\boldsymbol{AX}_0=\boldsymbol{0}\)。
       <span class="qed">∎</span></div>
 
     <h3 id="s8">8. 特殊矩阵</h3>
@@ -929,17 +929,17 @@
       对矩阵做初等行（列）变换，相当于左（右）乘对应的初等矩阵。</div>
 
     <div class="env thm" id="e82"><span class="env-name">命题8.3.</span>
-      上三角矩阵的和、积仍然是上三角的。换句话说，上三角矩阵的全体构成\(\mathrm{M}_{n\times n}(\mathbb{F})\)的子代数。</div>
+      上三角矩阵的和、积仍然是上三角的。换句话说，上三角矩阵的全体构成 \(\mathrm{M}_{n\times n}(\mathbb{F})\) 的子代数。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      和的情形平凡。任取上三角矩阵\(\boldsymbol{A}=(a_{ij})_{n\times n},\boldsymbol{B}=(b_{ij})_{n\times n}\)，则当\(i&gt;j\)时，\(a_{ij}=b_{ij}=0\)。考虑乘积\(\boldsymbol{AB}\)，注意到当\(i&gt;j\)时，\(i&gt;k\)与\(k&gt;j\)至少有一个成立，因此
+      和的情形平凡。任取上三角矩阵 \(\boldsymbol{A}=(a_{ij})_{n\times n},\boldsymbol{B}=(b_{ij})_{n\times n}\)，则当 \(i&gt;j\) 时，\(a_{ij}=b_{ij}=0\)。考虑乘积 \(\boldsymbol{AB}\)，注意到当 \(i&gt;j\) 时，\(i&gt;k\) 与 \(k&gt;j\) 至少有一个成立，因此
       \[\sum_{k=1}^na_{ik}b_{kj}=0,
       \]
-      这就说明\(\boldsymbol{AB}\)也是上三角的。
+      这就说明 \(\boldsymbol{AB}\) 也是上三角的。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e83"><span class="env-name">命题8.4.</span>
-      任意\(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{F})\)都可唯一表示为一个对称矩阵和一个斜对称矩阵的和。</div>
+      任意 \(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{F})\) 都可唯一表示为一个对称矩阵和一个斜对称矩阵的和。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       考虑恒等式
@@ -949,57 +949,57 @@
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e84"><span class="env-name">注记8.5.</span>
-      这里需要\(\mathbb{F}\)的特征不为2。</div>
+      这里需要 \(\mathbb{F}\) 的特征不为2。</div>
 
     <h3 id="s9">9. 可逆矩阵</h3>
 
     <div class="env def" id="e85"><span class="env-name">定义9.1.</span>
-      若\(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{F})\)满足：存在\(\boldsymbol{B}\in\mathrm{M}_{n}(\mathbb{F})\)，使得\(\boldsymbol{AB}=\boldsymbol{BA}=\boldsymbol{I}_n\)，则称\(\boldsymbol{A}\)是<em>可逆的(invertible)</em>。</div>
+      若 \(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{F})\) 满足：存在 \(\boldsymbol{B}\in\mathrm{M}_{n}(\mathbb{F})\)，使得 \(\boldsymbol{AB}=\boldsymbol{BA}=\boldsymbol{I}_n\)，则称 \(\boldsymbol{A}\) 是<em>可逆的(invertible)</em>。</div>
 
     <div class="env rem" id="e86"><span class="env-name">注记9.2.</span>
-      若\(\boldsymbol{A}\)可逆，则满足条件的\(\boldsymbol{B}\)唯一，称为\(\boldsymbol{A}\)的<em>逆矩阵(inverse)</em>，记为\(\boldsymbol{A}^{-1}\)。</div>
+      若 \(\boldsymbol{A}\) 可逆，则满足条件的 \(\boldsymbol{B}\) 唯一，称为 \(\boldsymbol{A}\) 的<em>逆矩阵(inverse)</em>，记为 \(\boldsymbol{A}^{-1}\)。</div>
 
     <div class="env thm" id="e87"><span class="env-name">定理9.3.</span>
-      \(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{F})\)可逆的充要条件是\(\det\boldsymbol{A}\ne 0\)，且对可逆矩阵\(\boldsymbol{A}\)而言，\[\boldsymbol{A}^{-1}=\frac{1}{\det\boldsymbol{A}}\boldsymbol{A}^*,\]
-      其中\(\boldsymbol{A}^*=(A_{ji})_{n\times n}\)（\(\boldsymbol{A_{ij}}\)是代数余子式）记为\(\boldsymbol{A}\)的<em>伴随矩阵</em>。</div>
+      \(\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{F})\) 可逆的充要条件是 \(\det\boldsymbol{A}\ne 0\)，且对可逆矩阵 \(\boldsymbol{A}\) 而言，\[\boldsymbol{A}^{-1}=\frac{1}{\det\boldsymbol{A}}\boldsymbol{A}^*,\]
+      其中 \(\boldsymbol{A}^*=(A_{ji})_{n\times n}\)（\(\boldsymbol{A_{ij}}\) 是代数余子式）记为 \(\boldsymbol{A}\) 的<em>伴随矩阵</em>。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      若\(\boldsymbol{A}\)可逆，则存在\(\boldsymbol{B}\in\mathrm{M}_{n}(\mathbb{F})\)，使得\(\boldsymbol{AB}=\boldsymbol{I}\)。取行列式就知\(\det\boldsymbol{A}\ne 0\)。
-      <p>以下对行列式非零的\(\boldsymbol{A}\)构造逆矩阵。注意
+      若 \(\boldsymbol{A}\) 可逆，则存在 \(\boldsymbol{B}\in\mathrm{M}_{n}(\mathbb{F})\)，使得 \(\boldsymbol{AB}=\boldsymbol{I}\)。取行列式就知 \(\det\boldsymbol{A}\ne 0\)。
+      <p>以下对行列式非零的 \(\boldsymbol{A}\) 构造逆矩阵。注意
       \[\boldsymbol{AA}^*=\left(\sum_{k=1}^na_{ik}A_{jk}\right)=\operatorname{diag}\{|\boldsymbol{A}|,\ldots,|\boldsymbol{A}|\}=|\boldsymbol{A}|\boldsymbol{I},
       \]
-      那么\(\boldsymbol{A}(\boldsymbol{A}^*/|\boldsymbol{A}|)=\boldsymbol{I}\)。同理可验证\((\boldsymbol{A}^*/|\boldsymbol{A}|)\boldsymbol{A}=\boldsymbol{I}\)，得证。</p>
+      那么 \(\boldsymbol{A}(\boldsymbol{A}^*/|\boldsymbol{A}|)=\boldsymbol{I}\)。同理可验证 \((\boldsymbol{A}^*/|\boldsymbol{A}|)\boldsymbol{A}=\boldsymbol{I}\)，得证。</p>
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e88"><span class="env-name">注记9.4.</span>
-      由上述定理可知，在实际操作中，只需要验证\(\boldsymbol{AB}=\boldsymbol{I}\)即可说明\(\boldsymbol{A}\)可逆。</div>
+      由上述定理可知，在实际操作中，只需要验证 \(\boldsymbol{AB}=\boldsymbol{I}\) 即可说明 \(\boldsymbol{A}\) 可逆。</div>
 
     <div class="env thm" id="e89"><span class="env-name">定理9.5.</span>
-      可逆矩阵可以通过初等行变换化为单位矩阵，即存在初等矩阵\(\boldsymbol{P}_1,\ldots,\boldsymbol{P}_s\)使得\(\boldsymbol{P}_s\cdots\boldsymbol{P}_1\boldsymbol{A}=\boldsymbol{I}\)，那么\(\boldsymbol{A}^{-1}=\boldsymbol{P}_s\cdots\boldsymbol{P}_1\)。</div>
+      可逆矩阵可以通过初等行变换化为单位矩阵，即存在初等矩阵 \(\boldsymbol{P}_1,\ldots,\boldsymbol{P}_s\) 使得 \(\boldsymbol{P}_s\cdots\boldsymbol{P}_1\boldsymbol{A}=\boldsymbol{I}\)，那么 \(\boldsymbol{A}^{-1}=\boldsymbol{P}_s\cdots\boldsymbol{P}_1\)。</div>
 
     <div class="env thm" id="e90"><span class="env-name">推论9.6.</span>
-      上述定理给出了一个矩阵求逆的高效算法：对增广矩阵\((\boldsymbol{A}\mid \boldsymbol{I})\)做初等行变换，使左侧矩阵变为单位矩阵。最后得到的就是\((\boldsymbol{I}\mid \boldsymbol{A}^{-1})\)。</div>
+      上述定理给出了一个矩阵求逆的高效算法：对增广矩阵 \((\boldsymbol{A}\mid \boldsymbol{I})\) 做初等行变换，使左侧矩阵变为单位矩阵。最后得到的就是 \((\boldsymbol{I}\mid \boldsymbol{A}^{-1})\)。</div>
 
-    <div class="env def" id="e91"><span class="env-name">定义-定理9.7.</span>
-      \(\mathbb{F}\)上所有可逆矩阵的全体记为 <em>\(\operatorname{GL}_n(\mathbb{F})\)</em>，它与矩阵乘法构成一个群，称为<em>一般线性群(general linear group)</em>。</div>
+    <div class="env def" id="e91"><span class="env-name">定义定理9.7.</span>
+      \(\mathbb{F}\) 上所有可逆矩阵的全体记为 <em>\(\operatorname{GL}_n(\mathbb{F})\)</em>，它与矩阵乘法构成一个群，称为<em>一般线性群(general linear group)</em>。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      只需验证\(\boldsymbol{I_n}\in\operatorname{GL}_n(\mathbb{F})\)（显然）；若\(\boldsymbol{A},\boldsymbol{B}\in\operatorname{GL}_n(\mathbb{F})\)，则
+      只需验证 \(\boldsymbol{I_n}\in\operatorname{GL}_n(\mathbb{F})\)（显然）；若 \(\boldsymbol{A},\boldsymbol{B}\in\operatorname{GL}_n(\mathbb{F})\)，则
       \[(\boldsymbol{AB})(\boldsymbol{B}^{-1}\boldsymbol{A}^{-1})=\boldsymbol{A}(\boldsymbol{BB}^{-1})\boldsymbol{A}^{-1}=\boldsymbol{AA}^{-1}=\boldsymbol{I},
       \]
-      即\((\boldsymbol{AB})^{-1}=\boldsymbol{B}^{-1}\boldsymbol{A}^{-1}\)，也即\(\boldsymbol{AB}\in\operatorname{GL}_n(\mathbb{F})\)；显然\(\boldsymbol{A}^{-1}\in\operatorname{GL}_n(\mathbb{F})\)。
+      即 \((\boldsymbol{AB})^{-1}=\boldsymbol{B}^{-1}\boldsymbol{A}^{-1}\)，也即 \(\boldsymbol{AB}\in\operatorname{GL}_n(\mathbb{F})\)；显然 \(\boldsymbol{A}^{-1}\in\operatorname{GL}_n(\mathbb{F})\)。
       <span class="qed">∎</span></div>
 
-    <div class="env def" id="e92"><span class="env-name">定义-定理9.8.</span>
-      记\(\operatorname{SL}_n(\mathbb{F}):=\bigl\{\boldsymbol{A}\in\operatorname{GL}_n(\mathbb{F})\bigm||\boldsymbol{A}|=1\bigr\}\)，它与矩阵乘法构成一个群，称为<em>特殊线性群(special linear group)</em>。</div>
+    <div class="env def" id="e92"><span class="env-name">定义定理9.8.</span>
+      记 \(\operatorname{SL}_n(\mathbb{F}):=\bigl\{\boldsymbol{A}\in\operatorname{GL}_n(\mathbb{F})\bigm||\boldsymbol{A}|=1\bigr\}\)，它与矩阵乘法构成一个群，称为<em>特殊线性群(special linear group)</em>。</div>
 
     <div class="env rem" id="e93"><span class="env-name">注记9.9.</span>
-      \(\mathrm{T}_n(\mathbb{F}):=\bigl\{\boldsymbol{A}\in\operatorname{GL}_n(\mathbb{F})\bigm|\boldsymbol{A}\text{对角}\bigr\},\mathrm{B}_n:=\bigl\{\boldsymbol{A}\in\operatorname{GL}_n(\mathbb{F})\bigm|\boldsymbol{A}\text{上三角}\bigr\}\)与矩阵乘法组成群（分别称为<em>极大环面子群</em>、<em>Borel 子群</em>），这是李代数中的例子。</div>
+      \(\mathrm{T}_n(\mathbb{F}):=\bigl\{\boldsymbol{A}\in\operatorname{GL}_n(\mathbb{F})\bigm|\boldsymbol{A}\text{对角}\bigr\},\mathrm{B}_n:=\bigl\{\boldsymbol{A}\in\operatorname{GL}_n(\mathbb{F})\bigm|\boldsymbol{A}\text{上三角}\bigr\}\) 与矩阵乘法组成群（分别称为<em>极大环面子群</em>、<em>Borel 子群</em>），这是李代数中的例子。</div>
 
     <h3 id="s10">10. *分块矩阵</h3>
 
     <div class="env def" id="e94"><span class="env-name">定义10.1.</span>
-      将矩阵\(\boldsymbol{A}\)分块分割为\(mn\)个子矩阵的并排，形如
+      将矩阵 \(\boldsymbol{A}\) 分块分割为 \(mn\) 个子矩阵的并排，形如
       \[\boldsymbol{A}=\left(\begin{array}{c|c|c}
       \boldsymbol{A}_{11}&amp;\cdots&amp;\boldsymbol{A}_{1n} \\\hline
       \vdots&amp;\ddots&amp;\vdots\\\hline
@@ -1018,7 +1018,7 @@
       \(\boldsymbol{A}(\beta_1,\ldots,\beta_m)=(\boldsymbol{A}\beta_1,\ldots,\boldsymbol{A}\beta_m)\)。</div>
 
     <div class="env thm" id="e97"><span class="env-name">命题10.4.</span>
-      记\(\boldsymbol{A}=(\boldsymbol{A}_{ij})_{m\times n}\)，则\({\boldsymbol{A}^{\intercal}}=({{\boldsymbol{A}_{ji}}^{\intercal}})_{n\times m}\)。</div>
+      记 \(\boldsymbol{A}=(\boldsymbol{A}_{ij})_{m\times n}\)，则 \({\boldsymbol{A}^{\intercal}}=({{\boldsymbol{A}_{ji}}^{\intercal}})_{n\times m}\)。</div>
 
     <div class="env def" id="e98"><span class="env-name">定义10.5.</span>
       分块具有对角（上/下三角）形式的矩阵称为<em>准对角（上/下三角）矩阵</em>。</div>
@@ -1030,7 +1030,7 @@
       准对角（上/下三角）矩阵的行列式等于其对角分块的行列式之积。</div>
 
     <div class="env thm" id="e101"><span class="env-name">定理10.8.</span>
-      若\(\boldsymbol{A}\)可逆，则
+      若 \(\boldsymbol{A}\) 可逆，则
       \[\begin{vmatrix}
       \boldsymbol{A}&amp;\boldsymbol{B}\\
       \boldsymbol{C}&amp;\boldsymbol{D}
@@ -1051,55 +1051,55 @@
     <h3 id="s11">11. Euclid空间与正交矩阵</h3>
 
     <div class="env def" id="e103"><span class="env-name">定义11.1.</span>
-      设\(V\)是实线性空间。如果存在二元映射\((\cdot,\cdot)\colon V\times V\to\mathbb{R}\)，满足：
+      设 \(V\) 是实线性空间。如果存在二元映射 \((\cdot,\cdot)\colon V\times V\to\mathbb{R}\)，满足：
       <ul>
         <li><strong>双线性性(bilinear)</strong> \((\alpha+\beta,\gamma)=(\alpha,\gamma)+(\beta,\gamma),(\alpha,\beta+\gamma)=(\alpha,\beta)+(\alpha,\gamma)\)；<br><span style="visibility:hidden"><strong>双线性性(bilinear)</strong>&#160;&#160;</span>\((k\alpha,\beta)=(\alpha,k\beta)=k(\alpha,\beta)\)；</li>
         <li><strong>对称性</strong> \((\alpha,\beta)=(\beta,\alpha)\)；</li>
         <li><strong>正定性</strong> \((\alpha,\alpha)\geqslant 0\)，\((\alpha,\alpha)=0\iff\alpha=0\)，</li>
       </ul>
-      则称\((\cdot,\cdot)\)是\(V\)上的一个<em>内积</em>，\(\bigl(V,(\cdot,\cdot)\bigr)\)称为一个 <em>Euclid 空间</em>。</div>
+      则称 \((\cdot,\cdot)\) 是 \(V\) 上的一个<em>内积</em>，\(\bigl(V,(\cdot,\cdot)\bigr)\) 称为一个 <em>Euclid 空间</em>。</div>
 
     <div class="env rem" id="e104"><span class="env-name">注记11.2.</span>
       单线性性与对称性足以推出双线性。</div>
 
     <div class="env def" id="e105"><span class="env-name">定义11.3.</span>
-      在\(V\)中引入<em>长度</em> \(|\alpha|\)与<em>角度</em> \(\langle\alpha,\beta\rangle\)：
+      在 \(V\) 中引入<em>长度</em> \(|\alpha|\) 与<em>角度</em> \(\langle\alpha,\beta\rangle\)：
       \[|\alpha|:=\sqrt{(\alpha,\alpha)},\quad \langle\alpha,\beta\rangle:=\arccos\frac{(\alpha,\beta)}{|\alpha||\beta|}.
       \]</div>
 
     <div class="env thm" id="e106"><span class="env-name">定理11.4（Cauchy）.</span>
-      对任意\(\alpha,\beta\in V\)有\(|(\alpha,\beta)|\leqslant |\alpha||\beta|\)，因此角度的定义是合理的。</div>
+      对任意 \(\alpha,\beta\in V\) 有 \(|(\alpha,\beta)|\leqslant |\alpha||\beta|\)，因此角度的定义是合理的。</div>
 
     <div class="env def" id="e107"><span class="env-name">定义11.5.</span>
-      当\(\langle\alpha,\beta\rangle=\pi/2\)时，称\(\alpha\)与\(\beta\) <em>正交(orthogonal)</em>。</div>
+      当 \(\langle\alpha,\beta\rangle=\pi/2\) 时，称 \(\alpha\) 与 \(\beta\) <em>正交(orthogonal)</em>。</div>
 
     <div class="env thm" id="e108"><span class="env-name">推论11.6.</span>
-      \(\alpha\)与\(\beta\)正交\(\iff\)\((\alpha,\beta)=0\)。</div>
+      \(\alpha\) 与 \(\beta\) 正交 \(\iff\)\((\alpha,\beta)=0\)。</div>
 
     <div class="env def" id="e109"><span class="env-name">定义11.7.</span>
       长度为1的向量称为<em>单位向量</em>。</div>
 
     <div class="env def" id="e110"><span class="env-name">定义11.8.</span>
-      若Euclid 空间\(E\)的一组基\(\eta_1,\ldots,\eta_n\)满足：
+      若Euclid 空间 \(E\) 的一组基 \(\eta_1,\ldots,\eta_n\) 满足：
       <ul>
-        <li><strong>两两正交</strong> 对任意\(i\ne j\)，\((\eta_i,\eta_j)=0\)；</li>
-        <li><strong>单位向量</strong> 对任意\(i\)，\((\eta_i,\eta_i)=1\)，</li>
+        <li><strong>两两正交</strong> 对任意 \(i\ne j\)，\((\eta_i,\eta_j)=0\)；</li>
+        <li><strong>单位向量</strong> 对任意 \(i\)，\((\eta_i,\eta_i)=1\)，</li>
       </ul>
-      则称\(\eta_1,\ldots,\eta_n\)为\(E\)的一组<em>标准正交基(standard orthogonal basis)</em>。</div>
+      则称 \(\eta_1,\ldots,\eta_n\) 为 \(E\) 的一组<em>标准正交基(standard orthogonal basis)</em>。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      在\(\mathbb{R}^n\)的<em>标准内积</em> \((X,Y)={X}^{\intercal}Y\)下，\(\varepsilon_1,\ldots,\varepsilon_n\)是一组标准正交基。</div>
+      在 \(\mathbb{R}^n\) 的<em>标准内积</em> \((X,Y)={X}^{\intercal}Y\) 下，\(\varepsilon_1,\ldots,\varepsilon_n\) 是一组标准正交基。</div>
 
     <div class="env thm" id="e111"><span class="env-name">定理11.9.</span>
-      任何有限维Euclid空间\(E\)都有一组标准正交基。</div>
+      任何有限维Euclid空间 \(E\) 都有一组标准正交基。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      先找到\(E\)的一组基\(\alpha_1,\ldots,\alpha_n\)。不难验证以下操作递归地将它们正交化：
+      先找到 \(E\) 的一组基 \(\alpha_1,\ldots,\alpha_n\)。不难验证以下操作递归地将它们正交化：
       \[\begin{aligned}
       \beta_1=\alpha_1,\quad &amp;\beta_2=\alpha_2-\cos\langle\alpha_1,\alpha_2\rangle\frac{|\alpha_2|}{|\alpha_1|}\alpha_1=\alpha_2-\frac{(\beta_1,\alpha_2)}{(\beta_1,\beta_1)}\beta_1,\\
       &amp;\beta_k=\alpha_k-\sum_{i=1}^{k-1}\frac{(\beta_i,\alpha_k)}{(\beta_i,\beta_i)}\beta_i.
       \end{aligned}\]
-      最后将其标准化：\(\eta_i=\beta_i/|\beta_i|\)，就得到了一组标准正交基\(\eta_1,\ldots,\eta_n\)。
+      最后将其标准化：\(\eta_i=\beta_i/|\beta_i|\)，就得到了一组标准正交基 \(\eta_1,\ldots,\eta_n\)。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e112"><span class="env-name">注记11.10.</span>
@@ -1109,36 +1109,36 @@
       两两正交的非零向量组一定线性无关。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      记向量组为\(\alpha_1,\ldots,\alpha_s\)，设\(k_1\alpha_1+\cdots+k_s\alpha_s=0\)，则
+      记向量组为 \(\alpha_1,\ldots,\alpha_s\)，设 \(k_1\alpha_1+\cdots+k_s\alpha_s=0\)，则
       \[0=(k_1\alpha_1+\cdots+k_s\alpha_s,\alpha_i)=k_i(\alpha_i,\alpha_i),
       \]
-      导出\(k_i=0\)。因此\(\alpha_1,\ldots,\alpha_s\)线性无关。
+      导出 \(k_i=0\)。因此 \(\alpha_1,\ldots,\alpha_s\) 线性无关。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e114"><span class="env-name">定义11.12.</span>
-      若Euclid空间\(E\)上的线性变换\(\mathcal{A}\)满足\((\mathcal A(\alpha),\mathcal A(\beta))=(\alpha,\beta)\)，则称其为\(E\)上的<em>正交变换(orthogonal transformation)</em>。</div>
+      若Euclid空间 \(E\) 上的线性变换 \(\mathcal{A}\) 满足 \((\mathcal A(\alpha),\mathcal A(\beta))=(\alpha,\beta)\)，则称其为 \(E\) 上的<em>正交变换(orthogonal transformation)</em>。</div>
 
-    <div class="env def" id="e115"><span class="env-name">定义-定理11.13.</span>
-      \(\mathbb{R}\)上正交变换对应的矩阵\(\mathcal{A}(\eta_1,\ldots,\eta_n)=(\eta_1,\ldots,\eta_n)\boldsymbol{A}\)称为<em>正交矩阵</em>，满足\(\boldsymbol{A}{\boldsymbol{A}^{\intercal}}={\boldsymbol{A}^{\intercal}}\boldsymbol{A}=\boldsymbol{I}\)。</div>
+    <div class="env def" id="e115"><span class="env-name">定义定理11.13.</span>
+      \(\mathbb{R}\) 上正交变换对应的矩阵 \(\mathcal{A}(\eta_1,\ldots,\eta_n)=(\eta_1,\ldots,\eta_n)\boldsymbol{A}\) 称为<em>正交矩阵</em>，满足 \(\boldsymbol{A}{\boldsymbol{A}^{\intercal}}={\boldsymbol{A}^{\intercal}}\boldsymbol{A}=\boldsymbol{I}\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      记\(\boldsymbol{A}=(a_{ij})_{n\times n}\)，只需注意到
+      记 \(\boldsymbol{A}=(a_{ij})_{n\times n}\)，只需注意到
       \[(\eta_i,\eta_j)=\bigl(\mathcal{A}(\eta_i),\mathcal{A}(\eta_j)\bigr)=\left(\sum_{k=1}^na_{ki}\eta_k,\sum_{l=1}^na_{lj}\eta_l\right)=\sum_{k=1}^na_{ki}a_{kj}
       \]
       即可。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e116"><span class="env-name">推论11.14.</span>
-      正交矩阵的行（列）向量组是\(\mathbb{R}^n\)的一组标准正交基。</div>
+      正交矩阵的行（列）向量组是 \(\mathbb{R}^n\) 的一组标准正交基。</div>
 
-    <div class="env def" id="e117"><span class="env-name">定义-定理11.15.</span>
-      记所有\(n\times n\)阶的实正交矩阵为\(\mathrm{O}_n(\mathbb{R})\)，它与矩阵乘法构成一个群，称为<em>正交群</em>。</div>
+    <div class="env def" id="e117"><span class="env-name">定义定理11.15.</span>
+      记所有 \(n\times n\) 阶的实正交矩阵为 \(\mathrm{O}_n(\mathbb{R})\)，它与矩阵乘法构成一个群，称为<em>正交群</em>。</div>
 
     <div class="env thm" id="e118"><span class="env-name">命题11.16.</span>
-      对\(\boldsymbol{A}\in\mathrm{O}_n(\mathbb{R})\)，有\(|\boldsymbol{A}|=\pm 1\)。</div>
+      对 \(\boldsymbol{A}\in\mathrm{O}_n(\mathbb{R})\)，有 \(|\boldsymbol{A}|=\pm 1\)。</div>
 
-    <div class="env def" id="e119"><span class="env-name">定义-定理11.17.</span>
-      记\(\mathrm{SO}_n(\mathbb{R})=\{\boldsymbol{A}\in\mathrm{O}_n(\mathbb{R})\mid |\boldsymbol{A}|=1\}\)，它与矩阵乘法构成一个群，称为<em>特殊正交群</em>。</div>
+    <div class="env def" id="e119"><span class="env-name">定义定理11.17.</span>
+      记 \(\mathrm{SO}_n(\mathbb{R})=\{\boldsymbol{A}\in\mathrm{O}_n(\mathbb{R})\mid |\boldsymbol{A}|=1\}\)，它与矩阵乘法构成一个群，称为<em>特殊正交群</em>。</div>
 
   </article>
 

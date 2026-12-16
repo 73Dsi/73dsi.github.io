@@ -73,73 +73,73 @@
     <h3 id="s1">1. 微分中值定理</h3>
 
     <div class="env thm" id="e1"><span class="env-name">定理1.1（Rolle）.</span>
-      设\(f\)在\([a,b]\)连续，\((a,b)\)可导，且\(f(a)=f(b)\)，那么存在\(\xi\in(a,b)\)，使得\(f'(\xi)=0\)。</div>
+      设 \(f\) 在 \([a,b]\) 连续，\((a,b)\) 可导，且 \(f(a)=f(b)\)，那么存在 \(\xi\in(a,b)\)，使得 \(f'(\xi)=0\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      由\(f\)在\([a,b]\)连续知存在\(c_1\)、\(c_2\)使得\(f(c_1)\)为最小值、\(f(c_2)\)为最大值。若\(f(c_1)=f(c_2)\)，则\(f\)为常值函数，结论显然。否则\(f\)不是常值函数：若\(f(c_1)\ne f(a)\)，则\(c_1\in (a,b)\)且\(f(c_1)\)是极小值，取\(\xi=c_1\)即得\(f'(\xi)=0\)；若\(f(c_1)=f(a)\)，则\(f\)非常值蕴含\(f(c_2)>f(a)\)，故\(c_2\in(a,b)\)且\(f(c_2)\)是极大值，取\(\xi=c_2\)亦得\(f'(\xi)=0\)。
+      由 \(f\) 在 \([a,b]\) 连续知存在 \(c_1\)、\(c_2\) 使得 \(f(c_1)\) 为最小值、\(f(c_2)\) 为最大值。若 \(f(c_1)=f(c_2)\)，则 \(f\) 为常值函数，结论显然。否则 \(f\) 不是常值函数：若 \(f(c_1)\ne f(a)\)，则 \(c_1\in (a,b)\) 且 \(f(c_1)\) 是极小值，取 \(\xi=c_1\) 即得 \(f'(\xi)=0\)；若 \(f(c_1)=f(a)\)，则 \(f\) 非常值蕴含 \(f(c_2)>f(a)\)，故 \(c_2\in(a,b)\) 且 \(f(c_2)\) 是极大值，取 \(\xi=c_2\) 亦得 \(f'(\xi)=0\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e2"><span class="env-name">例题1.2.</span>
-      设\(f\)在\(\mathbb{R}\)上可导，且\(f'(x)\ne 0\)恒成立，则\(f\)至多有一个零点。</div>
+      设 \(f\) 在 \(\mathbb{R}\) 上可导，且 \(f'(x)\ne 0\) 恒成立，则 \(f\) 至多有一个零点。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      若存在不相同的\(x_1\)、\(x_2\)，使得\(f(x_1)=f(x_2)=0\)，那么Rolle定理给出矛盾。
+      若存在不相同的 \(x_1\)、\(x_2\)，使得 \(f(x_1)=f(x_2)=0\)，那么Rolle定理给出矛盾。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e3"><span class="env-name">定理1.3（Lagrange）.</span>
-      设\(f\)在\([a,b]\)连续，\((a,b)\)可导，那么存在\(\xi\in(a,b)\)，使得
+      设 \(f\) 在 \([a,b]\) 连续，\((a,b)\) 可导，那么存在 \(\xi\in(a,b)\)，使得
       \[f(b)-f(a)=f'(\xi)(b-a).\]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       对函数
-      \[F(x)=f(x)-\frac{f(b)-f(a)}{b-a}(x-a)\]用Rolle中值定理即可。
+      \[F(x)=f(x)-\frac{f(b)-f(a)}{b-a}(x-a)\] 用Rolle中值定理即可。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e4"><span class="env-name">例题1.4.</span>
-      设\(f\)在\([a,b]\)连续，\((a,b)\)可导，\(\xi\in(a,b)\)。是否一定存在\(a_1,b_1\in(a,b)\)，使
+      设 \(f\) 在 \([a,b]\) 连续，\((a,b)\) 可导，\(\xi\in(a,b)\)。是否一定存在 \(a_1,b_1\in(a,b)\)，使
       \[\xi\in(a,b),\quad f'(\xi)=\frac{f(b_1)-f(a_1)}{b_1-a_1}?\]</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      不一定，取\(f(x)=x^3\)、\(\xi=0\)即可。
+      不一定，取 \(f(x)=x^3\)、\(\xi=0\) 即可。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e5"><span class="env-name">例题1.5.</span>
-      证明：对\(a&lt;b\)有\(\arctan b-\arctan a\leqslant b-a\)。</div>
+      证明：对 \(a&lt;b\) 有 \(\arctan b-\arctan a\leqslant b-a\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      记\(f(x)=\arctan x\)，则存在\(\xi\in(a,b)\)使得
+      记 \(f(x)=\arctan x\)，则存在 \(\xi\in(a,b)\) 使得
       \[f(b)-f(a)=f'(\xi)(b-a)=\frac{b-a}{1+\xi^2}\leqslant b-a.\]
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e6"><span class="env-name">命题1.6.</span>
-      若\(f'(x)=0\)恒成立，则\(f(x)\)是常值函数；若\(f'(x)=g'(x)\)在某区间成立，则\(f(x)\)与\(g(x)\)差一个常数。</div>
+      若 \(f'(x)=0\) 恒成立，则 \(f(x)\) 是常值函数；若 \(f'(x)=g'(x)\) 在某区间成立，则 \(f(x)\) 与 \(g(x)\) 差一个常数。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       Lagrange中值定理的推论。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e7"><span class="env-name">注记1.7.</span>
-      如果删去某区间的条件，那么\(f(x)-g(x)\)是分段常值函数。</div>
+      如果删去某区间的条件，那么 \(f(x)-g(x)\) 是分段常值函数。</div>
 
     <div class="env thm" id="e8"><span class="env-name">命题1.8.</span>
-      设\(f\)在\(U(x_0)\)连续，\(U^\circ(x_0)\)可导，且\(\displaystyle \lim_{x\to x_0}f'(x)\)存在，则\(f'(x_0)\)存在。</div>
+      设 \(f\) 在 \(U(x_0)\) 连续，\(U^\circ(x_0)\) 可导，且 \(\displaystyle \lim_{x\to x_0}f'(x)\) 存在，则 \(f'(x_0)\) 存在。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      记\(\displaystyle \lim_{x\to x_0}f'(x)=A\)。对任意\(x\in U_+^\circ(x_0)\)，存在\(\xi\in U_+^\circ(x_0)\)，使得\(x_0&lt;\xi&lt;x\)，且
+      记 \(\displaystyle \lim_{x\to x_0}f'(x)=A\)。对任意 \(x\in U_+^\circ(x_0)\)，存在 \(\xi\in U_+^\circ(x_0)\)，使得 \(x_0&lt;\xi&lt;x\)，且
       \[\frac{f(x)-f(x_0)}{x-x_0}=f'(\xi).\]
       两边取极限，得
       \[\lim_{x\to x_0^+}\frac{f(x)-f(x_0)}{x-x_0}=\lim_{x\to x_0^+}f'(\xi)=\lim_{x\to x_0}f'(x)=A,\]
-      即\(f'_+(x_0)=A\)。同理\(f'_-(x_0)=A\)，故\(f'(x_0)=A\)。
+      即 \(f'_+(x_0)=A\)。同理 \(f'_-(x_0)=A\)，故 \(f'(x_0)=A\)。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e9"><span class="env-name">注记1.9.</span>
-      如果删去\(\displaystyle \lim_{x\to x_0}f'(x)\)存在的条件，命题不再成立，如\(f(x)=|x|\)、\(x_0=0\)。</div>
+      如果删去 \(\displaystyle \lim_{x\to x_0}f'(x)\) 存在的条件，命题不再成立，如 \(f(x)=|x|\)、\(x_0=0\)。</div>
 
     <div class="env rem" id="e10"><span class="env-name">思考1.10.</span>
-      设\(f\)在\(U(x_0)\)连续，\(U^\circ(x_0)\)可导，且\(\displaystyle \lim_{x\to x_0}f'(x)\)存在，是否能推出\(f'(x)\)在某个\(U(x_0)\)连续？</div>
+      设 \(f\) 在 \(U(x_0)\) 连续，\(U^\circ(x_0)\) 可导，且 \(\displaystyle \lim_{x\to x_0}f'(x)\) 存在，是否能推出 \(f'(x)\) 在某个 \(U(x_0)\) 连续？</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      不能。考虑构造一列趋于\(x_0\)的不连续点。
+      不能。考虑构造一列趋于 \(x_0\) 的不连续点。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e11"><span class="env-name">例题1.11.</span>
@@ -151,127 +151,127 @@
       在0处的导数。</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      只需求\(\displaystyle \lim_{x\to 0}f'(x)\)，显然为1。
+      只需求 \(\displaystyle \lim_{x\to 0}f'(x)\)，显然为1。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e12"><span class="env-name">定理1.12.</span>
-      如果\(f'(x)>0\)在\(U(x_0)\)中成立，则\(f(x)\)在该邻域中严格递增。</div>
+      如果 \(f'(x)>0\) 在 \(U(x_0)\) 中成立，则 \(f(x)\) 在该邻域中严格递增。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      对任意\(a&lt;b\)，\(a,b\in U(x_0)\)，由Lagrange中值定理，存在\(\xi\in(a,b)\)，使得
+      对任意 \(a&lt;b\)，\(a,b\in U(x_0)\)，由Lagrange中值定理，存在 \(\xi\in(a,b)\)，使得
       \[f(b)-f(a)=f'(\xi)(b-a)>0,\]
       得证。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e13"><span class="env-name">注记1.13.</span>
-      上述定理的逆命题不成立，如\(f(x)=x^3\)在\(\mathbb{R}\)严格递增，但\(f'(0)=0\)。</div>
+      上述定理的逆命题不成立，如 \(f(x)=x^3\) 在 \(\mathbb{R}\) 严格递增，但 \(f'(0)=0\)。</div>
 
     <div class="env rem" id="e14"><span class="env-name">注记1.14.</span>
-      讨论一般的函数\(f(x)\)单调区间的算法：
+      讨论一般的函数 \(f(x)\) 单调区间的算法：
       <ul>
-        <li>依次找出\(f(x)\)的间断点、不可导点、<em>驻点</em>（\(f'(x)=0\)的解）；</li>
+        <li>依次找出 \(f(x)\) 的间断点、不可导点、<em>驻点</em>（\(f'(x)=0\) 的解）；</li>
         <li>用上述点对定义域进行分割；</li>
         <li>对每一块利用导数工具讨论单调性。</li>
       </ul></div>
 
     <div class="env thm" id="e15"><span class="env-name">命题1.15.</span>
-      设\(f\)在\([a,b]\)连续，\((a,b)\)可导，且\(f'(x)>0\)恒成立，则\(f(x)\geqslant f(a)\)成立。</div>
+      设 \(f\) 在 \([a,b]\) 连续，\((a,b)\) 可导，且 \(f'(x)>0\) 恒成立，则 \(f(x)\geqslant f(a)\) 成立。</div>
 
     <div class="env rem" id="e16"><span class="env-name">思考1.16.</span>
-      对\(x>y>1\)，讨论两组数的大小：\(x^y\)，\(y^x\)；\(x^{y^x}\)，\(y^{x^y}\)。</div>
+      对 \(x>y>1\)，讨论两组数的大小：\(x^y\)，\(y^x\)；\(x^{y^x}\)，\(y^{x^y}\)。</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      第一组取对数后只需要考虑\(f(x)=\ln x/x\)的性质。下面证明\(x^{y^x}>y^{x^y}\)恒成立。
-      <p>只需证明\(y^x\ln x>x^y\ln y\)，即\(x\ln y+\ln\ln x>y\ln x+\ln\ln y\)。令\(m=\ln x\)，\(n=\ln y\)，即证
+      第一组取对数后只需要考虑 \(f(x)=\ln x/x\) 的性质。下面证明 \(x^{y^x}>y^{x^y}\) 恒成立。
+      <p>只需证明 \(y^x\ln x>x^y\ln y\)，即 \(x\ln y+\ln\ln x>y\ln x+\ln\ln y\)。令 \(m=\ln x\)，\(n=\ln y\)，即证
       \[n\mathrm{e}^m+\ln m>m\mathrm{e}^n+\ln n.\]</p>
-      <p>记\(a=m-n>0\)，要证\(n\mathrm{e}^{n+a}+\ln(1+a/n)>(n+a)\mathrm{e}^n\)，即
+      <p>记 \(a=m-n>0\)，要证 \(n\mathrm{e}^{n+a}+\ln(1+a/n)>(n+a)\mathrm{e}^n\)，即
       \[n(\mathrm{e}^a-1)+\mathrm{e}^{-n}\ln\Bigl(1+\frac{a}{n}\Bigr)>a.\]</p>
-      <p>若\(n\geqslant a/(\mathrm{e}^a-1)\)，平凡；若\(0&lt;n&lt;a/(\mathrm{e}^a-1)&lt;1\)，则\(\ln(1+a/n)>a\)，也得证。</p>
+      <p>若 \(n\geqslant a/(\mathrm{e}^a-1)\)，平凡；若 \(0&lt;n&lt;a/(\mathrm{e}^a-1)&lt;1\)，则 \(\ln(1+a/n)>a\)，也得证。</p>
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e17"><span class="env-name">定理1.17（Darboux）.</span>
-      设\(f\)在\([a,b]\)可导，\(f_+'(a)\ne f_-'(b)\)。设\(k\)介于\(f_+'(a)\)与\(f_-'(b)\)之间，则存在\(\xi\in(a,b)\)，使得\(f'(\xi)=k\)。</div>
+      设 \(f\) 在 \([a,b]\) 可导，\(f_+'(a)\ne f_-'(b)\)。设 \(k\) 介于 \(f_+'(a)\) 与 \(f_-'(b)\) 之间，则存在 \(\xi\in(a,b)\)，使得 \(f'(\xi)=k\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      记\(F(x)=f(x)-kx\)，则\(F'(x)=f'(x)-k\)。注意\(F'_+(a)\)与\(F'_-(b)\)异号，不妨设前者为正。因此存在\(x_1\in U^\circ(a)\)、\(x_2\in U^\circ(b)\)，使得\(F(x_1)>F(a)\)，\(F(x_2)>F(b)\)。由于\(F(x)\)在\([a,b]\)连续，因此存在\(x_0\in[a,b]\)是\(F\)的最大值点。显然\(x_0\)不是端点，因此\(F'(x_0)=0\)，即\(f'(x_0)=k\)。
+      记 \(F(x)=f(x)-kx\)，则 \(F'(x)=f'(x)-k\)。注意 \(F'_+(a)\) 与 \(F'_-(b)\) 异号，不妨设前者为正。因此存在 \(x_1\in U^\circ(a)\)、\(x_2\in U^\circ(b)\)，使得 \(F(x_1)>F(a)\)，\(F(x_2)>F(b)\)。由于 \(F(x)\) 在 \([a,b]\) 连续，因此存在 \(x_0\in[a,b]\) 是 \(F\) 的最大值点。显然 \(x_0\) 不是端点，因此 \(F'(x_0)=0\)，即 \(f'(x_0)=k\)。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e18"><span class="env-name">注记1.18.</span>
       上述定理说明导函数具有介值性，但导函数未必连续。</div>
 
     <div class="env thm" id="e19"><span class="env-name">推论1.19.</span>
-      设\(f\)在\([a,b]\)可导，且\(f'(x)\ne 0\)恒成立，那么\(f\)严格单调。</div>
+      设 \(f\) 在 \([a,b]\) 可导，且 \(f'(x)\ne 0\) 恒成立，那么 \(f\) 严格单调。</div>
 
     <div class="env rem" id="e20"><span class="env-name">思考1.20.</span>
-      设\(f\)在\([a,b]\)可导，记
+      设 \(f\) 在 \([a,b]\) 可导，记
       \[m=\inf_{x\in[a,b]}f'(x),\quad M=\sup_{x\in[a,b]}f'(x),\]
-      是否对于任意\(m&lt;k&lt;M\)，都存在\(\mu\in(a,b)\)，使得\(f'(\mu)=k\)？</div>
+      是否对于任意 \(m&lt;k&lt;M\)，都存在 \(\mu\in(a,b)\)，使得 \(f'(\mu)=k\)？</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      是。由Darboux定理，只需证明存在\(x_1\)、\(x_2\)，使得\(f'(x_1)&lt;k&lt;f'(x_2)\)。
-      <p>若对任意\(x\in(a,b)\)都有\(f'(x)\geqslant k\)，那么\(m=\inf f'(x)\geqslant k\)，矛盾，另一边同理。</p>
+      是。由Darboux定理，只需证明存在 \(x_1\)、\(x_2\)，使得 \(f'(x_1)&lt;k&lt;f'(x_2)\)。
+      <p>若对任意 \(x\in(a,b)\) 都有 \(f'(x)\geqslant k\)，那么 \(m=\inf f'(x)\geqslant k\)，矛盾，另一边同理。</p>
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e21"><span class="env-name">定理1.21（Cauchy）.</span>
-      设\(f\)、\(g\)在\([a,b]\)连续，\((a,b)\)可导，且\(g(a)\ne g(b)\)、\(f'(x)\)与\(g'(x)\)不同时为零，那么存在\(\xi\in(a,b)\)，使得
+      设 \(f\)、\(g\) 在 \([a,b]\) 连续，\((a,b)\) 可导，且 \(g(a)\ne g(b)\)、\(f'(x)\) 与 \(g'(x)\) 不同时为零，那么存在 \(\xi\in(a,b)\)，使得
       \[\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(\xi)}{g'(\xi)}.\]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       对函数
-      \[F(x)=f(x)-f(a)-\frac{f(b)-f(a)}{g(b)-g(a)}(g(x)-g(a))\]用Rolle中值定理即可。
+      \[F(x)=f(x)-f(a)-\frac{f(b)-f(a)}{g(b)-g(a)}(g(x)-g(a))\] 用Rolle中值定理即可。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e22"><span class="env-name">例题1.22.</span>
-      设\(f\)在\((0,1]\)可导，且\(\displaystyle \lim_{x\to 0^+}\sqrt{x}f'(x)=A>0\)，则\(f\)在\((0,1]\)上一致连续。</div>
+      设 \(f\) 在 \((0,1]\) 可导，且 \(\displaystyle \lim_{x\to 0^+}\sqrt{x}f'(x)=A>0\)，则 \(f\) 在 \((0,1]\) 上一致连续。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      存在\(\delta>0\)，使得对任意\(x\in(0,\delta]\)，都有\(A/2&lt;\sqrt{x}f'(x)&lt;2A\)。那么对任意\(x,y\in(0,\delta]\)，由Cauchy中值定理，存在\(\xi\in(0,\delta]\)使得
+      存在 \(\delta>0\)，使得对任意 \(x\in(0,\delta]\)，都有 \(A/2&lt;\sqrt{x}f'(x)&lt;2A\)。那么对任意 \(x,y\in(0,\delta]\)，由Cauchy中值定理，存在 \(\xi\in(0,\delta]\) 使得
       \[\frac{f(x)-f(y)}{\sqrt{x}-\sqrt{y}}=\frac{f'(\xi)}{1/2\sqrt{\xi}}=2\sqrt{\xi}f'(\xi)\in(A,4A),\]
       即
       \[|f(x)-f(y)|&lt;4A|\sqrt{x}-\sqrt{y}|.\]
-      由\(\sqrt{x}\)在\([0,+\infty)\)上一致连续，得\(f(x)\)在\((0,\delta]\)上一致连续，从而在\((0,1]\)上一致连续。
+      由 \(\sqrt{x}\) 在 \([0,+\infty)\) 上一致连续，得 \(f(x)\) 在 \((0,\delta]\) 上一致连续，从而在 \((0,1]\) 上一致连续。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e23"><span class="env-name">注记1.23.</span>
-      将上题结论改为\(\displaystyle \lim_{x\to 0^+}f'(x)/(x^\alpha)'=A\)（\(0&lt;\alpha&lt;1\)）也可以。</div>
+      将上题结论改为 \(\displaystyle \lim_{x\to 0^+}f'(x)/(x^\alpha)'=A\)（\(0&lt;\alpha&lt;1\)）也可以。</div>
 
     <div class="env rem" id="e24"><span class="env-name">思考1.24.</span>
-      设\(g\)在\(I\)上一致连续，且\(g(x)/2&lt;f(x)&lt;2g(x)\)恒成立，能否推出\(f\)在\(I\)上一致连续？</div>
+      设 \(g\) 在 \(I\) 上一致连续，且 \(g(x)/2&lt;f(x)&lt;2g(x)\) 恒成立，能否推出 \(f\) 在 \(I\) 上一致连续？</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      不能，比如\(f(x)=1+(\sin 1/x)/4\)、\(g(x)=1\)。
+      不能，比如 \(f(x)=1+(\sin 1/x)/4\)、\(g(x)=1\)。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e25"><span class="env-name">注记1.25.</span>
-      设\(f\)在\(I\)上可导。我们知道由Lagrange中值定理，\(f'(x)\)有界可以推出\(f\)一致连续。但反过来不对，比如\(f(x)=\sqrt{x}\)在\((0,1]\)一致连续，但\(f'(x)=1/(2\sqrt{x})\)不有界。</div>
+      设 \(f\) 在 \(I\) 上可导。我们知道由Lagrange中值定理，\(f'(x)\) 有界可以推出 \(f\) 一致连续。但反过来不对，比如 \(f(x)=\sqrt{x}\) 在 \((0,1]\) 一致连续，但 \(f'(x)=1/(2\sqrt{x})\) 不有界。</div>
 
     <h3 id="s2">2. L'Hospital法则</h3>
 
     <div class="env thm" id="e26"><span class="env-name">定理2.1（L'Hospital）.</span>
-      设\(\displaystyle \lim_{x\to x_0}f(x)=\displaystyle \lim_{x\to x_0}g(x)=0\)，且\(f,g\)在\(U^\circ(x_0)\)可导，\(g'\ne 0\)。若\(\displaystyle \lim_{x\to x_0}f'(x)/g'(x)\)存在，则
+      设 \(\displaystyle \lim_{x\to x_0}f(x)=\displaystyle \lim_{x\to x_0}g(x)=0\)，且 \(f,g\) 在 \(U^\circ(x_0)\) 可导，\(g'\ne 0\)。若 \(\displaystyle \lim_{x\to x_0}f'(x)/g'(x)\) 存在，则
       \[
       \lim_{x\to x_0}\frac{f(x)}{g(x)}=\lim_{x\to x_0}\frac{f'(x)}{g'(x)}.
       \]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      补充定义\(f(x_0)=g(x_0)=0\)，则由Cauchy中值定理，
+      补充定义 \(f(x_0)=g(x_0)=0\)，则由Cauchy中值定理，
       \[\frac{f(x)}{g(x)}=\frac{f(x)-f(x_0)}{g(x)-g(x_0)}=\frac{f'(\xi)}{g'(\xi)},\]
-      两边取极限\(x\to x_0\)即可。
+      两边取极限 \(x\to x_0\) 即可。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e27"><span class="env-name">注记2.2.</span>
-      \(\displaystyle \lim_{x\to x_0}f'(x)/g'(x)\)不存在不能推出\(\displaystyle \lim_{x\to x_0}f(x)/g(x)\)不存在，比如\(f(x)=1/x\)，\(g(x)=1/(x+\sin x)\)，\(x\to+\infty\)。</div>
+      \(\displaystyle \lim_{x\to x_0}f'(x)/g'(x)\) 不存在不能推出 \(\displaystyle \lim_{x\to x_0}f(x)/g(x)\) 不存在，比如 \(f(x)=1/x\)，\(g(x)=1/(x+\sin x)\)，\(x\to+\infty\)。</div>
 
     <div class="env thm" id="e28"><span class="env-name">例题2.3.</span>
-      求极限\(\displaystyle \lim_{x\to 0^+}\sqrt{x}/(1-\mathrm{e}^{\sqrt{x}})\)。</div>
+      求极限 \(\displaystyle \lim_{x\to 0^+}\sqrt{x}/(1-\mathrm{e}^{\sqrt{x}})\)。</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      记\(t=\sqrt{x}\to 0^+\)，则
+      记 \(t=\sqrt{x}\to 0^+\)，则
       \[\lim_{x\to 0^+}\frac{\sqrt{x}}{1-\mathrm{e}^{\sqrt{x}}}=\lim_{t\to 0^+}\frac{t}{1-\mathrm{e}^{t}}=\lim_{t\to 0^+}\frac{(t)'}{(1-\mathrm{e}^{t})'}=\lim_{t\to 0^+}\frac{1}{-\mathrm{e}^{t}}=-1.\]
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e29"><span class="env-name">命题2.4.</span>
-      设\(\displaystyle \lim_{x\to x_0}g(x)=\infty\)，且\(f,g\)在\(U^\circ(x_0)\)可导，\(g'\ne 0\)。若\(\displaystyle \lim_{x\to x_0}f'(x)/g'(x)\)存在，则
+      设 \(\displaystyle \lim_{x\to x_0}g(x)=\infty\)，且 \(f,g\) 在 \(U^\circ(x_0)\) 可导，\(g'\ne 0\)。若 \(\displaystyle \lim_{x\to x_0}f'(x)/g'(x)\) 存在，则
       \[\lim_{x\to x_0}\frac{f(x)}{g(x)}=\lim_{x\to x_0}\frac{f'(x)}{g'(x)}.\]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
@@ -279,11 +279,11 @@
       \[\frac{f'(\xi)}{g'(\xi)}=\frac{f(x)-f(x')}{g(x)-g(x')}=\frac{f(x)-f(x')}{g(x)}\cdot\frac{g(x)}{g(x)-g(x')},\]
       即
       \[\frac{f'(\xi)}{g'(\xi)}\Bigl(1-\frac{g(x')}{g(x)}\Bigr)+\frac{f(x')}{g(x)}=\frac{f(x)}{g(x)},\]
-      两边取极限\(x\to x_0\)即可。
+      两边取极限 \(x\to x_0\) 即可。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e30"><span class="env-name">例题2.5.</span>
-      当\(x\)充分大时，\(\ln x\ll x^\alpha\)（\(\alpha>0\)）；\(x^\alpha\ll \mathrm{e}^x\)（\(\alpha>0\)）。</div>
+      当 \(x\) 充分大时，\(\ln x\ll x^\alpha\)（\(\alpha>0\)）；\(x^\alpha\ll \mathrm{e}^x\)（\(\alpha>0\)）。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       \[\lim_{x\to+\infty}\frac{\ln x}{x^\alpha}=\lim_{x\to+\infty}\frac{1/x}{\alpha x^{\alpha-1}}=\lim_{x\to+\infty}\frac{1}{\alpha x^\alpha}=0;\]
@@ -291,14 +291,14 @@
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e31"><span class="env-name">例题2.6.</span>
-      求\(\displaystyle \lim_{x\to 0^+}x^x\)。</div>
+      求 \(\displaystyle \lim_{x\to 0^+}x^x\)。</div>
 
     <div class="proof"><span class="env-name">解.</span>
       \[\lim_{x\to 0^+}x^x=\exp\lim_{x\to 0^+}x\ln x=\exp\lim_{x\to 0^+}\frac{\ln x}{1/x}=\exp\lim_{x\to 0^+}\frac{1/x}{-1/x^2}=\mathrm{e}^0=1.\]
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e32"><span class="env-name">例题2.7.</span>
-      设当\(x\ne 0\)时，\(f(x)=g(x)/x\)；\(x=0\)时，\(f(x)=0\)。若\(g(0)=g'(0)=0\)，\(g''(0)=3\)，求\(f'(0)\)。</div>
+      设当 \(x\ne 0\) 时，\(f(x)=g(x)/x\)；\(x=0\) 时，\(f(x)=0\)。若 \(g(0)=g'(0)=0\)，\(g''(0)=3\)，求 \(f'(0)\)。</div>
 
     <div class="proof"><span class="env-name">解.</span>
       利用L'Hospital法则与极限定义，
@@ -306,15 +306,15 @@
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e33"><span class="env-name">注记2.8.</span>
-      要在第二步使用L'Hospital，需要\(\displaystyle \lim_{x\to 0}g'(x)=0\)且\(g''(x)\)在\(U(0)\)存在。</div>
+      要在第二步使用L'Hospital，需要 \(\displaystyle \lim_{x\to 0}g'(x)=0\) 且 \(g''(x)\) 在 \(U(0)\) 存在。</div>
 
     <h3 id="s3">3. Taylor公式</h3>
 
-    <div class="env def" id="e34"><span class="env-name">定义-定理3.1.</span>
-      设\(f\)在\(x_0\)有直到\(n\)阶的导数。定义\(f\)在\(x_0\)的 <em>Taylor多项式</em>
+    <div class="env def" id="e34"><span class="env-name">定义定理3.1.</span>
+      设 \(f\) 在 \(x_0\) 有直到 \(n\) 阶的导数。定义 \(f\) 在 \(x_0\) 的 <em>Taylor多项式</em>
       \[T_n(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{1}{2!}f''(x_0)(x-x_0)^2+\cdots+\frac{1}{n!}f^{(n)}(x_0)(x-x_0)^n.\]
-      在\(U(x_0)\)上，\(f(x)=T_n(x)+o\bigl((x-x_0)^n\bigr)\)，称为\(f\)在\(x_0\)的 <em>Taylor展开式</em>，其中\(o((x-x_0)^n)\)称为 <em>Peano余项</em>。
-      当\(x_0=0\)时，也称对应的Taylor展开式为 <em>Maclaurin展开式</em>。</div>
+      在 \(U(x_0)\) 上，\(f(x)=T_n(x)+o\bigl((x-x_0)^n\bigr)\)，称为 \(f\) 在 \(x_0\) 的 <em>Taylor展开式</em>，其中 \(o((x-x_0)^n)\) 称为 <em>Peano余项</em>。
+      当 \(x_0=0\) 时，也称对应的Taylor展开式为 <em>Maclaurin展开式</em>。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       不停L'Hospital，最后利用导数定义：
@@ -338,7 +338,7 @@
       \end{aligned}\]</div>
 
     <div class="env thm" id="e35"><span class="env-name">例题3.2.</span>
-      求\(\ln x\)在\(x=2\)的Taylor展开式。</div>
+      求 \(\ln x\) 在 \(x=2\) 的Taylor展开式。</div>
 
     <div class="proof"><span class="env-name">解.</span>
       直接计算
@@ -366,94 +366,94 @@
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e37"><span class="env-name">定理3.4.</span>
-      设\(f\)在\([a,b]\)上有\(n\)阶连续导数，在\((a,b)\)内\(n+1\)阶可导，则对\(x,x_0\in[a,b]\)，存在\(\xi\in[a,b]\)，使得
+      设 \(f\) 在 \([a,b]\) 上有 \(n\) 阶连续导数，在 \((a,b)\) 内 \(n+1\) 阶可导，则对 \(x,x_0\in[a,b]\)，存在 \(\xi\in[a,b]\)，使得
       \[f(x)=T_n(x)+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1},\]
       对应的余项记为 <em>Lagrange余项</em>。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      在区间\([x_0,x]\)上对
+      在区间 \([x_0,x]\) 上对
       \[\begin{aligned}
         F(t)&=f(x)-\Bigl(f(t)+f'(t)(x-t)+\cdots+\frac{1}{n!}f^{(n)}(t)(x-t)^n\Bigr),\quad\\
         G(t)&=(x-t)^{n+1}
       \end{aligned}\]
-      用Cauchy中值定理，得存在\(\xi\in[x_0,x]\)，使得
+      用Cauchy中值定理，得存在 \(\xi\in[x_0,x]\)，使得
       \[\frac{f(x)-T_n(x_0)}{(x-x_0)^{n+1}}=\frac{F(x_0)}{G(x_0)}=\frac{F(x_0)-F(x)}{G(x_0)-G(x)}=\frac{F'(\xi)}{G'(\xi)}=\frac{f^{(n+1)}(\xi)}{(n+1)!}.\]
       <span class="qed">∎</span></div>
 
     <h3 id="s4">4. 函数的极值与最值</h3>
 
     <div class="env thm" id="e38"><span class="env-name">定理4.1.</span>
-      设\(f\)在\(U(x_0)\)可导。若\(x_0\)是极值点，则\(f'(x_0)=0\)。</div>
+      设 \(f\) 在 \(U(x_0)\) 可导。若 \(x_0\) 是极值点，则 \(f'(x_0)=0\)。</div>
 
     <div class="env thm" id="e39"><span class="env-name">定理4.2.</span>
-      设\(f\)在\(U(x_0)\)连续，在\(U^\circ(x_0)\)可导，且在\(U_+^\circ(x_0)\)上\(f'(x)\geqslant 0\)，在\(U_-^\circ(x_0)\)上\(f'(x)\leqslant 0\)，则\(x_0\)是极小值点。</div>
+      设 \(f\) 在 \(U(x_0)\) 连续，在 \(U^\circ(x_0)\) 可导，且在 \(U_+^\circ(x_0)\) 上 \(f'(x)\geqslant 0\)，在 \(U_-^\circ(x_0)\) 上 \(f'(x)\leqslant 0\)，则 \(x_0\) 是极小值点。</div>
 
     <div class="env thm" id="e40"><span class="env-name">定理4.3.</span>
-      设\(f\)在\(U(x_0)\)二阶可导，且\(x_0\)是极值点。若\(f''(x_0)>0\)，则\(x_0\)是极小值点。</div>
+      设 \(f\) 在 \(U(x_0)\) 二阶可导，且 \(x_0\) 是极值点。若 \(f''(x_0)>0\)，则 \(x_0\) 是极小值点。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       Taylor展开
       \[f(x)-f(x_0)=\frac{f''(x_0)(x-x_0)^2}{2}+o((x-x_0)^2)>0\]
-      对充分靠近\(x_0\)的\(x\)成立。
+      对充分靠近 \(x_0\) 的 \(x\) 成立。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e41"><span class="env-name">定理4.4.</span>
-      设\(f\)在\(U(x_0)\)充分多阶可导，且\(f'(x_0)=\cdots=f^{(k)}(x_0)=0\)，\(f^{(k+1)}(x_0)> 0\)。若\(k\)是偶数，则\(x_0\)不是极值点；若\(k\)是奇数，则\(x_0\)是极小值点。</div>
+      设 \(f\) 在 \(U(x_0)\) 充分多阶可导，且 \(f'(x_0)=\cdots=f^{(k)}(x_0)=0\)，\(f^{(k+1)}(x_0)> 0\)。若 \(k\) 是偶数，则 \(x_0\) 不是极值点；若 \(k\) 是奇数，则 \(x_0\) 是极小值点。</div>
 
     <div class="env rem" id="e42"><span class="env-name">注记4.5.</span>
-      讨论一般的函数\(f(x)\)极值点的算法：
+      讨论一般的函数 \(f(x)\) 极值点的算法：
       <ul>
-        <li>依次找出\(f(x)\)不可导点、驻点；</li>
-        <li>对不可导点，考虑\(f(x)\)在该点附近的增减性；对驻点，用导数工具判断。</li>
+        <li>依次找出 \(f(x)\) 不可导点、驻点；</li>
+        <li>对不可导点，考虑 \(f(x)\) 在该点附近的增减性；对驻点，用导数工具判断。</li>
       </ul></div>
 
     <div class="env rem" id="e43"><span class="env-name">注记4.6.</span>
-      讨论一般的函数\(f(x)\)最值点的算法：
+      讨论一般的函数 \(f(x)\) 最值点的算法：
       <ul>
-        <li>找出\(f(x)\)的极值点；</li>
+        <li>找出 \(f(x)\) 的极值点；</li>
         <li>比较区间端点、所有不连续点、所有极值点大小关系。</li>
       </ul></div>
 
     <h3 id="s5">5. 函数的凹凸性</h3>
 
     <div class="env def" id="e44"><span class="env-name">定义5.1.</span>
-      设\(f\)定义在\(I\)上。若对任意\(x_1,x_2\in I\)，\(\lambda\in(0,1)\)，都有
+      设 \(f\) 定义在 \(I\) 上。若对任意 \(x_1,x_2\in I\)，\(\lambda\in(0,1)\)，都有
       \[f\bigl(\lambda x_1+(1-\lambda)x_2\bigr)\leqslant \lambda f(x_1)+(1-\lambda)f(x_2),\]
-      则称\(f\)是\(I\)上的<em>凸（下凸）函数</em>。若把\(\leqslant\)改为\(\geqslant\)，则称为<em>凹（上凸）函数</em>。</div>
+      则称 \(f\) 是 \(I\) 上的<em>凸（下凸）函数</em>。若把 \(\leqslant\) 改为 \(\geqslant\)，则称为<em>凹（上凸）函数</em>。</div>
 
     <div class="env rem" id="e45"><span class="env-name">思考5.2.</span>
-      \(f\)是\(I\)上的下凸函数是否等价于对任意\(x_1,x_2\in I\)，有
+      \(f\) 是 \(I\) 上的下凸函数是否等价于对任意 \(x_1,x_2\in I\)，有
       \[f\Bigl(\frac{x_1+x_2}{2}\Bigr)\leqslant \frac{f(x_1)+f(x_2)}{2}\ ?\]</div>
 
     <div class="env thm" id="e46"><span class="env-name">命题5.3.</span>
-      设\(f\)是\(I\)上的下凸函数。则对任意\(x_1&lt;x_2&lt;x_3\)，有
+      设 \(f\) 是 \(I\) 上的下凸函数。则对任意 \(x_1&lt;x_2&lt;x_3\)，有
       \[\frac{f(x_2)-f(x_1)}{x_2-x_1}\leqslant
       \frac{f(x_3)-f(x_1)}{x_3-x_1}\leqslant
       \frac{f(x_3)-f(x_2)}{x_3-x_2}.\]</div>
 
     <div class="env rem" id="e47"><span class="env-name">注记5.4.</span>
-      \(I\)上的下凸函数未必连续，比如区间\([-1,1]\)上取\(f(x)=x^2\)（\(|x|&lt;1\)）、\(f(\pm1)=2\)。</div>
+      \(I\) 上的下凸函数未必连续，比如区间 \([-1,1]\) 上取 \(f(x)=x^2\)（\(|x|&lt;1\)）、\(f(\pm1)=2\)。</div>
 
     <div class="env rem" id="e48"><span class="env-name">思考5.5.</span>
-      设\(f\)在开区间\(I\)上是下凸函数，是否能推出\(f\)是连续函数？</div>
+      设 \(f\) 在开区间 \(I\) 上是下凸函数，是否能推出 \(f\) 是连续函数？</div>
 
     <div class="env thm" id="e49"><span class="env-name">命题5.6.</span>
-      设\(f\)是\(I\)上的下凸函数。则对任意\(x_0\in I\)（\(x_0\)不是区间端点），\(f\)在\(x_0\)左右导数都存在，且\(f'_-(x_0)\leqslant f'_+(x_0)\)。</div>
+      设 \(f\) 是 \(I\) 上的下凸函数。则对任意 \(x_0\in I\)（\(x_0\) 不是区间端点），\(f\) 在 \(x_0\) 左右导数都存在，且 \(f'_-(x_0)\leqslant f'_+(x_0)\)。</div>
 
     <div class="env thm" id="e50"><span class="env-name">命题5.7.</span>
-      设\(f\)在\(I\)上可导。则下列命题等价：
+      设 \(f\) 在 \(I\) 上可导。则下列命题等价：
       <ul>
-        <li>\(f\)在\(I\)上是下凸函数；</li>
-        <li>\(f'\)在\(I\)上递增；</li>
-        <li>若\(f\)在\(I\)上二阶可导，则\(f''(x)\geqslant 0\)；</li>
-        <li>对任意\(x_1&lt;x_2\)，\(f(x_2)\geqslant f(x_1)+f'(x_1)(x_2-x_1)\)。</li>
+        <li>\(f\) 在 \(I\) 上是下凸函数；</li>
+        <li>\(f'\) 在 \(I\) 上递增；</li>
+        <li>若 \(f\) 在 \(I\) 上二阶可导，则 \(f''(x)\geqslant 0\)；</li>
+        <li>对任意 \(x_1&lt;x_2\)，\(f(x_2)\geqslant f(x_1)+f'(x_1)(x_2-x_1)\)。</li>
       </ul></div>
 
     <div class="env thm" id="e51"><span class="env-name">命题5.8.</span>
       下凸函数的驻点一定是极小值点，也一定是最小值点。</div>
 
     <div class="env thm" id="e52"><span class="env-name">定理5.9（Jensen）.</span>
-      设\(f\)在\(I\)上下凸，则对任意\(x_i\in I\)、\(\lambda_i\geqslant 0\)且\(\sum \lambda_i=1\)，有
+      设 \(f\) 在 \(I\) 上下凸，则对任意 \(x_i\in I\)、\(\lambda_i\geqslant 0\) 且 \(\sum \lambda_i=1\)，有
       \[f\Biggl(\sum_{i=1}^n\lambda_ix_i\Biggr)\leqslant \sum_{i=1}^n\lambda_if(x_i).\]</div>
 
   </article>

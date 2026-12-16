@@ -78,199 +78,199 @@
     <h3 id="s1">1. 子空间的和与直和</h3>
 
     <div class="env thm" id="e1"><span class="env-name">命题1.1.</span>
-      对线性空间\(V\)的两个子空间\(W\)，\(U\)，\(W\cap U\)仍然是\(V\)的子空间。</div>
+      对线性空间 \(V\) 的两个子空间 \(W\)，\(U\)，\(W\cap U\) 仍然是 \(V\) 的子空间。</div>
 
     <div class="env thm" id="e2"><span class="env-name">命题1.2.</span>
-      对线性空间\(V\)的两个子空间\(W\)，\(U\)，\(W\cup U\)一般不是\(V\)的子空间。</div>
+      对线性空间 \(V\) 的两个子空间 \(W\)，\(U\)，\(W\cup U\) 一般不是 \(V\) 的子空间。</div>
 
     <div class="env def" id="e3"><span class="env-name">定义1.3.</span>
-      对线性空间\(V\)的两个子空间\(W\)，\(U\)，记
+      对线性空间 \(V\) 的两个子空间 \(W\)，\(U\)，记
       \[
       W+U=\{\alpha+\beta\mid \alpha\in W,\beta\in U\},
       \]
-      这是\(V\)的一个子空间，称之为\(W\)与\(U\)的<em>和(sum)</em>。</div>
+      这是 \(V\) 的一个子空间，称之为 \(W\) 与 \(U\) 的<em>和(sum)</em>。</div>
 
     <div class="env rem" id="e4"><span class="env-name">注记1.4（和的泛性）.</span>
-      \(W+U\)是包含\(W\cup U\)的最小子空间。</div>
+      \(W+U\) 是包含 \(W\cup U\) 的最小子空间。</div>
 
     <div class="env thm" id="e5"><span class="env-name">命题1.5.</span>
-      设\(U\)，\(W\)，\(X\)是\(V\)的子空间，则
+      设 \(U\)，\(W\)，\(X\) 是 \(V\) 的子空间，则
       <ul>
         <li>\(U+W=W+U\)；</li>
-        <li>\((U+W)+X=U+(W+X)\)，以后统一记为\(U+W+X\)；</li>
+        <li>\((U+W)+X=U+(W+X)\)，以后统一记为 \(U+W+X\)；</li>
         <li>\(U\cap(W+X)\supseteq (U\cap W)+(U\cap X)\)；</li>
         <li>\(U+(W\cap X)\subseteq (U+ W)\cap (U+ X)\)。</li>
       </ul></div>
 
     <div class="env thm" id="e6"><span class="env-name">定理1.6.</span>
-      设\(W\)，\(U\)是\(V\)的有限维子空间，则
+      设 \(W\)，\(U\) 是 \(V\) 的有限维子空间，则
       \[
       \dim(W+U)=\dim W+\dim U-\dim (W\cap U).
       \]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(\eta_1,\ldots,\eta_s\)是\(W\cap U\)的一组基，分别扩充为\(W\)的基与\(U\)的基：
+      设 \(\eta_1,\ldots,\eta_s\) 是 \(W\cap U\) 的一组基，分别扩充为 \(W\) 的基与 \(U\) 的基：
       \[\eta_1,\ldots,\eta_s,\xi_1,\ldots,\xi_p;\quad \eta_1,\ldots,\eta_s,\zeta_1,\ldots,\zeta_q.\]
-      断言：\(\eta_1,\ldots,\eta_s,\xi_1,\ldots,\xi_p,\zeta_1,\ldots,\zeta_q\)是\(W+U\)的一组基。张成性是明显的，下面证明无关。
+      断言：\(\eta_1,\ldots,\eta_s,\xi_1,\ldots,\xi_p,\zeta_1,\ldots,\zeta_q\) 是 \(W+U\) 的一组基。张成性是明显的，下面证明无关。
       <p>设
       \[k_1\eta_1+\cdots+k_s\eta_s+\ell_1\xi_1+\cdots+\ell_p\xi_p+h_1\zeta_1+\cdots+h_q\zeta_q=0,\]
       注意
       \[U\ni h_1\zeta_1+\cdots+h_q\zeta_q=-(k_1\eta_1+\cdots+k_s\eta_s+\ell_1\xi_1+\cdots+\ell_p\xi_p)\in W,\]
-      因此\(h_1\zeta_1+\cdots+h_q\zeta_q\in W\cap U\)，从而可设
+      因此 \(h_1\zeta_1+\cdots+h_q\zeta_q\in W\cap U\)，从而可设
       \[h_1\zeta_1+\cdots+h_q\zeta_q=a_1\eta_1+\cdots+a_s\eta_s.\]
-      移项后，根据\(\eta_1,\ldots,\eta_s,\xi_1,\ldots,\xi_p\)无关就知\(h_1=\cdots=h_q=a_1=\cdots=a_s=0\)。
-      </p><p>同理，有\(\ell_1=\cdots=\ell_p=0\)，那么自然有\(k_1=\cdots=k_s=0\)。
+      移项后，根据 \(\eta_1,\ldots,\eta_s,\xi_1,\ldots,\xi_p\) 无关就知 \(h_1=\cdots=h_q=a_1=\cdots=a_s=0\)。
+      </p><p>同理，有 \(\ell_1=\cdots=\ell_p=0\)，那么自然有 \(k_1=\cdots=k_s=0\)。
       </p><span class="qed">∎</span></div>
 
     <div class="env def" id="e7"><span class="env-name">定义1.7.</span>
-      若\(U+W\)满足：对任意\(\alpha\in U+W\)，它只能唯一地表达成\(\alpha=\beta+\gamma\)，其中\(\beta\in U\)，\(\gamma\in W\)，就称\(U+W\)是一个<em>直和(direct sum)</em>，另记为\(U\oplus W\)。</div>
+      若 \(U+W\) 满足：对任意 \(\alpha\in U+W\)，它只能唯一地表达成 \(\alpha=\beta+\gamma\)，其中 \(\beta\in U\)，\(\gamma\in W\)，就称 \(U+W\) 是一个<em>直和(direct sum)</em>，另记为 \(U\oplus W\)。</div>
 
     <div class="env thm" id="e8"><span class="env-name">命题1.8.</span>
-      \(U+W\)是直和等价于\(U\cap W=\{0\}\)，也等价于0只能被分解为\(0=0+0\)。</div>
+      \(U+W\) 是直和等价于 \(U\cap W=\{0\}\)，也等价于0只能被分解为 \(0=0+0\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      (\(1\Rightarrow 2\)) 任取\(\alpha\in U\cap W\)，则\(\alpha=\alpha+0=0+\alpha\)是两种表达方式，由唯一性只能\(\alpha=0\)。
-      <p>(\(2\Rightarrow 3\)) 若\(0=\alpha+\beta\)，则\(\alpha=-\beta\in U\cap W\)，只能\(\alpha=\beta=0\)。
-      </p><p>(\(3\Rightarrow 1\)) 若\(\alpha=\beta+\gamma=\beta'+\gamma'\)，则\(0=(\beta-\beta')+(\gamma-\gamma')\)，只能\(\beta=\beta'\)，\(\gamma=\gamma'\)。
+      (\(1\Rightarrow 2\)) 任取 \(\alpha\in U\cap W\)，则 \(\alpha=\alpha+0=0+\alpha\) 是两种表达方式，由唯一性只能 \(\alpha=0\)。
+      <p>(\(2\Rightarrow 3\)) 若 \(0=\alpha+\beta\)，则 \(\alpha=-\beta\in U\cap W\)，只能 \(\alpha=\beta=0\)。
+      </p><p>(\(3\Rightarrow 1\)) 若 \(\alpha=\beta+\gamma=\beta'+\gamma'\)，则 \(0=(\beta-\beta')+(\gamma-\gamma')\)，只能 \(\beta=\beta'\)，\(\gamma=\gamma'\)。
       </p><span class="qed">∎</span></div>
 
     <div class="env thm" id="e9"><span class="env-name">推论1.9.</span>
-      对有限维线性空间，\(U+W\)是直和等价于\(\dim (U+W)=\dim U+\dim W\)。</div>
+      对有限维线性空间，\(U+W\) 是直和等价于 \(\dim (U+W)=\dim U+\dim W\)。</div>
 
     <div class="env thm" id="e10"><span class="env-name">推论1.10.</span>
-      对有限维线性空间，\(U+W\)是直和等价于\(U\)的一组基并\(W\)的一组基构成\(U+W\)的一组基。</div>
+      对有限维线性空间，\(U+W\) 是直和等价于 \(U\) 的一组基并 \(W\) 的一组基构成 \(U+W\) 的一组基。</div>
 
     <div class="env def" id="e11"><span class="env-name">定义1.11.</span>
-      若\(V=U\oplus W\)，则称\(W\)是\(U\)在\(V\)中的一个<em>补空间(complement)</em>。</div>
+      若 \(V=U\oplus W\)，则称 \(W\) 是 \(U\) 在 \(V\) 中的一个<em>补空间(complement)</em>。</div>
 
     <div class="env rem" id="e12"><span class="env-name">注记1.12.</span>
       补空间一般不唯一。</div>
 
     <div class="env def" id="e13"><span class="env-name">定义1.13.</span>
-      已知\(V_1,\ldots,V_s\)是\(V\)的子空间。若对任意\(\alpha\in V\)都可唯一分解为\(V_i\)的元素之和\(\alpha_1+\cdots+\alpha_s\)，就称\(V_1+\cdots+V_s\)是直和，记为
+      已知 \(V_1,\ldots,V_s\) 是 \(V\) 的子空间。若对任意 \(\alpha\in V\) 都可唯一分解为 \(V_i\) 的元素之和 \(\alpha_1+\cdots+\alpha_s\)，就称 \(V_1+\cdots+V_s\) 是直和，记为
       \[
       V=V_1\oplus V_2\oplus\cdots\oplus V_s=\bigoplus_{i=1}^s V_i.
       \]</div>
 
     <div class="env thm" id="e14"><span class="env-name">命题1.14.</span>
-      \(V_1+\cdots+V_s\)是直和等价于\(0\)只能被分解为\(0+\cdots+0\)，也等价于
+      \(V_1+\cdots+V_s\) 是直和等价于 \(0\) 只能被分解为 \(0+\cdots+0\)，也等价于
       \[V_i\cap \sum_{j\ne i}V_j=\{0\},\quad i=1,\ldots,s.\]</div>
 
     <div class="env thm" id="e15"><span class="env-name">推论1.15.</span>
-      对有限维线性空间，\(V_1+\cdots+V_s\)是直和等价于\(\dim V=\dim V_1+\cdots+\dim V_s\)。</div>
+      对有限维线性空间，\(V_1+\cdots+V_s\) 是直和等价于 \(\dim V=\dim V_1+\cdots+\dim V_s\)。</div>
 
     <div class="env def" id="e16"><span class="env-name">定义1.16.</span>
-      设\(V\)，\(W\)是\(\mathbb{F}\)上的线性空间。若存在双射\(\mathcal A\colon V\to W\)是线性映射，则称\(V\)和\(W\)是<em>同构(isomorphic)</em>的，记为\(V\simeq W\)，\(\mathcal A\)称为<em>同构映射(isomorphism)</em>。</div>
+      设 \(V\)，\(W\) 是 \(\mathbb{F}\) 上的线性空间。若存在双射 \(\mathcal A\colon V\to W\) 是线性映射，则称 \(V\) 和 \(W\) 是<em>同构(isomorphic)</em>的，记为 \(V\simeq W\)，\(\mathcal A\) 称为<em>同构映射(isomorphism)</em>。</div>
 
     <div class="env thm" id="e17"><span class="env-name">定理1.17.</span>
-      设\(V\)，\(W\)是\(\mathbb{F}\)上的有限维线性空间，则\(V\simeq W\iff \dim V=\dim W\)，即维数是有限维线性空间同构的完全不变量。</div>
+      设 \(V\)，\(W\) 是 \(\mathbb{F}\) 上的有限维线性空间，则 \(V\simeq W\iff \dim V=\dim W\)，即维数是有限维线性空间同构的完全不变量。</div>
 
     <div class="env thm" id="e18"><span class="env-name">命题1.18.</span>
-      设\(V\)，\(W\)是\(\mathbb{F}\)上的线性空间，则在\(V\times W\)上也可以自然地定义线性空间结构，且\(V\times W\simeq V\oplus W\)。</div>
+      设 \(V\)，\(W\) 是 \(\mathbb{F}\) 上的线性空间，则在 \(V\times W\) 上也可以自然地定义线性空间结构，且 \(V\times W\simeq V\oplus W\)。</div>
 
     <div class="env thm" id="e19"><span class="env-name">定理1.19.</span>
-      有限域\(\mathbb{F}\)的元素个数一定是素数幂，且对应的素数是\(\mathbb{F}\)的特征。</div>
+      有限域 \(\mathbb{F}\) 的元素个数一定是素数幂，且对应的素数是 \(\mathbb{F}\) 的特征。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(\mathbb{F}\)的幺元为\(e\)，考虑序列\(\{ne\}\)，其中必有相同项，相减就知存在\(q\)，使得\(qe=0\)，以下不妨设\(q\)是满足条件的最小的正整数。断言\(q\)是素数：否则设\(q=q_1q_2\)，其中\(1<q_1,q_2<q\)。则\((q_1e)(q_2e)=qe=0\)，而\(\mathbb{F}\)是域（无零因子），故\(q_1e=0\)或\(q_2e=0\)，与\(q\)的最小性矛盾。
-      <p>考虑\(\mathbb{F}_q=\{e,\ldots,qe\}\)，断言\(\mathbb{F}_q\)是\(\mathbb{F}\)的子域。把系数视作域\(\mathbb{Z}_q\)中的元素，这是明显的。
-      </p><p>明显地，\(\mathbb{F}\)可视作\(\mathbb{F}_q\)上的线性空间，且具有一个有限维数\(d\)，从而\(\mathbb{F}\simeq \mathbb{F}_q^{d}\)，得证。
+      设 \(\mathbb{F}\) 的幺元为 \(e\)，考虑序列 \(\{ne\}\)，其中必有相同项，相减就知存在 \(q\)，使得 \(qe=0\)，以下不妨设 \(q\) 是满足条件的最小的正整数。断言 \(q\) 是素数：否则设 \(q=q_1q_2\)，其中 \(1<q_1,q_2<q\)。则 \((q_1e)(q_2e)=qe=0\)，而 \(\mathbb{F}\) 是域（无零因子），故 \(q_1e=0\) 或 \(q_2e=0\)，与 \(q\) 的最小性矛盾。
+      <p>考虑 \(\mathbb{F}_q=\{e,\ldots,qe\}\)，断言 \(\mathbb{F}_q\) 是 \(\mathbb{F}\) 的子域。把系数视作域 \(\mathbb{Z}_q\) 中的元素，这是明显的。
+      </p><p>明显地，\(\mathbb{F}\) 可视作 \(\mathbb{F}_q\) 上的线性空间，且具有一个有限维数 \(d\)，从而 \(\mathbb{F}\simeq \mathbb{F}_q^{d}\)，得证。
       </p><span class="qed">∎</span></div>
 
     <h3 id="s2">2. 商空间</h3>
 
     <div class="env def" id="e20"><span class="env-name">定义2.1.</span>
-      设\(V\)是\(\mathbb{F}\)上的线性空间，\(W\)是\(V\)的子空间，考虑\(V\)上的等价关系
+      设 \(V\) 是 \(\mathbb{F}\) 上的线性空间，\(W\) 是 \(V\) 的子空间，考虑 \(V\) 上的等价关系
       \[\alpha\sim\beta\quad \overset{\triangle}{\iff}\quad \alpha-\beta\in W,\]
-      在得到的商集\(V/W=\{\alpha+W\mid \alpha\in V\}\)上可定义\(\mathbb{F}\)-线性空间结构，称为<em>商空间</em>。</div>
+      在得到的商集 \(V/W=\{\alpha+W\mid \alpha\in V\}\) 上可定义 \(\mathbb{F}\)-线性空间结构，称为<em>商空间</em>。</div>
 
     <div class="env rem" id="e21"><span class="env-name">注记2.2.</span>
       验证线性空间结构定义的合理性并非显然。</div>
 
     <div class="env rem" id="e22"><span class="env-name">注记2.3.</span>
-      商空间\(V/W\)的零元是\(W\)。</div>
+      商空间 \(V/W\) 的零元是 \(W\)。</div>
 
     <div class="env thm" id="e23"><span class="env-name">推论2.4（典范映射）.</span>
-      有显然的线性映射\(\mathcal A\colon V\to V/W\)，\(\alpha\mapsto \alpha+W\)，这是一个满射。立得
+      有显然的线性映射 \(\mathcal A\colon V\to V/W\)，\(\alpha\mapsto \alpha+W\)，这是一个满射。立得
       \[\ker\mathcal A=W,\quad \dim V/W=\dim V-\dim W.\]</div>
 
     <div class="env def" id="e24"><span class="env-name">定义2.5.</span>
-      记\(\dim V/W\)为\(W\)在\(V\)中的<em>余维数</em>。在\(W\)，\(V\)无限维时仍有可能有定义。</div>
+      记 \(\dim V/W\) 为 \(W\) 在 \(V\) 中的<em>余维数</em>。在 \(W\)，\(V\) 无限维时仍有可能有定义。</div>
 
     <div class="env thm" id="e25"><span class="env-name">定理2.6.</span>
-      线性空间\(V\)的任意子空间\(W\)都有补空间。</div>
+      线性空间 \(V\) 的任意子空间 \(W\) 都有补空间。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      考虑\(V/W\)的一组基\(\alpha_i+W\)，那么断言\(U=\operatorname{span}\{\alpha_i\}\)就是一个补空间。明显。
+      考虑 \(V/W\) 的一组基 \(\alpha_i+W\)，那么断言 \(U=\operatorname{span}\{\alpha_i\}\) 就是一个补空间。明显。
       <span class="qed">∎</span></div>
     <h3 id="s3">3. 一些基本的线性变换</h3>
 
     <div class="env def" id="e26"><span class="env-name">定义3.1.</span>
-      设\(\mathbb{F}\)是数域，则\(\mathcal A\colon V\to \mathbb{F}\)称为<em>线性函数</em>。全体线性函数的集合记为\(V^*\)。</div>
+      设 \(\mathbb{F}\) 是数域，则 \(\mathcal A\colon V\to \mathbb{F}\) 称为<em>线性函数</em>。全体线性函数的集合记为 \(V^*\)。</div>
 
     <div class="env def" id="e27"><span class="env-name">定义3.2.</span>
-      设\(V=W\oplus U\)，那么可以自然地定义满射\(\mathcal P_W\colon V\to W\)。显然\(\mathcal P_W\in\operatorname{End}(V)\)，称为平行于\(U\)在\(W\)上的<em>投影(projection)</em>。</div>
+      设 \(V=W\oplus U\)，那么可以自然地定义满射 \(\mathcal P_W\colon V\to W\)。显然 \(\mathcal P_W\in\operatorname{End}(V)\)，称为平行于 \(U\) 在 \(W\) 上的<em>投影(projection)</em>。</div>
 
     <div class="env rem" id="e28"><span class="env-name">注记3.3.</span>
-      \(\mathcal P_W\)不仅依赖于\(W\)，也依赖于\(U\)。</div>
+      \(\mathcal P_W\) 不仅依赖于 \(W\)，也依赖于 \(U\)。</div>
 
     <div class="env thm" id="e29"><span class="env-name">命题3.4.</span>
       \(\mathcal P_W^2=\mathcal P_W\)；\(\mathcal P_W\mathcal P_U=\mathcal P_U\mathcal P_W=0\)；\(\mathcal P_W+\mathcal P_U=\operatorname{id}_V\)。</div>
 
     <div class="env thm" id="e30"><span class="env-name">命题3.5.</span>
-      设\(\mathcal A,\mathcal B\in\operatorname{End}(V)\)，\(\mathcal A^2=\mathcal A\)，\(\mathcal B^2=\mathcal B\)，\(\mathcal A\mathcal B=\mathcal B\mathcal A=0\)，\(\mathcal A+\mathcal B=\operatorname{id}\)，则\(V=\operatorname{im}\mathcal A\oplus\operatorname{im}\mathcal B\)，且\(\mathcal A=\mathcal P_{\operatorname{im}\mathcal A}\)，\(\mathcal B=\mathcal P_{\operatorname{im}\mathcal B}\)。</div>
+      设 \(\mathcal A,\mathcal B\in\operatorname{End}(V)\)，\(\mathcal A^2=\mathcal A\)，\(\mathcal B^2=\mathcal B\)，\(\mathcal A\mathcal B=\mathcal B\mathcal A=0\)，\(\mathcal A+\mathcal B=\operatorname{id}\)，则 \(V=\operatorname{im}\mathcal A\oplus\operatorname{im}\mathcal B\)，且 \(\mathcal A=\mathcal P_{\operatorname{im}\mathcal A}\)，\(\mathcal B=\mathcal P_{\operatorname{im}\mathcal B}\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      首先\(\operatorname{im}\mathcal A+\operatorname{im}\mathcal B=V\)是明显的，因为\(\mathcal A+\mathcal B=\operatorname{id}\)。若\(v=\mathcal A(\alpha)=\mathcal B(\beta)\)，则
+      首先 \(\operatorname{im}\mathcal A+\operatorname{im}\mathcal B=V\) 是明显的，因为 \(\mathcal A+\mathcal B=\operatorname{id}\)。若 \(v=\mathcal A(\alpha)=\mathcal B(\beta)\)，则
       \[v=\mathcal A(\alpha)=\mathcal A^2(\alpha)=\mathcal A\mathcal B(\beta)=0.\]
-      这就证明了\(V=\operatorname{im}\mathcal A\oplus\operatorname{im}\mathcal B\)。下面证明\(\mathcal A=\mathcal P_{\operatorname{im}\mathcal A}\)，另一边同理。记\(v=\alpha+\beta\)，其中\(\alpha=\mathcal A(\alpha')\)，\(\beta=\mathcal B(\beta')\)，则
+      这就证明了 \(V=\operatorname{im}\mathcal A\oplus\operatorname{im}\mathcal B\)。下面证明 \(\mathcal A=\mathcal P_{\operatorname{im}\mathcal A}\)，另一边同理。记 \(v=\alpha+\beta\)，其中 \(\alpha=\mathcal A(\alpha')\)，\(\beta=\mathcal B(\beta')\)，则
       \[\mathcal A(v)=\mathcal A^2(\alpha')=\mathcal A\mathcal B(\beta')=\mathcal A(\alpha')=\alpha.\]
       得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e31"><span class="env-name">定理3.6.</span>
-      线性变换\(\mathcal A\)是投影当且仅当\(\mathcal A\)是<em>幂等(idempotent)变换</em>，即\(\mathcal A^2=\mathcal A\)。</div>
+      线性变换 \(\mathcal A\) 是投影当且仅当 \(\mathcal A\) 是<em>幂等(idempotent)变换</em>，即 \(\mathcal A^2=\mathcal A\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \((\Rightarrow)\) 显然，下面证明\((\Leftarrow)\) 部分。先证明\(V=\operatorname{im}\mathcal A\oplus \ker\mathcal A\)。注意\(\alpha=\mathcal A(\alpha)+\bigl(\alpha-\mathcal A(\alpha)\bigr)\)，其中
+      \((\Rightarrow)\) 显然，下面证明 \((\Leftarrow)\) 部分。先证明 \(V=\operatorname{im}\mathcal A\oplus \ker\mathcal A\)。注意 \(\alpha=\mathcal A(\alpha)+\bigl(\alpha-\mathcal A(\alpha)\bigr)\)，其中
       \[\mathcal A\bigl(\alpha-\mathcal A(\alpha)\bigr)=\mathcal A(\alpha)-\mathcal A^2(\alpha)=0,\]
-      因此\(\bigl(\alpha-\mathcal A(\alpha)\bigr)\in\ker\mathcal A\)，从而\(V=\operatorname{im}\mathcal A+\ker\mathcal A\)。若\(v=\mathcal A(\alpha)\)，\(\mathcal A(v)=0\)，则
+      因此 \(\bigl(\alpha-\mathcal A(\alpha)\bigr)\in\ker\mathcal A\)，从而 \(V=\operatorname{im}\mathcal A+\ker\mathcal A\)。若 \(v=\mathcal A(\alpha)\)，\(\mathcal A(v)=0\)，则
       \[v=\mathcal A(\alpha)=\mathcal A^2(\alpha)=\mathcal A(v)=0.\]
-      这就证明了\(V=\operatorname{im}\mathcal A\oplus \ker\mathcal A\)，也同时证明了\(\mathcal A=\mathcal P_{\operatorname{im}\mathcal A}\)。
+      这就证明了 \(V=\operatorname{im}\mathcal A\oplus \ker\mathcal A\)，也同时证明了 \(\mathcal A=\mathcal P_{\operatorname{im}\mathcal A}\)。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e32"><span class="env-name">定义3.7.</span>
-      满足\(\mathcal A^2=\operatorname{id}\)的线性变换\(\mathcal A\)称为<em>对合(involution)</em>。</div>
+      满足 \(\mathcal A^2=\operatorname{id}\) 的线性变换 \(\mathcal A\) 称为<em>对合(involution)</em>。</div>
 
     <div class="env def" id="e33"><span class="env-name">定义3.8.</span>
-      满足存在\(\ell>0\)，使\(\mathcal A^\ell=0\)的线性变换\(\mathcal A\)称为<em>幂零(nilpotent)变换</em>。其中满足条件的最小的正整数\(\ell\)为幂零变换\(\mathcal A\)的<em>幂次</em>。</div>
+      满足存在 \(\ell>0\)，使 \(\mathcal A^\ell=0\) 的线性变换 \(\mathcal A\) 称为<em>幂零(nilpotent)变换</em>。其中满足条件的最小的正整数 \(\ell\) 为幂零变换 \(\mathcal A\) 的<em>幂次</em>。</div>
 
     <div class="env thm" id="e34"><span class="env-name">定理3.9（Jordan–Chevalley）.</span>
-      设\(V\)是\(\mathbb{C}\)-线性空间。任意\(\mathcal A\in\operatorname{End}(V)\)可唯一分解为
+      设 \(V\) 是 \(\mathbb{C}\)-线性空间。任意 \(\mathcal A\in\operatorname{End}(V)\) 可唯一分解为
       \[\mathcal A=\mathcal A_n+\mathcal A_s,\]
-      其中\(\mathcal A_n\in\operatorname{End}(V)\)是幂零变换，\(\mathcal A_s\in\operatorname{End}(V)\)是可对角化的线性变换。进一步地，\(\mathcal A_n\)和\(\mathcal A_s\)都可表达成\(\mathcal A\)的多项式，进而\(\mathcal A\)，\(\mathcal A_n\)和\(\mathcal A_s\)彼此可交换。</div>
+      其中 \(\mathcal A_n\in\operatorname{End}(V)\) 是幂零变换，\(\mathcal A_s\in\operatorname{End}(V)\) 是可对角化的线性变换。进一步地，\(\mathcal A_n\) 和 \(\mathcal A_s\) 都可表达成 \(\mathcal A\) 的多项式，进而 \(\mathcal A\)，\(\mathcal A_n\) 和 \(\mathcal A_s\) 彼此可交换。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      \(\mathbb{F}[x]_n\)上的形式求导是一个幂零变换。</div>
+      \(\mathbb{F}[x]_n\) 上的形式求导是一个幂零变换。</div>
 
     <h3 id="s4">4. 核与像</h3>
 
     <div class="env thm" id="e35"><span class="env-name">命题4.1.</span>
       以下命题成立。
       <ul>
-        <li>\(\mathcal A\)是满射等价于\(\operatorname{im}\mathcal A=W\)，也等价于\(\operatorname{codim}\operatorname{im}\mathcal A=0\)；</li>
-        <li>\(\mathcal A\)是单射等价于\(\ker\mathcal A=\{0\}\)，也等价于\(\dim\ker\mathcal A=0\)。</li>
+        <li>\(\mathcal A\) 是满射等价于 \(\operatorname{im}\mathcal A=W\)，也等价于 \(\operatorname{codim}\operatorname{im}\mathcal A=0\)；</li>
+        <li>\(\mathcal A\) 是单射等价于 \(\ker\mathcal A=\{0\}\)，也等价于 \(\dim\ker\mathcal A=0\)。</li>
       </ul></div>
 
     <div class="env thm" id="e36"><span class="env-name">定理4.2（同态基本定理）.</span>
       \(V/\ker \mathcal A\simeq\operatorname{im}\mathcal A\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      不难验证\(\tilde{\mathcal A}\colon \alpha+\ker\mathcal A\mapsto \mathcal A(\alpha)\)是良好定义的线性映射，且是一个双射。
+      不难验证 \(\tilde{\mathcal A}\colon \alpha+\ker\mathcal A\mapsto \mathcal A(\alpha)\) 是良好定义的线性映射，且是一个双射。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e37"><span class="env-name">定义4.3.</span>
-      \(\dim\ker\mathcal A\)称为\(\mathcal A\)的<em>零度</em>。</div>
+      \(\dim\ker\mathcal A\) 称为 \(\mathcal A\) 的<em>零度</em>。</div>
 
     <div class="env thm" id="e38"><span class="env-name">命题4.4.</span>
       \(\dim\operatorname{im}\mathcal A=\operatorname{rank}\mathcal A\)。</div>
@@ -278,40 +278,40 @@
     <h3 id="s5">5. 线性变换的不变子空间</h3>
 
     <div class="env thm" id="e39"><span class="env-name">命题5.1.</span>
-      设\(\dim W\leqslant\dim V\)。则可将线性映射\(\mathcal A\colon V\to W\)视为某个\(\mathcal A'\colon V\to V\)（即存在单射\(\iota\colon W\to V\)，把\(\mathcal A\)换成\(\mathcal A'=\iota\circ\mathcal A\)）。</div>
+      设 \(\dim W\leqslant\dim V\)。则可将线性映射 \(\mathcal A\colon V\to W\) 视为某个 \(\mathcal A'\colon V\to V\)（即存在单射 \(\iota\colon W\to V\)，把 \(\mathcal A\) 换成 \(\mathcal A'=\iota\circ\mathcal A\)）。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      由\(\dim W\leqslant \dim V\)，存在单射\(\iota\colon W\to V\)：取\(W\)的一组基\(\beta_1,\ldots,\beta_m\)，把它嵌入\(V\)中一组线性无关的向量即可。令\(\mathcal A'=\iota\circ\mathcal A\colon V\to V\)，由于\(\iota\)是单射，\(\mathcal A'\)保留了\(\mathcal A\)的全部信息。
+      由 \(\dim W\leqslant \dim V\)，存在单射 \(\iota\colon W\to V\)：取 \(W\) 的一组基 \(\beta_1,\ldots,\beta_m\)，把它嵌入 \(V\) 中一组线性无关的向量即可。令 \(\mathcal A'=\iota\circ\mathcal A\colon V\to V\)，由于 \(\iota\) 是单射，\(\mathcal A'\) 保留了 \(\mathcal A\) 的全部信息。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e40"><span class="env-name">定义5.2.</span>
-      设\(\mathcal A\colon V\to V\)。若子空间\(W\subseteq V\)满足\(\mathcal A(W)\subseteq W\)，则称\(W\)是\(V\)的一个\(\mathcal A\)-<em>不变子空间(invariant subspace)</em>。</div>
+      设 \(\mathcal A\colon V\to V\)。若子空间 \(W\subseteq V\) 满足 \(\mathcal A(W)\subseteq W\)，则称 \(W\) 是 \(V\) 的一个 \(\mathcal A\)-<em>不变子空间(invariant subspace)</em>。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      \(V\)和0是平凡的不变子空间。\(\ker \mathcal A\)、\(\operatorname{im}\mathcal A\)与\(\mathcal A\)的特征子空间也是不变子空间。</div>
+      \(V\) 和0是平凡的不变子空间。\(\ker \mathcal A\)、\(\operatorname{im}\mathcal A\) 与 \(\mathcal A\) 的特征子空间也是不变子空间。</div>
 
     <div class="env thm" id="e41"><span class="env-name">定理5.3.</span>
-      \(W\)是\(\mathcal A\)-不变子空间的充要条件是可以在商空间\(V/W\)上诱导出线性变换\(\tilde{\mathcal A}\)。</div>
+      \(W\) 是 \(\mathcal A\)-不变子空间的充要条件是可以在商空间 \(V/W\) 上诱导出线性变换 \(\tilde{\mathcal A}\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \((\Rightarrow)\) 容易验证。\((\Leftarrow)\) 设\(\alpha\in W\)，则\(\alpha+W=W\)，\(\tilde{\mathcal A}\)给出\(\mathcal A(\alpha)+W=W\)，即\(\mathcal A(\alpha)\in W\)。
+      \((\Rightarrow)\) 容易验证。\((\Leftarrow)\) 设 \(\alpha\in W\)，则 \(\alpha+W=W\)，\(\tilde{\mathcal A}\) 给出 \(\mathcal A(\alpha)+W=W\)，即 \(\mathcal A(\alpha)\in W\)。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e42"><span class="env-name">定义5.4.</span>
-      设\(W\)是\(V\)的\(\mathcal A\)-不变子空间。定义<em>限制映射</em>与<em>诱导映射</em>
+      设 \(W\) 是 \(V\) 的 \(\mathcal A\)-不变子空间。定义<em>限制映射</em>与<em>诱导映射</em>
       \[\mathcal A|_W\colon W\to W,\quad \tilde{\mathcal A}\colon V/W\to V/W.\]</div>
 
     <div class="env thm" id="e43"><span class="env-name">命题5.5.</span>
-      设\(\mathcal A,\mathcal B\in\operatorname{End}( V)\)，且\(\mathcal{AB}=\mathcal{BA}\)，则\(\operatorname{im}\mathcal B\)，\(\ker\mathcal B\)和\(\mathcal B\)的特征子空间都是\(\mathcal A\)-不变子空间。</div>
+      设 \(\mathcal A,\mathcal B\in\operatorname{End}( V)\)，且 \(\mathcal{AB}=\mathcal{BA}\)，则 \(\operatorname{im}\mathcal B\)，\(\ker\mathcal B\) 和 \(\mathcal B\) 的特征子空间都是 \(\mathcal A\)-不变子空间。</div>
 
     <div class="env thm" id="e44"><span class="env-name">推论5.6.</span>
-      设\(f(x)\in\mathbb{F}[x]\)，则\(\operatorname{im}f(\mathcal A)\)，\(\ker f(\mathcal A)\)和\(f(\mathcal A)\)的特征子空间都是\(\mathcal A\)-不变子空间。</div>
+      设 \(f(x)\in\mathbb{F}[x]\)，则 \(\operatorname{im}f(\mathcal A)\)，\(\ker f(\mathcal A)\) 和 \(f(\mathcal A)\) 的特征子空间都是 \(\mathcal A\)-不变子空间。</div>
 
     <div class="env thm" id="e45"><span class="env-name">命题5.7.</span>
       不变子空间的和与交也是不变子空间。</div>
 
     <div class="env thm" id="e46"><span class="env-name">命题5.8.</span>
-      已知\(\mathcal A\in\operatorname{End}(V)\)。设\(W\)是\(\mathcal A\)-不变子空间。取定\(W\)的一组基\(\eta_1,\ldots,\eta_s\)，并扩充成\(V\)的一组基\(\eta_1,\ldots,\eta_n\)。那么
+      已知 \(\mathcal A\in\operatorname{End}(V)\)。设 \(W\) 是 \(\mathcal A\)-不变子空间。取定 \(W\) 的一组基 \(\eta_1,\ldots,\eta_s\)，并扩充成 \(V\) 的一组基 \(\eta_1,\ldots,\eta_n\)。那么
       \[\mathcal A(\eta_1,\ldots,\eta_n)=(\eta_1,\ldots,\eta_n)\begin{pmatrix}
           \boldsymbol{A}_1&amp;\boldsymbol{A}_2\\
           0&amp;\boldsymbol{A}_3
@@ -326,9 +326,9 @@
       \(\det\mathcal A=\det\mathcal A|_W\cdot\det\tilde{\mathcal A}\)；\(\chi_{\mathcal A}=\chi_{\mathcal A|_W}\cdot\chi_{\tilde{\mathcal A}}\)。</div>
 
     <div class="env thm" id="e48"><span class="env-name">命题5.10.</span>
-      \(V\)能写成\(\mathcal A\)-不变子空间的直和\(V=W_1\oplus\cdots\oplus W_s\)当且仅当（取\(\eta_{k_{i-1}+1},\ldots,\eta_{k_i}\)为\(W_i\)的一组基，其中\(k_0=0<k_1<\cdots<k_s=n\)）
+      \(V\) 能写成 \(\mathcal A\)-不变子空间的直和 \(V=W_1\oplus\cdots\oplus W_s\) 当且仅当（取 \(\eta_{k_{i-1}+1},\ldots,\eta_{k_i}\) 为 \(W_i\) 的一组基，其中 \(k_0=0<k_1<\cdots<k_s=n\)）
       \[\begin{aligned}
-      \mathcal{A}(&amp;\underbrace{\eta_1,\ldots,\eta_{k_1}}_{\text{\(W_1\)的基}},\cdots,\underbrace{\eta_{k_{s-1}+1},\ldots,\eta_{k_s}}_{\text{\(W_s\)的基}})\\
+      \mathcal{A}(&amp;\underbrace{\eta_1,\ldots,\eta_{k_1}}_{\text{\(W_1\) 的基}},\cdots,\underbrace{\eta_{k_{s-1}+1},\ldots,\eta_{k_s}}_{\text{\(W_s\) 的基}})\\
       &amp;=(\eta_1,\ldots,\eta_n)\begin{pmatrix}
           \boldsymbol{A}_1\\
           &amp;\ddots\\
@@ -337,86 +337,86 @@
       \end{aligned}\]</div>
 
     <div class="env thm" id="e49"><span class="env-name">引理5.11.</span>
-      设\(f(x)=f_1(x)f_2(x)\in\mathbb{F}[x]\)，且\((f_1,f_2)=1\)，则对任意\(\mathcal A\in\operatorname{End}(V)\)有不变子空间的分解
+      设 \(f(x)=f_1(x)f_2(x)\in\mathbb{F}[x]\)，且 \((f_1,f_2)=1\)，则对任意 \(\mathcal A\in\operatorname{End}(V)\) 有不变子空间的分解
       \[\ker f(\mathcal A)=\ker f_1(\mathcal A)\oplus\ker f_2(\mathcal A).\]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      对任意\(\alpha\in\ker f_1(\mathcal A)\)，\(\beta\in\ker f_2(\mathcal A)\)，有
+      对任意 \(\alpha\in\ker f_1(\mathcal A)\)，\(\beta\in\ker f_2(\mathcal A)\)，有
       \[f(\mathcal{A})(\alpha+\beta)=f_2(\mathcal{A})f_1(\mathcal{A})(\alpha)+f_1(\mathcal{A})f_2(\mathcal{A})(\beta)=0;\]
-      对任意\(\alpha\in\ker f(\mathcal A)\)，根据Bézout定理有
+      对任意 \(\alpha\in\ker f(\mathcal A)\)，根据Bézout定理有
       \[\alpha=f_1(\mathcal A)u(\mathcal A)(\alpha)+f_2(\mathcal A)v(\mathcal A)(\alpha),\]
       其中
       \[f_1(\mathcal A)u(\mathcal A)(\alpha)\in\ker f_2(\mathcal A),\quad f_2(\mathcal A)v(\mathcal A)(\alpha)\in\ker f_1(\mathcal A).\]
-      因此\(\ker f(\mathcal A)=\ker f_1(\mathcal A)+\ker f_2(\mathcal A)\)。若\(\alpha\in\ker f_1(\mathcal A)\cap\ker f_2(\mathcal A)\)，则由Bézout定理，\(\alpha\in\ker(f_1,f_2)(\mathcal{A})=\{0\}\)，得证。
+      因此 \(\ker f(\mathcal A)=\ker f_1(\mathcal A)+\ker f_2(\mathcal A)\)。若 \(\alpha\in\ker f_1(\mathcal A)\cap\ker f_2(\mathcal A)\)，则由Bézout定理，\(\alpha\in\ker(f_1,f_2)(\mathcal{A})=\{0\}\)，得证。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e50"><span class="env-name">注记5.12.</span>
-      结论可以直接推广到一系列多项式\(f_1,\ldots,f_s\)两两互素的情形。</div>
+      结论可以直接推广到一系列多项式 \(f_1,\ldots,f_s\) 两两互素的情形。</div>
 
     <div class="env def" id="e51"><span class="env-name">定义5.13.</span>
-      已知\(\mathcal A\in\operatorname{End}(V)\)。若\(f(x)\in\mathbb{F}[x]\)满足\(f(\mathcal A)=0\)，就称\(f(x)\)是\(\mathcal A\)的一个<em>零化多项式</em>。</div>
+      已知 \(\mathcal A\in\operatorname{End}(V)\)。若 \(f(x)\in\mathbb{F}[x]\) 满足 \(f(\mathcal A)=0\)，就称 \(f(x)\) 是 \(\mathcal A\) 的一个<em>零化多项式</em>。</div>
 
     <div class="env rem" id="e52"><span class="env-name">注记5.14.</span>
-      零化多项式一定存在。事实上，\(\mathcal A^0,\ldots,\mathcal A^{n^2}\)线性相关，从而存在不全为零的系数组\((k_0,\ldots,k_{n^2})\)，使得\(k_{n^2}\mathcal A^{n^2}+\cdots+k_1\mathcal A+k_0\mathcal A^0=0\)。</div>
+      零化多项式一定存在。事实上，\(\mathcal A^0,\ldots,\mathcal A^{n^2}\) 线性相关，从而存在不全为零的系数组 \((k_0,\ldots,k_{n^2})\)，使得 \(k_{n^2}\mathcal A^{n^2}+\cdots+k_1\mathcal A+k_0\mathcal A^0=0\)。</div>
 
     <div class="env thm" id="e53"><span class="env-name">推论5.15.</span>
       可以对矩阵定义零化多项式，它是矩阵在相似关系下的不变量。</div>
 
     <div class="env thm" id="e54"><span class="env-name">定理5.16（Hamilton–Cayley）.</span>
-      \(\mathcal A\)的特征多项式\(\chi_{\mathcal A}\)是\(\mathcal A\)的零化多项式。</div>
+      \(\mathcal A\) 的特征多项式 \(\chi_{\mathcal A}\) 是 \(\mathcal A\) 的零化多项式。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      不失一般性，可将基域\(\mathbb{F}\)扩张到某个代数闭域，此时\(\mathcal A\)有特征值\(\lambda_1\)，对应一个特征向量\(\eta_1\)。对维数\(n\)用数学归纳法，奠基显然。假设结论在小于\(n\)时都成立，那么注意\(W=\operatorname{span}\{\eta_1\}\)是\(\mathcal A\)-不变子空间，结合归纳假设，\(\chi_{\mathcal A|_W}\)与\(\chi_{\tilde{\mathcal A}}\)就分别是\(\mathcal A|_W\)与\(\tilde{\mathcal A}\)的零化多项式。因此对任意\(\alpha\in V\)，\(\chi_{\tilde{\mathcal A}}(\mathcal A)(\alpha)\in W\)，从而
+      不失一般性，可将基域 \(\mathbb{F}\) 扩张到某个代数闭域，此时 \(\mathcal A\) 有特征值 \(\lambda_1\)，对应一个特征向量 \(\eta_1\)。对维数 \(n\) 用数学归纳法，奠基显然。假设结论在小于 \(n\) 时都成立，那么注意 \(W=\operatorname{span}\{\eta_1\}\) 是 \(\mathcal A\)-不变子空间，结合归纳假设，\(\chi_{\mathcal A|_W}\) 与 \(\chi_{\tilde{\mathcal A}}\) 就分别是 \(\mathcal A|_W\) 与 \(\tilde{\mathcal A}\) 的零化多项式。因此对任意 \(\alpha\in V\)，\(\chi_{\tilde{\mathcal A}}(\mathcal A)(\alpha)\in W\)，从而
       \[\begin{aligned}
       \chi_{\mathcal A}(\mathcal A)(\alpha)&amp;=\Bigl(\chi_{\mathcal A|_W}(\mathcal A)\cdot \chi_{\tilde{\mathcal A}}(\mathcal A)\Bigr)(\alpha)\\
       &amp;=\chi_{\mathcal A|_W}(\mathcal A|_W)\Bigl(\chi_{\tilde{\mathcal A}}(\mathcal A)(\alpha)\Bigr)=0,
       \end{aligned}\]
-      于是\(\chi_{\mathcal A}(\mathcal A)=0\)，得证。
+      于是 \(\chi_{\mathcal A}(\mathcal A)=0\)，得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e55"><span class="env-name">推论5.17.</span>
-      记\(\chi_{\mathcal A}=p_1^{k_1}\cdots p_s^{k_s}\)为标准分解，其中诸\(p_i\)均不可约，则有不变子空间的分解
+      记 \(\chi_{\mathcal A}=p_1^{k_1}\cdots p_s^{k_s}\) 为标准分解，其中诸 \(p_i\) 均不可约，则有不变子空间的分解
       \[V=\ker p_1^{k_1}(\mathcal A)\oplus\cdots\oplus\ker p_s^{k_s}(\mathcal A).\]
-      特别地，若基域\(\mathbb{F}=\mathbb{C}\)，则标准分解
+      特别地，若基域 \(\mathbb{F}=\mathbb{C}\)，则标准分解
       \[\chi_{\mathcal A}(\lambda)=(\lambda-\lambda_1)^{k_1}\cdots(\lambda-\lambda_s)^{k_s},\]
-      其中\(\lambda_1,\ldots,\lambda_s\)是\(\mathcal A\)的两两不同的特征值，\(k_1+\cdots+k_s=n\)。则有不变子空间的分解
+      其中 \(\lambda_1,\ldots,\lambda_s\) 是 \(\mathcal A\) 的两两不同的特征值，\(k_1+\cdots+k_s=n\)。则有不变子空间的分解
       \[V=\ker(\lambda_1\operatorname{id}-\mathcal A)^{k_1}\oplus\cdots\oplus\ker(\lambda_s\operatorname{id}-\mathcal A)^{k_s}.\]</div>
 
     <div class="env def" id="e56"><span class="env-name">定义5.18.</span>
-      记\(L_\lambda=\ker(\lambda_1\operatorname{id}-\mathcal A)^{k_1}\)为\(\mathcal A\)关于\(\lambda_1\)的<em>根子空间</em>，或<em>广义特征子空间</em>。</div>
+      记 \(L_\lambda=\ker(\lambda_1\operatorname{id}-\mathcal A)^{k_1}\) 为 \(\mathcal A\) 关于 \(\lambda_1\) 的<em>根子空间</em>，或<em>广义特征子空间</em>。</div>
 
     <div class="env thm" id="e57"><span class="env-name">推论5.19.</span>
-      \(\mathcal A|_{L_\lambda}\)只有一个特征值\(\lambda\)（不计重数）。</div>
+      \(\mathcal A|_{L_\lambda}\) 只有一个特征值 \(\lambda\)（不计重数）。</div>
 
     <div class="env rem" id="e58"><span class="env-name">注记5.20.</span>
-      显然地，\((\lambda\operatorname{id}-\mathcal A)|_{L_\lambda}\)幂零，因此可以将对\(\mathbb{C}\)上线性变换\(\mathcal A\)的研究归结到幂零变换的情形。</div>
+      显然地，\((\lambda\operatorname{id}-\mathcal A)|_{L_\lambda}\) 幂零，因此可以将对 \(\mathbb{C}\) 上线性变换 \(\mathcal A\) 的研究归结到幂零变换的情形。</div>
     <h3 id="s6">6. 极小多项式</h3>
 
     <div class="env thm" id="e59"><span class="env-name">命题6.1.</span>
-      \(\mathcal A\)的所有零化多项式组成的集合\(I\)是\(\mathbb{F}[x]\)中的理想，从而是主理想。</div>
+      \(\mathcal A\) 的所有零化多项式组成的集合 \(I\) 是 \(\mathbb{F}[x]\) 中的理想，从而是主理想。</div>
 
     <div class="env def" id="e60"><span class="env-name">定义6.2.</span>
-      上述\(I\)作为主理想的生成元称为\(\mathcal A\)的<em>极小多项式(minimal polynomial)</em>。
-      <p>具体地说，若首一多项式\(m_{\mathcal A}\in\mathbb{F}[\lambda]\)满足
+      上述 \(I\) 作为主理想的生成元称为 \(\mathcal A\) 的<em>极小多项式(minimal polynomial)</em>。
+      <p>具体地说，若首一多项式 \(m_{\mathcal A}\in\mathbb{F}[\lambda]\) 满足
       <ul>
-        <li>\(m_{\mathcal A}\)是\(\mathcal A\)的零化多项式；</li>
-        <li>若\(f\in\mathbb{F}[\lambda]\)也是\(\mathcal A\)的零化多项式，则\(m_{\mathcal A}\mid f\)，</li>
+        <li>\(m_{\mathcal A}\) 是 \(\mathcal A\) 的零化多项式；</li>
+        <li>若 \(f\in\mathbb{F}[\lambda]\) 也是 \(\mathcal A\) 的零化多项式，则 \(m_{\mathcal A}\mid f\)，</li>
       </ul>
-      则\(m_{\mathcal A}\)是\(\mathcal A\)的极小多项式。</p></div>
+      则 \(m_{\mathcal A}\) 是 \(\mathcal A\) 的极小多项式。</p></div>
 
     <div class="env thm" id="e61"><span class="env-name">推论6.3.</span>
       可以对矩阵定义极小多项式，它是矩阵在相似关系下的不变量。</div>
 
     <div class="env thm" id="e62"><span class="env-name">推论6.4.</span>
-      设\(\mathcal A\)在取定基后对应矩阵\(\boldsymbol{A}\)，则\(m_{\mathcal A}=m_{\boldsymbol{A}}\)。</div>
+      设 \(\mathcal A\) 在取定基后对应矩阵 \(\boldsymbol{A}\)，则 \(m_{\mathcal A}=m_{\boldsymbol{A}}\)。</div>
 
     <div class="env thm" id="e63"><span class="env-name">命题6.5.</span>
-      \(m_{\mathcal A}\mid \chi_{\mathcal A}\)；\(m_{\mathcal A}\)与\(\chi_{\mathcal A}\)有相同的根集（不计重数）。</div>
+      \(m_{\mathcal A}\mid \chi_{\mathcal A}\)；\(m_{\mathcal A}\) 与 \(\chi_{\mathcal A}\) 有相同的根集（不计重数）。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      前一命题是Hamilton–Cayley定理的推论；对后一命题，只需证明\(\chi_{\mathcal A}\)的根是\(m_{\mathcal A}\)的根。任取\(\chi_{\mathcal A}\)的根\(\lambda=\lambda_0\)，则存在\(0\ne \alpha\in V\)，使得\(\mathcal A(\alpha)=\lambda_0\alpha\)，从而
+      前一命题是Hamilton–Cayley定理的推论；对后一命题，只需证明 \(\chi_{\mathcal A}\) 的根是 \(m_{\mathcal A}\) 的根。任取 \(\chi_{\mathcal A}\) 的根 \(\lambda=\lambda_0\)，则存在 \(0\ne \alpha\in V\)，使得 \(\mathcal A(\alpha)=\lambda_0\alpha\)，从而
       \[0=m_{\mathcal A}(\mathcal A)(\alpha)=m_{\mathcal A}(\lambda_0)\alpha\quad\Longrightarrow\quad  m_{\mathcal A}(\lambda_0)=0,\]
-      即\(\lambda_0\)也是\(m_{\mathcal A}\)的根。
+      即 \(\lambda_0\) 也是 \(m_{\mathcal A}\) 的根。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e64"><span class="env-name">命题6.6.</span>
@@ -425,7 +425,7 @@
       \ker(\lambda\operatorname{id}-\mathcal A)^k&amp;=\ker(\lambda\operatorname{id}-\mathcal A)^\ell\\
       &amp;=\ker(\lambda\operatorname{id}-\mathcal A)^t=\bigcup_{i\geqslant 0}\ker(\lambda\operatorname{id}-\mathcal A)^i,
       \end{aligned}\]
-      其中\(k\)是\(\lambda\)的代数重数，\(\ell\)是\(\lambda\)在\(\mathcal A\)的极小多项式中的重数，\(t\)是充分大的整数。</div>
+      其中 \(k\) 是 \(\lambda\) 的代数重数，\(\ell\) 是 \(\lambda\) 在 \(\mathcal A\) 的极小多项式中的重数，\(t\) 是充分大的整数。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       先证明第一个等号。注意
@@ -433,30 +433,30 @@
       \bigoplus_{i}\ker(\lambda_i\operatorname{id}-\mathcal A)^{\ell_i}&amp;=\ker m_{\mathcal A}(\mathcal A)=V\\
       &amp;=\ker \chi_{\mathcal A}(\mathcal A)=\bigoplus_{i}\ker(\lambda_i\operatorname{id}-\mathcal A)^{k_i}
       \end{aligned}\]
-      结合\(\ker(\lambda_i\operatorname{id}-\mathcal A)^{\ell_i}\subseteq \ker(\lambda_i\operatorname{id}-\mathcal A)^{k_i}\)总成立，因此包含关系的等号总是取到，第一个等号得证。同理可以证明其余两个等式。
+      结合 \(\ker(\lambda_i\operatorname{id}-\mathcal A)^{\ell_i}\subseteq \ker(\lambda_i\operatorname{id}-\mathcal A)^{k_i}\) 总成立，因此包含关系的等号总是取到，第一个等号得证。同理可以证明其余两个等式。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e65"><span class="env-name">注记6.7.</span>
-      进一步地，在所有指数中，\(\ell\)是最小的。</div>
+      进一步地，在所有指数中，\(\ell\) 是最小的。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      幂零变换\(\mathcal A^\ell=0\)的极小多项式为\(m_{\mathcal A}(\lambda)=\lambda^\ell\)。</div>
+      幂零变换 \(\mathcal A^\ell=0\) 的极小多项式为 \(m_{\mathcal A}(\lambda)=\lambda^\ell\)。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      非平凡的幂等变换\(\mathcal A\)的极小多项式为\(m_{\mathcal A}(\lambda)=\lambda(\lambda-1)\)。</div>
+      非平凡的幂等变换 \(\mathcal A\) 的极小多项式为 \(m_{\mathcal A}(\lambda)=\lambda(\lambda-1)\)。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      非平凡的对合变换\(\mathcal A\)的极小多项式为\(m_{\mathcal A}(\lambda)=(\lambda+1)(\lambda-1)\)。</div>
+      非平凡的对合变换 \(\mathcal A\) 的极小多项式为 \(m_{\mathcal A}(\lambda)=(\lambda+1)(\lambda-1)\)。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      考虑关于\(\lambda_i\)的 <em>Jordan块</em>
+      考虑关于 \(\lambda_i\) 的 <em>Jordan块</em>
       \[\boldsymbol{A}=\boldsymbol{J}_k(\lambda_i)=\begin{pmatrix}
           \lambda_i&amp;1\\
           &amp;\lambda_i&amp;\ddots\\
           &amp;&amp;\ddots&amp;1\\
           &amp;&amp;&amp;\lambda_i
       \end{pmatrix}_{k\times k}.\]
-      注意\((\boldsymbol{A}-\lambda_i\boldsymbol{I})^k=0\)是幂零矩阵，因此\(\boldsymbol{A}\)的极小多项式为\(m_{\boldsymbol A}(\lambda)=(\lambda-\lambda_i)^k=\chi_{\boldsymbol{A}}(\lambda)\)。</div>
+      注意 \((\boldsymbol{A}-\lambda_i\boldsymbol{I})^k=0\) 是幂零矩阵，因此 \(\boldsymbol{A}\) 的极小多项式为 \(m_{\boldsymbol A}(\lambda)=(\lambda-\lambda_i)^k=\chi_{\boldsymbol{A}}(\lambda)\)。</div>
 
     <div class="env def" id="e66"><span class="env-name">定义6.8.</span>
       由Jordan块作为对角块的准对角矩阵，即形如
@@ -465,52 +465,52 @@
           &amp;\ddots\\
           &amp;&amp;\boldsymbol{J}_{k_s}(\lambda_s)
       \end{pmatrix}\]
-      的矩阵称为 <em>Jordan典范型</em>，此时\(\lambda_1,\ldots,\lambda_s\)不一定两两不同。</div>
+      的矩阵称为 <em>Jordan典范型</em>，此时 \(\lambda_1,\ldots,\lambda_s\) 不一定两两不同。</div>
 
     <div class="env thm" id="e67"><span class="env-name">引理6.9.</span>
-      已知分块对角阵\(\boldsymbol{A}=\operatorname{diag}\{\boldsymbol{A}_1,\ldots,\boldsymbol{A}_s\}\in\mathrm{M}_n(\mathbb{F})\)，则
+      已知分块对角阵 \(\boldsymbol{A}=\operatorname{diag}\{\boldsymbol{A}_1,\ldots,\boldsymbol{A}_s\}\in\mathrm{M}_n(\mathbb{F})\)，则
       \[m_{\boldsymbol{A}}=[m_{\boldsymbol{A}_1},\ldots,m_{\boldsymbol{A}_s}],\]
       其中中括号是最小公倍式。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      记\(f=[m_{\boldsymbol{A}_1},\ldots,m_{\boldsymbol{A}_s}]\)，则\(f(\boldsymbol{A})=\operatorname{diag}\{f(\boldsymbol{A}_1),\ldots,f(\boldsymbol{A}_s)\}=0\)，从而\(m_{\boldsymbol{A}}\mid f\)。
-      <p>再考虑\(0=m_{\boldsymbol{A}}(\boldsymbol{A})=\operatorname{diag}\{m_{\boldsymbol{A}}(\boldsymbol{A}_1),\ldots,m_{\boldsymbol{A}}(\boldsymbol{A}_s)\}=0\)，因此\(m_{\boldsymbol{A}}\)是\(\boldsymbol{A}_1,\ldots,\boldsymbol{A}_s\)的零化多项式，从而\(m_{\boldsymbol{A}_i}\mid m_{\boldsymbol{A}}\)总成立，从而\([m_{\boldsymbol{A}_1},\ldots,m_{\boldsymbol{A}_s}]=f\mid m_{\boldsymbol{A}}\)。综上，\(m_{\boldsymbol{A}}=f\)。
+      记 \(f=[m_{\boldsymbol{A}_1},\ldots,m_{\boldsymbol{A}_s}]\)，则 \(f(\boldsymbol{A})=\operatorname{diag}\{f(\boldsymbol{A}_1),\ldots,f(\boldsymbol{A}_s)\}=0\)，从而 \(m_{\boldsymbol{A}}\mid f\)。
+      <p>再考虑 \(0=m_{\boldsymbol{A}}(\boldsymbol{A})=\operatorname{diag}\{m_{\boldsymbol{A}}(\boldsymbol{A}_1),\ldots,m_{\boldsymbol{A}}(\boldsymbol{A}_s)\}=0\)，因此 \(m_{\boldsymbol{A}}\) 是 \(\boldsymbol{A}_1,\ldots,\boldsymbol{A}_s\) 的零化多项式，从而 \(m_{\boldsymbol{A}_i}\mid m_{\boldsymbol{A}}\) 总成立，从而 \([m_{\boldsymbol{A}_1},\ldots,m_{\boldsymbol{A}_s}]=f\mid m_{\boldsymbol{A}}\)。综上，\(m_{\boldsymbol{A}}=f\)。
       </p><span class="qed">∎</span></div>
 
     <div class="env thm" id="e68"><span class="env-name">命题6.10.</span>
-      记\(\dim V=n\)，则\(\mathcal A\in\operatorname{End}(V)\)可对角化当且仅当\(\mathcal A\)在\(\mathbb{F}\)上有\(n\)个特征值，且\(m_{\mathcal A}\)无重根（或存在一个零化多项式无重根）。</div>
+      记 \(\dim V=n\)，则 \(\mathcal A\in\operatorname{End}(V)\) 可对角化当且仅当 \(\mathcal A\) 在 \(\mathbb{F}\) 上有 \(n\) 个特征值，且 \(m_{\mathcal A}\) 无重根（或存在一个零化多项式无重根）。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \((\Rightarrow)\) 已知\(\mathcal A\in\operatorname{End}(V)\)可对角化，取定一组基\(\eta_1,\ldots,\eta_n\)，使得
+      \((\Rightarrow)\) 已知 \(\mathcal A\in\operatorname{End}(V)\) 可对角化，取定一组基 \(\eta_1,\ldots,\eta_n\)，使得
       \[\mathcal A(\eta_1,\ldots,\eta_n)=(\eta_1,\ldots,\eta_n)\begin{pmatrix}
           \lambda_1\boldsymbol{I}_{k_1}\\
           &amp;\ddots\\
           &amp;&amp;\lambda_s\boldsymbol{I}_{k_s}
       \end{pmatrix},\]
-      其中\(\lambda_1,\ldots,\lambda_s\)两两不同。因此无重根的多项式\((\lambda-\lambda_1)\cdots(\lambda-\lambda_s)\)零化\(\mathcal A\)。
-      <p>\((\Leftarrow)\) 设\(m_{\boldsymbol{A}}=(\lambda-\lambda_1)\cdots(\lambda-\lambda_s)\)，其中\(\lambda_1,\ldots,\lambda_s\)是\(\mathcal A\)的所有两两不同的特征值。则
+      其中 \(\lambda_1,\ldots,\lambda_s\) 两两不同。因此无重根的多项式 \((\lambda-\lambda_1)\cdots(\lambda-\lambda_s)\) 零化 \(\mathcal A\)。
+      <p>\((\Leftarrow)\) 设 \(m_{\boldsymbol{A}}=(\lambda-\lambda_1)\cdots(\lambda-\lambda_s)\)，其中 \(\lambda_1,\ldots,\lambda_s\) 是 \(\mathcal A\) 的所有两两不同的特征值。则
       \[\begin{aligned}
       V&amp;=\ker m_{\mathcal A}(\mathcal A)\\
       &amp;=\ker(\mathcal A-\lambda_1\operatorname{id})\oplus\cdots\oplus\ker(\mathcal A-\lambda_s\operatorname{id})
       \end{aligned}\]
-      是特征子空间的直和，因此\(\mathcal A\)可对角化。
+      是特征子空间的直和，因此 \(\mathcal A\) 可对角化。
       </p><span class="qed">∎</span></div>
 
     <div class="env thm" id="e69"><span class="env-name">推论6.11.</span>
       幂等变换和对合变换一定可对角化。</div>
 
     <div class="env thm" id="e70"><span class="env-name">推论6.12.</span>
-      若\(\mathcal A\in\operatorname{End}(V)\)可对角化，则对任意不变子空间\(W\subseteq V\)，\(\mathcal A|_W\)可对角化。</div>
+      若 \(\mathcal A\in\operatorname{End}(V)\) 可对角化，则对任意不变子空间 \(W\subseteq V\)，\(\mathcal A|_W\) 可对角化。</div>
 
     <div class="env thm" id="e71"><span class="env-name">命题6.13.</span>
-      设\(\mathcal A\)可对角化，设特征子空间的直和分解
+      设 \(\mathcal A\) 可对角化，设特征子空间的直和分解
       \[V=V_{\lambda_1}\oplus\cdots\oplus V_{\lambda_s},\]
-      其中\(\lambda_1,\ldots,\lambda_s\)是两两不同的特征值。则对任意不变子空间\(W\subseteq V\)，一定有
+      其中 \(\lambda_1,\ldots,\lambda_s\) 是两两不同的特征值。则对任意不变子空间 \(W\subseteq V\)，一定有
       \[W=(W\cap V_{\lambda_1})\oplus\cdots\oplus(W\cap V_{\lambda_s}),\]
-      且存在不变子空间\(U_i\)使得\(V_{\lambda_i}=(W\cap V_{\lambda_i})\oplus U_i\)。</div>
+      且存在不变子空间 \(U_i\) 使得 \(V_{\lambda_i}=(W\cap V_{\lambda_i})\oplus U_i\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      对任意\(\alpha\in W\)，依直和分解写为\(\alpha=\alpha_1+\cdots+\alpha_s\)，下面证明诸\(\alpha_i\in W\)。注意
+      对任意 \(\alpha\in W\)，依直和分解写为 \(\alpha=\alpha_1+\cdots+\alpha_s\)，下面证明诸 \(\alpha_i\in W\)。注意
       \[\left\{\!\!\!
           \begin{array}{cccccccccc}
               \alpha&amp;=&amp;\alpha_1&amp;+&amp;\cdots&amp;+&amp;\alpha_s&amp;\in&amp;W,\\
@@ -519,58 +519,58 @@
               \mathcal A^{s-1}(\alpha)&amp;=&amp;\lambda_1^{s-1}\alpha_1&amp;+&amp;\cdots&amp;+&amp;\lambda_s^{s-1}\alpha_s&amp;\in&amp;W,
           \end{array}
       \right.\]
-      这是一个线性方程组，系数矩阵为Vandermonde阵，行列式非零，因此\(\alpha_i\)可以被\(\alpha,\ldots,\mathcal A^{s-1}(\alpha)\)线性表出，断言得证，从而第一条命题成立。注意特征子空间的子空间都是不变子空间，第二条命题得证。
+      这是一个线性方程组，系数矩阵为Vandermonde阵，行列式非零，因此 \(\alpha_i\) 可以被 \(\alpha,\ldots,\mathcal A^{s-1}(\alpha)\) 线性表出，断言得证，从而第一条命题成立。注意特征子空间的子空间都是不变子空间，第二条命题得证。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e72"><span class="env-name">注记6.14.</span>
-      一般来说\(A\cap (B\oplus C)\ne(A\cap B)\oplus(A\cap C)\)。</div>
+      一般来说 \(A\cap (B\oplus C)\ne(A\cap B)\oplus(A\cap C)\)。</div>
 
     <div class="env thm" id="e73"><span class="env-name">命题6.15.</span>
-      设\(\mathcal A\in\operatorname{End}(V)\)的特征值都在\(\mathbb{F}\)中。则\(\mathcal A\)可对角化的充要条件是对每一个\(\mathcal A\)-不变子空间\(W\)，一定存在\(\mathcal A\)-不变子空间\(U\)，使得\(V=W\oplus U\)。</div>
+      设 \(\mathcal A\in\operatorname{End}(V)\) 的特征值都在 \(\mathbb{F}\) 中。则 \(\mathcal A\) 可对角化的充要条件是对每一个 \(\mathcal A\)-不变子空间 \(W\)，一定存在 \(\mathcal A\)-不变子空间 \(U\)，使得 \(V=W\oplus U\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \((\Rightarrow)\) 上一个命题的推论：取\(U=U_1\oplus\cdots\oplus U_s\)。
-      <p>\((\Leftarrow)\) 对\(n=\dim V\)归纳。奠基显然，以下假设结论对\(n-1\)成立。任取\(\mathcal A\)的特征值\(\lambda\)以及对应的特征向量\(\alpha\ne 0\)，则\(W=\operatorname{span}\{\alpha\}\)是一个\(\mathcal A\)-不变子空间。由条件知存在\(\mathcal A\)-不变子空间\(U\)使得\(V=W\oplus U\)。只需证明\(\mathcal A|_U\in\operatorname{End}(U)\)也满足归纳假设的条件，这样就得到\(\mathcal A|_U\)可对角化，进而\(\mathcal A\)可对角化。
-      </p><p>任取\(U\)的\(\mathcal A|_U\)-不变子空间\(W\)，显然\(W\)也是\(\mathcal A\)-不变子空间，从而存在\(\mathcal A\)-不变子空间\(X\)，使得\(V=W\oplus X\)。断言\(U=W\oplus (U\cap X)\)。显然\(W\cap(U\cap X)=\{0\}\)；对任意\(\alpha\in U\)，记其在\(V\)中的分解\(\alpha=\alpha_1+\alpha_2\)，其中\(\alpha_1\in W\subseteq U\)，\(\alpha_2\in X\)，则\(\alpha_2=\alpha-\alpha_1\in U\)，得证。
+      \((\Rightarrow)\) 上一个命题的推论：取 \(U=U_1\oplus\cdots\oplus U_s\)。
+      <p>\((\Leftarrow)\) 对 \(n=\dim V\) 归纳。奠基显然，以下假设结论对 \(n-1\) 成立。任取 \(\mathcal A\) 的特征值 \(\lambda\) 以及对应的特征向量 \(\alpha\ne 0\)，则 \(W=\operatorname{span}\{\alpha\}\) 是一个 \(\mathcal A\)-不变子空间。由条件知存在 \(\mathcal A\)-不变子空间 \(U\) 使得 \(V=W\oplus U\)。只需证明 \(\mathcal A|_U\in\operatorname{End}(U)\) 也满足归纳假设的条件，这样就得到 \(\mathcal A|_U\) 可对角化，进而 \(\mathcal A\) 可对角化。
+      </p><p>任取 \(U\) 的 \(\mathcal A|_U\)-不变子空间 \(W\)，显然 \(W\) 也是 \(\mathcal A\)-不变子空间，从而存在 \(\mathcal A\)-不变子空间 \(X\)，使得 \(V=W\oplus X\)。断言 \(U=W\oplus (U\cap X)\)。显然 \(W\cap(U\cap X)=\{0\}\)；对任意 \(\alpha\in U\)，记其在 \(V\) 中的分解 \(\alpha=\alpha_1+\alpha_2\)，其中 \(\alpha_1\in W\subseteq U\)，\(\alpha_2\in X\)，则 \(\alpha_2=\alpha-\alpha_1\in U\)，得证。
       </p><span class="qed">∎</span></div>
 
     <h3 id="s7">7. 幂零变换的Jordan典范型</h3>
 
-    <p>在本节中，设\(\mathcal A\in\operatorname{End}(V)\)是幂零变换，其中\(\mathcal A^\ell=0\)。</p>
+    <p>在本节中，设 \(\mathcal A\in\operatorname{End}(V)\) 是幂零变换，其中 \(\mathcal A^\ell=0\)。</p>
 
     <div class="env def" id="e74"><span class="env-name">定义7.1.</span>
-      对任意\(0\ne \alpha\in V\)，一定存在\(k\leqslant\ell\)，使得\(\mathcal A^k(\alpha)=0\)，取最小的\(k>0\)，那么
+      对任意 \(0\ne \alpha\in V\)，一定存在 \(k\leqslant\ell\)，使得 \(\mathcal A^k(\alpha)=0\)，取最小的 \(k>0\)，那么
       \[W=\operatorname{span}\{\alpha,\mathcal A(\alpha),\ldots,\mathcal A^{k-1}(\alpha)\}\]
-      是一个\(\mathcal A\)-不变子空间，称为由\(\alpha\)生成的<em>循环子空间</em>。</div>
+      是一个 \(\mathcal A\)-不变子空间，称为由 \(\alpha\) 生成的<em>循环子空间</em>。</div>
 
     <div class="env thm" id="e75"><span class="env-name">引理7.2.</span>
-      上述的\(\alpha,\mathcal A(\alpha),\ldots,\mathcal A^{k-1}(\alpha)\)线性无关。</div>
+      上述的 \(\alpha,\mathcal A(\alpha),\ldots,\mathcal A^{k-1}(\alpha)\) 线性无关。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(a_{k-1}\mathcal A^{k-1}(\alpha)+\cdots+a_0\alpha=0\)。两边作用\(\mathcal A^{k-1}\)，得到\(a_0\mathcal A^{k-1}(\alpha)=0\)，即\(a_0=0\)。以此类推，得到所有\(a_i=0\)。
+      设 \(a_{k-1}\mathcal A^{k-1}(\alpha)+\cdots+a_0\alpha=0\)。两边作用 \(\mathcal A^{k-1}\)，得到 \(a_0\mathcal A^{k-1}(\alpha)=0\)，即 \(a_0=0\)。以此类推，得到所有 \(a_i=0\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e76"><span class="env-name">定理7.3.</span>
-      可以将\(V\)直和分解为\(\mathcal A\)-循环子空间的直和，且循环子空间的个数为特征子空间的维数。</div>
+      可以将 \(V\) 直和分解为 \(\mathcal A\)-循环子空间的直和，且循环子空间的个数为特征子空间的维数。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \(\mathcal A=0\)平凡。对\(n=\dim V\)归纳。奠基显然，以下假设结论对小于\(n\)的情形成立。
-      <p>令\(W\ne 0\)是\(\mathcal A\)关于特征值0的特征子空间，则在商空间上有诱导的线性变换
+      \(\mathcal A=0\) 平凡。对 \(n=\dim V\) 归纳。奠基显然，以下假设结论对小于 \(n\) 的情形成立。
+      <p>令 \(W\ne 0\) 是 \(\mathcal A\) 关于特征值0的特征子空间，则在商空间上有诱导的线性变换
       \[\tilde{\mathcal A}\colon V/W\to V/W,\quad \alpha+W\mapsto \mathcal A(\alpha)+W.\]
-      注意\(\tilde{\mathcal A}\)是幂零变换，且\(\dim V/W&lt;\dim V\)，因此可以对\(\tilde{\mathcal A}\)用归纳假设，给出分解
+      注意 \(\tilde{\mathcal A}\) 是幂零变换，且 \(\dim V/W&lt;\dim V\)，因此可以对 \(\tilde{\mathcal A}\) 用归纳假设，给出分解
       \[\begin{aligned}
       V/W=\bigoplus_{i=1}^s\operatorname{span}\{\tilde{\mathcal A}^{k_i-1}(\alpha_i+W),\tilde{\mathcal A}^{k_i-2}(\alpha_i+W),\\
       \ldots,\alpha_i+W\},
       \end{aligned}\]
-      记\(\beta_i=\mathcal A^{k_i}(\alpha_i)\)，则由\(\tilde{\mathcal A}^{k_i}(\alpha_i+W)=0+W\)知\(\beta_i\in W\)。断言\(\beta_1,\ldots,\beta_s\)线性无关。设\(c_1\beta_1+\cdots+c_s\beta_s=0\)，则
+      记 \(\beta_i=\mathcal A^{k_i}(\alpha_i)\)，则由 \(\tilde{\mathcal A}^{k_i}(\alpha_i+W)=0+W\) 知 \(\beta_i\in W\)。断言 \(\beta_1,\ldots,\beta_s\) 线性无关。设 \(c_1\beta_1+\cdots+c_s\beta_s=0\)，则
       \[\mathcal A\left(\sum_{i=1}^sc_i\mathcal A^{k_i-1}(\alpha_i)\right)=0,\]
-      即\(\sum_{i=1}^sc_i\mathcal A^{k_i-1}(\alpha_i)\in\ker\mathcal A=W\)，于是在商空间\(V/W\)中\(\sum_{i=1}^sc_i(\mathcal A^{k_i-1}(\alpha_i)+W)=0\)；
-      但诸\(\tilde{\mathcal A}^{k_i-1}(\alpha_i+W)\)线性无关，因此诸\(c_i=0\)，这也证明了诸\(\beta_i\ne 0\)。把\(\beta_1,\ldots,\beta_s\)扩充为\(W\)的一组基\(\beta_1,\ldots,\beta_t\)，则\(t\)是特征子空间的维数。断言\(V\)是\(\mathcal A\)-循环子空间的直和
+      即 \(\sum_{i=1}^sc_i\mathcal A^{k_i-1}(\alpha_i)\in\ker\mathcal A=W\)，于是在商空间 \(V/W\) 中 \(\sum_{i=1}^sc_i(\mathcal A^{k_i-1}(\alpha_i)+W)=0\)；
+      但诸 \(\tilde{\mathcal A}^{k_i-1}(\alpha_i+W)\) 线性无关，因此诸 \(c_i=0\)，这也证明了诸 \(\beta_i\ne 0\)。把 \(\beta_1,\ldots,\beta_s\) 扩充为 \(W\) 的一组基 \(\beta_1,\ldots,\beta_t\)，则 \(t\) 是特征子空间的维数。断言 \(V\) 是 \(\mathcal A\)-循环子空间的直和
       \[\begin{aligned}
       V=\bigoplus_{i=1}^s\operatorname{span}\{\mathcal A^{k_i}(\alpha_i),\mathcal A^{k_i-1}(\alpha_i),\ldots,\alpha_i\}\\
       \oplus\bigoplus_{i=s+1}^t\operatorname{span}\{\beta_{i}\}.
       \end{aligned}\]
-      显然所有子空间都是\(\mathcal A\)-循环子空间。首先，归纳假设给出线性无关的向量组
+      显然所有子空间都是 \(\mathcal A\)-循环子空间。首先，归纳假设给出线性无关的向量组
       \[\mathcal A^{k_1-1}(\alpha_1),\ldots,\alpha_1,\quad \ldots,\quad \mathcal A^{k_s-1}(\alpha_s),\ldots,\alpha_s,\]
       因此出现的一系列向量确实无关。生成是明显的。我们完成了证明。
       </p><span class="qed">∎</span></div>
@@ -579,38 +579,38 @@
       上述循环子空间的直和分解不唯一。</div>
 
     <div class="env thm" id="e78"><span class="env-name">命题7.5.</span>
-      给定正整数\(k\)。循环子空间中每个\(k\)维循环子空间（直和项）的个数\(N(k)\)是唯一确定的，为
+      给定正整数 \(k\)。循环子空间中每个 \(k\) 维循环子空间（直和项）的个数 \(N(k)\) 是唯一确定的，为
       \[N(k)=\operatorname{rank}\mathcal A^{k+1}+\operatorname{rank}\mathcal A^{k-1}-2\operatorname{rank}\mathcal A^{k}.\]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设所有循环子空间为\(C_1,\ldots,C_t\)，则
+      设所有循环子空间为 \(C_1,\ldots,C_t\)，则
       \[\operatorname{rank}\mathcal A^k=\sum_{i=1}^t\operatorname{rank}\mathcal A^k(C_i)=\sum_{m>k}N(m)(m-k),\]
       做两次差分就得到结果。
       <span class="qed">∎</span></div>
     <h3 id="s8">8. 线性变换的Jordan典范型</h3>
 
     <div class="env rem" id="e79"><span class="env-name">注记8.1.</span>
-      回顾我们的目标：想给出\(\mathcal A\in\operatorname{End}(V)\)的某种典范的矩阵表示，其中\(V\)是\(\mathbb{C}\)-线性空间。
+      回顾我们的目标：想给出 \(\mathcal A\in\operatorname{End}(V)\) 的某种典范的矩阵表示，其中 \(V\) 是 \(\mathbb{C}\)-线性空间。
       <ul>
-        <li>如果有\(\mathcal A\)-不变子空间的分解\(V=W_1\oplus \cdots \oplus W_s\)，则\(\mathcal A\)由\(\mathcal A|_{W_1},\ldots,\mathcal A|_{W_s}\)的信息给出。特别地，有根子空间的分解\(V=L_1\oplus\cdots\oplus L_s\)，从而只需要关心\(\mathcal A|_{L_i}\)，即\((\mathcal A-\lambda_i\operatorname{id})|_{L_i}\)。</li>
-        <li>\(\mathcal B=\mathcal A-\lambda_i\operatorname{id}\)是\(L_i\)上的幂零变换，因此\(L_i\)有循环子空间分解。每个循环子空间是\(\mathcal B\)-不变的，从而也是\(\mathcal A\)-不变的。</li>
-        <li>循环子空间分解的信息很清楚：循环子空间的个数\(s\)等于\(\mathcal B\)的特征子空间的维数；每个循环子空间的维数也是唯一确定的。这样在按循环子空间分解取定基后，\(\mathcal B\)对应的矩阵就是 <em>Jordan典范型</em>
+        <li>如果有 \(\mathcal A\)-不变子空间的分解 \(V=W_1\oplus \cdots \oplus W_s\)，则 \(\mathcal A\) 由 \(\mathcal A|_{W_1},\ldots,\mathcal A|_{W_s}\) 的信息给出。特别地，有根子空间的分解 \(V=L_1\oplus\cdots\oplus L_s\)，从而只需要关心 \(\mathcal A|_{L_i}\)，即 \((\mathcal A-\lambda_i\operatorname{id})|_{L_i}\)。</li>
+        <li>\(\mathcal B=\mathcal A-\lambda_i\operatorname{id}\) 是 \(L_i\) 上的幂零变换，因此 \(L_i\) 有循环子空间分解。每个循环子空间是 \(\mathcal B\)-不变的，从而也是 \(\mathcal A\)-不变的。</li>
+        <li>循环子空间分解的信息很清楚：循环子空间的个数 \(s\) 等于 \(\mathcal B\) 的特征子空间的维数；每个循环子空间的维数也是唯一确定的。这样在按循环子空间分解取定基后，\(\mathcal B\) 对应的矩阵就是 <em>Jordan典范型</em>
         \[\begin{pmatrix}
             \boldsymbol{J}_{k_1}(0)\\
             &amp;\ddots\\
             &amp;&amp;\boldsymbol{J}_{k_s}(0)
         \end{pmatrix},\]
-        其中\(k_1,\ldots,k_s\)中等于\(d\)的个数为\(\operatorname{rank}\mathcal B^{d+1}+\operatorname{rank}\mathcal B^{d-1}-2\operatorname{rank}\mathcal B^{d}\)。</li>
+        其中 \(k_1,\ldots,k_s\) 中等于 \(d\) 的个数为 \(\operatorname{rank}\mathcal B^{d+1}+\operatorname{rank}\mathcal B^{d-1}-2\operatorname{rank}\mathcal B^{d}\)。</li>
       </ul></div>
 
-    <div class="env def" id="e80"><span class="env-name">定义-定理8.2.</span>
-      已知\(\mathcal A\in\operatorname{End}(V)\)。存在\(V\)的一组基使得\(\mathcal A\)在这组基下对应的矩阵为
+    <div class="env def" id="e80"><span class="env-name">定义定理8.2.</span>
+      已知 \(\mathcal A\in\operatorname{End}(V)\)。存在 \(V\) 的一组基使得 \(\mathcal A\) 在这组基下对应的矩阵为
       \[\boldsymbol{J}=\begin{pmatrix}
           \boldsymbol{J}_{k_1}(\lambda_1)\\
           &amp;\ddots\\
           &amp;&amp;\boldsymbol{J}_{k_s}(\lambda_s)
       \end{pmatrix},\]
-      其中\(\lambda_1,\ldots,\lambda_s\)是\(\mathcal A\)的所有特征值（可以相同）。上述矩阵\(\boldsymbol{J}\)称作 <em>Jordan典范型</em>。Jordan典范型在相差Jordan块的置换下是唯一的。具体而言，\(\boldsymbol{J}\)中关于特征值\(\lambda\)的Jordan块的个数等于\(\mathcal A\)关于\(\lambda\)的几何重数。更精细地，\(\boldsymbol{J}\)中关于特征值\(\lambda\)的阶数为\(d\)的Jordan块的个数为
+      其中 \(\lambda_1,\ldots,\lambda_s\) 是 \(\mathcal A\) 的所有特征值（可以相同）。上述矩阵 \(\boldsymbol{J}\) 称作 <em>Jordan典范型</em>。Jordan典范型在相差Jordan块的置换下是唯一的。具体而言，\(\boldsymbol{J}\) 中关于特征值 \(\lambda\) 的Jordan块的个数等于 \(\mathcal A\) 关于 \(\lambda\) 的几何重数。更精细地，\(\boldsymbol{J}\) 中关于特征值 \(\lambda\) 的阶数为 \(d\) 的Jordan块的个数为
       \[\operatorname{rank}(\mathcal A-\lambda\operatorname{id})^{d+1}+\operatorname{rank}(\mathcal A-\lambda\operatorname{id})^{d-1}-2\operatorname{rank}(\mathcal A-\lambda\operatorname{id})^{d}.\]</div>
 
     <div class="proof"><span class="env-name">证明.</span>
@@ -618,47 +618,47 @@
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e81"><span class="env-name">推论8.3.</span>
-      任何\(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{C})\)都相似于某个Jordan典范型，且其在相差Jordan块置换下唯一。这些Jordan典范型彼此相似，是一个相似的完全不变量。</div>
+      任何 \(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{C})\) 都相似于某个Jordan典范型，且其在相差Jordan块置换下唯一。这些Jordan典范型彼此相似，是一个相似的完全不变量。</div>
 
     <div class="env thm" id="e82"><span class="env-name">推论8.4.</span>
-      设\(\boldsymbol{A}\)相似于Jordan典范型\(\boldsymbol{J_A}\)，则之前讲述的相似不变量在Jordan典范型中有如下刻画：
+      设 \(\boldsymbol{A}\) 相似于Jordan典范型 \(\boldsymbol{J_A}\)，则之前讲述的相似不变量在Jordan典范型中有如下刻画：
       <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
         <tbody>
           <tr><td style="border:1px solid currentColor;padding:2px 7px">相似不变量</td><td style="border:1px solid currentColor;padding:2px 7px">在Jordan典范型中的刻画</td></tr>
           <tr><td style="border:1px solid currentColor;padding:2px 7px">秩</td><td style="border:1px solid currentColor;padding:2px 7px">\(n-(\text{0对应的Jordan块个数})\)</td></tr>
-          <tr><td style="border:1px solid currentColor;padding:2px 7px">特征值</td><td style="border:1px solid currentColor;padding:2px 7px">对角线上的所有\(n\)个元素</td></tr>
-          <tr><td style="border:1px solid currentColor;padding:2px 7px">行列式</td><td style="border:1px solid currentColor;padding:2px 7px">对角线上的\(n\)个元素之积</td></tr>
-          <tr><td style="border:1px solid currentColor;padding:2px 7px">迹</td><td style="border:1px solid currentColor;padding:2px 7px">对角线上的\(n\)个元素之和</td></tr>
-          <tr><td style="border:1px solid currentColor;padding:2px 7px">\(\chi_{\boldsymbol{A}}(\lambda)\)</td><td style="border:1px solid currentColor;padding:2px 7px">\(\prod_{i=1}^s(\lambda-\lambda_i)^{k_i}\)，\(k_i\)是\(\lambda_i\)对应的Jordan块的阶数之和</td></tr>
-          <tr><td style="border:1px solid currentColor;padding:2px 7px">\(m_{\boldsymbol{A}}(\lambda)\)</td><td style="border:1px solid currentColor;padding:2px 7px">\(\prod_{i=1}^s(\lambda-\lambda_i)^{\ell_i}\)，\(\ell_i\)是\(\lambda_i\)对应的Jordan块的最高阶数</td></tr>
-          <tr><td style="border:1px solid currentColor;padding:2px 7px">几何重数</td><td style="border:1px solid currentColor;padding:2px 7px">\(\lambda\)对应的Jordan块的总个数</td></tr>
-          <tr><td style="border:1px solid currentColor;padding:2px 7px">代数重数</td><td style="border:1px solid currentColor;padding:2px 7px">\(\lambda\)对应的Jordan块阶数之和</td></tr>
+          <tr><td style="border:1px solid currentColor;padding:2px 7px">特征值</td><td style="border:1px solid currentColor;padding:2px 7px">对角线上的所有 \(n\) 个元素</td></tr>
+          <tr><td style="border:1px solid currentColor;padding:2px 7px">行列式</td><td style="border:1px solid currentColor;padding:2px 7px">对角线上的 \(n\) 个元素之积</td></tr>
+          <tr><td style="border:1px solid currentColor;padding:2px 7px">迹</td><td style="border:1px solid currentColor;padding:2px 7px">对角线上的 \(n\) 个元素之和</td></tr>
+          <tr><td style="border:1px solid currentColor;padding:2px 7px">\(\chi_{\boldsymbol{A}}(\lambda)\)</td><td style="border:1px solid currentColor;padding:2px 7px">\(\prod_{i=1}^s(\lambda-\lambda_i)^{k_i}\)，\(k_i\) 是 \(\lambda_i\) 对应的Jordan块的阶数之和</td></tr>
+          <tr><td style="border:1px solid currentColor;padding:2px 7px">\(m_{\boldsymbol{A}}(\lambda)\)</td><td style="border:1px solid currentColor;padding:2px 7px">\(\prod_{i=1}^s(\lambda-\lambda_i)^{\ell_i}\)，\(\ell_i\) 是 \(\lambda_i\) 对应的Jordan块的最高阶数</td></tr>
+          <tr><td style="border:1px solid currentColor;padding:2px 7px">几何重数</td><td style="border:1px solid currentColor;padding:2px 7px">\(\lambda\) 对应的Jordan块的总个数</td></tr>
+          <tr><td style="border:1px solid currentColor;padding:2px 7px">代数重数</td><td style="border:1px solid currentColor;padding:2px 7px">\(\lambda\) 对应的Jordan块阶数之和</td></tr>
         </tbody>
       </table></div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      设矩阵\(\boldsymbol{A}\in\mathrm{M}_{3}(\mathbb{C})\)满足
+      设矩阵 \(\boldsymbol{A}\in\mathrm{M}_{3}(\mathbb{C})\) 满足
       \[\boldsymbol{A}\sim\begin{pmatrix}
           2&amp;1\\
           &amp;2&amp;1\\
           &amp;&amp;2
       \end{pmatrix}=\boldsymbol{J}_3(2),\]
-      求过渡矩阵\(\boldsymbol{P}\in\operatorname{GL}_3(\mathbb{C})\)，使得\(\boldsymbol{J}_3(2)=\boldsymbol{P}^{-1}\boldsymbol{AP}\)。</div>
+      求过渡矩阵 \(\boldsymbol{P}\in\operatorname{GL}_3(\mathbb{C})\)，使得 \(\boldsymbol{J}_3(2)=\boldsymbol{P}^{-1}\boldsymbol{AP}\)。</div>
 
     <div class="proof"><span class="env-name">解.</span>
-      先找向量\(\alpha\in\mathbb{C}^3\)使得\((\boldsymbol{A}-2\boldsymbol{I}_3)^2(\alpha)\ne 0\)。令\[\boldsymbol{P}=\bigl((\boldsymbol{A}-2\boldsymbol{I}_3)^2\alpha,(\boldsymbol{A}-2\boldsymbol{I}_3)\alpha,\alpha\bigr)\]即可。
+      先找向量 \(\alpha\in\mathbb{C}^3\) 使得 \((\boldsymbol{A}-2\boldsymbol{I}_3)^2(\alpha)\ne 0\)。令 \[\boldsymbol{P}=\bigl((\boldsymbol{A}-2\boldsymbol{I}_3)^2\alpha,(\boldsymbol{A}-2\boldsymbol{I}_3)\alpha,\alpha\bigr)\] 即可。
       <span class="qed">∎</span></div>
 
     <h3 id="s9">9. 初等因子与不变因子</h3>
 
     <div class="env def" id="e83"><span class="env-name">定义9.1.</span>
-      对\(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{F})\)，定义<em>特征矩阵</em>为\(\lambda\boldsymbol{I}-\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{F}[x])\)。</div>
+      对 \(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{F})\)，定义<em>特征矩阵</em>为 \(\lambda\boldsymbol{I}-\boldsymbol{A}\in\mathrm{M}_{n}(\mathbb{F}[x])\)。</div>
 
     <div class="env def" id="e84"><span class="env-name">定义9.2.</span>
-      设\(\boldsymbol{A},\boldsymbol{B}\in\mathrm{M}_n(\mathbb{F}[x])\)。称\(\boldsymbol{A}\)，\(\boldsymbol{B}\)是<em>相抵</em>的，如果\(\boldsymbol{A}\)可通过一系列初等变换变为\(\boldsymbol{B}\)。这里的初等变换意指以下三类变换：
+      设 \(\boldsymbol{A},\boldsymbol{B}\in\mathrm{M}_n(\mathbb{F}[x])\)。称 \(\boldsymbol{A}\)，\(\boldsymbol{B}\) 是<em>相抵</em>的，如果 \(\boldsymbol{A}\) 可通过一系列初等变换变为 \(\boldsymbol{B}\)。这里的初等变换意指以下三类变换：
       <ul>
         <li>交换两行或列；</li>
-        <li>某一行（列）\(f(x)\)的倍加到另一行（列）；</li>
+        <li>某一行（列）\(f(x)\) 的倍加到另一行（列）；</li>
         <li>某一行（列）乘以非零常数倍。</li>
       </ul></div>
 
@@ -666,98 +666,98 @@
       这里与数域上的矩阵中的定义有所区别，关键在于可逆元在不同环上不同。</div>
 
     <div class="env thm" id="e86"><span class="env-name">命题9.4.</span>
-      \(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{F}[x])\)上可逆\(\iff\)\(|\boldsymbol{A}|\)为非零常数。</div>
+      \(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{F}[x])\) 上可逆 \(\iff\)\(|\boldsymbol{A}|\) 为非零常数。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \((\Rightarrow)\) \(|\boldsymbol{AB}|=|\boldsymbol{A}||\boldsymbol{B}|=1\)两边取\(\deg\)就知\(|\boldsymbol{A}|\)为非零常数。
+      \((\Rightarrow)\) \(|\boldsymbol{AB}|=|\boldsymbol{A}||\boldsymbol{B}|=1\) 两边取 \(\deg\) 就知 \(|\boldsymbol{A}|\) 为非零常数。
       <p>\((\Leftarrow)\) 利用伴随矩阵立刻得到结果。
       </p><span class="qed">∎</span></div>
 
     <div class="env def" id="e87"><span class="env-name">定义9.5.</span>
-      \(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{F}[x])\)的所有\(k\)阶子式的最大公因式称为\(\boldsymbol{A}\)的第\(k\)个<em>行列式因子</em>，记为\(D_k(\lambda)\)。</div>
+      \(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{F}[x])\) 的所有 \(k\) 阶子式的最大公因式称为 \(\boldsymbol{A}\) 的第 \(k\) 个<em>行列式因子</em>，记为 \(D_k(\lambda)\)。</div>
 
     <div class="env thm" id="e88"><span class="env-name">引理9.6.</span>
-      对\(\boldsymbol{A}\)做初等变换，不改变\(\boldsymbol{A}\)的行列式因子。</div>
+      对 \(\boldsymbol{A}\) 做初等变换，不改变 \(\boldsymbol{A}\) 的行列式因子。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      对三类初等变换讨论，发现得到的\(k\)阶子式无非是差一个倍数或者线性组合。
+      对三类初等变换讨论，发现得到的 \(k\) 阶子式无非是差一个倍数或者线性组合。
       <span class="qed">∎</span></div>
 
-    <div class="env def" id="e89"><span class="env-name">定义-定理9.7.</span>
-      对任意\(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{F}[x])\)，它一定可以相抵于如下形式的 <em>\(\lambda\)-矩阵</em>（\(\mathrm{M}_{n}(\mathbb{F}[x])\)中的矩阵）：
+    <div class="env def" id="e89"><span class="env-name">定义定理9.7.</span>
+      对任意 \(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{F}[x])\)，它一定可以相抵于如下形式的 <em>\(\lambda\)-矩阵</em>（\(\mathrm{M}_{n}(\mathbb{F}[x])\) 中的矩阵）：
       \[\operatorname{diag}\{d_1(\lambda),\ldots,d_r(\lambda),0,\ldots,0\},\]
-      其中\(d_1,\ldots,d_r\in\mathbb{F}[x]\)都是首一非零多项式，且\(d_i\mid d_{i+1}\)。
-      <p>上述矩阵称为\(\boldsymbol{A}\)的 <em>Smith 典范型</em>，这个典范型是唯一的。</p></div>
+      其中 \(d_1,\ldots,d_r\in\mathbb{F}[x]\) 都是首一非零多项式，且 \(d_i\mid d_{i+1}\)。
+      <p>上述矩阵称为 \(\boldsymbol{A}\) 的 <em>Smith 典范型</em>，这个典范型是唯一的。</p></div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \(\boldsymbol{A}=0\)时平凡，下设\(\boldsymbol{A}\ne 0\)。先证明存在性。记\(\boldsymbol{A}=(a_{ij}(\lambda))_{n\times n}\)，不妨设\(a_{11}(\lambda)\ne 0\)。
-      <p>记\(\boldsymbol{A}\)中所有元素的最大公因式为\(d_1(\lambda)\)，我们想通过初等变换将\(a_{11}(\lambda)\)变成\(d_1(\lambda)\)。前面的引理给出初等变换不改变\(d_1(\lambda)\)，因此做初等变换是合法的。
-      </p><p>利用Bezout定理，可以将\(a_{11}(\lambda)\)通过初等列变换调整到第一行所有元素的最大公因式，从而可以用初等列变换将第一行其余元素调整为0。同理可以用初等行变换将\(a_{11}(\lambda)\)调整到第一列所有元素的最大公因式，同时将第一列其余元素调整为0。
-      </p><p>反复执行以上两种操作，注意\(\deg a_{11}\)在操作中几乎总是严格减小，因此操作一定会在有限次内终止，此时第一行第一列中除\(a_{11}\)外的所有元素为0。
-      </p><p>考虑其它行其他列中的元素，如果有不能被\(a_{11}\)整除的元素，就把它所在的行加到第一行，重复之前的操作。类似可知有限次内操作一定停止，此时第一行第一列中除\(a_{11}\)外的所有元素为0，且所有矩阵元都能被\(a_{11}\)整除，即\(a_{11}=d_1\)。
+      \(\boldsymbol{A}=0\) 时平凡，下设 \(\boldsymbol{A}\ne 0\)。先证明存在性。记 \(\boldsymbol{A}=(a_{ij}(\lambda))_{n\times n}\)，不妨设 \(a_{11}(\lambda)\ne 0\)。
+      <p>记 \(\boldsymbol{A}\) 中所有元素的最大公因式为 \(d_1(\lambda)\)，我们想通过初等变换将 \(a_{11}(\lambda)\) 变成 \(d_1(\lambda)\)。前面的引理给出初等变换不改变 \(d_1(\lambda)\)，因此做初等变换是合法的。
+      </p><p>利用Bezout定理，可以将 \(a_{11}(\lambda)\) 通过初等列变换调整到第一行所有元素的最大公因式，从而可以用初等列变换将第一行其余元素调整为0。同理可以用初等行变换将 \(a_{11}(\lambda)\) 调整到第一列所有元素的最大公因式，同时将第一列其余元素调整为0。
+      </p><p>反复执行以上两种操作，注意 \(\deg a_{11}\) 在操作中几乎总是严格减小，因此操作一定会在有限次内终止，此时第一行第一列中除 \(a_{11}\) 外的所有元素为0。
+      </p><p>考虑其它行其他列中的元素，如果有不能被 \(a_{11}\) 整除的元素，就把它所在的行加到第一行，重复之前的操作。类似可知有限次内操作一定停止，此时第一行第一列中除 \(a_{11}\) 外的所有元素为0，且所有矩阵元都能被 \(a_{11}\) 整除，即 \(a_{11}=d_1\)。
       </p><p>对矩阵除去第一行第一列后的分块矩阵做一样的操作，可以递归地得到一个最大公因式链，并把原矩阵相抵地变换到一个对角矩阵，这就是Smith典范型。存在性证毕。
-      </p><p>再证明唯一性。只需证明\(d_1(\lambda),\ldots,d_r(\lambda)\)被\(\boldsymbol{A}\)的行列式因子唯一确定。这是因为明显有
+      </p><p>再证明唯一性。只需证明 \(d_1(\lambda),\ldots,d_r(\lambda)\) 被 \(\boldsymbol{A}\) 的行列式因子唯一确定。这是因为明显有
       \[D_k(\lambda)=\prod_{i=1}^kd_i(\lambda),\]
       唯一性得证。
       </p><span class="qed">∎</span></div>
 
     <div class="env def" id="e90"><span class="env-name">定义9.8.</span>
-      Smith 典范型中的\(d_1(\lambda),\ldots,d_r(\lambda)\)称为\(\boldsymbol{A}\)的<em>不变因子</em>。将不变因子分解为不可约因式的幂次，称为\(\boldsymbol{A}\)的<em>初等因子</em>。初等因子依赖于基域的选取，且可以重复。</div>
+      Smith 典范型中的 \(d_1(\lambda),\ldots,d_r(\lambda)\) 称为 \(\boldsymbol{A}\) 的<em>不变因子</em>。将不变因子分解为不可约因式的幂次，称为 \(\boldsymbol{A}\) 的<em>初等因子</em>。初等因子依赖于基域的选取，且可以重复。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
-      若不变因子组为\(1,x+1,(x+1)(x^2+1),(x+1)^2(x^2+1)(x-3)\)，则初等因子组为\(x+1,x+1,x^2+1,(x+1)^2,x^2+1,x-3\)。</div>
+      若不变因子组为 \(1,x+1,(x+1)(x^2+1),(x+1)^2(x^2+1)(x-3)\)，则初等因子组为 \(x+1,x+1,x^2+1,(x+1)^2,x^2+1,x-3\)。</div>
 
     <div class="env thm" id="e91"><span class="env-name">推论9.9.</span>
       初等因子组由不变因子组确定。不为1的所有不变因子由初等因子组确定。</div>
 
     <div class="env thm" id="e92"><span class="env-name">命题9.10.</span>
-      数字矩阵的特征矩阵的Smith典范型中没有0，它的不变因子组和初等因子组能互相确定（这些因子也可以称为\(\boldsymbol{A}\)的<em>不变因子</em>/<em>初等因子</em>）。</div>
+      数字矩阵的特征矩阵的Smith典范型中没有0，它的不变因子组和初等因子组能互相确定（这些因子也可以称为 \(\boldsymbol{A}\) 的<em>不变因子</em>/<em>初等因子</em>）。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       因为数字矩阵的特征矩阵行列式非零，因此满秩。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e93"><span class="env-name">引理9.11.</span>
-      Jordan块\(\boldsymbol{J}_k(a)\)的Smith典范型为\(\operatorname{diag}\{1,\ldots,1,(\lambda-a)^k\}\)，初等因子为\((\lambda-a)^k\)。</div>
+      Jordan块 \(\boldsymbol{J}_k(a)\) 的Smith典范型为 \(\operatorname{diag}\{1,\ldots,1,(\lambda-a)^k\}\)，初等因子为 \((\lambda-a)^k\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       计算行列式因子即可。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e94"><span class="env-name">定理9.12.</span>
-      \(\boldsymbol{A}\)与\(\boldsymbol{B}\)相似当且仅当\(\lambda\boldsymbol{I}-\boldsymbol{A}\)与\(\lambda\boldsymbol{I}-\boldsymbol{B}\)相抵。</div>
+      \(\boldsymbol{A}\) 与 \(\boldsymbol{B}\) 相似当且仅当 \(\lambda\boldsymbol{I}-\boldsymbol{A}\) 与 \(\lambda\boldsymbol{I}-\boldsymbol{B}\) 相抵。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \((\Rightarrow)\) 明显，下面考虑\((\Leftarrow)\) 的部分。设\(\lambda\boldsymbol{I}-\boldsymbol{B}=\boldsymbol{P}(\lambda)(\lambda\boldsymbol{I}-\boldsymbol{A})\boldsymbol{Q}(\lambda)\)，即
-      \[\boldsymbol{P}^{-1}(\lambda)(\lambda\boldsymbol{I}-\boldsymbol{B})=(\lambda\boldsymbol{I}-\boldsymbol{A})\boldsymbol{Q}(\lambda),\]其中\(\boldsymbol{P}(\lambda),\boldsymbol{Q}(\lambda)\in\operatorname{GL}_n(\mathbb{F}[x])\)。利用带余除法可设
+      \((\Rightarrow)\) 明显，下面考虑 \((\Leftarrow)\) 的部分。设 \(\lambda\boldsymbol{I}-\boldsymbol{B}=\boldsymbol{P}(\lambda)(\lambda\boldsymbol{I}-\boldsymbol{A})\boldsymbol{Q}(\lambda)\)，即
+      \[\boldsymbol{P}^{-1}(\lambda)(\lambda\boldsymbol{I}-\boldsymbol{B})=(\lambda\boldsymbol{I}-\boldsymbol{A})\boldsymbol{Q}(\lambda),\] 其中 \(\boldsymbol{P}(\lambda),\boldsymbol{Q}(\lambda)\in\operatorname{GL}_n(\mathbb{F}[x])\)。利用带余除法可设
       \[\begin{aligned}
       \boldsymbol{Q}(\lambda)&amp;=\boldsymbol{H}_1(\lambda)(\lambda\boldsymbol{I}-\boldsymbol{B})+\boldsymbol{T}_1,\\
       \boldsymbol{P}(\lambda)&amp;=(\lambda\boldsymbol{I}-\boldsymbol{B})\boldsymbol{H}_2(\lambda)+\boldsymbol{T}_2,
       \end{aligned}\]
-      其中\(\boldsymbol{H}_1(\lambda),\boldsymbol{H}_2(\lambda)\in\mathrm{M}_n(\mathbb{F}[x])\)，\(\boldsymbol{T}_1,\boldsymbol{T}_2\in\mathrm{M}_n(\mathbb{F})\)。因此
+      其中 \(\boldsymbol{H}_1(\lambda),\boldsymbol{H}_2(\lambda)\in\mathrm{M}_n(\mathbb{F}[x])\)，\(\boldsymbol{T}_1,\boldsymbol{T}_2\in\mathrm{M}_n(\mathbb{F})\)。因此
       \[\underbrace{\bigl[\boldsymbol{P}(\lambda)^{-1}-(\lambda\boldsymbol{I}-\boldsymbol{A})\boldsymbol{H}_1(\lambda)\bigr]}_{:=\boldsymbol{S}(\lambda)}(\lambda\boldsymbol{I}-\boldsymbol{B})=(\lambda\boldsymbol{I}-\boldsymbol{A})\boldsymbol{T}_1,\]
-      比较两边次数就知\(\deg\boldsymbol{S}(\lambda)=0\)，以后记为\(\boldsymbol{S}\)。于是
+      比较两边次数就知 \(\deg\boldsymbol{S}(\lambda)=0\)，以后记为 \(\boldsymbol{S}\)。于是
       \[\begin{aligned}
       \boldsymbol{I}&amp;=\boldsymbol{P}(\lambda)\boldsymbol{S}+\boldsymbol{P}(\lambda)(\lambda\boldsymbol{I}-\boldsymbol{A})\boldsymbol{H}_1(\lambda)\\
       &amp;=\bigl[(\lambda\boldsymbol{I}-\boldsymbol{B})\boldsymbol{H}_2(\lambda)+\boldsymbol{T}_2\bigr]\boldsymbol{S}\\
       &amp;+(\lambda\boldsymbol{I}-\boldsymbol{B})\boldsymbol{Q}(\lambda)^{-1}\boldsymbol{H}_1(\lambda)\\
       &amp;=\boldsymbol{T}_2\boldsymbol{S}+(\lambda\boldsymbol{I}-\boldsymbol{B})\bigl[\boldsymbol{H}_2(\lambda)\boldsymbol{S}+\boldsymbol{Q}(\lambda)^{-1}\boldsymbol{H}_1(\lambda)\bigr].
       \end{aligned}\]
-      比较两边次数就知右边第二项必须为零，从而\(\boldsymbol{I}=\boldsymbol{T}_2\boldsymbol{S}\)，进而\(\boldsymbol{S}\)可逆。所以
+      比较两边次数就知右边第二项必须为零，从而 \(\boldsymbol{I}=\boldsymbol{T}_2\boldsymbol{S}\)，进而 \(\boldsymbol{S}\) 可逆。所以
       \[\begin{aligned}
       \lambda\boldsymbol{I}-\boldsymbol{B}&amp;=\boldsymbol{S}^{-1}(\lambda\boldsymbol{I}-\boldsymbol{A})\boldsymbol{T}_1\\
       &amp;=\lambda\boldsymbol{S}^{-1}\boldsymbol{T}_1-\boldsymbol{S}^{-1}\boldsymbol{A}\boldsymbol{T}_1,
       \end{aligned}\]
-      比较系数就有\(\boldsymbol{I}=\boldsymbol{S}^{-1}\boldsymbol{T}_1\)，\(\boldsymbol{B}=\boldsymbol{S}^{-1}\boldsymbol{AT}_1\)，从而\(\boldsymbol{B}=\boldsymbol{S}^{-1}\boldsymbol{AS}\)。
+      比较系数就有 \(\boldsymbol{I}=\boldsymbol{S}^{-1}\boldsymbol{T}_1\)，\(\boldsymbol{B}=\boldsymbol{S}^{-1}\boldsymbol{AT}_1\)，从而 \(\boldsymbol{B}=\boldsymbol{S}^{-1}\boldsymbol{AS}\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e95"><span class="env-name">推论9.13.</span>
       一个Jordan块和一个初等因子一一对应。</div>
 
     <div class="env rem" id="e96"><span class="env-name">注记9.14.</span>
-      计算\(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{C})\)的Jordan典范型的算法如下：
+      计算 \(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{C})\) 的Jordan典范型的算法如下：
       <ul>
-        <li>对特征矩阵\(\lambda\boldsymbol{I}-\boldsymbol{A}\)施初等变换，将其变为Smith典范型；</li>
+        <li>对特征矩阵 \(\lambda\boldsymbol{I}-\boldsymbol{A}\) 施初等变换，将其变为Smith典范型；</li>
         <li>根据Smith典范型读出不变因子组，从而得到初等因子组；</li>
         <li>根据初等因子组对应Jordan块，得到Jordan标准型。</li>
       </ul></div>
@@ -766,10 +766,10 @@
       不变因子组，初等因子组，行列式因子组都是矩阵相似的完全不变量。</div>
 
     <div class="env thm" id="e98"><span class="env-name">推论9.16.</span>
-      \(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{C})\)的第\(n\)个不变因子\(d_n(\lambda)\)就是\(\boldsymbol{A}\)的极小多项式。</div>
+      \(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{C})\) 的第 \(n\) 个不变因子 \(d_n(\lambda)\) 就是 \(\boldsymbol{A}\) 的极小多项式。</div>
 
     <div class="env thm" id="e99"><span class="env-name">命题9.17.</span>
-      \(\operatorname{diag}\{f_1(\lambda),\ldots,f_n(\lambda)\}\in\mathrm{M}_n(\mathbb{F}[x])\)的初等因子组就是\(f_1(\lambda),\ldots,f_n(\lambda)\)中不可约因子的幂次（类似从不变因子组计算初等因子组的算法）。</div>
+      \(\operatorname{diag}\{f_1(\lambda),\ldots,f_n(\lambda)\}\in\mathrm{M}_n(\mathbb{F}[x])\) 的初等因子组就是 \(f_1(\lambda),\ldots,f_n(\lambda)\) 中不可约因子的幂次（类似从不变因子组计算初等因子组的算法）。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       计算行列式因子即可。
@@ -777,46 +777,46 @@
     <h3 id="s10">10. 对偶空间</h3>
 
     <div class="env def" id="e100"><span class="env-name">定义10.1.</span>
-      设\(V\)是有限维线性空间。记\(V^*=\operatorname{Hom}(V,\mathbb{F})\)为\(V\)的<em>对偶空间(dual space)</em>。</div>
+      设 \(V\) 是有限维线性空间。记 \(V^*=\operatorname{Hom}(V,\mathbb{F})\) 为 \(V\) 的<em>对偶空间(dual space)</em>。</div>
 
     <div class="env rem" id="e101"><span class="env-name">注记10.2.</span>
-      \(V\)与\(V^*\)上有典范的配对
+      \(V\) 与 \(V^*\) 上有典范的配对
       \[\langle\cdot,\cdot\rangle\colon\quad V^*\times V\to\mathbb{F},\quad \langle f,\alpha\rangle \mapsto f(\alpha).\]
-      某种意义上\(f\)和\(\alpha\)地位等价。</div>
+      某种意义上 \(f\) 和 \(\alpha\) 地位等价。</div>
 
-    <div class="env def" id="e102"><span class="env-name">定义-定理10.3.</span>
-      取\(V\)中的一组基\(\alpha_1,\ldots,\alpha_n\)。在\(V^*\)上存在一组元素\(f_1,\ldots,f_n\)，使得\(f_i(\alpha_j)=\delta_{ij}\)，那么\(f_1,\ldots,f_n\)是\(V^*\)的一组基，称为\(V^*\)关于\(\alpha_1,\ldots,\alpha_n\)的<em>对偶基(dual basis)</em>。</div>
+    <div class="env def" id="e102"><span class="env-name">定义定理10.3.</span>
+      取 \(V\) 中的一组基 \(\alpha_1,\ldots,\alpha_n\)。在 \(V^*\) 上存在一组元素 \(f_1,\ldots,f_n\)，使得 \(f_i(\alpha_j)=\delta_{ij}\)，那么 \(f_1,\ldots,f_n\) 是 \(V^*\) 的一组基，称为 \(V^*\) 关于 \(\alpha_1,\ldots,\alpha_n\) 的<em>对偶基(dual basis)</em>。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      \(f_1,\ldots,f_n\)显然存在。设\(k_1f_1+\cdots+k_nf_n=0\)，作用\(\alpha_1,\ldots,\alpha_n\)得\(k_1=\cdots=k_n=0\)，故\(f_1,\ldots,f_n\)线性无关。再证张成：任取\(f\in V^*\)，令\(g=\sum_{i=1}^nf(\alpha_i)f_i\)，则\((f-g)(\alpha_j)=0\)对\(j=1,\ldots,n\)成立；因\(\alpha_1,\ldots,\alpha_n\)是\(V\)的一组基，故\(f-g=0\)，即\(f=\sum_{i=1}^nf(\alpha_i)f_i\)。所以\(f_1,\ldots,f_n\)是\(V^*\)的一组基。
+      \(f_1,\ldots,f_n\) 显然存在。设 \(k_1f_1+\cdots+k_nf_n=0\)，作用 \(\alpha_1,\ldots,\alpha_n\) 得 \(k_1=\cdots=k_n=0\)，故 \(f_1,\ldots,f_n\) 线性无关。再证张成：任取 \(f\in V^*\)，令 \(g=\sum_{i=1}^nf(\alpha_i)f_i\)，则 \((f-g)(\alpha_j)=0\) 对 \(j=1,\ldots,n\) 成立；因 \(\alpha_1,\ldots,\alpha_n\) 是 \(V\) 的一组基，故 \(f-g=0\)，即 \(f=\sum_{i=1}^nf(\alpha_i)f_i\)。所以 \(f_1,\ldots,f_n\) 是 \(V^*\) 的一组基。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e103"><span class="env-name">推论10.4.</span>
-      对任意\(\alpha\in V\)，\(\alpha=f_1(\alpha)\alpha_1+\cdots+f_n(\alpha)\alpha_n\)。</div>
+      对任意 \(\alpha\in V\)，\(\alpha=f_1(\alpha)\alpha_1+\cdots+f_n(\alpha)\alpha_n\)。</div>
 
     <div class="env thm" id="e104"><span class="env-name">推论10.5.</span>
-      对任意\(f\in V^*\)，\(f=f(\alpha_1)f_1+\cdots+f(\alpha_n)f_n\)。</div>
+      对任意 \(f\in V^*\)，\(f=f(\alpha_1)f_1+\cdots+f(\alpha_n)f_n\)。</div>
 
     <div class="env thm" id="e105"><span class="env-name">定理10.6.</span>
-      设\(V\)中有两组基\(\alpha_1,\ldots,\alpha_n\)、\(\beta_1,\ldots,\beta_n\)，分别对应\(V^*\)中的对偶基\(f_1,\ldots,f_n\)、\(g_1,\ldots,g_n\)，有转移矩阵
+      设 \(V\) 中有两组基 \(\alpha_1,\ldots,\alpha_n\)、\(\beta_1,\ldots,\beta_n\)，分别对应 \(V^*\) 中的对偶基 \(f_1,\ldots,f_n\)、\(g_1,\ldots,g_n\)，有转移矩阵
       \[(\alpha_1,\ldots,\alpha_n)=(\beta_1,\ldots,\beta_n)\boldsymbol{P},\quad (f_1,\ldots,f_n)=(g_1,\ldots,g_n)\boldsymbol{Q},\]
-      则\({\boldsymbol{P}}^{\intercal}=\boldsymbol{Q}^{-1}\)。</div>
+      则 \({\boldsymbol{P}}^{\intercal}=\boldsymbol{Q}^{-1}\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(\boldsymbol{P}=(p_{ij})\)，\(\boldsymbol{Q}=(q_{ij})\)，则
+      设 \(\boldsymbol{P}=(p_{ij})\)，\(\boldsymbol{Q}=(q_{ij})\)，则
       \[\alpha_k=\sum_{i=1}^np_{ik}\beta_i,\quad f_{\ell}=\sum_{i=1}^nq_{i\ell}g_i.\]
       根据定义，
       \[\delta_{k\ell}=f_{\ell}(\alpha_k)=\sum_{i=1}^np_{ik}q_{i\ell},\]
-      导出\({\boldsymbol{P}}^{\intercal}\boldsymbol{Q}=\boldsymbol{I}\)。
+      导出 \({\boldsymbol{P}}^{\intercal}\boldsymbol{Q}=\boldsymbol{I}\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e106"><span class="env-name">定理10.7.</span>
-      \(V\)到\(V^{**}\)有与配对兼容的<em>典范同构(canonical isomorphism)</em>（即与人为的基选取无关的同构）\(\pi\)。</div>
+      \(V\) 到 \(V^{**}\) 有与配对兼容的<em>典范同构(canonical isomorphism)</em>（即与人为的基选取无关的同构）\(\pi\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
-      设\(V\)的一组基\(\alpha_1,\ldots,\alpha_n\)，对应\(V^*\)的一组基\(f_1,\ldots,f_n\)，对应\(V^{**}\)的一组基\(\eta_1,\ldots,\eta_n\)。那么\(\pi(\alpha_i)=\eta_i\)。对任意\(f=y_1f_1+\cdots+y_nf_n\)与\(v=x_1\alpha_1+\cdots+x_n\alpha_n\)，有
+      设 \(V\) 的一组基 \(\alpha_1,\ldots,\alpha_n\)，对应 \(V^*\) 的一组基 \(f_1,\ldots,f_n\)，对应 \(V^{**}\) 的一组基 \(\eta_1,\ldots,\eta_n\)。那么 \(\pi(\alpha_i)=\eta_i\)。对任意 \(f=y_1f_1+\cdots+y_nf_n\) 与 \(v=x_1\alpha_1+\cdots+x_n\alpha_n\)，有
       \[\pi(v)(f)=\sum_{i,j}x_iy_j\pi(\alpha_i)(f_j)=\sum_{i}x_iy_i=f(v).\]
-      因此\(\pi\)与基的选取无关，且是一个同构。\(\pi\)与配对兼容是因为\(\langle f,v\rangle =f(v)=\langle \pi(v),f\rangle\)。
+      因此 \(\pi\) 与基的选取无关，且是一个同构。\(\pi\) 与配对兼容是因为 \(\langle f,v\rangle =f(v)=\langle \pi(v),f\rangle\)。
       <span class="qed">∎</span></div>
 
   </article>
