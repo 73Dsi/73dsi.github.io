@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en" class="lang-en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Misère 4×4">三连即负</title>
+<meta name="description" content="Misère 4×4：四乘四棋盘、连成三子者负的小游戏">
+<script data-base="">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="style.css"></noscript>
+<script>
+/* 主题与语言初始化：与首页相同，不用改 */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+    var l = localStorage.getItem('lang');
+    if (l !== 'zh' && l !== 'en') l = 'en';
+    d.classList.remove('lang-zh', 'lang-en');
+    d.classList.add('lang-' + l);
+    d.lang = l === 'zh' ? 'zh-CN' : 'en';
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root{
+    --g-bg:var(--bg);
+    --g-cell:#faf9f6;
+    --g-hover:#e5e1d9;
+    --g-ink:var(--text);
+    --g-muted:var(--muted);
+    --g-line:var(--line);
+    --g-o:#b43c2d;
+    --g-danger:#ad1f16;
+    --g-losing:#efd5cf;
+  }
+  /* 深色：与 style.css 的两处深色触发保持一致 */
+  html[data-theme="dark"]{
+    --g-cell:#1d2126;
+    --g-hover:#262b31;
+    --g-o:#d4756a;
+    --g-danger:#e08578;
+    --g-losing:#3a2521;
+  }
+  @media (prefers-color-scheme: dark){
+    html:not([data-theme="light"]){
+      --g-cell:#1d2126;
+      --g-hover:#262b31;
+      --g-o:#d4756a;
+      --g-danger:#e08578;
+      --g-losing:#3a2521;
+    }
+  }
+  *{box-sizing:border-box}
+  /* 页面骨架（背景、字体、页边距）交给站点 style.css；这里只管棋盘 */
+  .app{width:min(460px,100%);margin:8px auto 40px}
+  .top{
+    display:flex;
+    align-items:baseline;
+    justify-content:flex-end;
+    gap:16px;
+    margin-bottom:12px;
+  }
+  .status{
+    margin:0;
+    font-size:12px;
+    color:var(--g-muted);
+    letter-spacing:.08em;
+    white-space:nowrap;
+  }
+  .board{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    width:100%;
+    background:var(--g-line);
+    border:1px solid var(--g-line);
+  }
+  .cell{
+    position:relative;
+    display:block;
+    width:100%;
+    aspect-ratio:1;
+    margin:0;
+    padding:0;
+    border:0;
+    border-radius:0;
+    appearance:none;
+    -webkit-appearance:none;
+    background:var(--g-cell);
+    cursor:pointer;
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .cell:not(:disabled):hover{background:var(--g-hover)}
+  .cell:disabled{cursor:default}
+  .cell:focus-visible{outline:2px solid var(--g-ink);outline-offset:-3px}
+  .board.over .cell{cursor:pointer}
+  .mark{
+    position:absolute;
+    left:18%;
+    top:18%;
+    width:64%;
+    height:64%;
+    display:block;
+    pointer-events:none;
+  }
+  .x-path,
+  .o-path{display:none}
+  .x-path{
+    fill:none;
+    stroke:var(--g-ink);
+    stroke-width:8;
+    stroke-linecap:square;
+  }
+  .o-path{
+    fill:none;
+    stroke:var(--g-o);
+    stroke-width:8;
+    stroke-linecap:square;
+  }
+  .cell[data-symbol="X"] .x-path,
+  .cell[data-symbol="O"] .o-path{display:block}
+  .cell.last::after{
+    content:"";
+    position:absolute;
+    top:9px;
+    right:9px;
+    width:5px;
+    height:5px;
+    background:var(--g-muted);
+  }
+  .cell.losing{background:var(--g-losing)}
+  .cell.losing .x-path,
+  .cell.losing .o-path{stroke:var(--g-danger)}
+  .game-controls{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-top:12px;
+  }
+  /* 按钮沿用站点顶栏按钮的观感：细边框、透明底、hover 变强调色 */
+  .mode,
+  .restart{
+    appearance:none;
+    -webkit-appearance:none;
+    margin:0;
+    border:1px solid var(--g-line);
+    border-radius:0;
+    background:transparent;
+    color:var(--g-ink);
+    font-family:inherit;
+    font-weight:600;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mode{
+    padding:11px 0;
+    font-size:14px;
+    letter-spacing:.12em;
+    text-indent:.12em;
+  }
+  .restart{
+    grid-column:1/-1;
+    padding:10px 0;
+    font-size:13px;
+    letter-spacing:.18em;
+    text-indent:.18em;
+  }
+  .mode:hover,
+  .restart:hover{color:var(--accent);border-color:var(--accent)}
+  .mode.active,
+  .mode.active:hover{background:var(--accent);border-color:var(--accent);color:var(--g-bg)}
+  button:focus-visible{outline:2px solid var(--g-ink);outline-offset:2px}
+  .record-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-top:14px;
+  }
+  .record{
+    margin:0;
+    font-size:12px;
+    color:var(--g-muted);
+    letter-spacing:.08em;
+    line-height:1.4;
+    font-variant-numeric:tabular-nums;
+  }
+  .record b{
+    color:var(--g-ink);
+    font-weight:600;
+  }
+  .clear{
+    appearance:none;
+    -webkit-appearance:none;
+    margin:0;
+    padding:4px 6px;
+    border:1px solid var(--g-line);
+    border-radius:0;
+    background:transparent;
+    color:var(--g-muted);
+    font-family:inherit;
+    font-size:10px;
+    line-height:1;
+    letter-spacing:.06em;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .clear:hover{
+    background:var(--g-cell);
+    color:var(--g-ink);
+  }
+  @media (max-width:520px){
+    .app{width:100%}
+    .status{font-size:11px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回主页与语言/主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="index.html">←
+          <span data-lang="zh">返回主页</span>
+          <span data-lang="en">Back home</span>
+        </a>
+        <div class="controls">
+          <button id="lang-toggle" type="button" aria-label="Switch language / 切换语言">
+            <span data-lang="zh">EN</span><span data-lang="en">中文</span>
+          </button>
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<main class="container">
+<div class="app" id="game">
+  <header class="top">
+    <p class="status" id="status" aria-live="polite"></p>
+  </header>
+  <div class="board" id="board" role="grid" aria-label="4×4 棋盘"></div>
+  <div class="game-controls" role="group" aria-label="控制">
+    <button class="mode active" type="button" data-diff="weak" aria-pressed="true"><span data-lang="zh">弱</span><span data-lang="en">Weak</span></button>
+    <button class="mode" type="button" data-diff="medium" aria-pressed="false"><span data-lang="zh">中</span><span data-lang="en">Medium</span></button>
+    <button class="mode" type="button" data-diff="strong" aria-pressed="false"><span data-lang="zh">强</span><span data-lang="en">Strong</span></button>
+    <button class="restart" id="restart" type="button"><span data-lang="zh">重来</span><span data-lang="en">New game</span></button>
+  </div>
+  <div class="record-row">
+    <p class="record" id="record" aria-live="polite">胜 0　负 0　平 0</p>
+    <button class="clear" id="clearRecord" type="button"><span data-lang="zh">清零</span><span data-lang="en">Clear</span></button>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+      <span data-lang="en">© 2026 73Dsi · Last updated: December 2026</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ---------- 中英文文案（动态文本走这里；静态文本用 data-lang） ---------- */
+  const STR = {
+    zh: { turn: "轮到你", think: "AI 思考中", win: "你赢了", lose: "你输了", draw: "平局",
+          w: "胜", l: "负", d: "平", board: "4×4 棋盘", ctl: "控制", empty: "空" },
+    en: { turn: "Your turn", think: "AI is thinking", win: "You win", lose: "You lose", draw: "Draw",
+          w: "W", l: "L", d: "D", board: "4×4 board", ctl: "Controls", empty: "empty" }
+  };
+  const curLang = () => document.documentElement.classList.contains("lang-en") ? "en" : "zh";
+  const t = k => STR[curLang()][k];
+
+  /* ---------- 棋盘与连线 ---------- */
+  const N = 4;
+  const FULL = (1 << 16) - 1;
+  const LINES = [];
+  const lineCells = [];
+
+  function addLine(cells) {
+    let mask = 0;
+    for (const i of cells) mask |= 1 << i;
+    if (!LINES.includes(mask)) {
+      LINES.push(mask);
+      lineCells.push(cells.slice());
+    }
+  }
+  for (let r = 0; r < N; r++) {
+    for (let c = 0; c < N - 2; c++) addLine([r * N + c, r * N + c + 1, r * N + c + 2]);
+  }
+  for (let c = 0; c < N; c++) {
+    for (let r = 0; r < N - 2; r++) addLine([r * N + c, (r + 1) * N + c, (r + 2) * N + c]);
+  }
+  for (let r = 0; r < N - 2; r++) {
+    for (let c = 0; c < N - 2; c++) {
+      addLine([r * N + c, (r + 1) * N + c + 1, (r + 2) * N + c + 2]);
+      addLine([r * N + c + 2, (r + 1) * N + c + 1, (r + 2) * N + c]);
+    }
+  }
+
+  const CELL_LINES = Array.from({ length: 16 }, () => []);
+  for (const mask of LINES) {
+    for (let i = 0; i < 16; i++) if (mask & (1 << i)) CELL_LINES[i].push(mask);
+  }
+
+  const bitIndex = b => 31 - Math.clz32(b);
+  function emptiesOf(occ) {
+    const out = [];
+    let e = FULL ^ occ;
+    while (e) {
+      const b = e & -e;
+      e -= b;
+      out.push(bitIndex(b));
+    }
+    return out;
+  }
+  function losesAt(mask, cell) {
+    const lines = CELL_LINES[cell];
+    for (let k = 0; k < lines.length; k++) {
+      if ((mask & lines[k]) === lines[k]) return true;
+    }
+    return false;
+  }
+  function completedLines(mask) {
+    const out = [];
+    for (let k = 0; k < LINES.length; k++) {
+      if ((mask & LINES[k]) === LINES[k]) out.push(k);
+    }
+    return out;
+  }
+
+  /* ---------- 强档：完整极小化搜索 ---------- */
+  // 返回编码值：((value + 1) * 100) + distance
+  // value 为当前行棋方的结果：1 胜、0 平、-1 负。
+  function createSolver() {
+    const memo = new Map();
+    function solve(x, o, turn) {
+      const key = x + o * 65536 + turn * 4294967296;
+      const cached = memo.get(key);
+      if (cached !== undefined) return cached;
+
+      const occ = x | o;
+      if (occ === FULL) {
+        memo.set(key, 100);
+        return 100;
+      }
+
+      const me = turn === 0 ? x : o;
+      let e = FULL ^ occ;
+      let bestV = -2;
+      let bestD = 0;
+      let hasSafe = false;
+
+      while (e) {
+        const b = e & -e;
+        e -= b;
+        const i = bitIndex(b);
+        const mm = me | b;
+        if (losesAt(mm, i)) continue;
+        hasSafe = true;
+
+        const child = turn === 0 ? solve(mm, o, 1) : solve(x, mm, 0);
+        const childV = Math.floor(child / 100) - 1;
+        const childD = child % 100;
+        const v = -childV;
+        const d = childD + 1;
+
+        if (v > bestV ||
+            (v === bestV && ((v === 1 && d < bestD) || (v === -1 && d > bestD)))) {
+          bestV = v;
+          bestD = d;
+        }
+      }
+
+      const result = hasSafe ? (bestV + 1) * 100 + bestD : 1;
+      memo.set(key, result);
+      return result;
+    }
+    return solve;
+  }
+
+  function strongMove(x, o, turn, rand) {
+    const solve = createSolver();
+    const me = turn === 0 ? x : o;
+    const occ = x | o;
+    const options = [];
+    let e = FULL ^ occ;
+
+    while (e) {
+      const b = e & -e;
+      e -= b;
+      const i = bitIndex(b);
+      const mm = me | b;
+      if (losesAt(mm, i)) continue;
+      const child = turn === 0 ? solve(mm, o, 1) : solve(x, mm, 0);
+      const childV = Math.floor(child / 100) - 1;
+      const childD = child % 100;
+      options.push({ cell: i, v: -childV, d: childD + 1 });
+    }
+
+    if (!options.length) {
+      const all = emptiesOf(occ);
+      return all[Math.floor(rand() * all.length)];
+    }
+
+    let bestV = -2;
+    for (const item of options) if (item.v > bestV) bestV = item.v;
+    let pool = options.filter(item => item.v === bestV);
+
+    if (bestV === 1) {
+      let bestD = Infinity;
+      for (const item of pool) if (item.d < bestD) bestD = item.d;
+      pool = pool.filter(item => item.d === bestD);
+    } else if (bestV === -1) {
+      let bestD = 0;
+      for (const item of pool) if (item.d > bestD) bestD = item.d;
+      pool = pool.filter(item => item.d === bestD);
+    }
+
+    return pool[Math.floor(rand() * pool.length)].cell;
+  }
+
+  /* ---------- 弱档：避开立即三连后随机 ---------- */
+  function safeCells(x, o, turn) {
+    const me = turn === 0 ? x : o;
+    const occ = x | o;
+    const safe = [];
+    for (const i of emptiesOf(occ)) {
+      if (!losesAt(me | (1 << i), i)) safe.push(i);
+    }
+    return safe;
+  }
+
+  function weakMove(x, o, turn, rand) {
+    const safe = safeCells(x, o, turn);
+    const pool = safe.length ? safe : emptiesOf(x | o);
+    return pool[Math.floor(rand() * pool.length)];
+  }
+
+  /* ---------- 中档：浅层推演 + 前三个安全落点随机 ---------- */
+  function heuristic(x, o, aiTurn) {
+    const occ = x | o;
+    const aiMask = aiTurn === 0 ? x : o;
+    const huMask = aiTurn === 0 ? o : x;
+    const aiSafe = safeCells(x, o, aiTurn).length;
+    const huSafe = safeCells(x, o, 1 - aiTurn).length;
+
+    let score = (aiSafe - huSafe) * 0.14;
+
+    let aiDanger = 0;
+    let huDanger = 0;
+    for (const mask of LINES) {
+      const emptyPart = mask & ~occ;
+      if (emptyPart && (emptyPart & (emptyPart - 1)) === 0) {
+        if ((mask & ~aiMask) === emptyPart) aiDanger++;
+        else if ((mask & ~huMask) === emptyPart) huDanger++;
+      }
+    }
+    score += (huDanger - aiDanger) * 0.025;
+    return Math.max(-0.95, Math.min(0.95, score));
+  }
+
+  function mediumSearch(x, o, turn, aiTurn, depth) {
+    const occ = x | o;
+    if (occ === FULL) return 0;
+
+    const safe = safeCells(x, o, turn);
+    if (!safe.length) return (turn === aiTurn) ? -1 : 1;
+    if (depth <= 0) return heuristic(x, o, aiTurn);
+
+    let best = turn === aiTurn ? -2 : 2;
+    for (const i of safe) {
+      const b = 1 << i;
+      const nx = turn === 0 ? x | b : x;
+      const no = turn === 0 ? o : o | b;
+      const value = mediumSearch(nx, no, 1 - turn, aiTurn, depth - 1);
+      if (turn === aiTurn ? value > best : value < best) best = value;
+    }
+    return best;
+  }
+
+  const MEDIUM_DEPTH = 1;
+  const MEDIUM_TOP_K = 3;
+
+  function mediumMove(x, o, turn, rand) {
+    const occ = x | o;
+    const safe = shuffled(safeCells(x, o, turn));
+    if (!safe.length) {
+      const all = emptiesOf(occ);
+      return all[Math.floor(rand() * all.length)];
+    }
+
+    const scored = safe.map(i => {
+      const b = 1 << i;
+      const nx = turn === 0 ? x | b : x;
+      const no = turn === 0 ? o : o | b;
+      return { cell: i, score: mediumSearch(nx, no, 1 - turn, turn, MEDIUM_DEPTH) };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    const pool = scored.slice(0, Math.min(MEDIUM_TOP_K, scored.length));
+    return pool[Math.floor(rand() * pool.length)].cell;
+  }
+
+  /* ---------- 随机工具 ---------- */
+  function randomUnit() {
+    try {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return arr[0] / 4294967296;
+      }
+    } catch (_) { /* 回退到 Math.random */ }
+    return Math.random();
+  }
+  function randInt(n) {
+    return Math.floor(randomUnit() * n);
+  }
+  function shuffled(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = randInt(i + 1);
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  /* ---------- 页面元素与状态 ---------- */
+  const boardEl = document.getElementById("board");
+  const statusEl = document.getElementById("status");
+  const modeBtns = Array.from(document.querySelectorAll(".mode"));
+  const restartBtn = document.getElementById("restart");
+  const recordEl = document.getElementById("record");
+  const clearRecordBtn = document.getElementById("clearRecord");
+  const RECORD_KEY = "misere4x4.minimal.record.v1";
+
+  const record = { win: 0, loss: 0, draw: 0 };
+  try {
+    const raw = JSON.parse(localStorage.getItem(RECORD_KEY) || "{}") || {};
+    record.win = Math.max(0, Math.floor(Number(raw.win) || 0));
+    record.loss = Math.max(0, Math.floor(Number(raw.loss) || 0));
+    record.draw = Math.max(0, Math.floor(Number(raw.draw) || 0));
+  } catch (_) { /* ignore */ }
+
+  function updateRecord() {
+    const sp = curLang() === "zh" ? "　" : "  ";
+    recordEl.innerHTML = `${t("w")} <b>${record.win}</b>${sp}${t("l")} <b>${record.loss}</b>${sp}${t("d")} <b>${record.draw}</b>`;
+  }
+  function saveRecord() {
+    try { localStorage.setItem(RECORD_KEY, JSON.stringify(record)); } catch (_) { /* ignore */ }
+  }
+
+  const state = {
+    x: 0,
+    o: 0,
+    board: new Array(16).fill(null),
+    turn: 0,
+    phase: "playing",
+    winner: null,
+    losingCells: [],
+    lastMove: -1,
+    difficulty: "weak",
+    busy: false,
+    scored: false,
+    seq: 0,
+    timer: null,
+    resetTimer: null
+  };
+
+  const cellEls = [];
+  for (let i = 0; i < 16; i++) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cell";
+    btn.dataset.index = String(i);
+    btn.setAttribute("role", "gridcell");
+    btn.innerHTML = '<svg class="mark" viewBox="0 0 100 100" aria-hidden="true">' +
+      '<path class="x-path" d="M25 25 L75 75 M75 25 L25 75"></path>' +
+      '<circle class="o-path" cx="50" cy="50" r="24"></circle>' +
+      '</svg>';
+    btn.addEventListener("click", () => onCellClick(i));
+    boardEl.appendChild(btn);
+    cellEls.push(btn);
+  }
+
+  function startNewGame() {
+    state.seq++;
+    if (state.timer !== null) {
+      clearTimeout(state.timer);
+      state.timer = null;
+    }
+    if (state.resetTimer !== null) {
+      clearTimeout(state.resetTimer);
+      state.resetTimer = null;
+    }
+
+    state.busy = false;
+    state.phase = "playing";
+    state.winner = null;
+    state.losingCells = [];
+    state.lastMove = -1;
+    state.scored = false;
+
+    const order = shuffled(Array.from({ length: 16 }, (_, i) => i));
+    const xPos = order[0];
+    const oPos = order[1];
+
+    state.x = 1 << xPos;
+    state.o = 1 << oPos;
+    state.board = new Array(16).fill(null);
+    state.board[xPos] = "X";
+    state.board[oPos] = "O";
+    state.turn = 0;
+
+    render();
+  }
+
+  function makeMove(cell, symbol) {
+    if (state.phase !== "playing") return false;
+    if (state.board[cell] !== null) return false;
+    if ((symbol === "X" ? 0 : 1) !== state.turn) return false;
+
+    const b = 1 << cell;
+    const mask = symbol === "X" ? state.x : state.o;
+    const newMask = mask | b;
+
+    state.board[cell] = symbol;
+    if (symbol === "X") state.x = newMask;
+    else state.o = newMask;
+    state.lastMove = cell;
+
+    const done = completedLines(newMask);
+    if (done.length) {
+      const cells = new Set();
+      for (const lineIndex of done) {
+        for (const i of lineCells[lineIndex]) cells.add(i);
+      }
+      finishGame(symbol === "X" ? "O" : "X", symbol, Array.from(cells));
+    } else if ((state.x | state.o) === FULL) {
+      finishGame("draw", null, []);
+    } else {
+      state.turn = 1 - state.turn;
+    }
+
+    render();
+    if (state.phase === "playing" && state.turn === 1) scheduleAI();
+    return true;
+  }
+
+  function finishGame(winner, loser, cells) {
+    state.phase = "over";
+    state.winner = winner;
+    state.losingCells = cells;
+    state.busy = false;
+
+    if (!state.scored) {
+      state.scored = true;
+      if (winner === "X") record.win++;
+      else if (winner === "O") record.loss++;
+      else record.draw++;
+      saveRecord();
+      updateRecord();
+    }
+
+    if (state.timer !== null) {
+      clearTimeout(state.timer);
+      state.timer = null;
+    }
+
+    const seq = state.seq;
+    state.resetTimer = setTimeout(() => {
+      state.resetTimer = null;
+      if (seq === state.seq && state.phase === "over") startNewGame();
+    }, 3000);
+  }
+
+  function scheduleAI() {
+    if (state.phase !== "playing" || state.turn !== 1 || state.busy) return;
+
+    state.busy = true;
+    render();
+
+    const seq = state.seq;
+    const difficulty = state.difficulty;
+
+    state.timer = setTimeout(() => {
+      state.timer = null;
+      if (seq !== state.seq || state.phase !== "playing" || state.turn !== 1) return;
+
+      let cell = -1;
+      try {
+        if (difficulty === "strong") cell = strongMove(state.x, state.o, 1, randomUnit);
+        else if (difficulty === "medium") cell = mediumMove(state.x, state.o, 1, randomUnit);
+        else cell = weakMove(state.x, state.o, 1, randomUnit);
+      } catch (err) {
+        console.error(err);
+        const safe = safeCells(state.x, state.o, 1);
+        const all = safe.length ? safe : emptiesOf(state.x | state.o);
+        cell = all[randInt(all.length)];
+      }
+
+      if (seq !== state.seq || state.phase !== "playing" || state.turn !== 1) return;
+      state.busy = false;
+      if (cell >= 0 && state.board[cell] === null) makeMove(cell, "O");
+      else render();
+    }, difficulty === "strong" ? 260 : 220);
+  }
+
+  function onCellClick(cell) {
+    if (state.phase === "over") {
+      startNewGame();
+      return;
+    }
+    if (state.phase !== "playing" || state.busy || state.turn !== 0) return;
+    if (state.board[cell] !== null) return;
+    makeMove(cell, "X");
+  }
+
+  /* ---------- 渲染 ---------- */
+  function render() {
+    const gameOver = state.phase === "over";
+    const humanTurn = state.turn === 0;
+    boardEl.classList.toggle("over", gameOver);
+
+    for (let i = 0; i < 16; i++) {
+      const el = cellEls[i];
+      const symbol = state.board[i];
+      const losing = state.losingCells.includes(i);
+      const last = state.lastMove === i && !gameOver;
+
+      if (symbol) el.dataset.symbol = symbol;
+      else delete el.dataset.symbol;
+      el.classList.toggle("last", last);
+      el.classList.toggle("losing", losing);
+
+      const occupied = symbol !== null;
+      el.disabled = gameOver ? false : (state.busy || !humanTurn || occupied);
+      el.setAttribute("aria-label",
+        curLang() === "zh"
+          ? `第 ${Math.floor(i / 4) + 1} 行第 ${i % 4 + 1} 列，` + (occupied ? symbol : "空")
+          : `row ${Math.floor(i / 4) + 1}, column ${i % 4 + 1}: ` + (occupied ? symbol : "empty")
+      );
+    }
+
+    let text;
+    if (gameOver) {
+      if (state.winner === "draw") text = t("draw");
+      else if (state.winner === "X") text = t("win");
+      else text = t("lose");
+    } else if (state.busy) {
+      text = t("think");
+    } else {
+      text = humanTurn ? t("turn") : t("think");
+    }
+    statusEl.textContent = text;
+
+    for (const btn of modeBtns) {
+      const active = btn.dataset.diff === state.difficulty;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    }
+  }
+
+  /* ---------- 三个难度按钮 ---------- */
+  for (const btn of modeBtns) {
+    btn.addEventListener("click", () => {
+      state.difficulty = btn.dataset.diff;
+      render();
+    });
+  }
+
+  restartBtn.addEventListener("click", () => {
+    // 对局尚未结束时点“重来”，按中途放弃记一场负。
+    if (state.phase === "playing" && !state.scored) {
+      state.scored = true;
+      record.loss++;
+      saveRecord();
+      updateRecord();
+    }
+    startNewGame();
+  });
+
+  clearRecordBtn.addEventListener("click", () => {
+    record.win = 0;
+    record.loss = 0;
+    record.draw = 0;
+    saveRecord();
+    updateRecord();
+  });
+
+  function updateAria() {
+    boardEl.setAttribute("aria-label", t("board"));
+    const ctl = document.querySelector('.game-controls[role="group"]');
+    if (ctl) ctl.setAttribute("aria-label", t("ctl"));
+  }
+
+  /* 语言切换时重刷动态文案 */
+  new MutationObserver(() => {
+    updateAria();
+    updateRecord();
+    render();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+  updateAria();
+  updateRecord();
+  startNewGame();
+})();
+</script>
+</body>
+</html>

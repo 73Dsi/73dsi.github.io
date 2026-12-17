@@ -37,6 +37,26 @@ def page_class(path):
 def base_of(path):
     return {'root': '', 'd1': '../', 'd2': '../../'}[page_class(path)]
 
+COURSE_NAMES = {
+    'complex-analysis': '复分析',
+    'analysis-iii': '数学分析 III（H）',
+    'analysis-i': '数学分析 I',
+    'advanced-algebra-i': '高等代数 I',
+    'advanced-algebra-ii': '高等代数 II',
+    'general-physics-i': '大学物理 I',
+}
+
+def back_label(path):
+    """返回栏文案按去向命名：根页子页→主页；课程目录页→笔记目录；章页→本课程。"""
+    c = page_class(path)
+    if c == 'root':
+        return ('<span data-lang="zh">返回主页</span>\n'
+                '          <span data-lang="en">Back home</span>')
+    if c == 'd1':
+        return '<span data-lang="zh">返回笔记目录</span>'
+    name = COURSE_NAMES.get(os.path.basename(os.path.dirname(path)))
+    return f'<span data-lang="zh">返回《{name}》</span>' if name else '<span data-lang="zh">返回笔记目录</span>'
+
 def back_of(path):
     c = page_class(path)
     if c == 'root':
@@ -51,9 +71,11 @@ def top_bar(path, src=''):
             '            <span data-lang="zh">EN</span><span data-lang="en">中文</span>\n'
             '          </button>\n') if page_class(path) == 'root' else ''
     if back and '<html lang="en">' in src and 'lang-toggle' not in src:
-        bl = ('        <a class="back-link" href="%s">←\n          <span>Notes index</span>\n        </a>\n' % back)
+        bl = ('        <a class="back-link" href="%s">←\n          <span>Back to notes index</span>\n        </a>\n' % back)
+    elif back:
+        bl = ('        <a class="back-link" href="%s">←\n          %s\n        </a>\n' % (back, back_label(path))) if back_label(path) else ''
     else:
-        bl = ('        <a class="back-link" href="%s">←\n          <span data-lang="zh">返回笔记目录</span>\n        </a>\n' % back) if back else ''
+        bl = ''
     cls = 'top-bar top-bar-bare' if path == 'index.html' else 'top-bar'
     return ('<div class="%s">\n  <div class="container top-bar-inner">\n' % cls
             + bl + '        <div class="controls">\n' + lang +

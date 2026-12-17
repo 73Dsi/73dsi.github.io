@@ -666,3 +666,7 @@ html[data-theme="dark"] .qr-dark { display: block; }
 
 /* 环境内的居中段落（对应 LaTeX 的 center 块） */
 .note-body p.center { text-align: center; margin: 0.7em 0; }
+
+/* 窄屏兜底：行内公式比行宽还宽时，在段落/环境块内部横滑，
+   不把整页撑出横向滚动条（行间公式已有 .katex-display 自己的滑动兜底） */
+.note-body p, .note-body .env, .note-body .proof { overflow-x: auto; overflow-y: hidden; }
