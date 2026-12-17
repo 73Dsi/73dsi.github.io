@@ -102,7 +102,7 @@
     <div class="env thm" id="e4"><span class="env-name">定理1.4（Cauchy收敛准则）.</span>
       \(\sum_{n=1}^\infty \alpha_n\) 收敛当且仅当对任意 \(\epsilon>0\)，存在 \(N>0\)，使得
       \[
-      |\alpha_{n+1}+\cdots+\alpha_m|<\epsilon,\quad m>n\ge N.
+      |\alpha_{n+1}+\cdots+\alpha_m|&lt;\epsilon,\quad m>n\ge N.
       \]</div>
 
     <div class="env rem" id="e5"><span class="env-name">注记1.5.</span>
@@ -123,14 +123,14 @@
     <div class="env def" id="e7"><span class="env-name">定义1.7.</span>
       在上述定义中，若对任意 \(\epsilon>0\)，存在 \(N>0\)，使得对任意 \(n>N\)，有
       \[
-      |S_n(z)-f(z)|<\epsilon,\quad z\in D,
+      |S_n(z)-f(z)|&lt;\epsilon,\quad z\in D,
       \]
       其中 \(D\) 是收敛域 \(E\) 的子集，就称函数项级数在 \(D\) 上一致收敛于 \(f(z)\)。</div>
 
     <div class="env thm" id="e8"><span class="env-name">定理1.8（Cauchy判别）.</span>
       函数项级数 \(f_n(z)\) 在集合 \(D\) 上一致收敛的充要条件是任意 \(\epsilon>0\)，存在 \(N>0\)，使得对任意 \(m\ge n>N\)，有
       \[
-      |f_{n+1}(z)+f_{n+2}(z)+\cdots+f_m(z)|<\epsilon,\quad z\in D.
+      |f_{n+1}(z)+f_{n+2}(z)+\cdots+f_m(z)|&lt;\epsilon,\quad z\in D.
       \]</div>
 
     <div class="env thm" id="e9"><span class="env-name">定理1.9（Weierstrass Majorant判别法）.</span>
@@ -164,7 +164,7 @@
       的函数项级数称为<em>幂级数</em>。</div>
 
     <div class="env thm" id="e13"><span class="env-name">命题2.2.</span>
-      对于任何一个幂级数 \(\sum a_n(z-a)^n\)。总存在 \(r\in[0,+\infty]\)，使得幂级数在圆盘 \(|z-a|<r\) 上内闭一致收敛，且幂级数在 \(|z-a|>r\) 上发散。上述 \(r\) 称为<em>收敛半径</em>。</div>
+      对于任何一个幂级数 \(\sum a_n(z-a)^n\)。总存在 \(r\in[0,+\infty]\)，使得幂级数在圆盘 \(|z-a|&lt;r\) 上内闭一致收敛，且幂级数在 \(|z-a|>r\) 上发散。上述 \(r\) 称为<em>收敛半径</em>。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       数学分析II。<span class="qed">∎</span></div>
@@ -187,13 +187,13 @@
       我们证明了幂级数能对应一个解析函数。反过来对吗，即解析函数能对应一个幂级数展开吗？</div>
 
     <div class="env thm" id="e18"><span class="env-name">定理2.7（Taylor）.</span>
-      设 \(f(z)\) 在 \(D\) 解析，\(a\in D\)，若圆盘 \(K\colon |z-a|<R\) 含于 \(D\) 中，则 \(f(z)\) 可以在 \(K\) 上展开成收敛幂级数
+      设 \(f(z)\) 在 \(D\) 解析，\(a\in D\)，若圆盘 \(K\colon |z-a|&lt;R\) 含于 \(D\) 中，则 \(f(z)\) 可以在 \(K\) 上展开成收敛幂级数
       \[
       f(z)=\sum_{n=0}^\infty c_n(z-a)^n,
       \]
       其中
       \[
-      c_n=\frac{1}{2\pi \mathrm{i}}\int_{\Gamma_\rho}\frac{f(z)}{(z-a)^{n+1}}\,\mathrm{d}z=\frac{f^{(n)}(a)}{n!},\quad \Gamma_\rho\colon |z-a|=\rho<R.
+      c_n=\frac{1}{2\pi \mathrm{i}}\int_{\Gamma_\rho}\frac{f(z)}{(z-a)^{n+1}}\,\mathrm{d}z=\frac{f^{(n)}(a)}{n!},\quad \Gamma_\rho\colon |z-a|=\rho&lt;R.
       \]
       并且这个展开是唯一的。</div>
 
@@ -216,16 +216,16 @@
 
     <div class="env thm" id="e21"><span class="env-name">例2.10（常用的Taylor展开）.</span>
       \[
-      \mathrm{e}^z=\sum_{n=0}^\infty\frac{z^n}{n!},\ |z|<+\infty;\quad \frac{1}{1-z}=\sum_{n=0}^\infty z^n,\ |z|<1;
+      \mathrm{e}^z=\sum_{n=0}^\infty\frac{z^n}{n!},\ |z|&lt;+\infty;\quad \frac{1}{1-z}=\sum_{n=0}^\infty z^n,\ |z|&lt;1;
       \]
       \[
-      \sin z=z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots,\ |z|<+\infty;\quad \cos z=1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots,\ |z|<+\infty;
+      \sin z=z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots,\ |z|&lt;+\infty;\quad \cos z=1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots,\ |z|&lt;+\infty;
       \]</div>
 
     <div class="env thm" id="e22"><span class="env-name">例2.11.</span>
       \(f(z)=1/z\) 在 \(z=1\) 处的Taylor展开为
       \[
-      \frac{1}{z}=\frac{1}{1+(z-1)}=\sum_{n=0}^\infty(-1)^n(z-1)^n,\quad |z-1|<1.
+      \frac{1}{z}=\frac{1}{1+(z-1)}=\sum_{n=0}^\infty(-1)^n(z-1)^n,\quad |z-1|&lt;1.
       \]</div>
 
     <div class="env rem" id="e23"><span class="env-name">注记2.12.</span>
@@ -236,7 +236,7 @@
       \[
       f(z)=z+a_2z^2+a_3z^3+\cdots,
       \]
-      假设 \(f(z)\) 在 \(|z|<1\) 内解析，且是单射。则 \(|a_n|\le n\)。1984年被法国数学家de Branges解决。这个大哥之后就开始证明Riemann猜想，但一直在诈胡。</div>
+      假设 \(f(z)\) 在 \(|z|&lt;1\) 内解析，且是单射。则 \(|a_n|\le n\)。1984年被法国数学家de Branges解决。这个大哥之后就开始证明Riemann猜想，但一直在诈胡。</div>
 
     <h3 id="s3">3. Taylor展式的应用</h3>
 
@@ -244,33 +244,33 @@
       设 \(f(z)\) 在区域 \(D\) 上解析，\(a\in D\)。若 \(f(a)=0\) 则称 \(z=a\) 是 \(f(z)\) 的<em>零点</em>。</div>
 
     <div class="env def" id="e26"><span class="env-name">定义3.2.</span>
-      设 \(f(z)\) 在 \(|z-a|<R\) 上解析，由Taylor定理，
+      设 \(f(z)\) 在 \(|z-a|&lt;R\) 上解析，由Taylor定理，
       \[
-      f(z)=\sum_{n=0}^\infty c_n(z-a)^n,\quad |z-a|<R,
+      f(z)=\sum_{n=0}^\infty c_n(z-a)^n,\quad |z-a|&lt;R,
       \]
       记 \(m=\min\{m\mid c_m\ne 0\}\) 为 \(z=a\) 零点的<em>阶数</em>。</div>
 
     <div class="env thm" id="e27"><span class="env-name">定理3.3.</span>
-      设 \(f(z)\) 在 \(|z-a|<R\) 上解析，不恒为0，则 \(z=a\) 为 \(f(z)\) 的 \(m\) 阶零点等价于 \(f(z)=(z-a)^m\varphi(z)\)，\(|z-a|<R\)，其中 \(\varphi(z)\) 在 \(|z-a|<R\) 解析，且 \(\varphi(z)\ne 0\)。</div>
+      设 \(f(z)\) 在 \(|z-a|&lt;R\) 上解析，不恒为0，则 \(z=a\) 为 \(f(z)\) 的 \(m\) 阶零点等价于 \(f(z)=(z-a)^m\varphi(z)\)，\(|z-a|&lt;R\)，其中 \(\varphi(z)\) 在 \(|z-a|&lt;R\) 解析，且 \(\varphi(z)\ne 0\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       \((\Leftarrow)\) Leibniz 法则。\((\Rightarrow)\) 由Taylor定理，有
       \[
       f(z)=\sum_{n=0}^\infty c_n(z-a)^n=(z-a)^m(c_m+c_{m+1}(z-a)+\cdots),
       \]
-      只需证明 \(\varphi(z)=c_m+c_{m+1}(z-a)+\cdots\) 在 \(|z-a|<R\) 上解析。平凡的。<span class="qed">∎</span></div>
+      只需证明 \(\varphi(z)=c_m+c_{m+1}(z-a)+\cdots\) 在 \(|z-a|&lt;R\) 上解析。平凡的。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e28"><span class="env-name">例3.4.</span>
       \(f(z)=1-\cos z\) 的零点 \(z=2k\pi\)，都是2阶零点。</div>
 
     <div class="env thm" id="e29"><span class="env-name">定理3.5（解析函数零点的孤立性）.</span>
-      设 \(f(z)\) 在 \(|z-a|<R\) 上解析，不恒为零。若 \(z=a\) 为 \(f(z)\) 的零点，则存在 \(z=a\) 的一个邻域 \(|z-a|<r\)，使得 \(f(z)\) 在 \(|z-a|<r\) 中无其他零点。</div>
+      设 \(f(z)\) 在 \(|z-a|&lt;R\) 上解析，不恒为零。若 \(z=a\) 为 \(f(z)\) 的零点，则存在 \(z=a\) 的一个邻域 \(|z-a|&lt;r\)，使得 \(f(z)\) 在 \(|z-a|&lt;r\) 中无其他零点。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       Straightforward。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e30"><span class="env-name">推论3.6.</span>
-      设 \(f(z)\) 在 \(|z-a|<R\) 上解析，若 \(z=a\) 为 \(f(z)\) 零点的聚点，则 \(f(z)\) 在 \(|z-a|<R\) 上恒为零。</div>
+      设 \(f(z)\) 在 \(|z-a|&lt;R\) 上解析，若 \(z=a\) 为 \(f(z)\) 零点的聚点，则 \(f(z)\) 在 \(|z-a|&lt;R\) 上恒为零。</div>
 
     <div class="env rem" id="e31"><span class="env-name">注记3.7.</span>
       非零解析函数的零点也能有聚点，可能聚点处不解析。比如 \(f(z)=\sin 1/z\)。</div>
@@ -285,7 +285,7 @@
       \]
       只需证明 \(S=[0,1]\)。令 \(s_0=\sup S\)。
       <p>由假设知 \(h(z)\) 在 \(z=a\) 附近有无穷多零点，由孤立性定理知 \(h(z)=0\) 在某个包含 \(a\) 的圆盘成立。由 \(z(t)\) 的连续性可知存在 \(t_0>0\) 使得 \(z([0,t_0])\) 包含于上述圆盘，则 \(s_0\ge t_0>0\)。</p>
-      <p>下证 \(s_0=1\)。若 \(s_0<1\)，则存在 \(z(s_0)\) 的 \(r'\) 邻域含于 \(D\) 中。由连续性知 \(h(z(s_0))=0\)，孤立性定理说 \(s_0+r'\in S\)，导致 \(s_0\) 不是上确界。<span class="qed">∎</span></p></div>
+      <p>下证 \(s_0=1\)。若 \(s_0&lt;1\)，则存在 \(z(s_0)\) 的 \(r'\) 邻域含于 \(D\) 中。由连续性知 \(h(z(s_0))=0\)，孤立性定理说 \(s_0+r'\in S\)，导致 \(s_0\) 不是上确界。<span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e33"><span class="env-name">例3.9.</span>
       那些在 \(\mathbb{R}\) 上成立的三角恒等式在 \(\mathbb{C}\) 上都对。</div>
@@ -293,7 +293,7 @@
     <div class="env thm" id="e34"><span class="env-name">定理3.10（最大模原理）.</span>
       设 \(f(z)\) 在区域 \(D\) 内解析且不为常值函数。则 \(|f(z)|\) 在 \(D\) 内任一点都取不到最大值，即
       \[
-      |f(z)|<\sup_{\xi\in D}|f(\xi)|,\quad z\in D.
+      |f(z)|&lt;\sup_{\xi\in D}|f(\xi)|,\quad z\in D.
       \]</div>
 
     <div class="proof"><span class="env-name">证明.</span>

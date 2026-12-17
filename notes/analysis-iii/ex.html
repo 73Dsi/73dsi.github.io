@@ -104,7 +104,13 @@
         <li><a href="#s5-5">5.5 变量代换</a></li>
       </ol>
     </li>
-    <li><a href="#s6">6 曲线和曲线积分</a></li>
+    <li><a href="#s6">6 曲线和曲线积分</a>
+      <ol>
+        <li><a href="#s6-1">6.1 第一型曲线积分：参数化与对称性</a></li>
+        <li><a href="#s6-2">6.2 第二型曲线积分与 Green 公式</a></li>
+        <li><a href="#s6-3">6.3 调和函数的曲线积分刻画</a></li>
+      </ol>
+    </li>
   </ol>
 </nav>
 
@@ -539,7 +545,40 @@ I=\int_{0}^{1}\frac{x-1}{\ln x}\,\mathrm{d}x.
 </li>
     </ol>
     <h3 id="s6">6 曲线和曲线积分</h3>
-    <p>本章暂无题源，待补充。</p>
+    <h4 id="s6-1">6.1 第一型曲线积分：参数化与对称性</h4>
+    <ol class="prob">
+      <li><span class="lab">80.</span>计算第一型曲线积分
+      \[I=\int_L\sqrt{x^2+y^2}\,\mathrm{d}s,\qquad L:x^2+y^2=ax.\]</li>
+      <li><span class="lab">81.</span>计算第一型曲线积分
+      \[\int_C\frac{z^2}{x^2+y^2}\,\mathrm{d}s,\]
+      其中 \(C\) 为圆柱螺线
+      \[(x,y,z)=(a\cos t,\ a\sin t,\ bt),\qquad t\in[0,2\pi].\]</li>
+      <li><span class="lab">82.</span>计算第一型曲线积分 \(\int_C xy\,\mathrm{d}s\)，其中 \(C\) 为球面 \(x^2+y^2+z^2=a^2\) 与平面 \(x+y+z=0\) 交成的圆周。</li>
+    </ol>
+
+    <h4 id="s6-2">6.2 第二型曲线积分与 Green 公式</h4>
+    <ol class="prob">
+      <li><span class="lab">83.</span>计算
+      \[I=\oint_L\frac{x\,\mathrm{d}y-y\,\mathrm{d}x}{x^2+y^2},\]
+      其中 \(L\) 为任一不包含原点的闭区域的边界线。</li>
+      <li><span class="lab">84.</span>计算第二型曲线积分
+      \[I=\oint_C\frac{e^x}{x^2+y^2}\Bigl[(x\sin y-y\cos y)\,\mathrm{d}x+(x\cos y+y\sin y)\,\mathrm{d}y\Bigr],\]
+      其中 \(C\) 是包含原点在其内部的分段 \(C^1\) 闭曲线，以逆时针方向为定向。</li>
+      <li><span class="lab">85.</span>设 \(f(x,y)\) 在 \(\mathbb{R}^2\) 上连续，\(r\) 为定数，记 \(D\) 是以 \((x,y)\) 点为心、以 \(r\) 为半径的圆，即 \((\xi-x)^2+(\eta-y)^2\le r^2\)，\(L\) 为 \(D\) 的边界沿逆时针方向。令
+      \[F(x,y)=\iint_D f(\xi,\eta)\,\mathrm{d}\xi\,\mathrm{d}\eta.\]
+      证明：
+      (1) \(F(x,y)\) 的偏导数存在，且
+      \[\frac{\partial F}{\partial x}=\int_L f(\xi,\eta)\,\mathrm{d}\eta,\qquad \frac{\partial F}{\partial y}=-\int_L f(\xi,\eta)\,\mathrm{d}\xi;\]
+      (2) 上述偏导数是 \(x,y\) 的连续函数。</li>
+    </ol>
+
+    <h4 id="s6-3">6.3 调和函数的曲线积分刻画</h4>
+    <ol class="prob">
+      <li><span class="lab">86.</span>设 \(D\) 为平面区域，\(u(x,y)\in C^2(D)\)。证明：\(u(x,y)\) 是调和函数，即 \(u\) 满足 \(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}\equiv 0\) 的充要条件是：对 \(D\) 内任一圆周 \(L\)，且 \(L\) 所围圆属于 \(D\)，都有
+      \[\int_L\frac{\partial u}{\partial n}\,\mathrm{d}s=0.\]</li>
+      <li><span class="lab">87.</span>在上题的条件下，证明 \(u(x,y)\) 在 \(D\) 上是调和函数的充要条件为：\(\forall P_0(x_0,y_0)\in D\)，
+      \[u(x_0,y_0)=\frac{1}{2\pi}\int_0^{2\pi}u(x_0+r\cos\theta,\ y_0+r\sin\theta)\,\mathrm{d}\theta,\qquad 0&lt;r&lt;d=\rho(P_0,\partial D).\]</li>
+    </ol>
 
   </article>
 </main>

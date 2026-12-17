@@ -629,3 +629,33 @@ ol.cparen > li { counter-increment: cparen; }
 ol.cparen > li::before { content: "（" counter(cparen) "）"; }
 .note-body ol.prob .src { color: var(--muted); font-size: 0.85em; }
 #an3-ex ol.prob { margin-left: 1.6em; }
+
+/* 关于我一节的 PixelQR：靠右浮动，窄屏缩小 (2026-12 追加)
+   深色模式换用反色变体（浅码深底），与页面配色一致；
+   深色触发有两处（prefers-color-scheme 与 data-theme），此处同步覆盖。 */
+.qr-img {
+  float: right;
+  width: 168px;
+  height: auto;
+  margin: 0.3em 0 1em 2em;
+  border: 1px solid var(--line);
+}
+@media (max-width: 600px) {
+  .qr-img { width: 116px; margin-left: 1.2em; }
+}
+/* 更窄的手机屏：不再与正文挤排，改成独立块居中，放在介绍文字之后 */
+@media (max-width: 480px) {
+  #about { display: flex; flex-direction: column; }
+  .qr-img { float: none; display: block; width: 140px; margin: 0.2em auto 0; order: 1; }
+}
+.qr-dark {
+  display: none;
+  /* 反色版做成一张柔和的深色卡片：比页面底色浅一档的底 + 浅码点，
+     配发丝边框，避免浅码点在纯深底上显得零碎刺眼 */
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .qr-light { display: none; }
+  html:not([data-theme="light"]) .qr-dark { display: block; }
+}
+html[data-theme="dark"] .qr-light { display: none; }
+html[data-theme="dark"] .qr-dark { display: block; }
