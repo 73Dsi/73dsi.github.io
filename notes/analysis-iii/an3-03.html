@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学分析 III（H）· 第三章 多元映射的可微性和微分</title>
+<meta name="description" content="数学分析 III（H）第三章笔记：方向导数与偏导数、可微性与微分、逆映射、增量估计、连续可微、二阶微分与 Taylor 公式、高阶微分">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../analysis-iii.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">数学分析 III（H）· 第三章 多元映射的可微性和微分</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1. 方向导数与偏导数</a></li>
+    <li><a href="#s2">2. 可微性和微分</a></li>
+    <li><a href="#s3">3. 可微性的判断</a></li>
+    <li><a href="#s4">4. 逆映射的可微性</a></li>
+    <li><a href="#s5">5. 多元映射的增量估计</a></li>
+    <li><a href="#s6">6. 连续可微</a></li>
+    <li><a href="#s7">7. 二阶可微、二阶微分和二阶Taylor公式</a></li>
+    <li><a href="#s8">8. 高阶微分与高阶可微</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="an3-03">
+
+    <!-- ============================================================
+         改这里：章正文。环境头部『名字 编号.』，编号按节内共享计数器。
+         新增章页时复制本文件并同步目录页与上一章 chap-nav。
+         ============================================================ -->
+
+    <p>考虑 \(f\colon \Omega\subseteq \mathbb{R}^n\to\mathbb{R}^m\) 的可微性．若 \(n=1\)，自然地可以用分量刻画，但 \(n\ge 2\) 时呢？</p>
+
+    <h3 id="s1">1. 方向导数与偏导数</h3>
+
+    <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
+      一个<em>方向</em>就是向量 \(h\in\mathbb{R}^n\setminus\{0\}\)．</div>
+
+    <div class="env def" id="e2"><span class="env-name">定义1.2.</span>
+      设 \(a\in\Omega^\circ\)．我们称 \(f\) 在 \(a\) 点<em>沿 \(h\) 方向可导</em>，若
+      \[
+      \lim_{t\to0}\frac{f(a+th)-f(a)}{t}
+      \]
+      存在，且称该极限为 \(f\) 在 \(a\) 点沿 \(h\) 方向的<em>方向导数</em>，记为 \(\partial_h f(a)\)，或 \((\partial /\partial h)f(a)\)．
+      <p>特殊地，若 \(h=e_j\) 是坐标轴的方向，且 \(\partial_{e_j}f(a)\) 存在，就称为 \(f\) 的<em>第 \(j\) 个偏导数</em>，又记为 \((\partial f/\partial x_j)(a)\)，或 \(\partial_{x_j}f(a)\) 甚至 \(\partial_jf(a)\)．</p></div>
+
+    <div class="env rem" id="e3"><span class="env-name">注记1.3.</span>
+      所有方向导数存在不能推出函数可导．考虑 \(f\colon \mathbb{R}^2\to R\)，
+      \[
+      f(x,y)=\begin{cases}
+        \dfrac{x^2y}{x^4+y^2},&amp;(x,y)\ne (0,0),\\0,&amp;(x,y)=(0,0).
+      \end{cases}
+      \]
+      取 \(a=(0,0)\)，\(h=(h_1,h_2)\in\mathbb{R}^2\setminus\{(0,0)\}\)，那么
+      \[
+      \partial_hf(a)=\lim_{t\to 0}\frac{f(th)-f(0)}{t}=\lim_{t\to0}\frac{h_1^2h_2}{t^2h_1^4+h_2^2}=\begin{cases}
+        h_1^2/h_2,&amp;h_2\ne 0,\\
+        0,&amp;h_2=0.
+      \end{cases}
+      \]
+      \(f\) 在 \((0,0)\) 点有所有的方向导数，但 \(f\) 在 \((0,0)\) 点甚至不连续．</div>
+
+    <h3 id="s2">2. 可微性和微分</h3>
+
+    <div class="env def" id="e4"><span class="env-name">定义2.1.</span>
+      设 \(a\in\Omega^\circ\)．我们称 \(f\) 在 \(a\) 点<em>可微</em>，若存在 \(\boldsymbol L\in\hom(\mathbb{R}^n,\mathbb{R}^m)\)，满足
+      \[
+      f(a+h)=f(a)+\boldsymbol L(h)+o(\lVert h\rVert),\quad h\to 0.
+      \]
+      换言之，记余项 \(R(h)=f(a+h)-f(a)-\boldsymbol L(h)\)，则
+      \[
+      \lim_{t\to 0}\frac{\lVert R(h)\rVert}{\lVert h\rVert}=0.
+      \]
+      此时 \(\boldsymbol{L}\) 称为 \(f\) 在 \(a\) 点的<em>微分</em>，记为 \(\mathrm{d} f(a)\) 或 \(\mathrm{d}_a f\)．</div>
+
+    <div class="env rem" id="e5"><span class="env-name">注记2.2.</span>
+      若 \(f\) 在 \(a\) 处可微，则
+      \[
+      f(a+h)=f(a)+\mathrm{d}_a f\cdot h+o(\lVert h\rVert),\quad h\to0,
+      \]
+      这与一元映射的情形完全类似．</div>
+
+    <div class="env thm" id="e6"><span class="env-name">命题2.3.</span>
+      若 \(f\) 在 \(a\) 处可微，则 \(f\) 在 \(a\) 处沿任意方向 \(h\) 可导，且 \(\mathrm{d}_a f\cdot h=\partial_h f(a)\)．换言之，\(\boldsymbol L\) 由方向导数唯一决定．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>直接计算
+      \[
+      \lim_{t\to 0}\frac{f(a+th)-f(a)}{t}=\lim_{t\to 0}\frac{t\,\mathrm{d}_a f\cdot h+R(th)}{t}=\mathrm{d}_a f\cdot h+\lim_{t\to 0}\frac{R(th)}{\lVert th\rVert}\cdot\frac{\lVert th\rVert}{t}=\mathrm{d}_a f\cdot h.
+      \]<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e7"><span class="env-name">推论2.4.</span>
+      记 \(h=(h_1,\ldots,h_n)\) 是坐标表示，则
+      \[
+      \mathrm{d}_a f\cdot h=\sum_{i=1}^n h_i\cdot \frac{\partial f}{\partial x_i}(a).
+      \]
+      换言之，\(\boldsymbol L\) 由偏导数唯一决定．</div>
+
+    <div class="env thm" id="e8"><span class="env-name">命题2.5.</span>
+      可微推出连续．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>直接计算 \(f(a+h)-f(a)=\boldsymbol{L}(h)+R(h)\to L(0)=0\)，\(h\to 0\)．<span class="qed">∎</span></p></div>
+
+    <div class="env rem" id="e9"><span class="env-name">注记2.6.</span>
+      刚才的反例指出，偏导数或所有方向导数存在是可微的必要不充分条件．</div>
+
+    <div class="env thm" id="e10"><span class="env-name">命题2.7.</span>
+      可微性在代数运算下保持．</div>
+
+    <div class="env thm" id="e11"><span class="env-name">定理2.8.</span>
+      设 \(f\colon U\subseteq \mathbb{R}^n\to \mathbb{R}^m\)，\(g\colon V\subseteq \mathbb{R}^m\to\mathbb{R}^k\)，其中 \(U\)，\(V\) 是开集．若 \(f\) 在 \(a\in U\) 处可微，\(b=f(a)\in V\)，\(g\) 在 \(b\) 处可微，则 \(g\circ f\) 在 \(a\) 处可微，且
+      \[
+      \mathrm{d}(g\circ f)(a)=\bigl(\mathrm{d} g(f(a))\bigr)\circ \mathrm{d} f(a)=\bigl(\mathrm{d} g\circ f\bigr)\circ \mathrm{d} f\bigr|_{x=a}.
+      \]</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>记 \(\mathrm{d} f(a)=\boldsymbol{L}_1\in\hom(\mathbb{R}^n,\mathbb{R}^m)\)，\(\mathrm{d} g(b)=\boldsymbol{L}_2\in\hom(\mathbb{R}^m,\mathbb{R}^k)\)，只需证明
+      \[\mathrm{d}(g\circ f)(a)=\boldsymbol{L}_2\circ\boldsymbol{L}_1.\]
+      设 \(f(a+h)=f(a)+\boldsymbol{L}_1(h)+R_1(h)\)，\(g(b+h)=g(b)+\boldsymbol{L}_2(h)+R_2(h)\)．直接展开
+      \[\begin{aligned}
+        (g\circ f)(a+h)&amp;=g\bigl[f(a)+\boldsymbol{L}_1(h)+R_1(h)\bigr]\\
+        &amp;=g(f(a))+\boldsymbol{L}_2\bigl(\boldsymbol{L}_1(h)+R_1(h)\bigr)+R_2\bigl(\boldsymbol{L}_1(h)+R_1(h)\bigr)\\
+        &amp;=(g\circ f)(a)+\boldsymbol{L}_2\circ\boldsymbol{L}_1(h)+\boldsymbol{L}_2(R_1(h))+R_2\bigl(\boldsymbol{L}_1(h)+R_1(h)\bigr).
+      \end{aligned}\]
+      只需证明余项是 \(o(\lVert h\rVert)\)．由于 \(\boldsymbol{L}_2\) 是线性映射，因此
+      \[
+      \lVert\boldsymbol{L}_2(R_1(h))\rVert\le C_1\lVert R_1(h)\rVert=o(\lVert h\rVert);
+      \]
+      其中 \(C_1\) 是 \(\boldsymbol{L}_2\) 对应的矩阵的矩阵范数．注意
+      \[
+      R_2\bigl(\boldsymbol{L}_1(h)+R_1(h)\bigr)=o\bigl(\boldsymbol{L}_1(h)+R_1(h)\bigr),
+      \]
+      结合
+      \[
+      \lVert\boldsymbol{L}_1(h)+R_1(h)\rVert\le \lVert\boldsymbol{L}_1(h)\rVert+\lVert R_1(h)\rVert\le C_2\lVert h\rVert+o(\lVert h\rVert)\le (C_2+1)\lVert h\rVert,\ h\to 0,
+      \]
+      得证．<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e12"><span class="env-name">推论2.9.</span>
+      初等映射在定义域的内部是可微的．</div>
+
+    <div class="env def" id="e13"><span class="env-name">定义2.10.</span>
+      微分 \(\mathrm{d} f(a)\in\hom(\mathbb{R}^n,\mathbb{R}^m)\) 在标准基下的矩阵表示
+      \[
+      \mathrm{d} f(a)(h_1,\ldots,h_n)^{\mathrm{T}}=\Biggl(\frac{\partial f_i}{\partial x_j}(a)\Biggr)_{m\times n}(h_1,\ldots,h_n)^{\mathrm{T}}
+      \]
+      称为 <em>Jacobi 矩阵</em>，记为 \(\operatorname{Jac}_f(a)\)．特别地，\(m=1\) 时又可记作<em>梯度</em> \(\nabla f(a)=\bigl((\partial f/\partial x_j)(a)\bigr)^{\mathrm{T}}\)．</div>
+
+    <div class="env thm" id="e14"><span class="env-name">推论2.11.</span>
+      \(\operatorname{Jac}_{g\circ f}(a)=\operatorname{Jac}_{g}f(a)\operatorname{Jac}_{f}(a)\)．</div>
+
+    <h3 id="s3">3. 可微性的判断</h3>
+
+    <div class="env rem" id="e15"><span class="env-name">注记3.1.</span>
+      如何证明或判断一个映射在 \(a\in\Omega^\circ\) 是否可微？
+      <ol>
+        <li><strong>方法0.</strong> 从必要条件得出否定的回答：
+          <ul>
+            <li>可微一定连续；</li>
+            <li>对任意 \(h\ne 0\)，\(\partial_hf(a)\) 存在；特别地，所有偏导数都存在；</li>
+            <li>\(h\mapsto \partial_h f(a)=\boldsymbol{L}_h\) 是线性的．</li>
+          </ul></li>
+        <li><strong>方法1.</strong> 利用定义；</li>
+        <li><strong>方法2.</strong> 利用复合映射和初等映射的连续性；</li>
+        <li><strong>方法3.</strong> 利用特殊的充分条件．</li>
+      </ol></div>
+
+    <div class="env thm" id="e16"><span class="env-name">例3.2.</span>
+      考虑函数
+      \[
+      f(x,y)=\begin{cases}
+        \dfrac{x^2y}{x^4+y^2},&amp;(x,y)\ne (0,0),\\0,&amp;(x,y)=(0,0).
+      \end{cases}
+      \]
+      \(f\) 在 \((0,0)\) 不可微，因为它在 \((0,0)\) 不连续．或者因为
+      \[
+      \partial_h f(0)=\begin{cases}
+        h_1^2/h_2,&amp;h_2\ne 0,\\
+        0,&amp;h_2=0
+      \end{cases}
+      \]
+      不是线性映射．</div>
+
+    <div class="env thm" id="e17"><span class="env-name">例3.3.</span>
+      考虑线性映射 \(\boldsymbol{L}\in\hom(\mathbb{R}^n,\mathbb{R}^m)\)．由于
+      \[
+      \boldsymbol{L}(a+h)=\boldsymbol{L}(a)+\boldsymbol{L}(h)+0,
+      \]
+      因此根据定义，\(\boldsymbol{L}\) 在任意 \(a\in\mathbb{R}^n\) 可微，且 \(\mathrm{d} \boldsymbol{L}(a)=\boldsymbol{L}\)．</div>
+
+    <div class="env thm" id="e18"><span class="env-name">例3.4.</span>
+      考虑 \(\varphi\colon\mathrm{M}_n(\mathbb{R})\to\mathrm{M}_n(\mathbb{R})\)，\(\boldsymbol{A}\mapsto \boldsymbol{A}^2\)．那么
+      \[
+      \varphi(\boldsymbol{A}+\boldsymbol{H})=\boldsymbol{A}^2+(\boldsymbol{AH}+\boldsymbol{HA})+\boldsymbol{H}^2,
+      \]
+      因此 \(\mathrm{d}\varphi(\boldsymbol{A})\cdot \boldsymbol{H}=\boldsymbol{AH}+\boldsymbol{HA}\)，且
+      \[
+      |(\boldsymbol{H}^2)_{ij}|=\Biggl|\sum_{k=1}^nh_{ik}h_{kj}\Biggr|\le n\lVert\boldsymbol{H}\rVert_\infty^2,
+      \]
+      因此 \(\boldsymbol{H}^2=o(\lVert\boldsymbol{H}\rVert)\)．</div>
+
+    <div class="env thm" id="e19"><span class="env-name">例3.5.</span>
+      考虑 \(\psi\colon\mathrm{M}_n(\mathbb{R})\to\mathrm{M}_n(\mathbb{R})\)，\(\boldsymbol{A}\mapsto \boldsymbol{A}^{2026}\)．那么 \(\psi\) 在每一点 \(\boldsymbol{A}\) 可微 ，且类似上个例题有
+      \[
+      \mathrm{d}\psi(\boldsymbol{A})\cdot\boldsymbol{H}=\sum_{k=1}^{2026}\boldsymbol{A}^{2026-k}\boldsymbol{H}\boldsymbol{A}^{k-1}.
+      \]
+      <p>还可以将 \(\psi=\psi_1\circ \psi_2\) 视为两个线性映射的复合，其中
+      \[
+      \psi_1(\boldsymbol{B}_1,\ldots,\boldsymbol{B}_{2026})=\boldsymbol{B}_1\cdots\boldsymbol{B}_{2026},\quad \psi_2(\boldsymbol{A})=(\boldsymbol{A},\ldots,\boldsymbol{A})\in\mathrm{M}_n(\mathbb{R})^{2026}.
+      \]
+      计算微分
+      \[\begin{aligned}
+        \mathrm{d} \psi(\boldsymbol{A})\cdot\boldsymbol{H}&amp;=\mathrm{d}(\psi_1\circ\psi_2)(\boldsymbol{A})\cdot\boldsymbol{H}\\
+        &amp;=\mathrm{d} \psi_1(\psi_2(\boldsymbol{A}))\circ(\mathrm{d}\psi_2(\boldsymbol{A})\cdot\boldsymbol{H})\\
+        &amp;=\mathrm{d} \psi_1(\boldsymbol{A},\ldots,\boldsymbol{A})\circ(\boldsymbol{H},\ldots,\boldsymbol{H})\\
+        &amp;=\psi_1(\boldsymbol{H},\boldsymbol{A},\ldots,\boldsymbol{A})+\psi_1(\boldsymbol{A},\boldsymbol{H},\ldots,\boldsymbol{A})+\cdots+\psi_1(\boldsymbol{A},\ldots,\boldsymbol{A},\boldsymbol{H})\\
+        &amp;=\sum_{k=1}^{2026}\boldsymbol{A}^{2026-k}\boldsymbol{H}\boldsymbol{A}^{k-1},
+      \end{aligned}\]
+      这与之前的结果一致．</p></div>
+
+    <div class="env thm" id="e20"><span class="env-name">例3.6.</span>
+      重新考虑函数
+      \[
+      f(x,y)=\begin{cases}
+        \dfrac{x^2y}{x^4+y^2},&amp;(x,y)\ne (0,0),\\0,&amp;(x,y)=(0,0).
+      \end{cases}
+      \]
+      由于 \(f\) 在开集 \(\mathbb{R}^2\setminus\{(0,0)\}\) 上是初等映射的复合，因此可微．在 0 处，
+      \[
+      \frac{\partial f}{\partial x}(0,0)=\lim_{t\to0}\frac{f(t,0)-f(0,0)}{t}=0,\quad \frac{\partial f}{\partial y}(0,0)=\lim_{t\to0}\frac{f(0,t)-f(0,0)}{t}=0.
+      \]
+      如果可微，那么
+      \[\boldsymbol{L}(h)=\sum_{i=1}^2 h_i\frac{\partial f}{\partial x_i}(a),
+      \]
+      那么
+      \[
+      R(h)=f(h+0)-f(0)-\sum_{i=1}^2 h_i\frac{\partial f}{\partial x_i}(0)=f(h),
+      \]
+      用极坐标表示 \(h=(r,\theta)\)，只需考虑
+      \[
+      \frac{|f(h)|}{\lVert h\rVert}=\frac{r^3\cos^2\theta\sin\theta}{r(r^4\cos^4\theta+r^2\sin^2\theta)}=\frac{\cos^2\theta\sin\theta}{r^2\cos^4\theta+\sin^2\theta},
+      \]
+      极限不会存在，因此 \(R(h)\) 不是余项，从而 \(f\) 在 0 处不可微．</div>
+
+    <div class="env rem" id="e21"><span class="env-name">注记3.7.</span>
+      计算偏导、写出余项、讨论极限是一种通法．</div>
+
+    <h3 id="s4">4. 逆映射的可微性</h3>
+
+    <div class="env thm" id="e22"><span class="env-name">定理4.1.</span>
+      设 \(f\colon U\subseteq\mathbb{R}^n\to V\subseteq\mathbb{R}^n\) 的双射，其中 \(U\)，\(V\) 是开集，记 \(f^{-1}\) 是逆映射．设 \(a\in U\)，\(b=f(a)\)，且 \(f\) 在 \(a\) 处可微，\(f^{-1}\) 在 \(b\) 处连续，则 \(f^{-1}\) 在 \(b\) 处可微的充要条件是 \(\mathrm{d} f(a)\in\operatorname{Aut}(\mathbb{R}^n)\)，且此时 \(\mathrm{d} f^{-1}(b)=[\mathrm{d} f(a)]^{-1}\)．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>\((\Rightarrow)\) 对 \(f^{-1}\circ f=\operatorname{id}\) 两边取微分，得到
+      \[
+      \operatorname{id}=\mathrm{d}(f^{-1}\circ f)(a)=\mathrm{d} f^{-1}(b)\circ \mathrm{d} f(a),
+      \]
+      由线性代数知 \(\mathrm{d} f^{-1}(b)=[\mathrm{d} f(a)]^{-1}\)．</p>
+      <p>\((\Leftarrow)\) 记 \(f^{-1}(b+h)=a+\xi_h\)．由 \(f^{-1}\) 在 \(b\) 处的连续性，当 \(h\to 0\) 时，\(\xi_h\to 0\)．那么
+      \[
+      b+h=f(a+\xi_h)=f(a)+\mathrm{d} f(a)(\xi_h)+R(\xi_h),
+      \]
+      那么
+      \[
+      \xi_h=[\mathrm{d} f(a)]^{-1}(h)-[\mathrm{d} f(a)]^{-1}(R(\xi_h)),
+      \]
+      结合当 \(h\to 0\) 时，
+      \[\lVert[\mathrm{d} f(a)]^{-1}(R(\xi_h))\rVert\le C\lVert R(\xi_h)\rVert=o(\lVert\xi_h\rVert),\]
+      有 \(h\to 0\) 时的估计
+      \[
+      C\lVert h\rVert\ge \lVert[\mathrm{d} f(a)]^{-1}(h)\rVert=\lVert\xi_h+[\mathrm{d} f(a)]^{-1}(R(\xi_h))\rVert\ge \lVert\xi_h\rVert-\lVert[\mathrm{d} f(a)]^{-1}(R(\xi_h))\rVert\ge \lVert\xi_h\rVert/2,
+      \]
+      这就给出 \(\lVert[\mathrm{d} f(a)]^{-1}(R(\xi_h))\rVert= o(\lVert h\rVert)\)，是想要的余项．<span class="qed">∎</span></p></div>
+
+    <h3 id="s5">5. 多元映射的增量估计</h3>
+
+    <div class="env rem" id="e23"><span class="env-name">注记5.1.</span>
+      设 \(f\colon U\subseteq \mathbb{R}^n\to\mathbb{R}^m\)．若 \(m&gt;1\)，则等号形式的中值定理一般不成立．考虑 \(f(t)=(\cos t,\sin t)\)，但不存在 \(t\in \mathbb{R}\) 使得
+      \[
+      0=f(2\pi)-f(0)=f'(t)(2\pi-0).
+      \]</div>
+
+    <div class="env thm" id="e24"><span class="env-name">定理5.2（多元函数的中值定理）.</span>设 \(f\colon U\subseteq \mathbb{R}^n\to\mathbb{R}\) 可微．设 \(A,B\in U\)，连接他们的线段也在 \(U\) 中．则存在 \(t\in (0,1)\)，满足
+      \[
+      f(B)-f(A)=\mathrm{d} f((1-t)A+tB)(B-A)=\langle \nabla f((1-t)A+tB),B-A\rangle .
+      </div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>考虑 \(g\colon [0,1]\to\mathbb{R}\)，\(g(t)=f((1-t)A+tB)\) 可导．用 Lagrange 中值定理即可．<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e25"><span class="env-name">推论5.3.</span>
+      设 \(U\) 是开域，\(f\colon U\to \mathbb{R}^m\) 可微，则 \(\mathrm{d} f(x)=0\) 对 \(x\in U\) 恒成立当且仅当 \(f\) 在 \(U\) 上是常值．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>逐分量考虑．<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e26"><span class="env-name">定理5.4（多元映射的增量估计）.</span>
+      设 \(f\colon U\subseteq\mathbb{R}^n\to\mathbb{R}^m\)，\(f\) 在 \(U\) 上可微．设连接 \(A\)，\(B\) 两点的线段在 \(U\) 中，则
+      \[
+      \lVert f(B)-f(A)\rVert\le \sup_{t\in (0,1)}\lVert\mathrm{d} f((1-t)A+tB)\rVert_*\cdot \lVert B-A\rVert,
+      \]
+      其中 \(\lVert\cdot\rVert_*\) 是线性映射或矩阵的 \(*\)-范数．等价地，若记 \(B=A+H\)，则
+      \[
+      \lVert f(A+H)-f(A)\rVert\le \sup_{t\in (0,1)}\lVert\mathrm{d} f(A+tH)\rVert_*\cdot \lVert H\rVert.
+      \]</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>任取 \(\lVert\xi\rVert=1\)，\(\xi\in\mathbb{R}^m\)．考虑 \(g\colon U\to\mathbb{R}\)，\(g(x)=\langle f(x),\xi\rangle\) 可微．那么根据多元函数的中值定理，存在 \(t\in (0,1)\) 满足
+      \[\begin{aligned}
+        \langle f(B)-f(A),\xi\rangle&amp;=g(B)-g(A)\\
+        &amp;=\langle \nabla g((1-t)A+tB), (B-A)\rangle \\
+        &amp;\le \lVert\nabla g((1-t)A+tB)\rVert_*\cdot\lVert B-A\rVert\\
+        &amp;=\lVert\mathrm{d} g((1-t)A+tB)\rVert_*\cdot\lVert B-A\rVert\\
+        &amp;\le \lVert\langle\cdot,\xi\rangle\rVert_*\cdot\lVert\mathrm{d} f((1-t)A+tB)\rVert_*\cdot\lVert B-A\rVert\\
+        &amp;\le \sup_{t\in (0,1)}\lVert\mathrm{d} f((1-t)A+tB)\rVert_*\cdot\lVert B-A\rVert.
+      \end{aligned}\]
+      现在取 \(\xi\) 为 \(f(b)-f(a)\) 方向的单位向量，就有
+      \[
+      \lVert f(B)-f(A)\rVert=\langle f(B)-f(A),\xi\rangle\le \sup_{t\in (0,1)}\lVert\mathrm{d} f((1-t)A+tB)\rVert_*\cdot\lVert B-A\rVert.
+      \]<span class="qed">∎</span></p></div>
+
+    <h3 id="s6">6. 连续可微</h3>
+
+    <div class="env def" id="e27"><span class="env-name">定义6.1.</span>
+      设 \(f\colon U\subseteq \mathbb{R}^n\to\mathbb{R}^m\) 可微．对任意 \(x\in U\)，\(\mathrm{d} f(x)\in\hom(\mathbb{R}^n,\mathbb{R}^m)\simeq\mathbb{R}^{m\times n}\)，那么<em>微分映射</em> \(\mathrm{d} f\colon x\mapsto \mathrm{d} f(x)\) 成为 \(U\to\mathbb{R}^{mn}\) 的映射．</div>
+
+    <div class="env def" id="e28"><span class="env-name">定义6.2.</span>
+      \(f\) 称为在 \(a\) 处是 \(C^1\) 或<em>连续可微</em>的，如果 \(f\) 在 \(a\) 的某个邻域上可微，且 \(\mathrm{d} f\) 在 \(a\) 处连续．若 \(f\) 在开集 \(\Omega\) 的每一点都是 \(C^1\) 的，那么称 \(f\) 在 \(\Omega\) 上是 \(C^1\) 的，记作 \(f\in C^1(\Omega)\)．</div>
+
+    <div class="env thm" id="e29"><span class="env-name">定理6.3.</span>
+      \(f\) 在 \(a\) 的某个邻域上 \(C^1\) 当且仅当 \(\partial f/\partial x_i\) 都在 \(a\) 的某个邻域 \(V\) 连续．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>\((\Rightarrow)\) 平凡．\((\Leftarrow)\) 先证明 \(f\) 在 \(a\) 处可微．只需证明
+      \[
+      R(h)=f(a+h)-f(a)-\sum_{i=1}^nh_i\frac{\partial f}{\partial x_i}(a)=o(\lVert h\rVert).
+      \]
+      记
+      \[
+      a^0=a,\quad a^i=a+\sum_{k=1}^ih_ke_k,
+      \]
+      那么 \(a^{i+1}-a^i\) 平行于坐标轴．不妨设 \(m=1\)，那么
+      \[
+      f(a+h)-f(a)=\sum_{i=1}^n\bigl[f(a^i)-f(a^{i-1})\bigr]=\sum_{i=1}^nh_i\frac{\partial f}{\partial x_i}(a^{i-1}+\theta_i h_ie_i)
+      \]
+      最后一步是因为 Lagrange 中值定理，\(\theta_i\in(0,1)\)．所以
+      \[
+      R(h)=\sum_{i=1}^nh_i\Bigl[\frac{\partial f}{\partial x_i}(a^{i-1}+\theta_i h_ie_i)-\frac{\partial f}{\partial x_i}(a)\Bigr]=\sum_{i=1}^nh_io(1)=o(\lVert h\rVert).
+      \]
+      那么 \(f\) 在 \(a\) 处可微．类似可以证明 \(f\) 在 \(V\) 可微．因为 \(\partial f/\partial x_i\) 连续，所以 \(\mathrm{d} f\) 自然连续．<span class="qed">∎</span></p></div>
+
+    <h3 id="s7">7. 二阶可微、二阶微分和二阶Taylor公式</h3>
+
+    <div class="env def" id="e30"><span class="env-name">定义7.1.</span>
+      设 \(f\colon \Omega\subseteq \mathbb{R}^n\to\mathbb{R}^m\) 可微，\(\Omega\) 开集．设 \(\mathrm{d} f\colon x\mapsto \mathrm{d} f(x)\in\hom(\mathbb{R}^n,\mathbb{R}^m)\)．称 \(f\) 在 \(a\in\Omega\) 处<em>二阶可微</em>，若 \(\mathrm{d} f\) 在 \(a\) 处可微，此时称 \(\mathrm{d}^2 f(a)=\mathrm{d}(\mathrm{d} f)(a)\) 为 \(f\) 在 \(a\) 处的<em>二阶微分</em>．进一步，若 \(f\) 在 \(\Omega\) 的任意一点二阶可微，则称 \(f\) 在 \(\Omega\) 二阶可微．</div>
+
+    <div class="env def" id="e31"><span class="env-name">定义7.2.</span>
+      定义<em>二阶偏导数</em>
+      \[
+      \frac{\partial^2 f}{\partial x_i\partial x_j}(a)=\frac{\partial}{\partial x_i}\Bigl(\frac{\partial f}{\partial x_j}\Bigr)(a)=\lim_{t\to0}\frac{\partial f/\partial x_j(a+te_i)-\partial f/\partial x_j(a)}{t}.
+      \]
+      完全类似地，可以定义<em>二阶方向导数</em> \(\partial_h\partial_k f(a)\)，其中 \(h,k\in\mathbb{R}^n\setminus\{0\}\)：
+      \[
+      \partial_h\partial_k f(a)=\partial_h[\mathrm{d} f(\cdot)\cdot k](a)=\mathrm{d}(\mathrm{d} f(\cdot)\cdot k)|_{x=a}\cdot h=\mathrm{d}^2 f(a)(k,h).
+      \]</div>
+
+    <div class="env thm" id="e32"><span class="env-name">定理7.3.</span>
+      设 \(E,F\) 是两个线性空间，记 \(\hom_k(E;F)\) 是从 \(E^k\) 到 \(F\) 到 \(k\) 重线性映射的空间．那么对任意 \(k\in\mathbb{N}\)，
+      \[
+      \hom(E,\hom_k(E;F))\simeq \hom_{k+1}(E;F).
+      \]</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>直接验证双射
+      \[
+      T_\varphi(x^1,\ldots,x^{k+1})=\varphi(x^1)(x^2,\ldots,x^{k+1}),\quad T^{-1}_\psi(x^1)(x^2,\ldots,x^{k+1})=\psi(x^1,\ldots,x^{k+1}).
+      \]<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e33"><span class="env-name">推论7.4.</span>
+      \(\mathrm{d}^2f(a)\in\hom(\mathbb{R}^n,\hom(\mathbb{R}^n,\mathbb{R}^m))\simeq\hom_2(\mathbb{R}^n;\mathbb{R}^m)\) 是一个双线性映射．</div>
+
+    <div class="env def" id="e34"><span class="env-name">定义7.5.</span>
+      若 \(m=1\)，\(f\) 在 \(a\) 点二阶可微，那么 \(\mathrm{d}^2f(a)\) 是一个双线性型，对应一个矩阵
+      \[
+      \operatorname{Hess}_f(a)=\Biggl(\frac{\partial^2f}{\partial x_i\partial x_j}(a)\Biggr)\in\mathrm{M}_n(\mathbb{R}),
+      \]
+      称为 <em>Hessian 矩阵</em>．</div>
+
+    <div class="env thm" id="e35"><span class="env-name">命题7.6.</span>
+      \(\partial _h(\partial_k f)(a)=h^{\mathrm{T}}\operatorname{Hess}_f(a)k\)．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>直接计算
+      \[\begin{aligned}
+        \partial _h(\partial_k f)(a)=\partial_h\Biggl[\sum_{i=1}^nk_i\frac{\partial f}{\partial x_i}\Biggr](a)&amp;=\sum_{j=1}^nh_j\frac{\partial}{\partial x_j}\Biggl[\sum_{i=1}^nk_i\frac{\partial f}{\partial x_i}\Biggr](a)\\
+        &amp;=\sum_{i,j=1}^nk_ih_j\frac{\partial^2f}{\partial x_j\partial x_i}(a)=h^{\mathrm{T}}\operatorname{Hess}_f(a)k,
+      \end{aligned}\]
+      其中最后一步需要下面的 Schwarz 引理．<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e36"><span class="env-name">定理7.7（Schwarz 引理）.</span>若 \(f\) 在 \(a\) 处是二阶可微的，则 \(\mathrm{d}^2 f(a)\) 是一个对称的双线性映射．换言之，对任意 \(i,j\)，
+      \[
+      \frac{\partial^2f}{\partial x_i\partial x_j}(a)=\frac{\partial^2f}{\partial x_j\partial x_i}(a).
+      </div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>任取 \(h,k\in\mathbb{R}^n\)，使 \(\lVert h\rVert\)，\(\lVert k\rVert\) 充分小．定义
+      \[
+      A(h,k)=f(a+h+k)-f(a+h)-f(a+k)+f(a)=F(k)-F(0),
+      \]
+      其中 \(F(x)=f(a+h+x)-f(a+x)\)．不妨设 \(m=1\)，那么存在 \(\theta\in(0,1)\)，使得
+      \[\begin{aligned}
+        A(h,k)&amp;=\mathrm{d} F(\theta k)\cdot k\\
+        &amp;=[\mathrm{d} f(a+h+\theta k)-\mathrm{d} f(a+\theta k)]\cdot k\\
+        &amp;=[\mathrm{d} f(a)+\mathrm{d}^2 f(a)(h+\theta k)+R(h+\theta k)-\mathrm{d} f(a)-\mathrm{d}^2 f(a)(\theta k)-R(\theta k)]\cdot k\\
+        &amp;=\mathrm{d}^2 f(a)(h,k)+R(h+\theta k)\cdot k-R(\theta k)\cdot k\\
+        &amp;=\mathrm{d}^2 f(a)(h,k)+o(\lVert h\rVert^2+\lVert k\rVert^2),\quad h,k\to 0.
+      \end{aligned}\]
+      其中展开是因为 \(\mathrm{d} f\) 在 \(a\) 处可微．那么
+      \[
+      \lim_{\epsilon\to0}\frac{A(\epsilon h,\epsilon k)}{\epsilon^2}=\mathrm{d}^2 f(a)(h,k).
+      \]
+      结合 \(A(h,k)=A(k,h)\)，得到 \(\mathrm{d}^2 f(a)(h,k)=\mathrm{d}^2 f(a)(k,h)\)．<span class="qed">∎</span></p></div>
+
+    <div class="env rem" id="e37"><span class="env-name">注记7.8.</span>
+      如果没有二阶可微的条件，有著名的反例
+      \[
+      f(x,y)=\begin{cases}
+        xy\dfrac{x^2-y^2}{x^2+y^2},&amp;(x,y)\ne (0,0),\\
+        0,&amp;(x,y)=(0,0).
+      \end{cases}
+      \]
+      更一般地，\((x,y)\mapsto r^2\sin(k\theta)\)，\(k\in\mathbb{Z}\) 都是反例．</div>
+
+    <div class="env thm" id="e38"><span class="env-name">定理7.9（二阶Taylor）.</span>设 \(f\) 在 \(a\) 处二阶可微，则
+      \[
+      f(a+h)=f(a)+\mathrm{d} f(a)\cdot h+\frac{1}{2}\mathrm{d}^2f(a)(h,h)+o(\lVert h\rVert^2),\quad h\to 0.
+      </div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>不妨设 \(m=1\)．令
+      \[
+      R_2(h)=f(a+h)-f(a)-\mathrm{d} f(a)\cdot h-\frac{1}{2}\mathrm{d}^2f(a)(h,h),
+      \]
+      那么存在 \(\theta\in(0,1)\)，使得
+      \[
+      R_2(h)-R_2(0)=\mathrm{d} R_2(\theta h)\cdot h.
+      \]
+      注意
+      \[
+      \mathrm{d} f(a+h)-\mathrm{d} f(a)-\mathrm{d} ^2f(a)(h,\cdot )=o(\lVert h\rVert),
+      \]
+      因此余项 \(R_2(h)=o(\lVert h\rVert^2)\)．<span class="qed">∎</span></p></div>
+
+    <div class="env rem" id="e39"><span class="env-name">注记7.10.</span>
+      二阶可微不能被有二阶 Taylor 展开推出．如考虑
+      \[
+      g(x)=\begin{cases}
+        x^3\sin(1/x),&amp;x\ne 0,\\
+        0,&amp;x=0,
+      \end{cases}
+      \]
+      则 \(g(x)=O(x^3)\) 有二阶 Taylor 展开，但显然 \(g''(0)\) 不存在．</div>
+
+    <div class="env def" id="e40"><span class="env-name">定义7.11.</span>
+      设 \(f\colon \Omega\subseteq\mathbb{R}^n\to\mathbb{R}\)．\(a\in\Omega^\circ\) 称为 \(f\) 的<em>局部极大（小）值点</em>，若存在 \(r&gt;0\)，使得 \[f(a)=\max_{x\in\bar B(a,r)}f(x)\ \Bigl(\text{或}\min_{x\in\bar B(a,r)}f(x)\Bigr).\]</div>
+
+    <div class="env def" id="e41"><span class="env-name">定义7.12.</span>
+      设 \(f\) 在 \(\Omega\) 上可微，若 \(x_0\in\Omega\) 满足 \(\mathrm{d} f(x_0)=0\)，则称其为 \(f\) 的<em>临界点</em>．</div>
+
+    <div class="env thm" id="e42"><span class="env-name">命题7.13.</span>
+      设 \(f\) 在 \(a\in\Omega\) 处取到局部极值．若 \(f\) 在 \(a\) 处可微，则 \(a\) 是临界点．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>对任意 \(h\in\mathbb{R}^n\)，考虑 \(F(t)=f(a+th)\)，\(t\in\mathbb{R}\)．那么存在 \(r&gt;0\) 使得 \(F\) 在 \((-r,r)\) 上有定义．又因为 \(F\) 在 0 处达到局部极值，且 \(F\) 在 0 点可导，则 \[0=F'(0)=\mathrm{d} f(a)\cdot h.\] 那么 \(\mathrm{d} f(a)=0\)．<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e43"><span class="env-name">命题7.14.</span>
+      若 \(f\) 在 \(a\) 处二阶可微，\(a\) 是 \(f\) 的局部极大（小）值，则 \(h\mapsto \mathrm{d}^2 f(a)(h,h)\) 或 \(\operatorname{Hess}_f(a)\) 对应一个非正（负）的双线性型．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>依旧考虑 \(F(t)=f(a+th)\)．由于 0 是 \(F\) 的局部极大值，则 \(F'(0)=0\)，\(F''(0)\le 0\)．结合 \(F'(t)=\mathrm{d} f(a+th)\cdot h\)，则 \(F''(0)=\mathrm{d}^2 f(a)(h,h)\le 0\)．<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e44"><span class="env-name">命题7.15.</span>
+      若 \(f\) 在 \(a\) 处二阶可微，\(a\) 是 \(f\) 的临界点，且 \(\mathrm{d}^2f(a)\) 是负定（正定）的，则 \(a\) 是 \(f\) 的严格局部极大（小）值点．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>由条件知当 \(h\to0\) 时，
+      \[
+      f(a+h)-f(a)=\frac{1}{2}\mathrm{d}^2f(a)(h,h)+o(\lVert h\rVert^2).
+      \]
+      由于 \(\mathrm{d}^2f(a)\) 负定，因此存在 \(M&gt;0\)，使得
+      \[
+      f(a+h)-f(a)\le -\frac{M}{2}\lVert h\rVert^2+o(\lVert h\rVert^2)&lt;0,
+      \]
+      那么 \(a\) 是 \(f\) 的严格局部极大值点．<span class="qed">∎</span></p></div>
+
+    <div class="env rem" id="e45"><span class="env-name">注记7.16.</span>
+      如果 \(\mathrm{d}^2f(a)\) 既不正定也不负定，那么对应的是<em>鞍点</em>，如 \(g(x,y)=x^3-y^2\) 在原点处一个方向是局部极大值点，一个方向是局部极小值点，从而是鞍点．</div>
+
+    <div class="env thm" id="e46"><span class="env-name">例7.17.</span>
+      确定 \(h(x,y)=2(x-y)^2-x^4-y^4\) 的所有局部极值点．</div>
+
+    <div class="proof"><span class="env-name">解.</span>
+      <p>显然 \(h\) 光滑．要使 \(\mathrm{d} h=0\)，需要偏导数的方程组
+      \[
+      \frac{\partial h}{\partial x}=4(x-y)-4x^3=0,\quad \frac{\partial h}{\partial y}=-4(x-y)-4y^3=0,
+      \]
+      两式相加，得到 \(x+y=0\)，进一步得到 3 个临界点 \((0,0)\)，\((\sqrt{2},-\sqrt{2})\)，\((-\sqrt{2},\sqrt{2})\)．再计算对应的 Hessian 矩阵，并确定对应双线性型的类型：
+      \[
+      \operatorname{Hess}_h(x,y)=\begin{pmatrix}
+        4-12x^2&amp;-4\\
+        -4&amp;4-12y^2
+      \end{pmatrix}.
+      \]
+      得到三个矩阵，计算迹和行列式得到两个特征值．计算可得 \((\sqrt{2},-\sqrt{2})\) 与 \((-\sqrt{2},\sqrt{2})\) 为局部极大值点，\((0,0)\) 为鞍点．<span class="qed">∎</span></p></div>
+
+    <h3 id="s8">8. 高阶微分与高阶可微</h3>
+
+    <div class="env rem" id="e47"><span class="env-name">注记8.1.</span>
+      \[
+      \begin{array}{cccccccccccccc}
+        \cdots&amp;\Longrightarrow&amp; C^2&amp;\Longrightarrow&amp;\text{二阶可微}&amp;\Longrightarrow&amp; C^1&amp;\Longrightarrow&amp;\text{可微}&amp;\Longrightarrow &amp;C^0\\
+        &amp;&amp;\Updownarrow&amp;&amp;&amp;&amp;\Updownarrow\\
+        &amp;&amp;\text{二阶偏导数连续}&amp;&amp;&amp;&amp;\text{偏导数连续}
+      \end{array}
+      \]</div>
+
+    <div class="env def" id="e48"><span class="env-name">定义8.2.</span>
+      递归地定义 \(f\) 在 \(a\) 处是 <em>\(k\) 阶可微</em>的，如果存在 \(a\) 的邻域使得 \(f\) 在 \(a\) 处 \((k-1)\) 阶可微，且 \(\mathrm{d}^{k-1} f\) 在 \(a\) 处是可微的．我们称 \(f\) 在 \(a\) 处是 <em>\(k\) 阶连续可微</em>的，如果 \(f\) 在 \(a\) 的一个邻域上 \(k\) 阶可微，且 \(\mathrm{d}^k f\) 在 \(a\) 处连续．</div>
+
+    <div class="env def" id="e49"><span class="env-name">定义8.3.</span>
+      若 \(f\) 在开集 \(\Omega\) 上处处是 \(k\) 阶连续可微的，就称 \(f\) 在 \(\Omega\) 上 <em>\(k\) 阶连续可微</em>，记为 \(f\in C^k(\Omega)\)．最后记 \(C^\infty(\Omega)=\cap_{k=1}^\infty C^k(\Omega)\)，\(f\in C^\infty(\Omega)\) 称为 \(f\) 在 \(\Omega\) 上是<em>光滑</em>的，或<em>无穷阶连续可微</em>．</div>
+
+    <div class="env thm" id="e50"><span class="env-name">推论8.4.</span>
+      \(\mathrm{d}^kf(a)\in\hom_k(\mathbb{R}^n;\mathbb{R}^m)\) 是一个对称的 \(k\) 重线性映射，且
+      \[
+      \mathrm{d}^kf(a)(y^1,\ldots,y^k)=\sum_{1\le i_1,\ldots,i_k\le n}y_{i_1}^1\cdots y_{i_k}^k\frac{\partial^k f}{\partial x_{i_1}\cdots\partial x_{i_k}}(a).
+      \]</div>
+
+    <div class="env thm" id="e51"><span class="env-name">例8.5.</span>
+      考虑 \(g(\boldsymbol{A})=\boldsymbol{A}^3\)，那么 \(g\in C^\infty\)，因为 \(g\) 其实是多项式．计算微分：
+      \[\begin{aligned}
+        \mathrm{d} g(\boldsymbol{A})\cdot\boldsymbol{B}&amp;=\boldsymbol{A}^2\boldsymbol{B}+\boldsymbol{ABA}+\boldsymbol{BA}^2,\\
+        \mathrm{d} ^2g(\boldsymbol{A})\cdot(\boldsymbol{B},\boldsymbol{C})&amp;=(\boldsymbol{AC}+\boldsymbol{CA})\boldsymbol{B}+(\boldsymbol{CBA}+\boldsymbol{ABC})+\boldsymbol{B}(\boldsymbol{AC}+\boldsymbol{CA}),\\
+        \mathrm{d} ^3g(\boldsymbol{A})\cdot(\boldsymbol{B},\boldsymbol{C},\boldsymbol{D})&amp;=(\boldsymbol{DC}+\boldsymbol{CD})\boldsymbol{B}+(\boldsymbol{CBD}+\boldsymbol{DBC})+\boldsymbol{B}(\boldsymbol{DC}+\boldsymbol{CD}),\\
+        \mathrm{d} ^4g(\boldsymbol{A})&amp;=0.
+      \end{aligned}\]</div>
+
+    <div class="env thm" id="e52"><span class="env-name">例8.6.</span>
+      考虑 \(\varphi\colon\operatorname{GL}_n(\mathbb{R})\to\operatorname{GL}_n(\mathbb{R})\)，\(\varphi(\boldsymbol{M})=\boldsymbol{M}^{-1}\)．那么
+      \[
+      \varphi(\boldsymbol{I}+\boldsymbol{A})=(\boldsymbol{I}+\boldsymbol{A})^{-1}=\boldsymbol{I}-\boldsymbol{A}+\sum_{k=2}^{\infty}(-\boldsymbol{A})^k,
+      \]
+      因此 \(\mathrm{d}\varphi(\boldsymbol{I})\cdot\boldsymbol{A}=-\boldsymbol{A}\)．进一步地
+      \[\begin{aligned}
+        \varphi(\boldsymbol{M}+\boldsymbol{A})&amp;=\bigl(\boldsymbol{M}(\boldsymbol{I}+\boldsymbol{M}^{-1}\boldsymbol{A})\bigr)^{-1}\\
+        &amp;=(\boldsymbol{I}+\boldsymbol{M}^{-1}\boldsymbol{A})^{-1}\boldsymbol{M}^{-1}\\
+        &amp;=(\boldsymbol{I}-\boldsymbol{M}^{-1}\boldsymbol{A}+o(\lVert\boldsymbol{A}\rVert))\boldsymbol{M}^{-1}\\&amp;=\boldsymbol{M}^{-1}-\boldsymbol{M}^{-1}\boldsymbol{AM}^{-1}+o(\lVert\boldsymbol{A}\rVert),
+      \end{aligned}\]
+      因此 \(\mathrm{d}\varphi(\boldsymbol{M})\cdot\boldsymbol{A}=-\boldsymbol{M}^{-1}\boldsymbol{AM}^{-1}\)．还可以计算二阶微分．</div>
+
+    <div class="env thm" id="e53"><span class="env-name">命题8.7.</span>
+      \(k\) 阶可微可推出 \(k\) 阶 Taylor 展开
+      \[\begin{aligned}
+        f(a+h)&amp;=f(a)+\mathrm{d} f(a)\cdot h+\frac{1}{2}\mathrm{d}^2f(a)\cdot(h,h)+\cdots+\frac{1}{k!}\mathrm{d}^kf(a)\cdot(h,\ldots,h)+o(\lVert h\rVert^k)\\
+        &amp;=\sum_{m=0}^k\frac{1}{m!}\Biggl(\sum_{i=1}^mh_i\frac{\partial}{\partial x_i}\Biggr)^mf\Bigg|_{x=a}+o(\lVert h\rVert^k).
+      \end{aligned}\]</div>
+
+    <div class="env thm" id="e54"><span class="env-name">命题8.8.</span>
+      若 \(f\in C^k(U)\)，\(g\in C^k(V)\)，且 \(f(U)\subseteq V\)，\(U,V\) 是开集，则 \(g\circ f\in C^k(U)\)．换言之，\(C^k\) 映射的复合是 \(C^k\) 的，\(C^\infty\) 映射的复合是 \(C^\infty\) 的．</div>
+
+    <div class="env thm" id="e55"><span class="env-name">推论8.9.</span>
+      初等映射在定义域内部光滑．</div>
+
+  </article>
+
+  <nav class="chap-nav">
+    <a class="prev" href="an3-02.html">← 上一章：第二章 多元映射的连续性</a>
+  </nav>
+  <!-- ========== 改这里结束 ========== -->
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+
+</body>
+</html>

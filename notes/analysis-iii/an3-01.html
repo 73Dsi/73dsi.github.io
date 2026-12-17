@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学分析 III（H）· 第一章 Euclid 空间的拓扑</title>
+<meta name="description" content="数学分析 III（H）第一章笔记：度量空间、赋范线性空间、实内积空间、R^n 的拓扑与紧性">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../analysis-iii.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">数学分析 III（H）· 第一章 Euclid 空间的拓扑</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1. 度量空间</a></li>
+    <li><a href="#s2">2. 赋范线性空间</a></li>
+    <li><a href="#s3">3. 实内积空间</a></li>
+    <li><a href="#s4">4. \(\mathbb{R}^n\) 的拓扑</a></li>
+    <li><a href="#s5">5. \(\mathbb{R}^n\) 中点与集合的关系</a></li>
+    <li><a href="#s6">6. \(\mathbb{R}^n\) 中的紧性和序列紧性</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="an3-01">
+
+    <!-- ============================================================
+         改这里：章正文。环境头部『名字 编号.』，编号按节内共享计数器。
+         新增章页时复制本文件并同步目录页与上一章 chap-nav。
+         ============================================================ -->
+
+    <p>以下我们约定集合 \(E\) 非空．</p>
+
+    <h3 id="s1">1. 度量空间</h3>
+
+    <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
+      \(d\colon E\times E\to \mathbb{R}\) 称为 \(E\) 上的<em>距离</em>或<em>度量</em>，若其满足
+      <ul>
+        <li><strong>（正定性）</strong>对任意 \(x,y\in E\)，\(d(x,y)\ge 0\)，且 \(d(x,y)=0\iff x=y\)；</li>
+        <li><strong>（对称性）</strong>对任意 \(x,y\in E\)，\(d(x,y)=d(y,x)\)；</li>
+        <li><strong>（三角不等式）</strong>对任意 \(x,y,z\in E\)，\(d(x,z)\le d(x,y)+d(y,z)\)．</li>
+      </ul>
+      此时称 \((E,d)\) 为一个<em>度量空间</em>．</div>
+
+    <div class="env thm" id="e2"><span class="env-name">例1.2.</span>
+      \((\mathbb{R},|\cdot|)\) 是度量空间．</div>
+
+    <div class="env thm" id="e3"><span class="env-name">例1.3（离散度量空间）.</span>定义
+      \[
+      d(x,y)=\begin{cases}
+        1,&amp;x\ne y,\\
+        0,&amp;x=y.
+      \end{cases}
+      \]
+      得到一个离散度量空间 \((E,d)\)．</div>
+
+    <div class="env thm" id="e4"><span class="env-name">例1.4.</span>
+      若 \((E,d)\) 是度量空间，定义
+      \[
+      d_1(x,y)=\frac{d(x,y)}{1+d(x,y)},
+      \]
+      则 \(d_1\) 也是 \(E\) 上的度量．</div>
+
+    <div class="env def" id="e5"><span class="env-name">定义1.5.</span>
+      设 \((E,d)\) 是度量空间．称序列 \(\{x^k\}\subseteq E\) <em>收敛</em>于 \(a\in E\)，如果 \(\lim\limits_{k\to\infty}d(x^k,a)=0\)，即对任意 \(\epsilon&gt;0\)，存在 \(K\in\mathbb{N}\)，使得对任意 \(k\ge K\)，都有 \(d(x^k,a)\le \epsilon\)．收敛记为 \(x^k\xrightarrow{d} a\)．</div>
+
+    <div class="env def" id="e6"><span class="env-name">定义1.6.</span>
+      设 \(d_1\)，\(d_2\) 是 \(E\) 上的两个度量．我们称 \(d_1\) 和 \(d_2\) 是<em>拓扑等价</em>的，如果 \[x^k\xrightarrow{d_1} a\iff x^k\xrightarrow{d_2} a.\] 换言之，\(d_1\) 和 \(d_2\) 给出同样的收敛序列．</div>
+
+    <div class="env thm" id="e7"><span class="env-name">例1.7.</span>
+      在 \(\mathbb{R}\) 上定义绝对值度量 \(d\)，离散度量 \(d'\)，与用前述例子由 \(d\) 诱导的度量 \(d_1\)．那么 \(d\) 与 \(d_1\) 拓扑等价，\(d'\) 与它们都不拓扑等价．</div>
+
+    <div class="env rem" id="e8"><span class="env-name">注记1.8.</span>
+      \(\mathbb{R}\) 与 \((-1,1)\) 在拓扑意义上是等价的．</div>
+
+    <div class="env def" id="e9"><span class="env-name">定义1.9.</span>
+      称度量 \(d_1\)，\(d_2\) 是 \(E\) 上的<em>等价度量</em>，若存在 \(C_1,C_2&gt;0\)，使得
+      \[
+      C_1d_1(x,y)\le d_2(x,y)\le C_2d_1(x,y),\quad \forall x,y\in E.
+      \]</div>
+
+    <div class="env thm" id="e10"><span class="env-name">推论1.10.</span>
+      等价度量给出拓扑等价的度量．但反之不然，如 \((\mathbb{R},|\cdot|)\) 与 \((\mathbb{R},|\cdot|/(1+|\cdot|))\)．</div>
+
+    <div class="env thm" id="e11"><span class="env-name">命题1.11.</span>
+      极限若存在就唯一．</div>
+
+    <div class="env def" id="e12"><span class="env-name">定义1.12.</span>
+      设 \(A\subseteq E\)．定义<em>直径</em> \[\operatorname{diam}(A)=\sup\limits_{x,y\in A}d(x,y)\in[0,\infty].\] \(A\) <em>有界</em>定义为 \(\operatorname{diam}(A)&lt;+\infty\)．</div>
+
+    <div class="env thm" id="e13"><span class="env-name">命题1.13.</span>
+      任意收敛序列都是有界的．</div>
+
+    <div class="env def" id="e14"><span class="env-name">定义1.14.</span>
+      设 \(\{x^k\}\subseteq E\)，称 \(\{x^k\}\) 是 Cauchy 列，若 \(\lim\limits_{p,q\to\infty}d(x^p,x^q)=0\)，即对任意 \(\epsilon&gt;0\)，存在 \(K\in\mathbb{N}\)，使得对任意 \(p,q\ge K\)，都有 \(d(x^p,x^q)\le \epsilon\)．</div>
+
+    <div class="env rem" id="e15"><span class="env-name">注记1.15.</span>
+      一般度量空间中，Cauchy 列未必收敛．若度量空间 \((E,d)\) 中的 Cauchy 列都收敛，则称其为<em>完备</em>的度量空间．</div>
+
+    <h3 id="s2">2. 赋范线性空间</h3>
+
+    <div class="env def" id="e16"><span class="env-name">定义2.1.</span>
+      设 \((E,+,\cdot)\) 是一个 \(\mathbb{R}\)-线性空间．定义 \(E\) 上的<em>范数</em> \(\lVert\cdot\rVert\colon E\to \mathbb{R}\)，满足
+      <ul>
+        <li>对任意 \(x\in E\)，\(\lVert x\rVert\ge 0\)，且 \(\lVert x\rVert=0\iff x=0\)；</li>
+        <li>对任意 \(x,y\in E\)，\(\lVert x+y\rVert\le \lVert x\rVert+\lVert y\rVert\)；</li>
+        <li>对任意 \(\lambda\in \mathbb{R}\) 与 \(x\in E\)，\(\lVert \lambda x\rVert=|\lambda|\lVert x\rVert\)．</li>
+      </ul>
+      此时 \((E,\lVert x\rVert)\) 称为一个<em>赋范线性空间</em>．</div>
+
+    <div class="env thm" id="e17"><span class="env-name">例2.2.</span>
+      \((\mathbb{R},|\cdot|)\) 是赋范线性空间．</div>
+
+    <div class="env thm" id="e18"><span class="env-name">命题2.3.</span>
+      赋范线性空间诱导一个度量 \(d(x,y)=\lVert x-y\rVert\)，从而自动是一个度量空间．</div>
+
+    <div class="env rem" id="e19"><span class="env-name">注记2.4.</span>
+      \(\mathbb{R}^n\) 中存在无穷多个范数：
+      \[
+      \lVert x\rVert_p=\begin{cases}
+        \Biggl(\sum_{i=1}^n|x_i|^p\Biggr)^{1/p},&amp;1\le p&lt;+\infty,\\
+        \max\limits_{1\le i\le n}|x_i|,&amp;p=+\infty.
+      \end{cases}
+      \]
+      特别地，\(p=2\) 时的范数称为 <em>Euclid 范数</em>．</div>
+
+    <div class="env def" id="e20"><span class="env-name">定义2.5.</span>
+      称范数 \(\lVert\cdot\rVert\)，\(\lVert\cdot\rVert_*\) 是 \(E\) 上的<em>等价范数</em>，若存在 \(C_1,C_2&gt;0\)，使得
+      \[
+      C_1\lVert\cdot\rVert_*\le \lVert\cdot\rVert\le C_2\lVert\cdot\rVert_*,\quad \forall x\in E.
+      \]</div>
+
+    <div class="env thm" id="e21"><span class="env-name">命题2.6.</span>
+      \(\lVert\cdot\rVert\) 与 \(\lVert\cdot\rVert_*\) 等价的充要条件是它们给出相同的拓扑，即给出相同的收敛序列．</div>
+
+    <div class="env thm" id="e22"><span class="env-name">定理2.7.</span>
+      \(\mathbb{R}^n\) 上的所有范数两两等价．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>我们之后会证明这个定理．<span class="qed">∎</span></p></div>
+
+    <div class="env rem" id="e23"><span class="env-name">注记2.8.</span>
+      完备的赋范线性空间称为 <em>Banach 空间</em>．</div>
+
+    <h3 id="s3">3. 实内积空间</h3>
+
+    <div class="env def" id="e24"><span class="env-name">定义3.1.</span>
+      设 \(E\) 是 \(\mathbb{R}\)-线性空间．\(\langle\cdot,\cdot\rangle\colon E\times E\to\mathbb{R}\) 称为 \(E\) 上的<em>内积</em>，若
+      <ul>
+        <li>这是一个双线性，对称的映射；</li>
+        <li>对任意 \(x\in E\)，\(\langle x,x\rangle\ge 0\)，且 \(\langle x,x\rangle =0\iff x=0\)．</li>
+      </ul></div>
+
+    <div class="env thm" id="e25"><span class="env-name">命题3.2.</span>
+      \(\mathbb{R}^n\) 中的内积与正定对称矩阵一一对应．具体而言，给定 \(\boldsymbol{M}\in S_{++}^n(\mathbb{R})\)，有
+      \[
+      \langle x,y\rangle_{\boldsymbol{M}}=x^{\mathrm{T}}\boldsymbol{M}y.
+      \]
+      取 \(\boldsymbol{M}=\boldsymbol{I}\)，得到 <em>Euclid 内积</em>
+      \[
+      \langle x,y\rangle=\sum_{i=1}^nx_iy_i.
+      \]</div>
+
+    <div class="env thm" id="e26"><span class="env-name">定理3.3（Cauchy–Schwarz）.</span>
+      若 \(\langle \cdot,\cdot\rangle\) 是 \(E\) 上的内积，则对任意 \(x,y\in E\) 成立
+      \[
+      |\langle x,y\rangle|\le\lVert x\rVert\lVert y\rVert,
+      \]
+      等号成立当且仅当 \(x\) 与 \(y\) 线性相关．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>考虑辅助二次函数 \(P(\lambda)=\lVert x+\lambda y\rVert^2=\lVert x\rVert^2+2\lambda\langle x,y\rangle+\lambda^2\lVert y\rVert^2\)，其判别式
+      \[\Delta=4\langle x,y\rangle ^2-4\lVert x\rVert^2\lVert y\rVert^2\le 0,\]
+      得证．取等条件的验证是容易的．<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e27"><span class="env-name">命题3.4.</span>
+      内积空间诱导一个范数 \(\lVert x\rVert=\sqrt{\langle x,x\rangle}\)，从而自动是一个赋范线性空间．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>只验证三角不等式．根据 Cauchy–Schwarz 不等式，
+      \[\lVert x+y\rVert^2=\langle x+y,x+y\rangle =\lVert x\rVert^2+\lVert y\rVert^2+2\langle x,y\rangle\le \lVert x\rVert^2+\lVert y\rVert^2+2\lVert x\rVert\lVert y\rVert=(\lVert x\rVert+\lVert y\rVert)^2.\]
+      等号成立当且仅当 \(x\) 与 \(y\) 正向线性相关．<span class="qed">∎</span></p></div>
+
+    <div class="env def" id="e28"><span class="env-name">定义3.5.</span>
+      <em>Euclid 空间</em>就是由 Euclid 内积定义的内积空间．</div>
+
+    <div class="env thm" id="e29"><span class="env-name">推论3.6.</span>
+      Euclid 空间中有
+      \[
+      \langle x,y\rangle=\sum_{i=1}^nx_iy_i,\quad \lVert x\rVert =\sqrt{\sum_{i=1}^nx_i^2},\quad d(x,y)=\lVert x-y\rVert =\sqrt{\sum_{i=1}^n(x_i-y_i)^2}.
+      \]
+      定义 \(\langle x,y\rangle =\lVert x\rVert\lVert y\rVert\cos(\theta_{xy})\)；\(x\perp y\iff \langle x,y\rangle=0\)．</div>
+
+    <div class="env rem" id="e30"><span class="env-name">注记3.7.</span>
+      完备的内积空间称为 <em>Hilbert 空间</em>．</div>
+
+    <h3 id="s4">4. \(\mathbb{R}^n\) 的拓扑</h3>
+
+    <div class="env def" id="e31"><span class="env-name">定义4.1.</span>
+      设 \(\{x^k\}\) 是 \(\mathbb{R}^n\) 中的序列，则 \(x^k\xrightarrow{\mathbb{R}^n}a\) 定义为 \(\lim\limits_{k\to\infty}\lVert x^k-a\rVert=0\)．</div>
+
+    <div class="env thm" id="e32"><span class="env-name">命题4.2.</span>
+      \(\{x^k\}\subseteq \mathbb{R}^n\) 收敛当且仅当每个分量序列收敛．</div>
+
+    <div class="env thm" id="e33"><span class="env-name">命题4.3.</span>
+      \(\mathbb{R}^n\) 中的收敛序列是有界的，是 Cauchy 的．</div>
+
+    <div class="env rem" id="e34"><span class="env-name">注记4.4.</span>
+      \(\mathbb{R}^n\) 中的 Cauchy 列都收敛，从而 \(\mathbb{R}^n\) 是一个 Hilbert 空间．</div>
+
+    <div class="env thm" id="e35"><span class="env-name">命题4.5（Bolzano–Weierstrass）.</span>
+      \(\mathbb{R}^n\) 中任意有界序列必有收敛子列．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>\(\mathbb{R}^n\) 中有界序列的每个分量序列都有界．逐个取收敛子列，\(n\) 次操作后每个分量都收敛，对应原序列的收敛子列．<span class="qed">∎</span></p></div>
+
+    <div class="env rem" id="e36"><span class="env-name">注记4.6.</span>
+      \(\mathbb{R}^\mathbb{N}\) 中可以类似处理，称为 Cantor 对角线法．</div>
+
+    <div class="env rem" id="e37"><span class="env-name">注记4.7.</span>
+      \(n\ge 2\) 与 \(n=1\) 时的本质区别：有无穷多个方向．距离不断减少为零，但方向可以任意变化．</div>
+
+    <div class="env rem" id="e38"><span class="env-name">注记4.8.</span>
+      对矩阵空间 \(\mathrm{M}_n(\mathbb{R})\simeq\mathbb{R}^{n^2}\)，可以定义<em>矩阵范数</em>
+      \[
+      \lVert \boldsymbol{A}\rVert_*=\sup_{x\ne 0}\frac{\lVert \boldsymbol{A}x\rVert}{\lVert x\rVert}=\sup_{\lVert x\rVert= 1}{\lVert \boldsymbol{A}x\rVert}
+      \]
+      这不是 Euclid 范数，但具有良好的性质，如 \(\lVert \boldsymbol{AB}\rVert_*\le \lVert \boldsymbol{A}\rVert_*\lVert \boldsymbol{B}\rVert_*\)．习题中有进一步讨论．</div>
+
+    <div class="env thm" id="e39"><span class="env-name">例4.9.</span>
+      对 \(\boldsymbol{A}\in\mathrm{M}_n(\mathbb{R})\)，矩阵函数
+      \[
+      \exp(\boldsymbol{A})=\sum_{k=0}^{\infty}\frac{\boldsymbol{A}^k}{k!}
+      \]
+      是绝对收敛的．</div>
+
+    <div class="env def" id="e40"><span class="env-name">定义4.10.</span>
+      设 \(x\in\mathbb{R}^n\)，\(r&gt;0\)．定义
+      \[
+      B(x,r)=\{y\in\mathbb{R}^n\mid d(x,y)&lt;r\}
+      \]
+      为以 \(x\) 为球心，半径为 \(r\) 的<em>开球</em>．</div>
+
+    <div class="env def" id="e41"><span class="env-name">定义4.11.</span>
+      设 \(U\subseteq \mathbb{R}^n\)，\(a\in \mathbb{R}^n\)．\(U\) 称为 \(a\) 的<em>邻域</em>，若存在 \(r&gt;0\)，使得 \(B(a,r)\subseteq U\)．</div>
+
+    <div class="env def" id="e42"><span class="env-name">定义4.12.</span>
+      设 \(O\subseteq \mathbb{R}^n\)．\(O\) 称为<em>开集</em>，若对任意 \(a\in O\)，\(O\) 是 \(a\) 的邻域．</div>
+
+    <div class="env thm" id="e43"><span class="env-name">例4.13.</span>
+      开球是开集；\(\mathbb{R}\) 上的开集为 \(\varnothing\) 或若干个开区间的并．</div>
+
+    <div class="env thm" id="e44"><span class="env-name">命题4.14.</span>
+      任意开集都是若干个开球的并．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>取 \(O\subseteq \mathbb{R}^n\) 是开集．根据定义，对任意 \(x\in O\)，都存在 \(r_x&gt;0\)，使得 \(B(x,r_x)\subseteq O\)．注意
+      \[O=\bigcup_{x\in O}B(x,r_x),\]
+      这就给出了一个表示．<span class="qed">∎</span></p></div>
+
+    <div class="env rem" id="e45"><span class="env-name">注记4.15.</span>
+      进一步地，任意开集都可以表示为<strong>可数</strong>个开球的并．</div>
+
+    <div class="env rem" id="e46"><span class="env-name">注记4.16.</span>
+      \(\mathbb{R}^n\)（\(n\ge 2\)）时开集的几何形态可以非常复杂，如
+      \[V=\{(x,y)^{\mathrm{T}}\in\mathbb{R}^2\mid x^{2026}\mathrm{e}^{\sin y}+2\cos(x^2y-25)+y^3&gt;2027\}\]
+      其实就是一个开集．我们需要进一步的手段处理之．</div>
+
+    <div class="env thm" id="e47"><span class="env-name">定理4.17（开集的基本性质）.</span>开集满足如下基本性质：
+      <ul>
+        <li>\(\varnothing\) 和 \(\mathbb{R}^n\) 都是开的；</li>
+        <li>任意开集的并是开的；</li>
+        <li>有限个开集的交是开的．</li>
+      </ul></div>
+
+    <div class="env rem" id="e48"><span class="env-name">注记4.18.</span>
+      无穷个开集的交不一定是开的．比如 \(U_k=(-1/k,1/k)\)，\(\cap^{\infty} U_k=\{0\}\)．</div>
+
+    <div class="env def" id="e49"><span class="env-name">定义4.19.</span>
+      开集的补集是<em>闭集</em>．</div>
+
+    <div class="env thm" id="e50"><span class="env-name">定理4.20（闭集的基本性质）.</span>闭集满足如下基本性质：
+      <ul>
+        <li>\(\varnothing\) 和 \(\mathbb{R}^n\) 都是闭的；</li>
+        <li>任意闭集的交是闭的；</li>
+        <li>有限个闭集的并是闭的．</li>
+      </ul></div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>核心是 Morgan 律：\(\cup_\sigma (F_\sigma)^c=(\cap_\sigma F_\sigma)^c\)．<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e51"><span class="env-name">定理4.21（闭集的序列刻画）.</span>
+      \(F\subseteq \mathbb{R}^n\) 是闭集当且仅当 \(F\) 中任意收敛序列的极限属于 \(F\)．</div>
+
+    <div class="env thm" id="e52"><span class="env-name">例4.22.</span>
+      <em>闭球</em> \(\bar B(x,r)=\{y\in\mathbb{R}^n\mid d(x,y)\le r\}\) 是闭集．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>任取序列 \((x^k)\subseteq \bar B(x,r)\)，且 \(x^k\to b\in\mathbb{R}^n\)．条件给出
+      \[d(x^k,x)\le r \iff \sum_{i=1}^n(x_i^k-x_i)^2\le r^2.\]
+      又因为 \(x_i^k\to b_i\)，取极限就有 \(d(b,x)\le r\)，即 \(b\in \bar B(x,r)\)．<span class="qed">∎</span></p></div>
+
+    <div class="env rem" id="e53"><span class="env-name">注记4.23.</span>
+      前面所述复杂的集合 \(V\) 之所以是开集，是因为明显地，其补集 \(V^c\) 中任意收敛序列的极限都在 \(V^c\) 中．</div>
+
+    <div class="env thm" id="e54"><span class="env-name">定理4.24（闭集套原理）.</span>设 \(F_k\) 是 \(\mathbb{R}^n\) 中的非空<em>闭集套</em>，即 \(F_k\ne\varnothing\) 闭，且对任意 \(k\) 有 \(F_{k+1}\subseteq F_k\)，并满足
+      \[\lim_{k\to\infty}\operatorname{diam}(F_k)=0.\]
+      则存在 \(a\in\mathbb{R}^n\)，使得 \(\cap^{\infty} F_k=\{a\}\)．</div>
+
+    <div class="env rem" id="e55"><span class="env-name">注记4.25.</span>
+      若 \(\lim\limits_{k\to\infty}\operatorname{diam}(F_k)=r_0\in(0,+\infty]\)，结论完全不同．</div>
+
+    <h3 id="s5">5. \(\mathbb{R}^n\) 中点与集合的关系</h3>
+
+    <div class="env def" id="e56"><span class="env-name">定义5.1.</span>
+      设 \(A\subseteq\mathbb{R}^n\) 非空．定义
+      <ul>
+        <li><em>内点</em>：\(x\in\mathbb{R}^n\) 满足 \(A\) 是 \(x\) 的邻域；</li>
+        <li><em>内部</em>：\(A\) 所有内点组成的集合，记为 \(\mathring{A}\) 或 \(A^\circ\)；</li>
+        <li><em>外部</em>、<em>外点</em>：\(A^c\) 的内部和内点．</li>
+        <li><em>边界点</em>：\(x\in\mathbb{R}^n\) 满足 \(x\) 不是 \(A\) 的内点，也不是 \(A\) 的外点；</li>
+        <li><em>边界</em>：\(A\) 所有边界点组成的集合，记为 \(\partial A\)；根据定义 \(\partial A=(A^\circ\cup(A^c)^\circ)^c\) 是闭集．</li>
+      </ul></div>
+
+    <div class="env rem" id="e57"><span class="env-name">注记5.2.</span>
+      \(\partial\) 是花写的 d．</div>
+
+    <div class="env thm" id="e58"><span class="env-name">推论5.3.</span>
+      \(A\) 是开集当且仅当 \(A^\circ=A\)．</div>
+
+    <div class="env thm" id="e59"><span class="env-name">命题5.4.</span>
+      \(a\in\mathbb{R}^n\) 是边界点等价于对任意 \(r&gt;0\)，\(B(a,r)\cap A\ne \varnothing\)，\(B(a,r)\cap A^c\ne\varnothing\)．</div>
+
+    <div class="env thm" id="e60"><span class="env-name">例5.5.</span>
+      设 \(A=B(a,r)\)，则 \(A^\circ=A\)，\(\partial A=\{y\in\mathbb{R}^n\mid d(a,y)=r\}\)．</div>
+
+    <div class="env def" id="e61"><span class="env-name">定义5.6.</span>
+      \(a\in\mathbb{R}^n\) 称为 \(A\) 的<em>极限点</em>，若存在 \((x^\ell)\subseteq A\)，满足 \(\lim\limits_{\ell\to\infty}x^\ell=a\)，即 \(a\) 是 \(A\) 中某个序列的极限．\(A\) 的所有极限点的集合称为 \(A\) 的<em>闭包</em>，记为 \(\bar A\)．</div>
+
+    <div class="env thm" id="e62"><span class="env-name">命题5.7.</span>
+      \(a\in\mathbb{R}^n\) 是极限点等价于对任意 \(r&gt;0\)，\(B(a,r)\cap A\ne \varnothing\)．</div>
+
+    <div class="env thm" id="e63"><span class="env-name">命题5.8.</span>
+      \(A^\circ\) 是包含于 \(A\) 的最大开集；\(\bar A\) 是包含 \(A\) 的最小闭集．</div>
+
+    <div class="env thm" id="e64"><span class="env-name">命题5.9.</span>
+      \((\bar A)^c=(A^c)^\circ\)．</div>
+
+    <div class="env def" id="e65"><span class="env-name">定义5.10.</span>
+      \(a\in\mathbb{R}^n\) 称为 \(A\) 的<em>聚点</em>，若 \(a\in\overline{A\setminus\{a\}}\)．\(A\) 的所有聚点的集合称为 \(A\) 的<em>导集</em>，记为 \(A'\)．</div>
+
+    <div class="env thm" id="e66"><span class="env-name">命题5.11.</span>
+      \(\bar A=A\cup \partial A=A\cup A'\)；\(A'\) 是闭的．</div>
+
+    <div class="env thm" id="e67"><span class="env-name">例5.12.</span>
+      考虑 \(A_1=\Z^n\)，\(A_2=\mathbb{Q}^n\)，则
+      <table>
+        <thead>
+          <tr><th></th><th>\(A^\circ\)</th><th>\((A^c)^\circ\)</th><th>\(\partial A\)</th><th>\(\bar A\)</th><th>\(A'\)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>\(A_1=\Z^n\)</td><td>\(\varnothing\)</td><td>\(\mathbb{R}^n\setminus\Z^n\)</td><td>\(\Z^n\)</td><td>\(\Z^n\)</td><td>\(\varnothing\)</td></tr>
+          <tr><td>\(A_2=\mathbb{Q}^n\)</td><td>\(\varnothing\)</td><td>\(\varnothing\)</td><td>\(\mathbb{R}^n\)</td><td>\(\mathbb{R}^n\)</td><td>\(\mathbb{R}^n\)</td></tr>
+        </tbody>
+      </table></div>
+
+    <div class="env def" id="e68"><span class="env-name">定义5.13.</span>
+      若 \(a \in A \setminus A'\)，\(a\) 称为 \(A\) 的<em>孤立点</em>．</div>
+
+    <div class="env thm" id="e69"><span class="env-name">命题5.14.</span>
+      \(a\) 是 \(A\) 的孤立点，当且仅当存在 \(r &gt; 0\) 使得 \(B(a, r) \cap A = \{a\}\)．</div>
+
+    <div class="env rem" id="e70"><span class="env-name">注记5.15.</span>
+      序列的聚点和数学分析 I 所学的集合的聚点是不同的定义．</div>
+
+    <div class="env thm" id="e71"><span class="env-name">命题5.16.</span>
+      \(a\) 是序列 \(\{x_k\}\) 的聚点，当且仅当 \(a \in \bigcap_{n=1}^\infty \overline{\{x_k, k \ge n\}}\)．</div>
+
+    <h3 id="s6">6. \(\mathbb{R}^n\) 中的紧性和序列紧性</h3>
+
+    <div class="env def" id="e72"><span class="env-name">定义6.1.</span>
+      设 \(A \subset \mathbb{R}^n\)．我们称 \(A\) 是
+      <ul>
+        <li><em>紧</em>的，若 \(A\) 的任意开覆盖有有限的子覆盖；</li>
+        <li><em>准紧</em>或<em>完全有界</em>的，若 对任意 \(\varepsilon &gt; 0\)，存在 \(x^1, \dots, x^m \in \mathbb{R}^n\)，使得 \(A \subseteq \bigcup_{k=1}^m B(x^k, \varepsilon)\)，即 \(A\) 可以被有限个半径为 \(\varepsilon\) 的开球覆盖；</li>
+        <li><em>相对紧</em>的，若 \(\bar A\) 是紧集；</li>
+        <li><em>序列紧</em>的，若 \(A\) 中任意序列有收敛于 \(A\) 的子序列，即对任意序列 \(\{x^j\} \subseteq A\)，存在子列 \(\{x^{j_k}\}\) 满足 \(x^{j_k}\xrightarrow{}a\in A\)．</li>
+      </ul></div>
+
+    <div class="env thm" id="e73"><span class="env-name">定理6.2.</span>
+      在 \(\mathbb{R}^n\) 中，我们有以下等价：
+      <ul>
+        <li>\(\text{相对紧}\iff\text{准紧}\iff \text{有界}\)；</li>
+        <li>\(\text{紧}\iff\text{序列紧}\iff \text{有界闭}\)．</li>
+      </ul></div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>显然第一组等价是第二组的平凡推论，以下将证明 \(\text{紧}\Rightarrow\text{序列紧}\Rightarrow \text{有界闭}\Rightarrow\text{紧}\)．</p>
+      <p>\((\text{紧}\Rightarrow\text{序列紧})\) 用反证法，设存在序列 \(\{x^k\}\subseteq A\) 使得对任意 \(a\in A\)，\(a\) 不是序列的聚点．首先 \(\#\{x^k\}=\infty\)，从而 \(\#A=\infty\)，不妨设 \(x^k\) 两两不同．</p>
+      <p>对任意 \(a\in A\)，都存在 \(r_a&gt;0\)，使得 \(B(a,r_a)\cap\{x^k\}\subseteq \{a\}\)．注意 \(\{B(a,r_a),a\in A\}\) 构成 \(A\) 的开覆盖，由 \(A\) 的紧性，存在 \(a^1,\ldots,a^p\in A\) 使得 \(A\subseteq \bigcup_{\ell=1}^pB(a^\ell,r_{a_\ell})\)．因此
+      \[\{x^k\}=A\cap\{x^k\}\subseteq\Biggl(\bigcup_{\ell=1}^pB(a^\ell,r_{a_\ell})\Biggr)\cap \{x^k\}=\bigcup_{\ell=1}^p\bigl(B(a^\ell ,r_{a_\ell})\cap \{x^k\}\bigr)\subseteq \bigcup_{\ell=1}^p\{a_\ell\}.\]
+      比较两边的基数就得到矛盾．</p>
+      <p>\((\text{序列紧}\Rightarrow \text{有界闭})\) 这是平凡的．</p>
+      <p>\((\text{有界闭}\Rightarrow\text{紧})\) 先证明有界闭能推出准紧．</p>
+      <p>对任意有界序列，Bolzano–Weierstrass 定理给出收敛性，闭性给出极限在 \(A\) 中，至此证明了有界闭能推出序列紧．</p>
+      <p>设 \(A\) 是序列紧但不是准紧的，即存在 \(\epsilon&gt;0\)，使得 \(A\) 不能用有限个半径为 \(\varepsilon\) 的球覆盖．取 \(x^1 \in A\)，使得 \(A \not\subseteq B(x^1, \varepsilon)\)．因此存在 \( x^2 \in A \cap (B(x^1, \varepsilon)^c)\)，使得 \(A \not\subseteq \bigcup_{k=1}^2 B(x^k, \varepsilon)\)．以此归纳，得到序列 \(\{x^k\} \subseteq A\)，满足 \(x^k \in A \setminus (\bigcup_{i=1}^{k-1} B(x^i, \varepsilon))\)，从而 \(d(x^k,x^\ell)\ge \epsilon\) 恒成立，导致 \(\{x^k\}\) 没有收敛子列．与序列紧矛盾．</p>
+      <p>回到原题．设 \(A\) 有界闭，设 \(\{O_\sigma\}\) 是开覆盖．由行将证明的引理，存在 Lebesgue 数 \(r_0 &gt; 0\)．</p>
+      <p>根据准紧性，存在 \(x^1, \dots, x^m \in A\)，使得 \(A \subset \bigcup_{k=1}^m B(x^k, r_0)\)．对任意 \(k = 1, \dots, m\)，存在 \(\sigma_k\) 使得 \(B(x^k, r_0) \subseteq O_{\sigma_k}\)，从而
+      \[A \subseteq \bigcup_{k=1}^m B(x^k, r_0) \subseteq \bigcup_{k=1}^m O_{\sigma_k},\]
+      得到 \(A\) 的有限子开覆盖，从而 \(A\) 是紧集．<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e74"><span class="env-name">引理6.3.</span>
+      若 \(A \subseteq \mathbb{R}^n\) 是有界闭集．设 \(\{O_\sigma\}\) 是 \(A\) 的开覆盖，则存在 \(r_0 &gt; 0\)，使得 对任意 \(a \in A\)，存在 \(O_\sigma\) 满足 \(B(a, r_0) \subseteq O_\sigma\)．满足上述性质的 \(r_0\) 称为覆盖 \(\{O_\sigma\}\) 的 <em>Lebesgue 数</em>．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>用反证法．设存在开覆盖 \(\{O_\sigma\}\) 满足对任意 \(r &gt; 0\)，存在 \( a_r \in A\) 使得 \(B(a_r, r)\) 不能被单一的开集 \(O_\sigma\) 覆盖．取 \(r = 1/{2^k}\)，得到一个序列 \(x^k = a_{1/{2^k}}\)．根据序列紧性，存在子列 \(\{x^{k_j}\}\) 收敛于 \(b \in A\)．取 \(O_{\sigma_0}\) 使得 \(b \in O_{\sigma_0}\)，取 \(r_0 &gt; 0\) 使得 \(B(b, r_0) \subseteq O_{\sigma_0}\)．对充分大的 \(j\)，
+      \[B\Bigl(x^{k_j}, \frac{1}{2^{k_j}}\Bigr) \subseteq B(b, r_0) \subseteq O_{\sigma_0},\]
+      与 \(x^{k_j}\) 的选取矛盾．假设不成立，即引理成立．<span class="qed">∎</span></p></div>
+
+  </article>
+
+  <nav class="chap-nav">
+    <a class="next" href="an3-02.html">下一章：第二章 多元映射的连续性 →</a>
+  </nav>
+  <!-- ========== 改这里结束 ========== -->
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+
+</body>
+</html>

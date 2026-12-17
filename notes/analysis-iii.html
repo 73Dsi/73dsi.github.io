@@ -58,18 +58,59 @@
   </div>
 </header>
 
-<main class="container">
+<div class="note-layout">
 
-  <!-- ============================================================
-       每篇笔记一个 <article>：复制整个 article，改 id、标题、日期和内容。
-       公式用 \( ... \) 包裹，会自动渲染。
-       ============================================================ -->
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#c1">第一章 Euclid 空间的拓扑</a></li>
+    <li><a href="#c2">第二章 多元映射的连续性</a></li>
+    <li><a href="#c3">第三章 多元映射的可微性和微分</a></li>
+  </ol>
+</nav>
 
-  <p class="note"><span data-lang="zh">笔记整理中，敬请期待。</span></p>
+<main class="container note-body">
+  <article class="note-entry" id="an3-notes">
 
-  <!-- 示例结构，写好笔记后替换上面那句话：
-  <p class="note">笔记整理中，敬请期待。</p>
-  -->
+    <!-- ============================================================
+         改这里：每章一个 <h3> + 该章各节的 <ul> 链接列表。
+         章页放 analysis-iii/an3-NN.html；新增一章时复制一个
+         <h3> + <ul>，并在章页底部 chap-nav 里同步上/下一章链接。
+         ============================================================ -->
+
+    <h3 id="c1">第一章 Euclid 空间的拓扑</h3>
+    <ul>
+      <li><a href="analysis-iii/an3-01.html#s1">1. 度量空间</a></li>
+      <li><a href="analysis-iii/an3-01.html#s2">2. 赋范线性空间</a></li>
+      <li><a href="analysis-iii/an3-01.html#s3">3. 实内积空间</a></li>
+      <li><a href="analysis-iii/an3-01.html#s4">4. \(\mathbb{R}^n\) 的拓扑</a></li>
+      <li><a href="analysis-iii/an3-01.html#s5">5. \(\mathbb{R}^n\) 中点与集合的关系</a></li>
+      <li><a href="analysis-iii/an3-01.html#s6">6. \(\mathbb{R}^n\) 中的紧性和序列紧性</a></li>
+    </ul>
+
+    <h3 id="c2">第二章 多元映射的连续性</h3>
+    <ul>
+      <li><a href="analysis-iii/an3-02.html#s1">1. 多元映射</a></li>
+      <li><a href="analysis-iii/an3-02.html#s2">2. 多元映射的极限</a></li>
+      <li><a href="analysis-iii/an3-02.html#s3">3. 单点的连续性</a></li>
+      <li><a href="analysis-iii/an3-02.html#s4">4. 整体的连续性</a></li>
+      <li><a href="analysis-iii/an3-02.html#s5">5. 紧集上的连续映射</a></li>
+      <li><a href="analysis-iii/an3-02.html#s6">6. 道路连通性和连续映射</a></li>
+    </ul>
+
+    <h3 id="c3">第三章 多元映射的可微性和微分</h3>
+    <ul>
+      <li><a href="analysis-iii/an3-03.html#s1">1. 方向导数与偏导数</a></li>
+      <li><a href="analysis-iii/an3-03.html#s2">2. 可微性和微分</a></li>
+      <li><a href="analysis-iii/an3-03.html#s3">3. 可微性的判断</a></li>
+      <li><a href="analysis-iii/an3-03.html#s4">4. 逆映射的可微性</a></li>
+      <li><a href="analysis-iii/an3-03.html#s5">5. 多元映射的增量估计</a></li>
+      <li><a href="analysis-iii/an3-03.html#s6">6. 连续可微</a></li>
+      <li><a href="analysis-iii/an3-03.html#s7">7. 二阶可微、二阶微分和二阶Taylor公式</a></li>
+      <li><a href="analysis-iii/an3-03.html#s8">8. 高阶微分与高阶可微</a></li>
+    </ul>
+
+  </article>
 
 </main>
 

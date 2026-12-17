@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学分析 III（H）· 第二章 多元映射的连续性</title>
+<meta name="description" content="数学分析 III（H）第二章笔记：多元映射、极限、单点与整体的连续性、紧集上的连续映射、道路连通性">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../analysis-iii.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">数学分析 III（H）· 第二章 多元映射的连续性</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1. 多元映射</a></li>
+    <li><a href="#s2">2. 多元映射的极限</a></li>
+    <li><a href="#s3">3. 单点的连续性</a></li>
+    <li><a href="#s4">4. 整体的连续性</a></li>
+    <li><a href="#s5">5. 紧集上的连续映射</a></li>
+    <li><a href="#s6">6. 道路连通性和连续映射</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="an3-02">
+
+    <!-- ============================================================
+         改这里：章正文。环境头部『名字 编号.』，编号按节内共享计数器。
+         新增章页时复制本文件并同步目录页与上一章 chap-nav。
+         ============================================================ -->
+
+    <h3 id="s1">1. 多元映射</h3>
+
+    <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
+      给定 \(m,n\ge 1\)．考虑以下的映射：
+      \[
+      f\colon \Omega\subseteq \mathbb{R}^n\to\mathbb{R}^m,\quad (x_i)_{1\le i\le n}=x\mapsto f(x)=(f_{j}(x))_{1\le j\le m}.
+      \]
+      称 \(f_j(x)\) 为 \(f\) 的<em>分量函数</em>．更一般地，若 \(m=1\)，称之为<em>函数</em>；若 \(n=1\)，则 \(f\) 是<em>一元映射</em>，进一步若 \(m&gt;1\)，则称 \(f\) 是<em>向量值函数</em>；若 \(n&gt;1\)，则称之为<em>多元映射</em>．</div>
+
+    <div class="env rem" id="e2"><span class="env-name">注记1.2.</span>
+      我们可以自然地定义多元映射 \(f\) 的<em>定义域</em>，<em>值域</em>，<em>原像</em>．回忆 \(\Omega=\mathbb{R}^n\) 时
+      \[
+      f^{-1}\Bigl(\bigcup_{\sigma}B_\sigma\Bigr)=\bigcup_{\sigma}f^{-1}(B_\sigma),\quad f^{-1}\Bigl(\bigcap_{\sigma}B_\sigma\Bigr)=\bigcap_{\sigma}f^{-1}(B_\sigma),\quad f^{-1}(B^c)=f^{-1}(B)^c,
+      \]
+      \[
+      f\Bigl(\bigcup_{\sigma}B_\sigma\Bigr)=\bigcup_{\sigma}f(B_\sigma),\quad f\Bigl(\bigcap_{\sigma}B_\sigma\Bigr)\subseteq\bigcap_{\sigma}f(B_\sigma),\quad f(B^c)\supseteq f(\Omega)\setminus f(B),
+      \]
+      还可以定义映射的<em>单射</em>，<em>满射</em>，<em>双射</em>．</div>
+
+    <div class="env rem" id="e3"><span class="env-name">注记1.3.</span>
+      我们可以自然地定义两个映射的<em>代数运算</em>．若 \(m=1\)，还能定义<em>乘法</em>．</div>
+
+    <div class="env def" id="e4"><span class="env-name">定义1.4.</span>
+      设 \(f\colon \Omega\subseteq \mathbb{R}^n\to\mathbb{R}^m\)，定义<em>图像</em> \(\operatorname{Graph}(f)=\{(x,f(x))\in\mathbb{R}^{n+m}\mid x\in\Omega\}\)．</div>
+
+    <div class="env def" id="e5"><span class="env-name">定义1.5.</span>
+      我们称 \(f\) 在集合 \(A\) 上<em>有界</em>，若 \(f(A)\) 在 \(\mathbb{R}^m\) 中有界．若 \(m=1\)，可以谈论<em>上（下）有界</em>，<em>非负性</em>等．</div>
+
+    <h3 id="s2">2. 多元映射的极限</h3>
+
+    <div class="env def" id="e6"><span class="env-name">定义2.1.</span>
+      设 \(f\colon \Omega\subseteq \mathbb{R}^n\to\mathbb{R}^m\)，设 \(a\in\Omega'\)．我们称 \(f\) 在 \(a\) 点有<em>极限</em> \(\ell\)，若对任意 \(\epsilon&gt;0\)，存在 \(r&gt;0\) 满足对任意 \(0&lt;\lVert x-a\rVert\le r\)，\(x\in\Omega\)，都有 \(\lVert f(x)-\ell\rVert\le \epsilon\)，记为 \(\lim\limits_{x\to a}f(x)=\ell\)．</div>
+
+    <div class="env rem" id="e7"><span class="env-name">注记2.2.</span>
+      \(f\) 在 \(a\) 处的极限与 \(f\) 是否在 \(a\) 点定义或 \(f(a)\) 的取值无关．</div>
+
+    <div class="env thm" id="e8"><span class="env-name">命题2.3.</span>
+      \(\lim\limits_{x\to a}f(x)=\ell\) 当且仅当对任意 \(\epsilon&gt;0\)，存在 \(a\) 的邻域 \(U\)，使得
+      \[
+      \lVert f(x)-\ell\rVert\le \epsilon,\quad x\in(\Omega\setminus\{a\})\cap U.
+      \]</div>
+
+    <div class="env rem" id="e9"><span class="env-name">注记2.4.</span>
+      多元函数的极限具有唯一性，局部有界性，Cauchy 收敛性，且与代数运算交换．极限存在的充要条件是各个分量函数的极限存在．</div>
+
+    <div class="env thm" id="e10"><span class="env-name">定理2.5（极限的序列刻画）.</span>设 \(a\in\Omega'\)，\(\lim\limits_{x\to a}f(x)\) 存在当且仅当以下性质成立：
+      <p class="center">任给 \(\{x^k\}\subseteq\Omega\setminus\{a\}\)，若 \(\lim\limits_{k\to\infty}x^k=a\)，则 \(\lim\limits_{k\to\infty}f(x^k)\) 存在．</p></div>
+
+    <div class="env rem" id="e11"><span class="env-name">注记2.6.</span>
+      上述刻画给出了极限不存在或不等于某个值的有效证明方法．</div>
+
+    <div class="env rem" id="e12"><span class="env-name">注记2.7.</span>
+      和一元映射极限的本质区别：高维时有无穷多个方向．具体而言，当 \(n\ge 2\) 时，任何特殊的趋近方式给出的极限<strong>都不能</strong>说明整体的极限存在．举例明之，考虑
+      \[
+      f(x,y)=\frac{x^2y}{x^4+y^2},\quad (x,y)\ne (0,0).
+      \]
+      让 \((x,y)\) 沿直线逼近 \((0,0)\)，即让 \((x,y)=\lambda(a,b)\)，\(\lambda\to0\)，\((a,b)\in\mathbb{R}^2\setminus\{0\}\)．则
+      \[
+      f(x,y)\sim\begin{cases}
+        a^2\lambda/b\to0&amp;b\ne 0,\\
+        0,&amp;b=0.
+      \end{cases}
+      \]
+      且累次极限
+      \[
+      \lim_{y\to0}\lim_{x\to 0}f(x,y)=\lim_{x\to0}\lim_{y\to 0}f(x,y)=0,
+      \]
+      但 \(\lim\limits_{(x,y)\to(0,0)}f(x,y)\) 不存在．考虑 \(f(1/k,1/k^2)=1/2\)，\(f(1/k,0)=0\) 即可．</div>
+
+    <div class="env def" id="e13"><span class="env-name">定义2.8.</span>
+      \(U\subseteq\mathbb{R}^n\) 称为<em>无穷远的邻域</em>，若存在 \(M&gt;0\)，使得 \(B(0,M)^c\subseteq U\)．特别地，当 \(n=1\) 时，定义 <em>\(+\infty\) 的邻域</em>，若存在 \(M&gt;0\)，使得 \([M,+\infty)\subseteq U\)．也可以定义 <em>\(-\infty\) 的邻域</em>．</div>
+
+    <div class="env rem" id="e14"><span class="env-name">注记2.9.</span>
+      有了无穷远处的拓扑，就可以定义类似 \(\lim\limits_{x\to\infty}f(x)\) 与 \(\lim\limits_{x\to a}f(x)=\infty\) 的概念．</div>
+
+    <h3 id="s3">3. 单点的连续性</h3>
+
+    <div class="env def" id="e15"><span class="env-name">定义3.1.</span>
+      设 \(f\colon \Omega\subseteq \mathbb{R}^n\to\mathbb{R}^m\)，设 \(a\in\Omega\)．我们称 \(f\) 在 \(\Omega\) 上于 \(a\) 点是<em>连续</em>的，如果任给 \(\epsilon&gt;0\)，存在 \(\delta&gt;0\)，使得若 \(x\in B(a,\delta)\cap \Omega\)，就有 \(\lVert f(x)-f(a)\rVert\le \epsilon\)．此时我们称 \(a\) 是 \(f\) 上的<em>连续点</em>．</div>
+
+    <div class="env rem" id="e16"><span class="env-name">注记3.2.</span>
+      \(f\) 在 \(\Omega\) 的任意孤立点处连续．若 \(a\in\Omega'\)，则 \(f\) 在 \(\Omega\) 上于 \(a\) 处连续等价于 \[\lim\limits_{x\to a}f(x)=f(a).\]</div>
+
+    <div class="env thm" id="e17"><span class="env-name">命题3.3.</span>
+      连续性在代数运算下保持．</div>
+
+    <div class="env thm" id="e18"><span class="env-name">定理3.4（连续的序列刻画）.</span>
+      \(f\) 在 \(\Omega\) 于 \(a\) 处连续的充要条件是：任给 \(\{x^k\}\subseteq\Omega\)，若 \(\lim\limits_{k\to\infty}x^k=a\)，则 \(\lim\limits_{k\to\infty}f(x^k)=f(a)\)．</div>
+
+    <div class="env thm" id="e19"><span class="env-name">定理3.5.</span>
+      设 \(f\colon \Omega\subseteq \mathbb{R}^n\to \mathbb{R}^m\)，\(g\colon U\subseteq \mathbb{R}^m\to\mathbb{R}^k\)．设 \(f\) 在 \(\Omega\) 上于 \(a\) 点处连续，又设存在 \(a\) 的邻域 \(V\)，使得 \(f(V\cap\Omega)\subseteq U\)，且 \(g\) 在 \(U\) 上于 \(b=f(a)\) 处连续，那么 \(g\circ f\) 在 \(\Omega\) 上于 \(a\) 点连续．简而言之，连续性在复合下保持．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>任取序列 \(\{x^k\}\subseteq \Omega\)，满足 \(\lim\limits_{k\to\infty}x^k=a\)．存在 \(k_0\in\mathbb{N}\)，使得当 \(k\ge k_0\) 时，\(x^k\in V\cap \Omega\)，则 \(f(x^k)\in U\)，从而
+      \[(g\circ f)(x^k)=g(f(x^k))\]
+      在 \(k\ge k_0\) 时有定义．连续性给出 \(f(x^k)\to f(a)\)，则 \(g(f(x^k))\to g(f(a))=g(b)\)．序列刻画给出 \(g\circ f\) 在 \(a\) 点连续．<span class="qed">∎</span></p></div>
+
+    <div class="env rem" id="e20"><span class="env-name">注记3.6.</span>
+      有极限的函数的复合不一定有极限．如考虑 \(g(x)=\mathbb{1}_{\{0\}}(x)\) 在 0 处有极限 0，\(f(x)=x\mathbb{1}_{\mathbb{R}\setminus \mathbb{Q}}(x)\) 在 0 处连续，而 \(g\circ f(x)=\mathbb{1}_{\mathbb{Q}}(x)\) 在 0 处没有极限．</div>
+
+    <div class="env def" id="e21"><span class="env-name">定义3.7.</span>
+      若 \(a\in\Omega\) 不是 \(f\) 的连续点，则称其为 \(f\) 在 \(\Omega\) 上的<em>间断点</em>．特别地，若 \(\lim\limits_{x\to a}f(x)=A\) 存在，但 \(A\ne f(a)\)，则称其为 \(f\) 在 \(\Omega\) 上的<em>可去间断点</em>．</div>
+
+    <div class="env def" id="e22"><span class="env-name">定义3.8.</span>
+      若 \(f\) 在 \(\Omega\) 的每个点处连续，则称 \(f\) 在 \(\Omega\) 上<em>连续</em>，记为 \(f\in C(\Omega,\mathbb{R}^m)\)．</div>
+
+    <div class="env thm" id="e23"><span class="env-name">推论3.9.</span>
+      设 \(f\colon \Omega\subseteq \mathbb{R}^n\to \mathbb{R}^m\)，\(g\colon U\subseteq \mathbb{R}^m\to\mathbb{R}^k\)．若 \(f\in C(\Omega)\)，\(g\in C(U)\)，且 \(f(\Omega)\subseteq U\)，则 \(g\circ f\in C(\Omega)\)．简而言之，连续映射的复合依然连续．</div>
+
+    <div class="env def" id="e24"><span class="env-name">定义3.10.</span>
+      <em>初等映射</em>意指多元多项式、幂次函数、指数、对数、三角函数、反三角函数以及它们的有限次代数运算和复合．</div>
+
+    <div class="env thm" id="e25"><span class="env-name">例3.11.</span>
+      双曲三角函数和反三角函数都是初等映射，如 \(\operatorname{sh}(x)=(\mathrm{e}^x-\mathrm{e}^{-x})/2\)．</div>
+
+    <div class="env thm" id="e26"><span class="env-name">推论3.12.</span>
+      初等映射在定义域上连续．</div>
+
+    <h3 id="s4">4. 整体的连续性</h3>
+
+    <div class="env def" id="e27"><span class="env-name">定义4.1.</span>
+      \(A\subseteq \Omega\) 称为 <em>\(\Omega\) 上的开集</em>，如果存在开集 \(O_A\)，使得 \(A=O_A\cap \Omega\)．</div>
+
+    <div class="env thm" id="e28"><span class="env-name">定理4.2（连续的拓扑刻画）.</span>
+      设 \(f\colon \Omega\subseteq \mathbb{R}^n\to U\subseteq \mathbb{R}^m\)，则 \(f\in C(\Omega)\) 当且仅当任给 \(U\) 中的开集 \(A\)，\(f^{-1}(A)\) 是 \(\Omega\) 中的开集．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>\((\Leftarrow)\) 对任意 \(a\in\Omega\)，记 \(b=f(a)\)．任取 \(\epsilon&gt;0\)，取 \(U\) 上的开集 \(A_\epsilon=B(b,\epsilon)\cap U\)，则 \(f^{-1}(A_\epsilon)\) 是 \(\Omega\) 上的开集，即 \(f^{-1}(A_\epsilon)=O_\epsilon\cap \Omega\)，其中 \(O_\epsilon\) 是开集．注意 \(a\in f^{-1}(A_\epsilon)\)，则存在 \(\delta&gt;0\)，使得 \(B(a,\delta)\subseteq O_\epsilon\)，从而对任意 \(x\in B(a,\delta)\cap\Omega\)，有 \(f(x)\in A_\epsilon\)，这是连续的定义．</p>
+      <p>\((\Rightarrow)\) 对任意 \(U\) 上的开集 \(A=O\cap U\)，其中 \(O\) 是开集．取 \(a\in f^{-1}(A)\)，则 \(b=f(a)\in O\) 开集，从而存在 \(r&gt;0\) 使得 \(B(b,r)\subseteq O\)．由 \(f\) 在 \(a\) 的连续性，存在 \(\delta_a&gt;0\)，使得 \[B(a,\delta_a)\cap\Omega\subseteq f^{-1}(B(b,r))\subseteq f^{-1}(A).\] 从而
+      \[
+      f^{-1}(A)\subseteq\bigcup_{a\in f^{-1}(A)}(B(a,\delta_a)\cap \Omega)=\Omega\cap \bigcup_{a\in f^{-1}(A)}B(a,\delta_a)\subseteq f^{-1}(A),
+      \]
+      表明等号取到，那么 \(f^{-1}(A)\) 作为 \(\Omega\) 交一系列开球的并，自然是 \(\Omega\) 上的开集．<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e29"><span class="env-name">例4.3.</span>
+      之前所述复杂的集合
+      \[
+      V=\{(x,y)^{\mathrm{T}}\in\mathbb{R}^2\mid x^{2026}\mathrm{e}^{\sin y}+2\cos(x^2y-25)+y^3&gt;2027\}
+      \]
+      是开集关于连续函数的原像，自然是开集．</div>
+
+    <div class="env def" id="e30"><span class="env-name">定义4.4.</span>
+      \(f\colon \Omega\subseteq \mathbb{R}^n\to \mathbb{R}^m\) 称为在 \(\Omega\) 上是<em>一致连续</em>的，若对任意 \(\epsilon&gt;0\)，存在 \(\delta&gt;0\)，使得对任意 \(x,y\in\Omega\)，若 \(\lVert x-y\rVert\le \delta\)，则 \(\lVert f(x)-f(y)\rVert\le \epsilon\)．</div>
+
+    <div class="env def" id="e31"><span class="env-name">定义4.5.</span>
+      \(f\colon \Omega\subseteq \mathbb{R}^n\to \mathbb{R}^m\) 称为在 \(\Omega\) 上是 <em>Hölder 连续</em>的，若存在 \(C_\alpha&gt;0\)（\(\alpha\in(0,1]\)），使得
+      \[
+      \lVert f(x)-f(y)\rVert\le C_\alpha\lVert x-y\rVert^\alpha,\quad x,y\in\Omega,
+      \]
+      记为 \(f\in C^{0,\alpha}(\Omega)\)．</div>
+
+    <div class="env thm" id="e32"><span class="env-name">命题4.6.</span>
+      Hölder 连续能推出一致连续，但反之不然．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>对任意 \(\epsilon&gt;0\)，取 \(\delta=(\epsilon/C_\alpha)^{1/\alpha}\)，可以验证一致连续．</p>
+      <p>取函数 \(f(x)=1/\ln(1/x)\)，\(x\in(0,1/2]\)；\(f(0)=0\)，它一致连续但不 Hölder 连续．<span class="qed">∎</span></p></div>
+
+    <div class="env def" id="e33"><span class="env-name">定义4.7.</span>
+      所谓 <em>Lipschitz 连续</em>就是 \(C^{0,1}\) 连续．</div>
+
+    <div class="env rem" id="e34"><span class="env-name">注记4.8.</span>
+      Lipschitz 连续不能推出存在 \(\alpha\in(0,1)\) 使得 \(C^{0,\alpha}\) 连续，考虑 \(f(t)=t\)．不过有界集 \(\Omega\) 上的 Lipschitz 连续确实是 \(C^{0,\alpha}\) 连续的．因此 Lipschitz 连续是<strong>局部</strong> \(C^{0,\alpha}\) 连续的．</div>
+
+    <div class="env def" id="e35"><span class="env-name">定义4.9.</span>
+      所谓<em>压缩映射</em>就是 Lipschitz 系数 \(\lambda\in (0,1)\) 的 Lipschitz 连续函数．</div>
+
+    <div class="env thm" id="e36"><span class="env-name">定理4.10（Banach 压缩映射原理）.</span>
+      设 \(F\) 是 \(\mathbb{R}^n\) 中的非空闭集，设 \(g\) 是 \(F\) 到自身的压缩映射，则 \(g\) 在 \(F\) 上有且仅有一个不动点．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>任取 \(x^0\in F\)，定义 \(x^{k+1}=g(x^k)\)．断言 \(\{x^k\}\) 在 \(F\) 中收敛到 \(a\)，且 \(a\) 就是不动点．</p>
+      <p>用归纳法得到
+      \[\lVert x^{k+1}-x^k\rVert\le \lambda^k\lVert x^1-x^0\rVert,\]
+      那么
+      \[
+      \sum_{k=0}^\infty\lVert x^{k+1}-x^k\rVert\le \frac{\lVert x^1-x^0\rVert}{1-\lambda}&lt;+\infty,
+      \]
+      即级数 \(\sum (x^{k+1}-x^k)\) 在 \(\mathbb{R}^n\) 中范数收敛，从而收敛，由闭性知 \(\{x^k\}\) 在 \(F\) 中收敛到 \(a\in F\)．对 \(x^{k+1}=g(x^k)\) 两端令 \(k\to\infty\)，得到 \(a=g(a)\) 是不动点．</p>
+      <p>再证明唯一性．设 \(b=g(b)\) 也是不动点，则
+      \[
+      \lVert b-a\rVert\le \lVert g(b)-g(a)\rVert\le\lambda\lVert b-a\rVert.
+      \]
+      结合 \(\lambda&lt;1\)，得到 \(\lVert b-a\rVert=0\)，即 \(a=b\)．<span class="qed">∎</span></p></div>
+
+    <div class="env rem" id="e37"><span class="env-name">注记4.11.</span>
+      \(x^0\in F\) 是任取的，通过迭代 \(\{x^k\}\) 一定收敛到不动点．</div>
+
+    <div class="env thm" id="e38"><span class="env-name">命题4.12.</span>
+      在 Banach 压缩映射原理的条件下，有估计
+      \[\lVert x^{k+1}-a\rVert\le \lambda\lVert x^k-a\rVert,\quad \lVert x^k-a\rVert\le \frac{\lambda^k}{1-\lambda}\lVert x^1-x^0\rVert.\]</div>
+
+    <h3 id="s5">5. 紧集上的连续映射</h3>
+
+    <div class="env thm" id="e39"><span class="env-name">定理5.1.</span>
+      设 \(f\in C(\Omega)\)，则任给 \(K\subseteq \Omega\) 是紧集，\(f(K)\) 是紧的．换句话说，紧集的连续像是紧的．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>我们将利用紧集的序列刻画．任取 \(\{y^p\}\in f(K)\)，且 \(\{x^p\}\subseteq K\) 使得 \(y^p=f(x^p)\)．</p>
+      <p>由 \(K\) 的紧性，存在子列 \(\{x^{\varphi(p)}\}\) 收敛于 \(a\in K\)，那么由连续性，\(\{f(x^{\varphi(p)})\}\) 收敛于 \(f(a)\in f(K)\)，这是 \(\{y^p\}\) 的子列．<span class="qed">∎</span></p></div>
+
+    <div class="env rem" id="e40"><span class="env-name">注记5.2.</span>
+      紧包含常用记号 \(\subset\subset\)．</div>
+
+    <div class="env thm" id="e41"><span class="env-name">推论5.3.</span>
+      若 \(f\in C(\Omega)\)，\(K\) 紧包含于 \(\Omega\)，则 \(f(K)\) 是有界闭的．进一步若 \(m=1\)，则 \(f\) 在 \(K\) 上达到最值．</div>
+
+    <div class="env thm" id="e42"><span class="env-name">定理5.4.</span>
+      紧集 \(K\) 上的连续映射在 \(K\) 上一致连续．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>设 \(f\in C(K)\) 在 \(K\) 上不一致连续，即存在 \(\epsilon&gt;0\)，使得对任意 \(\delta&gt;0\)，存在 \(x,y\in K\)，使得 \(\lVert x-y\rVert\le\delta\) 但 \(\lVert f(x)-f(y)\rVert\ge \epsilon\)．令 \(\delta=1/2^k\)，得到两个序列 \(\{x^k\}\)，\(\{y^k\}\)．由 \(K\) 的紧性，存在 \(\{x^{\varphi(k)}\}\) 收敛于 \(a\in K\)，用三角不等式得到 \(\{y^{\varphi(k)}\}\) 也收敛于 \(a\in K\)．那么 \(\{f(x^{\varphi(k)})\}\) 与 \(\{f(y^{\varphi(k)})\}\) 都收敛于 \(f(a)\)，矛盾．<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e43"><span class="env-name">定理5.5.</span>
+      \(\mathbb{R}^n\) 上的所有范数两两等价．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>只需证明所有范数 \(N(x)\) 都与 Euclid 范数等价．我们想证明以下映射连续：\[\mathcal N\colon (\mathbb{R}^n,\lVert\cdot\rVert_2)\to \mathbb{R},\quad x\mapsto N(x).\] 注意到 \(|N(x)-N(y)|\le N(x-y)\)，因此只需估计 \(N(x)\)．
+      \[
+      N(x)=N\Biggl(\sum_{i=1}^n x_ie_i\Biggr)\le \sum_{i=1}^n|x_i|N(e_i)\le \Biggl(\sum_{i=1}^n|x_i|^2\Biggr)^{1/2}\Biggl(\sum_{i=1}^nN(e_i)^2\Biggr)^{1/2}=M\lVert x\rVert_2,
+      \]
+      因此 \(\mathcal N\) 是 Lipschitz 映射．</p>
+      <p>考虑 \(S=\{x\in\mathbb{R}^n\mid \lVert x\rVert_2=1\}\) 是 \(\mathbb{R}^n\) 中的紧集，那么连续函数 \(\mathcal N\) 在 \(S\) 上取到最小值 \(m=\min\limits_{x\in S}N(x)&gt;0\)，从而对 \(x\ne 0\)，
+      \[
+      N(x)=\lVert x\rVert_2N\Bigl(\frac{x}{\lVert x\rVert_2}\Bigr)\ge m\lVert x\rVert_2.
+      \]
+      这条性质对 \(x=0\) 也平凡成立．<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e44"><span class="env-name">定理5.6（代数基本定理）.</span>
+      设 \(P\in\mathbb{C}[z]\)，\(\deg P\ge 1\)，则存在 \(z_0\in\mathbb{C}\) 使得 \(P(z_0)=0\)．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>设 \(\deg P=m\)，\(T=\lVert P\rVert\colon \mathbb{C}\to\mathbb{R}_{\ge 0}\)，反设对任意 \(z\in\mathbb{C}\simeq\mathbb{R}^2\)，\(T(z)&gt;0\)．</p>
+      <p>显然 \(T\in C(\mathbb{C})\)，且 \(\lim\limits_{\lVert z\rVert\to\infty}T(z)=+\infty\)，那么对任意 \(M&gt;0\)，存在 \(A&gt;0\) 使得对任意 \(|z|\ge A\)，\(T(z)\ge M\)．取 \(M_0=T(0)+1\)，得到 \(A_0\)．考虑 \(K=\bar B(0,A_0)\)，则存在 \(z_0\in K\) 使得 \(T(z_0)=\min\limits_{K}T(z)&gt;0\)，显然这也是 \(T\) 在 \(\mathbb{C}\) 上的最小值．</p>
+      <p>记
+      \[P(z+z_0)=P(z_0)+b_{k_0}z^{k_0}+\sum_{k=k_0+1}^m b_kz^k,\]
+      其中 \(k_0=\min\{k\ge 1\mid b_k\ne 0\}\)．那么
+      \[
+      \frac{\lVert P(z+z_0)\rVert}{\lVert P(z_0)\rVert}=\Biggl\lVert 1+\frac{b_{k_0}}{P(z_0)}z^{k_0}+\sum_{k=k_0+1}^m\frac{b_k}{P(z_0)}z^k\Biggr\rVert\le \Bigl\rVert 1+\frac{b_{k_0}}{P(z_0)}z^{k_0}\Bigr\rVert+o(\lVert z\rVert^{k_0})
+      \]
+      对任意 \(\epsilon&gt;0\)，存在 \(z_\epsilon\in\mathbb{C}\) 使得 \(b_{k_0}z_\epsilon^{k_0}/P(z_0)=-\epsilon\)，且 \(\lim\limits_{\epsilon\to 0}z_\epsilon=0\)．那么当 \(\epsilon\) 充分小时，
+      \[
+      \frac{\lVert P(z_\epsilon+z_0)\rVert}{\lVert P(z_0)\rVert}\le |1-\epsilon+o(\epsilon)|&lt;1,
+      \]
+      这与 \(T(z_0)\) 是最小值矛盾．<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e45"><span class="env-name">定理5.7.</span>
+      实对称矩阵一定可以相似对角化．</div>
+
+    <div class="proof"><span class="env-name">证明概要.</span>
+      <p>关键在于证明存在实特征值．令 \(E(x)=x^{\mathrm{T}}\boldsymbol{A}x\)，存在 \(x_0\in S=\{\lVert x\rVert=1\}\) 使得 \(E(x_0)=\max\limits_SE(x)\)，可以证明 \(x_0\) 是 \(\boldsymbol A\) 的特征向量．<span class="qed">∎</span></p></div>
+
+    <h3 id="s6">6. 道路连通性和连续映射</h3>
+
+    <div class="env def" id="e46"><span class="env-name">定义6.1.</span>
+      设 \(\gamma\colon I\to\Omega\subseteq \mathbb{R}^n\)，其中 \(I\subseteq \mathbb{R}\) 是一个区间，\(\gamma\in C(I)\)，就称 \(\gamma\) 或 \(\gamma(I)\) 是 \(\Omega\) 中的<em>（连续）道路</em>或<em>连续曲线</em>．</div>
+
+    <div class="env thm" id="e47"><span class="env-name">例6.2.</span>
+      任取 \(A,B\in\mathbb{R}^n\)，从 \(A\) 到 \(B\) 的<em>线段</em> \(\gamma(t)=tB+(1-t)A\)，\(t\in[0,1]\) 就是道路，记为 \([A;B]\)；圆锥曲线也是道路：椭圆 \(\gamma(t)=(a\cos t,b\sin t)\)，\(t\in[0,2\pi]\)，双曲线 \(\gamma(t)=(\pm a\cosh t,b\sinh t)\)，\(t\in\mathbb{R}\)．</div>
+
+    <div class="env def" id="e48"><span class="env-name">定义6.3.</span>
+      设 \(\Omega\subseteq\mathbb{R}^n\)．称 \(\Omega\) 是<em>道路连通</em>的，如果对任意两点 \(A,B\in\Omega\)，存在 \(\Omega\) 中连接这两点的连续道路 \(\gamma\)．称 \(\Omega\) 是<em>折线连通</em>的，如果对任意两点 \(A,B\in\Omega\)，存在 \(\Omega\) 中连接这两点的折线，即一系列首尾相连的线段．</div>
+
+    <div class="env def" id="e49"><span class="env-name">定义6.4.</span>
+      若 \(\Omega\) 中既开又闭的集合只有 \(\varnothing\) 和 \(\Omega\) 自身，就称 \(\Omega\) 是<em>连通</em>的．</div>
+
+    <div class="env rem" id="e50"><span class="env-name">注记6.5.</span>
+      \(\text{凸集}\Longrightarrow\text{星形区域}\Longrightarrow\text{折线连通}\Longrightarrow\text{道路连通}\Longrightarrow\text{连通}\)，反之一般不对．</div>
+
+    <div class="env thm" id="e51"><span class="env-name">定理6.6.</span>
+      若 \(\Omega\subseteq\mathbb{R}^n\) 是开集，则 \(\text{折线连通}\iff\text{道路连通}\iff\text{连通}\)．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>我们证明 \(\text{道路连通}\Longrightarrow\text{连通}\)．反设非空真子集 \(U\subset \Omega\) 既开又闭．取 \(x\in U\)，\(y\in \Omega\setminus U\) 以及道路 \(\gamma\colon[0,1]\to \Omega\)，\(\gamma(0)=x\)，\(\gamma(1)=y\)．那么 \(V=\gamma^{-1}(U)\) 是 \([0,1]\) 中既开又闭的集合，但 \(0\in V\)，\(1\notin V\)，与 \([0,1]\) 的连通性矛盾．</p>
+      <p>我们再证明 \(\text{道路连通}\Longrightarrow\text{折线连通}\)．</p>
+      <p>任给 \(A,B\in\Omega\)，存在道路 \(\gamma\colon[0,1]\to\Omega\)，使得 \(\gamma(0)=A\)，\(\gamma(1)=B\)．那么 \(K=\gamma([0,1])\) 作为紧集 \([0,1]\) 的连续像，也是紧的．存在 Lebesgue 数 \(\epsilon&gt;0\)，使得对任意 \(P\in K\)，\(\bar B(P,\epsilon)\subseteq\Omega\)．</p>
+      <p>又因为 \(\gamma\) 在 \(I\) 上一致连续，则存在 \(\delta&gt;0\)，使得若 \(|t-s|&lt;\delta\)，则 \(\lVert\gamma(t)-\gamma(s)\rVert&lt;\epsilon\)．取 \(m\in\mathbb{N}\)，\(1/m&lt;\delta\)，令 \(P_i=\gamma(i/m)\)，那么顺次连接 \(P_i\) 的线段就是折线道路．</p>
+      <p>我们最后证明 \(\text{连通}\Longrightarrow\text{折线连通}\)．取 \(A\in \Omega\)，令
+      \[
+      U=\{B\in\Omega\mid \text{存在折线连接}\,A\,\text{和}\,B\}.
+      \]
+      首先 \(A\in U\ne \varnothing\)．</p>
+      <p>其次 \(U\) 是开的，因为任取 \(B\in U\)，存在 \(r_1&gt;0\)，使得 \(B(B,r_1)\subseteq \Omega\)，将原道路再用一条折线连接，就得到 \(B(B,r_1)\subseteq U\)．</p>
+      <p>最后 \(U\) 是闭的，因为设 \(\{x^k\}\subseteq U\)，\(\lim\limits_{ k\to\infty} x^k=p\in\Omega\)，那么存在 \(r_2&gt;0\)，使得 \(B(p,r_2)\subseteq \Omega\)．设某个充分大的 \(k\) 满足 \(x^k\in B(p,r_2)\)，那么 \(A\) 到 \(x^k\) 的折线再与 \(p\) 连接，就得到 \(p\in U\)．</p>
+      <p>综上所述，\(U\) 是 \(\Omega\) 中非空的既开又闭的集合，那就是 \(\Omega\) 本身．<span class="qed">∎</span></p></div>
+
+    <div class="env def" id="e52"><span class="env-name">定义6.7.</span>
+      设 \(\Omega\subseteq\mathbb{R}^n\) 是开集，若 \(\Omega\) 是连通的，则称其为<em>开域</em>．\(F\subseteq\mathbb{R}^n\) 称为<em>闭域</em>，若其是某个开域的闭包．</div>
+
+    <div class="env thm" id="e53"><span class="env-name">定理6.8.</span>
+      道路连通集的连续像是道路连通的．</div>
+
+    <div class="proof"><span class="env-name">证明.</span>
+      <p>连续映射的复合也是连续映射．<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e54"><span class="env-name">推论6.9（介值定理）.</span>
+      若 \(g\colon \Omega\to \mathbb{R}\) 连续，\(\Omega\) 道路连通，则 \(g(\Omega)\) 是一个区间．</div>
+
+  </article>
+
+  <nav class="chap-nav">
+    <a class="prev" href="an3-01.html">← 上一章：第一章 Euclid 空间的拓扑</a>
+    <a class="next" href="an3-03.html">下一章：第三章 多元映射的可微性和微分 →</a>
+  </nav>
+  <!-- ========== 改这里结束 ========== -->
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+
+</body>
+</html>
