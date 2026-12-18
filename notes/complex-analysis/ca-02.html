@@ -112,7 +112,9 @@
     <div class="env thm" id="e7"><span class="env-name">定理2.2.</span>
       设 \(w=f(z)=u(x,y)+\mathrm{i}v(x,y)\) 在区域 \(D\) 上可导。则对任意 \(z_0=x_0+\mathrm{i}y_0\in D\)，\(u_x\)，\(u_y\)，\(v_x\)，\(v_y\) 在 \((x_0,y_0)\) 处存在，且Cauchy–Riemann 方程在 \((x_0,y_0)\) 处成立。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       先考虑水平方向 \(\Delta z=\Delta x\)，那么
       \[
       \frac{\Delta w}{\Delta z}=\frac{\Delta u}{\Delta z}+\mathrm{i}\frac{\Delta v}{\Delta z},
@@ -141,7 +143,9 @@
     <div class="env thm" id="e9"><span class="env-name">定理2.4.</span>
       设 \(f(z)=u(x,y)+\mathrm{i}v(x,y)\) 在区域 \(D\) 内有定义，则 \(f(z)\) 在 \(z_0=x_0+\mathrm{i}y_0\in D\) 处可微的充要条件是 \(u\) 和 \(v\) 在 \((x_0,y_0)\) 处可微，且Cauchy–Riemann 方程在 \((x_0,y_0)\) 处成立。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       \((\Rightarrow)\) 由条件知
       \[
       \Delta f(z)=f'(z_0)\Delta z+o(\Delta z).
@@ -262,12 +266,16 @@
 
     <div class="env thm" id="e33"><span class="env-name">例3.12.</span>
       解方程 \(\sin z=1/2\)。</div>
-    <div class="proof"><span class="env-name">解.</span>
+    <div class="proof">
+      <span class="env-name">解.</span>
+      <p>
       令 \(w=\mathrm{e}^{\mathrm{i}z}\)，则 \(w-w^{-1}=\mathrm{i}\)，即 \(w^2-\mathrm{i}w-1=0\)，解得 \(w=(\mathrm{i}\pm\sqrt3)/2\)。由于 \(\mathrm{e}^{\mathrm{i}z}=w=\mathrm{e}^{-y+\mathrm{i}x}\)，那么 \(y=0\)，从而 \(z\in\mathbb{R}\)。得到的就是中学学过的所有实数解。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e34"><span class="env-name">例3.13.</span>
       解方程 \(\cos z=2\)。</div>
-    <div class="proof"><span class="env-name">解.</span>
+    <div class="proof">
+      <span class="env-name">解.</span>
+      <p>
       令 \(w=\mathrm{e}^{\mathrm{i}z}\)，则 \(w^2-4w+1=0\)，解得 \(w=2\pm \sqrt{3}\)。由于 \(\mathrm{e}^{\mathrm{i}z}=w=\mathrm{e}^{-y+\mathrm{i}x}\)，那么 \(x=2k\pi\)，\(y=-\ln(2\pm \sqrt{3})\)。<span class="qed">∎</span></div>
 
     <div class="env rem" id="e35"><span class="env-name">注记3.14.</span>
@@ -278,7 +286,9 @@
     <div class="env def" id="e36"><span class="env-name">定义4.1.</span>
       规定<em>对数函数</em>为指数函数的反函数，即若 \(\mathrm{e}^w=z\)（\(z\ne 0,\infty\)），则称 \(w\) 为 \(z\) 的对数。所有 \(z\) 的对数的集合记为 \(\operatorname{Ln}z=\ln|z|+\mathrm{i}\operatorname{Arg} z\)。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       令 \(z=r\mathrm{e}^{\mathrm{i}\theta}\)，\(w=u+\mathrm{i}v\)，则 \(\mathrm{e}^u=r\)，\(v=\theta+2k\pi\)，即 \(w=\ln|z|+\mathrm{i}\operatorname{Arg} z\)。<span class="qed">∎</span></div>
 
     <div class="env rem" id="e37"><span class="env-name">注记4.2.</span>
@@ -293,7 +303,9 @@
     <div class="env thm" id="e40"><span class="env-name">命题4.5.</span>
       \(\ln z\) 在 \(\mathbb{C}\setminus\mathbb{R}_{\le 0}\) 解析，且 \((\ln z)'=1/z\)。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       我们直接应用Cauchy–Riemann方程的极坐标形式（这是课后习题）
       \[
       \frac{\partial u}{\partial r}=\frac{1}{r}\frac{\partial v}{\partial \theta},\quad \frac{\partial v}{\partial r}=-\frac{1}{r}\frac{\partial u}{\partial \theta}.

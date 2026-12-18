@@ -145,14 +145,14 @@
       f^{(p)}(z)=\sum_{n=1}^\infty f_n^{(p)}(z),\quad p\in\mathbb{N}.
       \]</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>对任意 \(z_0\in D\)，取 \(\rho>0\) 使得 \(|z-z_0|\le \rho\) 含于 \(D\) 中。由条件知函数项级数在上述闭圆盘上一致收敛。</p>
       <p>先证明解析性，用Morera定理。任取周线 \(C\)，有</p>
-      \[
+      <p>\[
       \int_C f(z)\,\mathrm{d}z=\int_C\Biggl(\sum_{n=1}^\infty f_n(z)\Biggr)\,\mathrm{d}z=\sum_{n=1}^\infty\int_C f_n(z)\,\mathrm{d}z=\sum_{n=1}^\infty 0=0,
       \]
-      其中第二个等号是一致收敛，第三个等号是Cauchy积分定理。
-      <p>再证明逐项可导，关键是Cauchy导数公式。</p></div>
+      其中第二个等号是一致收敛，第三个等号是Cauchy积分定理。</p><p>再证明逐项可导，关键是Cauchy导数公式。</p></div>
 
     <h3 id="s2">2. 幂级数</h3>
 
@@ -166,7 +166,9 @@
     <div class="env thm" id="e13"><span class="env-name">命题2.2.</span>
       对于任何一个幂级数 \(\sum a_n(z-a)^n\)。总存在 \(r\in[0,+\infty]\)，使得幂级数在圆盘 \(|z-a|&lt;r\) 上内闭一致收敛，且幂级数在 \(|z-a|>r\) 上发散。上述 \(r\) 称为<em>收敛半径</em>。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       数学分析II。<span class="qed">∎</span></div>
 
     <div class="env rem" id="e14"><span class="env-name">注记2.3.</span>
@@ -197,16 +199,17 @@
       \]
       并且这个展开是唯一的。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>先证唯一性。如果另有一个展开 \(f(z)=\sum c'_n(z-a)^n\)，\(c_n'\) 直接算出来就是 \(c_n\)。</p>
       <p>再证存在性。还是要把数换成积分，用Cauchy积分公式。在 \(\Gamma_\rho\) 上考虑，</p>
-      \[
+      <p>\[
       f(z)=\frac{1}{2\pi \mathrm{i}}\int_{\Gamma_\rho}\frac{f(\xi)}{\xi-z}\,\mathrm{d}\xi=\frac{1}{2\pi\mathrm{i}}\int_{\Gamma_\rho}\frac{f(\xi)}{(\xi-a)-(z-a)}\,\mathrm{d}\xi=\frac{1}{2\pi\mathrm{i}}\int_{\Gamma_\rho}\frac{f(\xi)}{(\xi-a)}\sum_{n=0}^\infty\frac{(z-a)^n}{(\xi-a)^n}\,\mathrm{d}\xi.
       \]
       由显然的一致收敛性，求和与积分可以交换。所以
       \[
       f(z)=\sum_{n=0}^\infty\frac{1}{2\pi\mathrm{i}}\int_{\Gamma_\rho}\frac{f(\xi)}{(\xi-a)^{n+1}}\,\mathrm{d}\xi\cdot (z-a)^n.
-      \]<span class="qed">∎</span></div>
+      \]<span class="qed">∎</span></p></div>
 
     <div class="env rem" id="e19"><span class="env-name">注记2.8.</span>
       时光一逝永不回，往事只能回味。核心思想是把数变成积分；被积函数具有级数的形式。</div>
@@ -253,7 +256,9 @@
     <div class="env thm" id="e27"><span class="env-name">定理3.3.</span>
       设 \(f(z)\) 在 \(|z-a|&lt;R\) 上解析，不恒为0，则 \(z=a\) 为 \(f(z)\) 的 \(m\) 阶零点等价于 \(f(z)=(z-a)^m\varphi(z)\)，\(|z-a|&lt;R\)，其中 \(\varphi(z)\) 在 \(|z-a|&lt;R\) 解析，且 \(\varphi(z)\ne 0\)。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       \((\Leftarrow)\) Leibniz 法则。\((\Rightarrow)\) 由Taylor定理，有
       \[
       f(z)=\sum_{n=0}^\infty c_n(z-a)^n=(z-a)^m(c_m+c_{m+1}(z-a)+\cdots),
@@ -266,7 +271,9 @@
     <div class="env thm" id="e29"><span class="env-name">定理3.5（解析函数零点的孤立性）.</span>
       设 \(f(z)\) 在 \(|z-a|&lt;R\) 上解析，不恒为零。若 \(z=a\) 为 \(f(z)\) 的零点，则存在 \(z=a\) 的一个邻域 \(|z-a|&lt;r\)，使得 \(f(z)\) 在 \(|z-a|&lt;r\) 中无其他零点。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       Straightforward。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e30"><span class="env-name">推论3.6.</span>
@@ -278,13 +285,14 @@
     <div class="env thm" id="e32"><span class="env-name">定理3.8（唯一性）.</span>
       设 \(f(z)\) 和 \(g(z)\) 在区域 \(D\) 内解析，\(\{z_n\}\in D\)，满足 \(z_n\to a\in D\)，\(z_n\ne a\)，\(f(z_n)=g(z_n)\) 对任意 \(n\in\mathbb{Z}\)。那么 \(f(z)\) 和 \(g(z)\) 在 \(D\) 处处相等。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       由连续性可知 \(f(a)=g(a)\)。令 \(h(z)=f(z)-g(z)\)，只需证明 \(h(z)\) 恒为0。对任意 \(b\in D\)，记连接 \(a,b\) 的道路为 \(z(t)\)，设
       \[
       S=\{t\in[0,1]\mid h(z(s))=0,\forall s\in[0,t]\}.
       \]
-      只需证明 \(S=[0,1]\)。令 \(s_0=\sup S\)。
-      <p>由假设知 \(h(z)\) 在 \(z=a\) 附近有无穷多零点，由孤立性定理知 \(h(z)=0\) 在某个包含 \(a\) 的圆盘成立。由 \(z(t)\) 的连续性可知存在 \(t_0>0\) 使得 \(z([0,t_0])\) 包含于上述圆盘，则 \(s_0\ge t_0>0\)。</p>
+      只需证明 \(S=[0,1]\)。令 \(s_0=\sup S\)。<p>由假设知 \(h(z)\) 在 \(z=a\) 附近有无穷多零点，由孤立性定理知 \(h(z)=0\) 在某个包含 \(a\) 的圆盘成立。由 \(z(t)\) 的连续性可知存在 \(t_0>0\) 使得 \(z([0,t_0])\) 包含于上述圆盘，则 \(s_0\ge t_0>0\)。</p>
       <p>下证 \(s_0=1\)。若 \(s_0&lt;1\)，则存在 \(z(s_0)\) 的 \(r'\) 邻域含于 \(D\) 中。由连续性知 \(h(z(s_0))=0\)，孤立性定理说 \(s_0+r'\in S\)，导致 \(s_0\) 不是上确界。<span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e33"><span class="env-name">例3.9.</span>
@@ -296,7 +304,9 @@
       |f(z)|&lt;\sup_{\xi\in D}|f(\xi)|,\quad z\in D.
       \]</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       反设 \(|f(z)|\) 在 \(z_0\in D\) 取到最大值 \(M\)，则
       \[
       M=|f(z_0)|=\Biggl|\frac{1}{2\pi\mathrm{i}}\int_{|z-z_0|=\rho}\frac{f(z)}{z-z_0}\,\mathrm{d}z\Biggr|\le \frac{1}{2\pi}\cdot2\pi \rho\frac{M}{\rho}=M,

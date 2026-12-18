@@ -132,7 +132,8 @@
     <div class="env thm" id="e6"><span class="env-name">命题2.3.</span>
       若 \(f\) 在 \(a\) 处可微，则 \(f\) 在 \(a\) 处沿任意方向 \(h\) 可导，且 \(\mathrm{d}_a f\cdot h=\partial_h f(a)\)．换言之，\(\boldsymbol L\) 由方向导数唯一决定．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>直接计算
       \[
       \lim_{t\to 0}\frac{f(a+th)-f(a)}{t}=\lim_{t\to 0}\frac{t\,\mathrm{d}_a f\cdot h+R(th)}{t}=\mathrm{d}_a f\cdot h+\lim_{t\to 0}\frac{R(th)}{\lVert th\rVert}\cdot\frac{\lVert th\rVert}{t}=\mathrm{d}_a f\cdot h.
@@ -148,7 +149,8 @@
     <div class="env thm" id="e8"><span class="env-name">命题2.5.</span>
       可微推出连续．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>直接计算 \(f(a+h)-f(a)=\boldsymbol{L}(h)+R(h)\to L(0)=0\)，\(h\to 0\)．<span class="qed">∎</span></p></div>
 
     <div class="env rem" id="e9"><span class="env-name">注记2.6.</span>
@@ -163,7 +165,8 @@
       \mathrm{d}(g\circ f)(a)=\bigl(\mathrm{d} g(f(a))\bigr)\circ \mathrm{d} f(a)=\bigl(\mathrm{d} g\circ f\bigr)\circ \mathrm{d} f\bigr|_{x=a}.
       \]</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>记 \(\mathrm{d} f(a)=\boldsymbol{L}_1\in\hom(\mathbb{R}^n,\mathbb{R}^m)\)，\(\mathrm{d} g(b)=\boldsymbol{L}_2\in\hom(\mathbb{R}^m,\mathbb{R}^k)\)，只需证明
       \[\mathrm{d}(g\circ f)(a)=\boldsymbol{L}_2\circ\boldsymbol{L}_1.\]
       设 \(f(a+h)=f(a)+\boldsymbol{L}_1(h)+R_1(h)\)，\(g(b+h)=g(b)+\boldsymbol{L}_2(h)+R_2(h)\)．直接展开
@@ -300,7 +303,8 @@
     <div class="env thm" id="e22"><span class="env-name">定理4.1.</span>
       设 \(f\colon U\subseteq\mathbb{R}^n\to V\subseteq\mathbb{R}^n\) 的双射，其中 \(U\)，\(V\) 是开集，记 \(f^{-1}\) 是逆映射．设 \(a\in U\)，\(b=f(a)\)，且 \(f\) 在 \(a\) 处可微，\(f^{-1}\) 在 \(b\) 处连续，则 \(f^{-1}\) 在 \(b\) 处可微的充要条件是 \(\mathrm{d} f(a)\in\operatorname{Aut}(\mathbb{R}^n)\)，且此时 \(\mathrm{d} f^{-1}(b)=[\mathrm{d} f(a)]^{-1}\)．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>\((\Rightarrow)\) 对 \(f^{-1}\circ f=\operatorname{id}\) 两边取微分，得到
       \[
       \operatorname{id}=\mathrm{d}(f^{-1}\circ f)(a)=\mathrm{d} f^{-1}(b)\circ \mathrm{d} f(a),
@@ -335,13 +339,15 @@
       f(B)-f(A)=\mathrm{d} f((1-t)A+tB)(B-A)=\langle \nabla f((1-t)A+tB),B-A\rangle .
       </div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>考虑 \(g\colon [0,1]\to\mathbb{R}\)，\(g(t)=f((1-t)A+tB)\) 可导．用 Lagrange 中值定理即可．<span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e25"><span class="env-name">推论5.3.</span>
       设 \(U\) 是开域，\(f\colon U\to \mathbb{R}^m\) 可微，则 \(\mathrm{d} f(x)=0\) 对 \(x\in U\) 恒成立当且仅当 \(f\) 在 \(U\) 上是常值．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>逐分量考虑．<span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e26"><span class="env-name">定理5.4（多元映射的增量估计）.</span>
@@ -354,7 +360,8 @@
       \lVert f(A+H)-f(A)\rVert\le \sup_{t\in (0,1)}\lVert\mathrm{d} f(A+tH)\rVert_*\cdot \lVert H\rVert.
       \]</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>任取 \(\lVert\xi\rVert=1\)，\(\xi\in\mathbb{R}^m\)．考虑 \(g\colon U\to\mathbb{R}\)，\(g(x)=\langle f(x),\xi\rangle\) 可微．那么根据多元函数的中值定理，存在 \(t\in (0,1)\) 满足
       \[\begin{aligned}
         \langle f(B)-f(A),\xi\rangle&amp;=g(B)-g(A)\\
@@ -380,7 +387,8 @@
     <div class="env thm" id="e29"><span class="env-name">定理6.3.</span>
       \(f\) 在 \(a\) 的某个邻域上 \(C^1\) 当且仅当 \(\partial f/\partial x_i\) 都在 \(a\) 的某个邻域 \(V\) 连续．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>\((\Rightarrow)\) 平凡．\((\Leftarrow)\) 先证明 \(f\) 在 \(a\) 处可微．只需证明
       \[
       R(h)=f(a+h)-f(a)-\sum_{i=1}^nh_i\frac{\partial f}{\partial x_i}(a)=o(\lVert h\rVert).
@@ -420,7 +428,8 @@
       \hom(E,\hom_k(E;F))\simeq \hom_{k+1}(E;F).
       \]</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>直接验证双射
       \[
       T_\varphi(x^1,\ldots,x^{k+1})=\varphi(x^1)(x^2,\ldots,x^{k+1}),\quad T^{-1}_\psi(x^1)(x^2,\ldots,x^{k+1})=\psi(x^1,\ldots,x^{k+1}).
@@ -439,7 +448,8 @@
     <div class="env thm" id="e35"><span class="env-name">命题7.6.</span>
       \(\partial _h(\partial_k f)(a)=h^{\mathrm{T}}\operatorname{Hess}_f(a)k\)．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>直接计算
       \[\begin{aligned}
         \partial _h(\partial_k f)(a)=\partial_h\Biggl[\sum_{i=1}^nk_i\frac{\partial f}{\partial x_i}\Biggr](a)&amp;=\sum_{j=1}^nh_j\frac{\partial}{\partial x_j}\Biggl[\sum_{i=1}^nk_i\frac{\partial f}{\partial x_i}\Biggr](a)\\
@@ -452,7 +462,8 @@
       \frac{\partial^2f}{\partial x_i\partial x_j}(a)=\frac{\partial^2f}{\partial x_j\partial x_i}(a).
       </div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>任取 \(h,k\in\mathbb{R}^n\)，使 \(\lVert h\rVert\)，\(\lVert k\rVert\) 充分小．定义
       \[
       A(h,k)=f(a+h+k)-f(a+h)-f(a+k)+f(a)=F(k)-F(0),
@@ -486,7 +497,8 @@
       f(a+h)=f(a)+\mathrm{d} f(a)\cdot h+\frac{1}{2}\mathrm{d}^2f(a)(h,h)+o(\lVert h\rVert^2),\quad h\to 0.
       </div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>不妨设 \(m=1\)．令
       \[
       R_2(h)=f(a+h)-f(a)-\mathrm{d} f(a)\cdot h-\frac{1}{2}\mathrm{d}^2f(a)(h,h),
@@ -520,19 +532,22 @@
     <div class="env thm" id="e42"><span class="env-name">命题7.13.</span>
       设 \(f\) 在 \(a\in\Omega\) 处取到局部极值．若 \(f\) 在 \(a\) 处可微，则 \(a\) 是临界点．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>对任意 \(h\in\mathbb{R}^n\)，考虑 \(F(t)=f(a+th)\)，\(t\in\mathbb{R}\)．那么存在 \(r&gt;0\) 使得 \(F\) 在 \((-r,r)\) 上有定义．又因为 \(F\) 在 0 处达到局部极值，且 \(F\) 在 0 点可导，则 \[0=F'(0)=\mathrm{d} f(a)\cdot h.\] 那么 \(\mathrm{d} f(a)=0\)．<span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e43"><span class="env-name">命题7.14.</span>
       若 \(f\) 在 \(a\) 处二阶可微，\(a\) 是 \(f\) 的局部极大（小）值，则 \(h\mapsto \mathrm{d}^2 f(a)(h,h)\) 或 \(\operatorname{Hess}_f(a)\) 对应一个非正（负）的双线性型．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>依旧考虑 \(F(t)=f(a+th)\)．由于 0 是 \(F\) 的局部极大值，则 \(F'(0)=0\)，\(F''(0)\le 0\)．结合 \(F'(t)=\mathrm{d} f(a+th)\cdot h\)，则 \(F''(0)=\mathrm{d}^2 f(a)(h,h)\le 0\)．<span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e44"><span class="env-name">命题7.15.</span>
       若 \(f\) 在 \(a\) 处二阶可微，\(a\) 是 \(f\) 的临界点，且 \(\mathrm{d}^2f(a)\) 是负定（正定）的，则 \(a\) 是 \(f\) 的严格局部极大（小）值点．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>由条件知当 \(h\to0\) 时，
       \[
       f(a+h)-f(a)=\frac{1}{2}\mathrm{d}^2f(a)(h,h)+o(\lVert h\rVert^2).
@@ -549,7 +564,8 @@
     <div class="env thm" id="e46"><span class="env-name">例7.17.</span>
       确定 \(h(x,y)=2(x-y)^2-x^4-y^4\) 的所有局部极值点．</div>
 
-    <div class="proof"><span class="env-name">解.</span>
+    <div class="proof">
+      <span class="env-name">解.</span>
       <p>显然 \(h\) 光滑．要使 \(\mathrm{d} h=0\)，需要偏导数的方程组
       \[
       \frac{\partial h}{\partial x}=4(x-y)-4x^3=0,\quad \frac{\partial h}{\partial y}=-4(x-y)-4y^3=0,

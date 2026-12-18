@@ -76,7 +76,9 @@
       \[\vec L=m\vec x\times \dot{\vec x}\]
       是一个守恒量。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       直接计算<em>力矩</em>
       \[\vec \tau=\frac{\mathrm{d}\vec L}{\mathrm{d} t}=m\dot{\vec x}\times \dot{\vec x}+m\vec x\times \ddot{\vec x}=\vec x\times \vec F,\]
       由于 \(\vec F\) 是中心力，所以 \(\vec \tau=\vec x\times \vec F=0\)。
@@ -85,7 +87,9 @@
     <div class="env thm" id="e2"><span class="env-name">命题1.2.</span>
       在 \(\vec L\ne 0\) 时，受有心力的粒子永远在与角动量 \(\vec L\) 垂直的平面运动。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       直接计算 \(\vec L\cdot\vec x=m\vec x\times \dot{\vec x}\cdot \vec x=m(\vec x\times \vec x)\cdot \dot{\vec x}=0\)，用到了混合积的性质。
       <span class="qed">∎</span></div>
 
@@ -102,7 +106,9 @@
       用新的坐标架表示位置，速度，加速度
       \[\vec x=r\hat r,\quad \dot{\vec x}=\dot r\hat r+r\dot\theta\hat\theta,\quad \ddot{\vec x}=(\ddot r-r\dot\theta^2)\hat r+(r\ddot\theta+2\dot r\dot\theta)\hat\theta.\]</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       位置按照定义明显。先计算两个向量函数的导数
       \[\frac{\mathrm{d}\hat r}{\mathrm{d} t}=-\sin\theta\frac{\mathrm{d}\theta}{\mathrm{d} t}\hat e_1+\cos\theta\frac{\mathrm{d}\theta}{\mathrm{d} t}\hat e_2=\dot\theta\hat\theta,\quad \frac{\mathrm{d}\hat\theta}{\mathrm{d} t}=-\cos\theta\frac{\mathrm{d}\theta}{\mathrm{d} t}\hat e_1-\sin\theta\frac{\mathrm{d}\theta}{\mathrm{d} t}\hat e_2=-\dot\theta\hat r.\]
       再计算速度和加速度
@@ -117,7 +123,9 @@
     <div class="env thm" id="e6"><span class="env-name">命题1.6.</span>
       受保守中心力的粒子的势能只与其到原点的距离有关。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       设 \(\vec F(\vec x)=f(\vec x)\hat r\)，则由 \(\vec F\) 保守知
       \[\begin{aligned}
       0&=\nabla \times \vec F=\nabla\times (f\hat r)\\
@@ -131,7 +139,9 @@
     <div class="env thm" id="e7"><span class="env-name">命题1.7.</span>
       若粒子只受一个三维保守中心力，我们有算法解出 \(\vec x(t)\)。</div>
 
-    <div class="proof"><span class="env-name">解.</span>
+    <div class="proof">
+      <span class="env-name">解.</span>
+      <p>
       设势能为 \(V(r)\)，则 \(\vec F=-V'(r)\hat r\)。代入 Newton 第二定律得到
       \[-V'(r)\hat r=m\bigl((\ddot r-r\dot\theta^2)\hat r+(r\ddot\theta+2\dot r\dot\theta)\hat\theta\bigr),\]
       整理得
@@ -189,7 +199,9 @@
     <div class="env thm" id="e12"><span class="env-name">命题1.12.</span>
       仅在二维或三维空间中，粒子受万有引力做圆周运动是稳定的。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       在 \(d\) 维空间中，通过合适地定义角动量 \(\ell\)，可以证明其守恒，从而依旧可以得到
       \[V_{\text{eff}}(r)=V(r)+\frac{m\ell^2}{2r^2}.\]
       一些物理事实告诉我们，在 \(d\) 维空间中，球面 \(S^{d-1}\) 的各个方向上受到的万有引力应该相同。那么 \(|\vec {F}(r)|\sim r^{1-d}\)，从而在 \(d\ge 3\) 时，\(V(r)\sim -r^{2-d}\)。
@@ -212,7 +224,9 @@
     <div class="env thm" id="e14"><span class="env-name">定理2.2（Kepler 第一定律）.</span>
       行星绕太阳做椭圆轨迹运动，太阳位于椭圆的一个焦点。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       记 \(k=GM\)，整理根据 Newton 第二定律得到的 <a class="eqref" href="#eq-star">\((\text{★})\)</a> 为
       \[m\ddot r=-V'(r)+\frac{m\ell^2}{r^3}=-\frac{km}{r^2}+\frac{m\ell^2}{r^3}.\]
       用 \(u=1/r\) 替换 \(r\)：
@@ -231,7 +245,9 @@
       \[r(\theta)=\frac{r_0}{1+e\cos\theta}\]
       的曲线是二次曲线或二次曲线的一支，其中原点是曲线焦点，离心率 \(e\) 决定其是何种曲线。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       整理方程得到
       \[\sqrt{x_1^2+x_2^2}=r=r_0-er\cos\theta=r_0-ex_1,\]
       两边平方，即
@@ -251,7 +267,9 @@
     <div class="env thm" id="e16"><span class="env-name">定理2.4（Kepler 第二定律）.</span>
       行星与太阳连线在相等时间扫过相等面积。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       在极短的时间 \(\mathrm{d} t\) 内，扫过的区域可以近似为一个扇形，其面积 \(\mathrm{d} S=r^2\mathrm{d} \theta/2\)，因此面积的变化率
       \[\frac{\mathrm{d} S}{\mathrm{d} t}=\frac{r^2\mathrm{d} \theta/2}{\mathrm{d} t}=\frac{1}{2}r^2\dot\theta=\frac{\ell}{2}\]
       守恒，这就保证在相等时间内扫过的面积相等。
@@ -263,7 +281,9 @@
     <div class="env thm" id="e18"><span class="env-name">定理2.6（Kepler 第三定律）.</span>
       轨道周期 \(T\sim a^{3/2}\)，其中 \(a\) 是椭圆的半长轴。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       在周期时间 \(T\)，扫过的区域就是整个椭圆，面积为 \(\pi ab\)，那么结合 \(r_0=\ell^2/k\)，就有
       \[T=\frac{\pi ab}{\ell/2}=\frac{2\pi}{\ell}\frac{r_0^2}{(1-e^2)^{3/2}}=\frac{2\pi}{\sqrt{k}}\frac{r_0^{3/2}}{(1-e^2)^{3/2}}=\frac{2\pi}{\sqrt{GM}}a^{3/2}.\]
       <span class="qed">∎</span></div>

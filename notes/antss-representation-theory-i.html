@@ -269,11 +269,12 @@
     exists a subrepresentation \(W' \subseteq V\) such that \(V = W \oplus W'\).
   </div>
 
-  <div class="proof"><span class="env-name">Proof of \(\Rightarrow\).</span>
+  <div class="proof">
+      <span class="env-name">Proof of \(\Rightarrow\).</span>
+      <p>
     Let \(W \subseteq V\) be a subrepresentation. Choose a subspace \(W_0 \subseteq V\)
     with \(V = W \oplus W_0\), and let \(P \colon V \to W\) be the projection along
-    \(W_0\).
-    <ul>
+    \(W_0\).<ul>
       <li>If \(P \in \operatorname{Hom}_G(V,W)\), then \(W_0 = \ker P\) is a subrepresentation and
         we are done.
       </li>
@@ -290,7 +291,9 @@
    <span class="qed">∎</span>
   </div>
 
-  <div class="proof"><span class="env-name">Proof of \(\Leftarrow\).</span>
+  <div class="proof">
+      <span class="env-name">Proof of \(\Leftarrow\).</span>
+      <p>
     Let \(V = F[G]\) and let
     \[
       W = \ker\Bigl(F[G] \xrightarrow{\ f\ } F,\ g \mapsto 1\Bigr),
@@ -304,8 +307,7 @@
     and \(W'\) is a trivial summand, necessarily \(W' = Fe\). On the other hand
     \(f(e) = |G|\). If \(\operatorname{char} F \mid |G|\), then \(f(e) = 0\), hence
     \(e \in \ker f = W\), so \(e \in W \cap W' = \{0\}\), which is a contradiction.
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env rem" id="e15"><span class="env-name">1.15. Remark.</span>
     \(\operatorname{char} F \nmid |G|\) \(\iff\) \(F[G]\) is <strong>semisimple</strong>, i.e.
@@ -328,14 +330,15 @@
     If \(G\) is abelian, then every irreducible representation is \(1\)-dimensional.
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     For each \(g\) one has \(\rho(g)^{|G|} = \mathrm{id}_V\), so \(\rho(g)\) is diagonalizable
     (its minimal polynomial divides \(x^{|G|}-1\), which has distinct roots). The
     family \(\{\rho(g) : g \in G\}\) is commuting, hence <strong>simultaneously</strong>
     diagonalizable. An irreducible representation in which every \(\rho(g)\) is
     diagonal is therefore \(1\)-dimensional.
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env ex" id="e19"><span class="env-name">1.19. Example.</span>
     \(G = S_3\).
@@ -408,7 +411,9 @@
     \]
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Let \(0 \neq f \in \operatorname{Hom}_G(V,W)\). Then \(0 \neq \operatorname{im} f \subseteq W\)
     with \(\operatorname{im} f\) a subrepresentation, so
     \(\operatorname{im} f = W\); similarly \(0 \neq \ker f \subseteq V\) gives
@@ -417,18 +422,18 @@
     \(f - \lambda\,\mathrm{id}_V\) is not injective. But
     \(f - \lambda\,\mathrm{id}_V \in \operatorname{End}_G(V)\), so by the first part
     \(f - \lambda\,\mathrm{id}_V = 0\).
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env thm" id="e23"><span class="env-name">2.3. Corollary.</span>
     If \(G\) is abelian then its irreducible representations are \(1\)-dimensional.
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     For every \(g\) one has \(\rho(g) \in \operatorname{Hom}_G(V,V) = \{\lambda\,\mathrm{id}_V\}\) by Schur's
     lemma; hence every subspace is stable and \(\dim V = 1\).
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env def" id="e24"><span class="env-name">2.4. Definition.</span>
     Let \(V \in \mathrm{Rep}(G)\). The <strong>character</strong> of \(V\) is
@@ -538,7 +543,9 @@
     \]
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     First compute the character of the \(G\)-module \(\operatorname{Hom}(W,V) = W^{*}\otimes V\):
     for \(g \in G\),
     \[
@@ -567,8 +574,7 @@
       \langle\chi_V,\chi_W\rangle = \dim \operatorname{Hom}_G(W,V)
       = \begin{cases}1, & V \simeq W,\\ 0, & V \not\simeq W.\end{cases}
     \]
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env thm" id="e32"><span class="env-name">2.12. Corollary.</span>
     Let \(W \in \mathrm{Rep}(G)\) and write \(W = \bigoplus_{i=1}^{s} V_i^{n_i}\) with \(V_i\)
@@ -599,7 +605,9 @@
     \(W\) is irreducible \(\iff\) \(\langle \chi_W,\chi_W\rangle = 1\).
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Write \(W = \bigoplus_i V_i^{n_i}\). Then
     \[
       \langle \chi_W,\chi_W\rangle
@@ -607,8 +615,7 @@
       = n_1^{2} + \cdots + n_s^{2},
     \]
     which equals \(1\) exactly when one \(n_i\) equals \(1\) and the others vanish.
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env ex" id="e35"><span class="env-name">2.15. Example (\(S_3\) continued).</span>
     With the table of the previous section,
@@ -631,7 +638,9 @@
     \]
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Recall \(\dim \mathrm{cf}(G) = \#\{\text{conjugacy classes}\}\). Also
     \(\{\chi_V : V \in \mathrm{Irr}(G)\}\) is an orthonormal set (<a href="#e31">Theorem 2.11</a>). It remains to show that it is a <strong>basis</strong> of
     \(\mathrm{cf}(G)\).
@@ -655,8 +664,7 @@
       0 = P_f(e_1) = \sum_{g\in G} f(g)\,\rho(g)(e_1) = \sum_{g\in G} f(g)\, e_g ,
     \]
     so \(f(g) = 0\) for all \(g\) (the \(e_g\) are linearly independent). Thus \(f = 0\).
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env thm" id="e37"><span class="env-name">2.17. Corollary.</span>
     For \(f \in \mathrm{cf}(G)\) and \(W \in \mathrm{Rep}(G)\),
@@ -673,7 +681,9 @@
     \(G\) is abelian \(\iff\) all irreducible representations have dimension \(1\).
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Write \(|G| = \sum_i n_i^{2}\) with \(n_i = \dim V_i\) over \(\mathrm{Irr}(G)\) and let \(r\) be
     the number of conjugacy classes. Then
     \[
@@ -687,8 +697,7 @@
     where the first equivalence uses \(r = s = \sum_i n_i^{2}\) (both sides equal the
     number \(\#\mathrm{Irr}(G)\)) and the second that \(r = |G|\) forces every conjugacy class
     to have length \(1\).
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env rem" id="e39"><span class="env-name">3.2. Remark (Reformulating first orthogonality).</span>
     Recall that for irreducible \(i,j\)
@@ -721,7 +730,9 @@
     \]
   </div>
 
-  <div class="proof"><span class="env-name">Proof (Second proof).</span>
+  <div class="proof">
+      <span class="env-name">Proof (Second proof).</span>
+      <p>
     Using the expansion of the indicator function of \(C\),
     \[
       \mathbf{1}_C = \sum_{V \in \mathrm{Irr}(G)} \langle \mathbf{1}_C,\chi_V\rangle\,\chi_V
@@ -733,8 +744,7 @@
       = \sum_{V\in\mathrm{Irr}(G)} \frac{|C|}{|G|}\,\overline{\chi_V(C)}\,\chi_V(C'),
     \]
     which is the stated identity.
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env ex" id="e41"><span class="env-name">3.4. Example (The quaternion group \(H_8\)).</span>
     Let
@@ -805,15 +815,16 @@
     <li>\(\sum_i (\dim V_i)^{2} = |G|\).</li>
   </ol>
 
-  <div class="proof"><span class="env-name">Proof (via the structure of the group algebra).</span>
+  <div class="proof">
+      <span class="env-name">Proof (via the structure of the group algebra).</span>
+      <p>
     Since \(\mathbb{C}[G]\) is semisimple, write
     \[
       \mathbb{C}[G] \simeq \bigoplus_{i=1}^{s} \mathrm{M}_{n_i}(\mathbb{C})
       \qquad\text{(as algebras).}
     \]
     Here \(W_1,\dots,W_s\) are the simple \(\mathbb{C}[G]\)-modules, one for each factor, so
-    \(s = \#\mathrm{Irr}(G)\) and \(\dim W_i = n_i\).
-    <p><strong>Step I.</strong> Every simple \(\mathbb{C}[G]\)-module is isomorphic to one of
+    \(s = \#\mathrm{Irr}(G)\) and \(\dim W_i = n_i\).<p><strong>Step I.</strong> Every simple \(\mathbb{C}[G]\)-module is isomorphic to one of
       the \(W_i\). Indeed, for \(0 \neq w \in W\) the map
       \(\mathbb{C}[G] \to W\), \(a \mapsto aw\), is a nonzero homomorphism of \(\mathbb{C}[G]\)-modules and
       hence surjective (\(W\) is simple); so \(W\) is a quotient of
@@ -902,7 +913,9 @@
     </ol>
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     (1) By counting dimensions it suffices to show that \(T\) is injective. If
     \(\sum_g a_g g \in \ker T\), then \(\sum_g a_g \rho_i(g)\) acts as zero on \(V_i\) for
     every \(i\). Taking the direct sum, it acts as zero on \(V_{\mathrm{reg}}\), i.e.
@@ -927,8 +940,7 @@
       \lambda_j = \frac{|G|}{\dim V_j}\cdot\frac{\dim V_i}{|G|}
       \bigl\langle \overline{\chi_i},\overline{\chi_j}\bigr\rangle = \delta_{ij} .
     \]
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env rem" id="e43"><span class="env-name">3.6. Remark.</span>
     The elements \(e_i\) satisfy
@@ -965,7 +977,9 @@
     Let \(V \in \mathrm{Irr}(G)\). Then \(\dim V\) divides \(|G|\).
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     The idea is to prove that \(|G|/\dim V\) is an algebraic integer. For a conjugacy
     class \(C\) put \(e_C = \sum_{g\in C} g \in Z(\mathbb{C}[G])\). On \(V\) the element \(e_C\) acts
     by the scalar
@@ -993,14 +1007,15 @@
     (a sum of products of algebraic integers, \(\overline{\chi_V(C)}\) being a sum of
     roots of unity). Since moreover \(|G|/\dim V \in \mathbb{Q}\), it follows that
     \(|G|/\dim V \in \mathbb{Z}\).
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env thm" id="e46"><span class="env-name">4.2. Theorem.</span>
     Let \(V \in \mathrm{Irr}(G)\). Then \(\dim V\) divides \([G : Z(G)]\).
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     The idea is that for \(g \in Z(G)\), \(\rho(g) \in \operatorname{End}_G(V) \simeq \mathbb{C}\,\mathrm{id}_V\), so
     that \(\rho(g)\) is a scalar; one then applies <a href="#e45">Theorem 4.1</a> to a
     suitable tensor power and divides by the size of a diagonal subgroup.
@@ -1030,8 +1045,7 @@
     For a prime \(\ell\) this gives \((m-1)\,v_\ell(z) \le m\,v_\ell(a)\) for every \(m\),
     hence \(v_\ell(z) \le v_\ell(a)\) (divide by \(m\) and let \(m \to \infty\)); thus
     \(z \mid a\), i.e.\ \(\dim V \mid [G:Z(G)]\).
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env rem" id="e47"><span class="env-name">4.3. Remark.</span>
     If \(A \trianglelefteq G\) is abelian and \(V \in \mathrm{Irr}(G)\) with \(A\) acting on \(V\)
@@ -1045,7 +1059,9 @@
     A group of order \(p^{2}\) is abelian.
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Write \(p^{2} = \sum_{i=1}^{r} n_i^{2}\) with \(n_i = \dim V_i\). By <a href="#e45">Theorem 4.1</a> each \(n_i\) divides \(p^{2}\), so \(n_i \in \{1,p\}\); and
     \(n_1 = 1\) because the trivial representation occurs. If some \(n_i = p\) with
     \(i \ge 2\), then
@@ -1054,8 +1070,7 @@
     \]
     a contradiction. Hence all \(n_i = 1\), i.e. every irreducible representation is
     \(1\)-dimensional, and \(G\) is abelian.
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env rem" id="e49"><span class="env-name">4.5. Remark (Solvable groups).</span>
     Recall that \(G\) is <strong>solvable</strong> if there is a chain
@@ -1086,13 +1101,14 @@
     \(\chi(C) = 0\) or \(\rho(C)\) is a scalar.
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Write \(n = \chi(1)\) and \(\chi(C) = \lambda_1 + \cdots + \lambda_n \in
     \mathbb{Z}[\zeta_{|G|}]\), where the \(\lambda_i\) are roots of unity. In particular
     \[
       |\chi(C)| \le n = \chi(1).
-    \]
-    <ul>
+    \]<ul>
       <li>If \(|\chi(C)| = n = \chi(1)\), then \(\lambda_1 = \cdots = \lambda_n\),
         so \(\rho(C)\) is a scalar.</li>
       <li>If \(|\chi(C)| &lt; n = \chi(1)\), put \(x = \chi(C)/\chi(1)\); we show
@@ -1118,7 +1134,9 @@
     scalar.
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Choose \(a,b \in \mathbb{Z}\) with \(a|C| + b\chi(1) = 1\). Then
     \[
       \frac{\chi(C)}{\chi(1)}
@@ -1126,11 +1144,11 @@
     \]
     since \(\frac{|C|}{\chi(1)}\chi(C) \in \overline{\mathbb{Z}}\) and
     \(\chi(C) \in \overline{\mathbb{Z}}\). Apply <a href="#e52">Lemma 4.8</a>.
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
-  <div class="proof"><span class="env-name">Proof of Burnside's theorem (<a href="#e51">Theorem 4.7</a>).</span>
-    <p><strong>Step I.</strong> We may assume \(Z(G) = 1\): otherwise \(Z(G)\) is abelian, hence
+  <div class="proof">
+      <span class="env-name">Proof of Burnside's theorem (<a href="#e51">Theorem 4.7</a>).</span>
+      <p><strong>Step I.</strong> We may assume \(Z(G) = 1\): otherwise \(Z(G)\) is abelian, hence
       solvable, and \(G/Z(G)\) is solvable by induction, so \(G\) is solvable.</p>
     <p><strong>Step II.</strong> There exists a conjugacy class \(C \neq \{1\}\) with
       \(|C| = p^{m}\). Indeed, each \(|C|\) divides \(|G| = p^{a}q^{b}\), so either
@@ -1203,10 +1221,11 @@
     \]
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Immediate from \(G = \bigsqcup_i g_iH\).
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env thm" id="e57"><span class="env-name">5.4. Proposition.</span>
     <ol class="paren">
@@ -1280,10 +1299,11 @@
     </ol>
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Both statements are special cases of the adjunction between extension and
-    restriction of scalars “from module theory”.
-    <p>(1)
+    restriction of scalars “from module theory”.<p>(1)
       \[
         \begin{gathered}
           \operatorname{Hom}_G\bigl(\mathbb{C}[G]\otimes_{\mathbb{C}[H]} W,\, V\bigr)
@@ -1355,7 +1375,9 @@
     \(h \mapsto \rho_W(s^{-1}hs)\) transported to \(sHs^{-1}\).
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Decompose \(G\) into \((K,H)\)-double cosets,
     \(G = \bigsqcup_{s \in K\backslash G/H} KsH\); then
     \(\mathbb{C}[G] = \bigoplus_{s}\mathbb{C}[KsH]\) is a direct sum of \(\mathbb{C}[K]\)-\(\mathbb{C}[H]\)-bimodules, so
@@ -1373,8 +1395,7 @@
       = \operatorname{Ind}_{K_s}^{K}\Bigl(s\otimes W\big|_{K_s}\Bigr).
     \]
     Summing over the (finitely many) double cosets gives the claim.
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env thm" id="e65"><span class="env-name">5.12. Corollary.</span>
     If \(H \trianglelefteq G\), then
@@ -1441,7 +1462,9 @@
     has dimension \(\le [G:A]\).
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Let \(V \in \mathrm{Irr}(G)\). Since \(A\) is abelian, \(V|_A = \bigoplus_i \chi_i\) with
     \(\chi_i\) one-dimensional characters of \(A\) (<a href="#e18">Proposition 1.18</a>). By Frobenius reciprocity,
     \[
@@ -1452,8 +1475,7 @@
     \[
       \dim V \le \dim \operatorname{Ind}_A^G \chi_1 = [G:A].
     \]
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env ex" id="e71"><span class="env-name">6.2. Example.</span>
     \(D_n\) has the cyclic subgroup \(C_n\) of index \(2\); hence all irreducible
@@ -1621,13 +1643,14 @@
     \(A \trianglelefteq G\) with \(A > Z(G)\).
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     \(G/Z(G)\) is supersolvable and nontrivial, so it has a nontrivial cyclic normal
     subgroup \(H\); let \(A \trianglelefteq G\) be its inverse image, so \(A/Z(G) = H\).
     Then \(A\) is normal in \(G\), \(A > Z(G)\), and \(A\) is abelian because \(A/Z(G)\) is
     cyclic and \(Z(G)\) is central.
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env def" id="e78"><span class="env-name">6.9. Definition (Monomial).</span>
     \(G\) is <strong>monomial</strong> if every irreducible representation is induced from a
@@ -1638,9 +1661,10 @@
     Supersolvable \(\Rightarrow\) monomial.
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
-    Let \(V \in \mathrm{Irr}(G)\). Induct on \(|G|\) and assume \(\ker \rho_V = 1\).
-    <p>If \(G\) is abelian, \(\checkmark\). If \(G\) is nonabelian, by <a href="#e77">Lemma 6.8</a> there is an abelian normal subgroup
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
+    Let \(V \in \mathrm{Irr}(G)\). Induct on \(|G|\) and assume \(\ker \rho_V = 1\).<p>If \(G\) is abelian, \(\checkmark\). If \(G\) is nonabelian, by <a href="#e77">Lemma 6.8</a> there is an abelian normal subgroup
       \(A \trianglelefteq G\) with \(A > Z(G)\) (if \(G = D_n\) one may take \(A = C_n\)).</p>
     <p>Write
       \[
@@ -1781,10 +1805,11 @@
     \]
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     A \(1\)-dimensional representation is realizable over \(k\) (this uses
-    \(k \supseteq \mathbb{Q}(\zeta_m)\)).
-    <p>In general one wants to find \(V_k\) with \(\chi_V = \chi_{V_k}\). By Brauer's
+    \(k \supseteq \mathbb{Q}(\zeta_m)\)).<p>In general one wants to find \(V_k\) with \(\chi_V = \chi_{V_k}\). By Brauer's
       theorem (<a href="#e81">Theorem 7.1</a>),
       \[
         \chi_V = \sum_H n_H\, \chi_{\operatorname{Ind}_H^G \psi_H},
@@ -1866,7 +1891,9 @@
     \(V^{G} \neq 0\).
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Regard \(V\) as a finite set on which \(G\) acts (\(\dim V = n\) gives
     \(|V| = p^{n}\), so \(p \mid |V|\)). By the orbit decomposition,
     \[
@@ -1875,19 +1902,19 @@
     \]
     so \(|V| \equiv |V^{G}| \pmod{p}\). Hence \(p \mid |V^{G}|\), and in particular
     \(V^{G} \neq 0\).
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env thm" id="e91"><span class="env-name">8.4. Corollary.</span>
     If \(G\) is a \(p\)-group, then \(\mathrm{Irr}_{\mathbb{F}_p}(G) = \{\mathbf{1}\}\).
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Let \(V \in \mathrm{Irr}_{\mathbb{F}_p}(G)\). By <a href="#e90">Lemma 8.3</a>,
     \(0 \neq V^{G} \subseteq V\) is a subrepresentation, so \(V = V^{G}\) and \(V\) is
     trivial: \(V = \mathbf{1}\).
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env ex" id="e92"><span class="env-name">8.5. Example (\(F = \mathbb{F}_p\), \(G = C_p = \langle x\rangle\)).</span>
     Put \(y = x-1\). In \(F[x]\) one has \(x^{p}-1 = (x-1)^{p} = y^{p}\), so
@@ -1960,7 +1987,9 @@
     \]
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Decompose \(F[G]\) into projective indecomposables:
     \[
       F[G] = \bigoplus_{V \in \mathrm{Irr}(G)} P(V)^{\oplus m_V},
@@ -1976,8 +2005,7 @@
       \end{aligned}
     \]
     But \(\operatorname{Hom}_G(F[G],W) \simeq W\), whose dimension is \(\dim W\); hence \(m_W = \dim W\).
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env def" id="e99"><span class="env-name">8.12. Definition (Grothendieck group).</span>
     Let \(R_F(G)\) be the Grothendieck group of finitely generated \(F[G]\)-modules: the
@@ -2055,15 +2083,16 @@
     \]
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     \(P\) is a direct summand of a free module \(k[G]^{n}\), say \(P = k[G]^{n}e\) with
     \(e = e^{2} \in \mathrm{M}_n(k[G])\). As \(A[G]\) is \(\mathfrak{m}\)-adically complete, the
     idempotent \(e\) lifts to an idempotent \(\widetilde{e} \in \mathrm{M}_n(A[G])\), and
     \(\widetilde{P} := A[G]^{n}\widetilde{e}\) is a projective \(A[G]\)-module with
     \(\widetilde{P}/\mathfrak{m}\widetilde{P} \simeq P\); any two such lifts are
     isomorphic.
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env ex" id="e108"><span class="env-name">8.21. Example.</span>
     <ol class="paren">
@@ -2103,7 +2132,9 @@
     </ol>
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     (1) is Maschke over \(k\): the averaging idempotent
     \(\varepsilon = \frac{1}{|G|}\sum_{g\in G} g \in k[G]\) (here \(1/|G|\) makes sense)
     splits every \(k[G]\)-linear surjection.
@@ -2111,8 +2142,7 @@
     \(A[G]\otimes_A M \to M\), \(g\otimes m \mapsto gm\), is split by
     \(m \mapsto \frac{1}{|G|}\sum_{g\in G} g\otimes g^{-1}m\), so \(M\) is a direct
     summand of the free \(A[G]\)-module \(A[G]\otimes_A M\) and hence projective.
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env rem" id="e110"><span class="env-name">8.23. Remark.</span>
     Both statements fail without the hypothesis \(p \nmid |G|\): for \(G = C_p\) and
@@ -2137,7 +2167,9 @@
     the representation theory of \(G\) over \(K\)</strong>.
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Since \(e\) and \(d\) are computed on the natural bases, and \(c\) factors through
     \(k\), one has \(d\circ e = c\). For the other composite, by <a href="#e105">Proposition 8.18</a>,
     \[
@@ -2148,8 +2180,7 @@
     \(\#\mathrm{Irr}_K(G) = \#\mathrm{Irr}_k(G) =: n\); moreover, for \(V \in \mathrm{Irr}_k(G)\) we get
     \(e(V) \in \mathrm{Irr}_K(G)\), so that \(\{\mathrm{Irr}_k(G)\} \leftrightarrow \{\mathrm{Irr}_K(G)\}\) and
     the three matrices coincide with the identity.
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env ex" id="e112"><span class="env-name">8.25. Example.</span>
     \(k = \mathbb{F}_3\), \(G = S_3\); the simple \(k\)-modules are \(\mathbf{1}_k\) and \(\mathrm{sgn}_k\), and
@@ -2206,7 +2237,9 @@
     </ol>
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     (1) Let \(V \in \mathrm{Irr}_K(G)\) and \(W \in \mathrm{Irr}_k(G)\). The entry \(E_{VW}\) is the
     multiplicity of \(V\) in \(e(P(W)) = [K\otimes_A\widetilde{P}(W)]\), so
     \[
@@ -2228,8 +2261,7 @@
     \]
     the last equality holding because \(P(W)\) is the projective cover of \(W\), so
     \(\dim_k\operatorname{Hom}_k(X,P(W))\) is the multiplicity of \(W\) in \(X\). Hence \(E = D^{T}\),
-    and then \(C = DE = DD^{T}\).
-    <p>(2) If \(d(W_K) = W_k\), then \(d\bigl(\operatorname{Ind}_H^G W_K\bigr) = \operatorname{Ind}_H^G W_k\); by the
+    and then \(C = DE = DD^{T}\).<p>(2) If \(d(W_K) = W_k\), then \(d\bigl(\operatorname{Ind}_H^G W_K\bigr) = \operatorname{Ind}_H^G W_k\); by the
       modular version of Brauer's theorem it is therefore enough to prove that \(d\) is
       surjective for \(G\) elementary. So let \(G = P\times P'\) with \(P\) a \(p\)-group and
       \(P'\) a \(p'\)-group, and let \(V \in \mathrm{Irr}_k(G)\). Then
@@ -2316,13 +2348,14 @@
     the virtual \(K\)-representation \(x\).
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     (\(\subseteq\)) Let \(g \in G_{\mathrm{sing}}\) and \(P \in P_k(G)\). One wants
     \(\chi_{e(P)}(g) = 0\). Since \(P|_{\langle g\rangle}\) is still projective, one may
     assume that \(G\) is cyclic, say \(G = H_p \times H_{p'}\); then the statement is
     checked directly.
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env def" id="e119"><span class="env-name">9.6. Definition (Brauer character).</span>
     Let \(V \in \mathrm{Rep}_k(G)\) and \(g \in G_{\mathrm{reg}}\). The eigenvalues
@@ -2391,7 +2424,9 @@
     \(p \nmid |G|\)); in general \(\langle\varphi_V,\varphi_V\rangle \neq 1\).
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p>
     Write \([P(V)] = \sum_U c_{VU}[U]\) in \(R_k(G)\). By <a href="#e121">Proposition 9.8</a>(3) and (6),
     \[
       \delta_{VW} = \dim\operatorname{Hom}_G\bigl(P(V),W\bigr)
@@ -2406,8 +2441,7 @@
       \qquad
       B = C^{-1} = \frac13\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
     \]
-   <span class="qed">∎</span>
-  </div>
+   <span class="qed">∎</span></div>
 
   <div class="env thm" id="e124"><span class="env-name">9.11. Theorem.</span>
     \(\{\varphi_V : V \in \mathrm{Irr}_k(G)\}\) is a basis of \(\mathrm{cf}(G_{\mathrm{reg}})\). In
@@ -2419,8 +2453,9 @@
     </ol>
   </div>
 
-  <div class="proof"><span class="env-name">Proof.</span>
-    <ul>
+  <div class="proof">
+      <span class="env-name">Proof.</span>
+      <p><ul>
       <li><strong>Linear independence</strong>: the projective characters give a dual basis,
         since by <a href="#e121">Proposition 9.8</a>(6)
         \(\langle \varphi_{P(V)},\varphi_W\rangle = \delta_{VW}\); hence if

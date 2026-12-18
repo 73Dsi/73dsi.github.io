@@ -94,7 +94,9 @@
           \end{array}\right.
       \]</div>
 
-    <div class="proof"><span class="env-name">解.</span>
+    <div class="proof">
+      <span class="env-name">解.</span>
+      <p>
       通过将后三个方程加上第一个方程的某倍，消去了第一个变量。因此原方程组等价于
       \[\left\{\!\!\!
           \begin{array}{cccccccc}
@@ -207,7 +209,9 @@
           \end{array}\right.\tag{$*$}
       \]</div></div>
 
-    <div class="proof"><span class="env-name">解.</span>
+    <div class="proof">
+      <span class="env-name">解.</span>
+      <p>
       当 \(a_{11}a_{22}-a_{12}a_{21}\ne 0\) 时，
       \[x_1=\frac{a_{11}b_2-a_{21}b_1}{a_{11}a_{22}-a_{12}a_{21}},\quad x_2=\frac{a_{22}b_1-a_{12}b_2}{a_{11}a_{22}-a_{12}a_{21}}.
       \]
@@ -291,7 +295,9 @@
     <div class="env thm" id="e13"><span class="env-name">命题2.6.</span>
       置换 \((i,j)\sigma\) 与 \(\sigma\) 的奇偶性不同。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       用同一个置换 \(\rho\) 分别右乘 \(\sigma\) 与 \((i,j)\sigma\)，两者的逆序数同时增加 \(\ell(\rho)\)，奇偶性之差不变，故不妨设 \(i&gt;j\)，且 \(\sigma^{-1}(i)=1\)、\(\sigma^{-1}(j)=n\)，则
       \[\begin{aligned}
       \sigma&amp;=\left(\begin{array}{ccccccc}
@@ -312,23 +318,26 @@
     <div class="env thm" id="e15"><span class="env-name">定理2.8.</span>
       置换 \(\sigma\) 是奇置换的充要条件是 \(\sigma\) 可被写成奇数个对换的乘积。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       这是前述命题的直接推论。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e16"><span class="env-name">定理2.9.</span>
       逆序数 \(\ell(\sigma)\) 是把 \(\sigma\) 写成最短相邻对换乘积的长度。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
-      设 \(s\) 是相邻对换，从前述命题的证明中不难得到 \(\ell(s\sigma)-\ell(\sigma)=\pm1\)。
-      <p>先证明最小性。设 \(\sigma\) 可被表为一系列相邻对换 \(s_1s_2\cdots s_{k}\) 的乘积，则
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
+      设 \(s\) 是相邻对换，从前述命题的证明中不难得到 \(\ell(s\sigma)-\ell(\sigma)=\pm1\)。<p>先证明最小性。设 \(\sigma\) 可被表为一系列相邻对换 \(s_1s_2\cdots s_{k}\) 的乘积，则
       \[\ell(\sigma)=\ell(s_1s_2\cdots s_{k})\le 1+\ell(s_2\cdots s_{k})\le\cdots\le k.
       \]</p>
       <p>为证明存在性，对 \(\sigma\) 进行冒泡排序：若 \(\sigma\) 中存在相邻逆序对，就右乘一个相邻对换将其消去。由于每步操作恰好使逆序数减少1，因此恰存在 \(k:=\ell(\sigma)\) 个相邻对换 \(s_1,s_2,\ldots,s_{k}\)，使
       \[\sigma=(s_1s_2\cdots s_{k})^{-1}=s_ks_{k-1}\cdots s_1.
       \]
       其中最后一步是因为对相邻对换 \(s\) 有 \(s^{-1}=s\)。证毕。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></p></div>
 
     <div class="env def" id="e17"><span class="env-name">定义2.10.</span>
       引入 <em>\(n\) 阶行列式</em>：
@@ -385,7 +394,9 @@
     <div class="env thm" id="e22"><span class="env-name">命题3.1.</span>
       在行列式中交换两行，行列式变号。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       变换后的行列式等于
       \[\begin{aligned}
           &amp;\phantom{=}\ \sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma)}a_{1\sigma(1)}\cdots a_{i\sigma(j)}\cdots a_{j\sigma(i)}\cdots a_{n\sigma(n)}\\
@@ -401,7 +412,9 @@
     <div class="env thm" id="e24"><span class="env-name">命题3.3.</span>
       将行列式的某一行乘以 \(k\) 倍，则行列式的值也变为 \(k\) 倍。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       变换后的行列式等于
       \[\begin{aligned}
           &amp;\phantom{=}\ \sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma)}a_{1\sigma(1)}\cdots ka_{i\sigma(i)}\cdots a_{n\sigma(n)}\\
@@ -441,7 +454,9 @@
       \end{vmatrix}.
       \end{aligned}\]</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       直接用定义展开即可。
       <span class="qed">∎</span></div>
 
@@ -473,7 +488,9 @@
     <div class="env thm" id="e30"><span class="env-name">命题3.9.</span>
       \(|\boldsymbol{A}|=|\boldsymbol{A}^{\mathrm T}|\)。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       直接用定义展开，
       \[\begin{aligned}
       |\boldsymbol{A}|&amp;=\sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma)}a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)}\\
@@ -504,7 +521,9 @@
       \end{vmatrix}.
       \]</div>
 
-    <div class="proof"><span class="env-name">解.</span>
+    <div class="proof">
+      <span class="env-name">解.</span>
+      <p>
       一套小连招
       \[\begin{aligned}
       &amp;\begin{vmatrix}
@@ -552,7 +571,9 @@
       \end{vmatrix},\quad k\ne \lambda,\quad n\geqslant 2.
       \]</div>
 
-    <div class="proof"><span class="env-name">解.</span>
+    <div class="proof">
+      <span class="env-name">解.</span>
+      <p>
       观察到行列式每行之和相等，因此考虑把第2到 \(n\) 列都加到第1列，得到
       \[\begin{vmatrix}
           k+(n-1)\lambda&amp;\lambda&amp;\cdots&amp;\lambda\\
@@ -586,7 +607,9 @@
       \end{vmatrix}.
       \]</div>
 
-    <div class="proof"><span class="env-name">解.</span>
+    <div class="proof">
+      <span class="env-name">解.</span>
+      <p>
       将第2到4行分别乘适当的系数后减到第1行，使行列式成为下三角：
       \[\begin{vmatrix}
           1&amp;1&amp;1&amp;1\\
@@ -628,14 +651,15 @@
           &amp;=\sum_{k=1}^na_{kj}A_{kj},\quad \forall j=1,2,\ldots,n.
       \end{aligned}\]</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
-      只证明第一个式子。右边共有 \(n\times (n-1)!=n!\) 项，与左边相当，且都是每行每列只取一个元素的乘积。因此只需判断每一项前的符号是否对应相同。
-      <p>考虑特殊情况 \(a_{nn}A_{nn}=a_{nn}M_{nn}\) 中的项。注意
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
+      只证明第一个式子。右边共有 \(n\times (n-1)!=n!\) 项，与左边相当，且都是每行每列只取一个元素的乘积。因此只需判断每一项前的符号是否对应相同。<p>考虑特殊情况 \(a_{nn}A_{nn}=a_{nn}M_{nn}\) 中的项。注意
       \[a_{nn}A_{nn}=a_{nn}\sum_{\sigma\in\mathfrak S_{n-1}}(-1)^{\ell(\sigma)}a_{1\sigma(1)}\cdots a_{n-1\sigma(n-1)}=\sum_{\substack{\sigma\in\mathfrak S_n\\\sigma(n)=n}}a_{1\sigma(1)}\cdots a_{n-1\sigma(n-1)}a_{nn},
       \]
       因此 \(a_{nn}A_{nn}\) 确与 \(|\boldsymbol A|\) 中对应相同。</p>
       <p>考虑一般情形 \(a_{ik}A_{ik}\) 中的项。经过一系列交换相邻两行（列）的操作，可以化归为上种情形。注意到符号变为 \((-1)^{(n-i)+(n-j)}=(-1)^{i+j}\)，因此一般情形也成立，证毕。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e36"><span class="env-name">推论4.4.</span>
       设 \(\boldsymbol{A}=(a_{ij})_{n\times n}\in\mathrm{M}_{n}(\mathbb{F})\)，则
@@ -659,7 +683,9 @@
       \end{vmatrix}.
       \]</div>
 
-    <div class="proof"><span class="env-name">解.</span>
+    <div class="proof">
+      <span class="env-name">解.</span>
+      <p>
       按第1列展开，得到
       \[\begin{vmatrix}
           0&amp;2&amp;3&amp;4\\
@@ -686,7 +712,9 @@
       \end{vmatrix}=\prod_{i&lt;j}(a_j-a_i).
       \]</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       对任意 \(i=2,\ldots,n\)（从最后一行开始往前做），从第 \(i\) 行减去第 \((i-1)\) 行的 \(a_1\) 倍，得到原行列式等于
       \[\begin{vmatrix}
           1&amp;1&amp;1&amp;\cdots&amp;1\\
@@ -735,7 +763,9 @@
       \]
       表示 \(\boldsymbol{A}\) 中取 \(i_1,\ldots,i_k\) 行与 \(j_1,\ldots,j_k\) 列交叉处元素的 \(k\times k\) 行列式（称为 \(\boldsymbol{A}\) 的一个<em>子式</em>）。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       与按某一行（列）展开的证明大同小异。
       <span class="qed">∎</span></div>
 
@@ -760,7 +790,9 @@
       \]
       其中分子的行列式为系数行列式的第 \(k\) 列替换为 \(b_1,\ldots,b_n\)。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       对系数矩阵 \(\boldsymbol{A}:=(a_{ij})_{n\times n}\) 作初等行变换变为阶梯形矩阵。由于初等变换不改变行列式是否为零，因此变换一定得到一个对角线非零的上三角矩阵。根据Gauß消元法，原方程有唯一解。将诸 \(x_i\) 代入验证第 \(k\) 个式子：
       \[\frac1{|\boldsymbol{A}|}\sum_{i=1}^na_{ki}x_i=\frac1{|\boldsymbol{A}|}\sum_{i=1}^na_{ki}\sum_{j=1}^n b_jA_{ji}=\frac1{|\boldsymbol{A}|}\sum_{j=1}^n b_j\sum_{i=1}^na_{ki}A_{ji}=b_k,
       \]

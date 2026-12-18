@@ -168,7 +168,8 @@
     <div class="env thm" id="e19"><span class="env-name">定理3.5.</span>
       设 \(f\colon \Omega\subseteq \mathbb{R}^n\to \mathbb{R}^m\)，\(g\colon U\subseteq \mathbb{R}^m\to\mathbb{R}^k\)．设 \(f\) 在 \(\Omega\) 上于 \(a\) 点处连续，又设存在 \(a\) 的邻域 \(V\)，使得 \(f(V\cap\Omega)\subseteq U\)，且 \(g\) 在 \(U\) 上于 \(b=f(a)\) 处连续，那么 \(g\circ f\) 在 \(\Omega\) 上于 \(a\) 点连续．简而言之，连续性在复合下保持．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>任取序列 \(\{x^k\}\subseteq \Omega\)，满足 \(\lim\limits_{k\to\infty}x^k=a\)．存在 \(k_0\in\mathbb{N}\)，使得当 \(k\ge k_0\) 时，\(x^k\in V\cap \Omega\)，则 \(f(x^k)\in U\)，从而
       \[(g\circ f)(x^k)=g(f(x^k))\]
       在 \(k\ge k_0\) 时有定义．连续性给出 \(f(x^k)\to f(a)\)，则 \(g(f(x^k))\to g(f(a))=g(b)\)．序列刻画给出 \(g\circ f\) 在 \(a\) 点连续．<span class="qed">∎</span></p></div>
@@ -202,7 +203,8 @@
     <div class="env thm" id="e28"><span class="env-name">定理4.2（连续的拓扑刻画）.</span>
       设 \(f\colon \Omega\subseteq \mathbb{R}^n\to U\subseteq \mathbb{R}^m\)，则 \(f\in C(\Omega)\) 当且仅当任给 \(U\) 中的开集 \(A\)，\(f^{-1}(A)\) 是 \(\Omega\) 中的开集．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>\((\Leftarrow)\) 对任意 \(a\in\Omega\)，记 \(b=f(a)\)．任取 \(\epsilon&gt;0\)，取 \(U\) 上的开集 \(A_\epsilon=B(b,\epsilon)\cap U\)，则 \(f^{-1}(A_\epsilon)\) 是 \(\Omega\) 上的开集，即 \(f^{-1}(A_\epsilon)=O_\epsilon\cap \Omega\)，其中 \(O_\epsilon\) 是开集．注意 \(a\in f^{-1}(A_\epsilon)\)，则存在 \(\delta&gt;0\)，使得 \(B(a,\delta)\subseteq O_\epsilon\)，从而对任意 \(x\in B(a,\delta)\cap\Omega\)，有 \(f(x)\in A_\epsilon\)，这是连续的定义．</p>
       <p>\((\Rightarrow)\) 对任意 \(U\) 上的开集 \(A=O\cap U\)，其中 \(O\) 是开集．取 \(a\in f^{-1}(A)\)，则 \(b=f(a)\in O\) 开集，从而存在 \(r&gt;0\) 使得 \(B(b,r)\subseteq O\)．由 \(f\) 在 \(a\) 的连续性，存在 \(\delta_a&gt;0\)，使得 \[B(a,\delta_a)\cap\Omega\subseteq f^{-1}(B(b,r))\subseteq f^{-1}(A).\] 从而
       \[
@@ -230,7 +232,8 @@
     <div class="env thm" id="e32"><span class="env-name">命题4.6.</span>
       Hölder 连续能推出一致连续，但反之不然．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>对任意 \(\epsilon&gt;0\)，取 \(\delta=(\epsilon/C_\alpha)^{1/\alpha}\)，可以验证一致连续．</p>
       <p>取函数 \(f(x)=1/\ln(1/x)\)，\(x\in(0,1/2]\)；\(f(0)=0\)，它一致连续但不 Hölder 连续．<span class="qed">∎</span></p></div>
 
@@ -246,7 +249,8 @@
     <div class="env thm" id="e36"><span class="env-name">定理4.10（Banach 压缩映射原理）.</span>
       设 \(F\) 是 \(\mathbb{R}^n\) 中的非空闭集，设 \(g\) 是 \(F\) 到自身的压缩映射，则 \(g\) 在 \(F\) 上有且仅有一个不动点．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>任取 \(x^0\in F\)，定义 \(x^{k+1}=g(x^k)\)．断言 \(\{x^k\}\) 在 \(F\) 中收敛到 \(a\)，且 \(a\) 就是不动点．</p>
       <p>用归纳法得到
       \[\lVert x^{k+1}-x^k\rVert\le \lambda^k\lVert x^1-x^0\rVert,\]
@@ -273,7 +277,8 @@
     <div class="env thm" id="e39"><span class="env-name">定理5.1.</span>
       设 \(f\in C(\Omega)\)，则任给 \(K\subseteq \Omega\) 是紧集，\(f(K)\) 是紧的．换句话说，紧集的连续像是紧的．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>我们将利用紧集的序列刻画．任取 \(\{y^p\}\in f(K)\)，且 \(\{x^p\}\subseteq K\) 使得 \(y^p=f(x^p)\)．</p>
       <p>由 \(K\) 的紧性，存在子列 \(\{x^{\varphi(p)}\}\) 收敛于 \(a\in K\)，那么由连续性，\(\{f(x^{\varphi(p)})\}\) 收敛于 \(f(a)\in f(K)\)，这是 \(\{y^p\}\) 的子列．<span class="qed">∎</span></p></div>
 
@@ -286,13 +291,15 @@
     <div class="env thm" id="e42"><span class="env-name">定理5.4.</span>
       紧集 \(K\) 上的连续映射在 \(K\) 上一致连续．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>设 \(f\in C(K)\) 在 \(K\) 上不一致连续，即存在 \(\epsilon&gt;0\)，使得对任意 \(\delta&gt;0\)，存在 \(x,y\in K\)，使得 \(\lVert x-y\rVert\le\delta\) 但 \(\lVert f(x)-f(y)\rVert\ge \epsilon\)．令 \(\delta=1/2^k\)，得到两个序列 \(\{x^k\}\)，\(\{y^k\}\)．由 \(K\) 的紧性，存在 \(\{x^{\varphi(k)}\}\) 收敛于 \(a\in K\)，用三角不等式得到 \(\{y^{\varphi(k)}\}\) 也收敛于 \(a\in K\)．那么 \(\{f(x^{\varphi(k)})\}\) 与 \(\{f(y^{\varphi(k)})\}\) 都收敛于 \(f(a)\)，矛盾．<span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e43"><span class="env-name">定理5.5.</span>
       \(\mathbb{R}^n\) 上的所有范数两两等价．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>只需证明所有范数 \(N(x)\) 都与 Euclid 范数等价．我们想证明以下映射连续：\[\mathcal N\colon (\mathbb{R}^n,\lVert\cdot\rVert_2)\to \mathbb{R},\quad x\mapsto N(x).\] 注意到 \(|N(x)-N(y)|\le N(x-y)\)，因此只需估计 \(N(x)\)．
       \[
       N(x)=N\Biggl(\sum_{i=1}^n x_ie_i\Biggr)\le \sum_{i=1}^n|x_i|N(e_i)\le \Biggl(\sum_{i=1}^n|x_i|^2\Biggr)^{1/2}\Biggl(\sum_{i=1}^nN(e_i)^2\Biggr)^{1/2}=M\lVert x\rVert_2,
@@ -307,7 +314,8 @@
     <div class="env thm" id="e44"><span class="env-name">定理5.6（代数基本定理）.</span>
       设 \(P\in\mathbb{C}[z]\)，\(\deg P\ge 1\)，则存在 \(z_0\in\mathbb{C}\) 使得 \(P(z_0)=0\)．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>设 \(\deg P=m\)，\(T=\lVert P\rVert\colon \mathbb{C}\to\mathbb{R}_{\ge 0}\)，反设对任意 \(z\in\mathbb{C}\simeq\mathbb{R}^2\)，\(T(z)&gt;0\)．</p>
       <p>显然 \(T\in C(\mathbb{C})\)，且 \(\lim\limits_{\lVert z\rVert\to\infty}T(z)=+\infty\)，那么对任意 \(M&gt;0\)，存在 \(A&gt;0\) 使得对任意 \(|z|\ge A\)，\(T(z)\ge M\)．取 \(M_0=T(0)+1\)，得到 \(A_0\)．考虑 \(K=\bar B(0,A_0)\)，则存在 \(z_0\in K\) 使得 \(T(z_0)=\min\limits_{K}T(z)&gt;0\)，显然这也是 \(T\) 在 \(\mathbb{C}\) 上的最小值．</p>
       <p>记
@@ -325,7 +333,8 @@
     <div class="env thm" id="e45"><span class="env-name">定理5.7.</span>
       实对称矩阵一定可以相似对角化．</div>
 
-    <div class="proof"><span class="env-name">证明概要.</span>
+    <div class="proof">
+      <span class="env-name">证明概要.</span>
       <p>关键在于证明存在实特征值．令 \(E(x)=x^{\mathrm{T}}\boldsymbol{A}x\)，存在 \(x_0\in S=\{\lVert x\rVert=1\}\) 使得 \(E(x_0)=\max\limits_SE(x)\)，可以证明 \(x_0\) 是 \(\boldsymbol A\) 的特征向量．<span class="qed">∎</span></p></div>
 
     <h3 id="s6">6. 道路连通性和连续映射</h3>
@@ -348,7 +357,8 @@
     <div class="env thm" id="e51"><span class="env-name">定理6.6.</span>
       若 \(\Omega\subseteq\mathbb{R}^n\) 是开集，则 \(\text{折线连通}\iff\text{道路连通}\iff\text{连通}\)．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>我们证明 \(\text{道路连通}\Longrightarrow\text{连通}\)．反设非空真子集 \(U\subset \Omega\) 既开又闭．取 \(x\in U\)，\(y\in \Omega\setminus U\) 以及道路 \(\gamma\colon[0,1]\to \Omega\)，\(\gamma(0)=x\)，\(\gamma(1)=y\)．那么 \(V=\gamma^{-1}(U)\) 是 \([0,1]\) 中既开又闭的集合，但 \(0\in V\)，\(1\notin V\)，与 \([0,1]\) 的连通性矛盾．</p>
       <p>我们再证明 \(\text{道路连通}\Longrightarrow\text{折线连通}\)．</p>
       <p>任给 \(A,B\in\Omega\)，存在道路 \(\gamma\colon[0,1]\to\Omega\)，使得 \(\gamma(0)=A\)，\(\gamma(1)=B\)．那么 \(K=\gamma([0,1])\) 作为紧集 \([0,1]\) 的连续像，也是紧的．存在 Lebesgue 数 \(\epsilon&gt;0\)，使得对任意 \(P\in K\)，\(\bar B(P,\epsilon)\subseteq\Omega\)．</p>
@@ -368,7 +378,8 @@
     <div class="env thm" id="e53"><span class="env-name">定理6.8.</span>
       道路连通集的连续像是道路连通的．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>连续映射的复合也是连续映射．<span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e54"><span class="env-name">推论6.9（介值定理）.</span>

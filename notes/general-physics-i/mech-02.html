@@ -115,7 +115,9 @@
       \[E=\frac{1}{2}m\dot x^2+V(x)\]
       是一个守恒量。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       求导
       \[\frac{\mathrm{d} E}{\mathrm{d} t}=m\dot x\ddot x+\frac{\mathrm{d} V}{\mathrm{d} x}\frac{\mathrm{d} x}{\mathrm{d} t}=\dot x(m\ddot x-F)=0,\]
       所以 \(E\) 是守恒量。
@@ -124,7 +126,9 @@
     <div class="env thm" id="e7"><span class="env-name">命题1.7.</span>
       若粒子只受一个一维保守力，我们有算法解出 \(x(t)\)。</div>
 
-    <div class="proof"><span class="env-name">物理学家的解.</span>
+    <div class="proof">
+      <span class="env-name">物理学家的解.</span>
+      <p>
       根据能量守恒，
       \[\frac{\mathrm{d} x}{\mathrm{d} t}=\pm\sqrt{\frac{2}{m}\bigl(E-V(x)\bigr)}.\]
       那么就有
@@ -167,7 +171,9 @@
     <div class="env thm" id="e10"><span class="env-name">命题1.10.</span>
       稳定平衡点 \(x_0\) 附近的运动都是简谐振子。</div>
 
-    <div class="proof"><span class="env-name">物理学家的证明.</span>
+    <div class="proof">
+      <span class="env-name">物理学家的证明.</span>
+      <p>
       不妨设 \(x_0=0\)。条件给出 \(V(0)=0\)，\(V'(0)=0\)，Taylor 展开给出
       \[V(x)=\frac{1}{2}V''(0)x^2+O(x^3),\]
       其中 \(V''(0)>0\)。忽略小量后与简谐振子的势能项 \(V=kx^2/2\) 相同。
@@ -224,8 +230,9 @@
       \[E=T(\vec x)+V(\vec x)\]
       是一个守恒量的充要条件是 \(\vec F\) 为保守力。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
-      <p>(⇐) 求导
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>\((\Leftarrow)\) 求导
       \[\begin{aligned}
       \frac{\mathrm{d} E}{\mathrm{d} t}&=m(\dot x_1\ddot x_1 +\dot x_2 \ddot x_2 +\dot x_3 \ddot x_3 )\\
       &+\frac{\partial V}{\partial x_1}\dot x_1+\frac{\partial V}{\partial x_2}\dot x_2 +\frac{\partial V}{\partial x_3}\dot x_3 \\
@@ -233,7 +240,7 @@
       &=\dot {\vec x}\cdot(m\ddot {\vec x}-\vec F)=0,
       \end{aligned}\]
       所以 \(E\) 是守恒量。</p>
-      <p>(⇒) 考虑粒子从点 \(\vec x(t_1)\) 到点 \(\vec x(t_2)\) 沿曲线 \(C\) 运动，做的<em>功</em>为
+      <p>\((\Rightarrow)\) 考虑粒子从点 \(\vec x(t_1)\) 到点 \(\vec x(t_2)\) 沿曲线 \(C\) 运动，做的<em>功</em>为
       \[W=\int_C\vec{F}(\vec x)\cdot\mathrm{d}\vec x=\int_{t_1}^{t_2}\vec F\bigl(\vec x(t)\bigr)\cdot\frac{\mathrm{d} \vec x}{\mathrm{d} t}\mathrm{d} t=\int_{t_1}^{t_2}m\ddot{\vec x}\cdot\dot{\vec x}\mathrm{d} t=T\bigl(\vec x(t_2)\bigr)-T\bigl(\vec x(t_1)\bigr),\]
       即终点与起点的动能之差。根据能量守恒，有
       \[\int_C\vec{F}(\vec x)\mathrm{d}\vec x=W=V\bigl(x(t_1)\bigr)-V\bigl(x(t_2)\bigr),\]
@@ -242,7 +249,7 @@
       \frac{\partial V}{\partial x_i}&=\lim_{t\to 0}\frac{1}{t}\bigl(V(\vec x+t\hat e_i)-V(\vec x)\bigr)\\&=-\lim_{t\to 0}\frac{1}{t}\int_0^t \vec F(\vec x+\tau\hat e_i)\cdot\hat e_i\mathrm{d} \tau=-\lim_{t\to 0}\frac{1}{t}\int_0^t F_i(\vec x+\tau \hat e_i)\mathrm{d} \tau =-F_i(x),
       \end{aligned}\]
       因此 \(\nabla V=-\vec F\)。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e16"><span class="env-name">定理2.3.</span>
       存在标量函数 \(V\) 使得 \(\vec F(\vec x)=-\nabla V\) 的充要条件是<em>旋度</em> \(\nabla\times \vec F=0\)，其中
@@ -252,25 +259,28 @@
         F_1&F_2&F_3
       \end{vmatrix}=\Bigl(\frac{\partial F_3}{\partial x_2}-\frac{\partial F_2}{\partial x_3},\ \frac{\partial F_1}{\partial x_3}-\frac{\partial F_3}{\partial x_1},\ \frac{\partial F_2}{\partial x_1}-\frac{\partial F_1}{\partial x_2}\Bigr).\]</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
-      <p>(⇒) 直接计算
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>\((\Rightarrow)\) 直接计算
       \[\nabla\times (\nabla V)=\begin{vmatrix}
         \hat e_1&\hat e_2&\hat e_3\\
         {\partial}/{\partial x_1}&{\partial}/{\partial x_2}&{\partial}/{\partial x_3}\\
         {\partial V}/{\partial x_1}&{\partial V}/{\partial x_2}&{\partial V}/{\partial x_3}
       \end{vmatrix}=0.\]</p>
-      <p>(⇐) 对 \(x\in\mathbb{R}^3\)，记 \(C_{\vec x}\) 是一条从原点到点 \(\vec x\) 的路径，定义
+      <p>\((\Leftarrow)\) 对 \(x\in\mathbb{R}^3\)，记 \(C_{\vec x}\) 是一条从原点到点 \(\vec x\) 的路径，定义
       \[V(\vec x)=-\int_{C_{\vec x}}\vec F\cdot\mathrm{d}\vec x.\]
       只需证明 \(V\) 的定义不依赖于路径选取，即对任意闭合曲线 \(C\)，有
       \[\int_C\vec F\cdot\mathrm{d}\vec x=0,\]
       这是 Stokes 定理的推论。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e17"><span class="env-name">定理2.4（Stokes）.</span>
       对 \(\mathbb{R}^3\) 中的光滑曲面 \(\Sigma\)，其边界 \(\partial\Sigma\) 是一个闭合曲线（取定向使得 \(\Sigma\) 在 \(\partial\Sigma\) 左边），那么
       \[\int_{\partial\Sigma}\vec F\cdot\mathrm{d}\vec x=\int_{\Sigma}(\nabla\times \vec F)\cdot\vec n\mathrm{d} s.\]</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       严格的证明很复杂，请参考叶东老师在数学分析III课程中的讲解。
       <span class="qed">∎</span></div>
 
@@ -282,7 +292,8 @@
     <div class="env thm" id="e19"><span class="env-name">例3.2.</span>
       万有引力和 Coulomb 力是中心力、保守力，且势能只与和中心点的距离有关。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>这两个力根据定义都是中心力，不妨下面只考虑万有引力。</p>
       <p>设质量为 \(M\) 的固定点为原点，质量为 \(m\) 的粒子到其的距离为 \(r\)，记 \(\hat r\) 为原点指向粒子方向的单位向量，\(G\) 为万有引力常数，则
       \[\vec F=-\frac{GMm}{r^2}\hat r.\]
@@ -293,7 +304,7 @@
       其中第二个等号是因为注意 \(r=(x_1^2+x_2^2+x_3^2)^{1/2}\)，因此对 \(i=1,2,3\)，
       \[\frac{\partial r}{\partial x_i}=\frac{2x_i}{2(x_1^2+x_2^2+x_3^2)^{1/2}}=\frac{x_i}{r}.\]
       这就证明了万有引力是保守力，且势能只与 \(r\) 有关。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></p></div>
 
     <div class="env rem" id="e20"><span class="env-name">注记3.3.</span>
       我们一般称 \(\phi(r)=-GM/r\) 为<em>引力势</em>。</div>
@@ -305,7 +316,9 @@
     <div class="env thm" id="e22"><span class="env-name">定理3.5.</span>
       质量为 \(M\) 的球对称物体对外的引力等于球心质量为 \(M\) 的粒子产生的引力。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       设球的半径为 \(R\)、密度为 \(\rho(\vec x)\)。记 \(\vec x\) 的球坐标表示为 \((x,\theta,\phi)\)，那么由对称性，\(\rho(\vec x)=\rho(x)\)。所以
       \[\begin{aligned}
       M&=\int_{|\vec x|\le R}\rho(\vec x)\mathrm{d} x_1\mathrm{d} x_2\mathrm{d} x_3\\
@@ -370,7 +383,9 @@
       \[E=\frac{1}{2}m|\dot{\vec x}|^2+q\phi(\vec x)\]
       守恒，其中<em>电势能</em> \(\phi(\vec x)\) 满足 \(\mathbf E=-\nabla\phi\)。</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
+      <p>
       Maxwell 方程给出 \(\nabla\times \mathbf E=0\)，因此电势能的定义合理。求导
       \[\frac{\mathrm{d} E}{\mathrm{d} t}=m\dot{\vec x}\ddot{\vec x}+q\nabla\phi\cdot \dot{\vec x}=\dot{\vec x}\cdot (\vec F-q\mathbf E)=\dot{\vec x}\cdot( q\dot{\vec x}\times \mathbf B)=q(\dot{\vec x} \times \dot{\vec x})\cdot \mathbf B=0,\]
       最后一步用到了混合积的性质。
@@ -379,7 +394,9 @@
     <div class="env thm" id="e29"><span class="env-name">命题4.6.</span>
       若粒子在均匀静电场 \(\mathbf E\) 中运动，我们有算法可以解出 \(\vec x\)。</div>
 
-    <div class="proof"><span class="env-name">解.</span>
+    <div class="proof">
+      <span class="env-name">解.</span>
+      <p>
       不妨设 \(\mathbf E=(E,0,0)\)，那么 Newton 第二定律给出 \(m\ddot{\vec x}=\vec F=q\mathbf E\)，即
       \[\begin{cases}
       m\ddot x_1=qE,\\
@@ -394,7 +411,9 @@
     <div class="env thm" id="e30"><span class="env-name">命题4.7.</span>
       若粒子在均匀静磁场 \(\mathbf B\) 中运动，我们有算法可以解出 \(\vec x\)。</div>
 
-    <div class="proof"><span class="env-name">解.</span>
+    <div class="proof">
+      <span class="env-name">解.</span>
+      <p>
       不妨设 \(\mathbf B=(0,0,B)\)，那么 Newton 第二定律给出 \(m\ddot{\vec x}=\vec F=q\dot {\vec x}\times \mathbf B\)，即
       \[\begin{cases}
       m\ddot x_1=qB\dot x_2,\\

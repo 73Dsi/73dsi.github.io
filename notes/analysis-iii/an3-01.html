@@ -183,7 +183,8 @@
     <div class="env thm" id="e22"><span class="env-name">定理2.7.</span>
       \(\mathbb{R}^n\) 上的所有范数两两等价．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>我们之后会证明这个定理．<span class="qed">∎</span></p></div>
 
     <div class="env rem" id="e23"><span class="env-name">注记2.8.</span>
@@ -215,7 +216,8 @@
       \]
       等号成立当且仅当 \(x\) 与 \(y\) 线性相关．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>考虑辅助二次函数 \(P(\lambda)=\lVert x+\lambda y\rVert^2=\lVert x\rVert^2+2\lambda\langle x,y\rangle+\lambda^2\lVert y\rVert^2\)，其判别式
       \[\Delta=4\langle x,y\rangle ^2-4\lVert x\rVert^2\lVert y\rVert^2\le 0,\]
       得证．取等条件的验证是容易的．<span class="qed">∎</span></p></div>
@@ -223,7 +225,8 @@
     <div class="env thm" id="e27"><span class="env-name">命题3.4.</span>
       内积空间诱导一个范数 \(\lVert x\rVert=\sqrt{\langle x,x\rangle}\)，从而自动是一个赋范线性空间．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>只验证三角不等式．根据 Cauchy–Schwarz 不等式，
       \[\lVert x+y\rVert^2=\langle x+y,x+y\rangle =\lVert x\rVert^2+\lVert y\rVert^2+2\langle x,y\rangle\le \lVert x\rVert^2+\lVert y\rVert^2+2\lVert x\rVert\lVert y\rVert=(\lVert x\rVert+\lVert y\rVert)^2.\]
       等号成立当且仅当 \(x\) 与 \(y\) 正向线性相关．<span class="qed">∎</span></p></div>
@@ -258,7 +261,8 @@
     <div class="env thm" id="e35"><span class="env-name">命题4.5（Bolzano–Weierstrass）.</span>
       \(\mathbb{R}^n\) 中任意有界序列必有收敛子列．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>\(\mathbb{R}^n\) 中有界序列的每个分量序列都有界．逐个取收敛子列，\(n\) 次操作后每个分量都收敛，对应原序列的收敛子列．<span class="qed">∎</span></p></div>
 
     <div class="env rem" id="e36"><span class="env-name">注记4.6.</span>
@@ -300,7 +304,8 @@
     <div class="env thm" id="e44"><span class="env-name">命题4.14.</span>
       任意开集都是若干个开球的并．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>取 \(O\subseteq \mathbb{R}^n\) 是开集．根据定义，对任意 \(x\in O\)，都存在 \(r_x&gt;0\)，使得 \(B(x,r_x)\subseteq O\)．注意
       \[O=\bigcup_{x\in O}B(x,r_x),\]
       这就给出了一个表示．<span class="qed">∎</span></p></div>
@@ -333,7 +338,8 @@
         <li>有限个闭集的并是闭的．</li>
       </ul></div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>核心是 Morgan 律：\(\cup_\sigma (F_\sigma)^c=(\cap_\sigma F_\sigma)^c\)．<span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e51"><span class="env-name">定理4.21（闭集的序列刻画）.</span>
@@ -342,7 +348,8 @@
     <div class="env thm" id="e52"><span class="env-name">例4.22.</span>
       <em>闭球</em> \(\bar B(x,r)=\{y\in\mathbb{R}^n\mid d(x,y)\le r\}\) 是闭集．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>任取序列 \((x^k)\subseteq \bar B(x,r)\)，且 \(x^k\to b\in\mathbb{R}^n\)．条件给出
       \[d(x^k,x)\le r \iff \sum_{i=1}^n(x_i^k-x_i)^2\le r^2.\]
       又因为 \(x_i^k\to b_i\)，取极限就有 \(d(b,x)\le r\)，即 \(b\in \bar B(x,r)\)．<span class="qed">∎</span></p></div>
@@ -441,14 +448,15 @@
         <li>\(\text{紧}\iff\text{序列紧}\iff \text{有界闭}\)．</li>
       </ul></div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>显然第一组等价是第二组的平凡推论，以下将证明 \(\text{紧}\Rightarrow\text{序列紧}\Rightarrow \text{有界闭}\Rightarrow\text{紧}\)．</p>
-      <p>\((\text{紧}\Rightarrow\text{序列紧})\) 用反证法，设存在序列 \(\{x^k\}\subseteq A\) 使得对任意 \(a\in A\)，\(a\) 不是序列的聚点．首先 \(\#\{x^k\}=\infty\)，从而 \(\#A=\infty\)，不妨设 \(x^k\) 两两不同．</p>
+      <p>(\(\text{紧}\Rightarrow\text{序列紧}\)) 用反证法，设存在序列 \(\{x^k\}\subseteq A\) 使得对任意 \(a\in A\)，\(a\) 不是序列的聚点．首先 \(\#\{x^k\}=\infty\)，从而 \(\#A=\infty\)，不妨设 \(x^k\) 两两不同．</p>
       <p>对任意 \(a\in A\)，都存在 \(r_a&gt;0\)，使得 \(B(a,r_a)\cap\{x^k\}\subseteq \{a\}\)．注意 \(\{B(a,r_a),a\in A\}\) 构成 \(A\) 的开覆盖，由 \(A\) 的紧性，存在 \(a^1,\ldots,a^p\in A\) 使得 \(A\subseteq \bigcup_{\ell=1}^pB(a^\ell,r_{a_\ell})\)．因此
       \[\{x^k\}=A\cap\{x^k\}\subseteq\Biggl(\bigcup_{\ell=1}^pB(a^\ell,r_{a_\ell})\Biggr)\cap \{x^k\}=\bigcup_{\ell=1}^p\bigl(B(a^\ell ,r_{a_\ell})\cap \{x^k\}\bigr)\subseteq \bigcup_{\ell=1}^p\{a_\ell\}.\]
       比较两边的基数就得到矛盾．</p>
-      <p>\((\text{序列紧}\Rightarrow \text{有界闭})\) 这是平凡的．</p>
-      <p>\((\text{有界闭}\Rightarrow\text{紧})\) 先证明有界闭能推出准紧．</p>
+      <p>(\(\text{序列紧}\Rightarrow \text{有界闭}\)) 这是平凡的．</p>
+      <p>(\(\text{有界闭}\Rightarrow\text{紧}\)) 先证明有界闭能推出准紧．</p>
       <p>对任意有界序列，Bolzano–Weierstrass 定理给出收敛性，闭性给出极限在 \(A\) 中，至此证明了有界闭能推出序列紧．</p>
       <p>设 \(A\) 是序列紧但不是准紧的，即存在 \(\epsilon&gt;0\)，使得 \(A\) 不能用有限个半径为 \(\varepsilon\) 的球覆盖．取 \(x^1 \in A\)，使得 \(A \not\subseteq B(x^1, \varepsilon)\)．因此存在 \( x^2 \in A \cap (B(x^1, \varepsilon)^c)\)，使得 \(A \not\subseteq \bigcup_{k=1}^2 B(x^k, \varepsilon)\)．以此归纳，得到序列 \(\{x^k\} \subseteq A\)，满足 \(x^k \in A \setminus (\bigcup_{i=1}^{k-1} B(x^i, \varepsilon))\)，从而 \(d(x^k,x^\ell)\ge \epsilon\) 恒成立，导致 \(\{x^k\}\) 没有收敛子列．与序列紧矛盾．</p>
       <p>回到原题．设 \(A\) 有界闭，设 \(\{O_\sigma\}\) 是开覆盖．由行将证明的引理，存在 Lebesgue 数 \(r_0 &gt; 0\)．</p>
@@ -459,7 +467,8 @@
     <div class="env thm" id="e74"><span class="env-name">引理6.3.</span>
       若 \(A \subseteq \mathbb{R}^n\) 是有界闭集．设 \(\{O_\sigma\}\) 是 \(A\) 的开覆盖，则存在 \(r_0 &gt; 0\)，使得 对任意 \(a \in A\)，存在 \(O_\sigma\) 满足 \(B(a, r_0) \subseteq O_\sigma\)．满足上述性质的 \(r_0\) 称为覆盖 \(\{O_\sigma\}\) 的 <em>Lebesgue 数</em>．</div>
 
-    <div class="proof"><span class="env-name">证明.</span>
+    <div class="proof">
+      <span class="env-name">证明.</span>
       <p>用反证法．设存在开覆盖 \(\{O_\sigma\}\) 满足对任意 \(r &gt; 0\)，存在 \( a_r \in A\) 使得 \(B(a_r, r)\) 不能被单一的开集 \(O_\sigma\) 覆盖．取 \(r = 1/{2^k}\)，得到一个序列 \(x^k = a_{1/{2^k}}\)．根据序列紧性，存在子列 \(\{x^{k_j}\}\) 收敛于 \(b \in A\)．取 \(O_{\sigma_0}\) 使得 \(b \in O_{\sigma_0}\)，取 \(r_0 &gt; 0\) 使得 \(B(b, r_0) \subseteq O_{\sigma_0}\)．对充分大的 \(j\)，
       \[B\Bigl(x^{k_j}, \frac{1}{2^{k_j}}\Bigr) \subseteq B(b, r_0) \subseteq O_{\sigma_0},\]
       与 \(x^{k_j}\) 的选取矛盾．假设不成立，即引理成立．<span class="qed">∎</span></p></div>
