@@ -177,7 +177,7 @@
       如果 \(\alpha_1,\ldots,\alpha_s\) 线性相关，则一定存在某个 \(\alpha_i\)，使得 \(\alpha_i\) 可被其他 \(s-1\) 个向量线性表出。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>存在不全为零的数 \(k_1,\ldots,k_s\in\mathbb{F}\)，使得
+      <span class="env-name">证明.</span> 存在不全为零的数 \(k_1,\ldots,k_s\in\mathbb{F}\)，使得
       \[k_1\alpha_1+\cdots+k_s\alpha_s=0,\]
       不妨设 \(k_i\ne 0\)，则
       \[\alpha_i=-\frac{k_1}{k_i}\alpha_1-\cdots-\frac{k_{i-1}}{k_i}\alpha_{i-1}-\frac{k_{i+1}}{k_i}\alpha_{i+1}-\cdots-\frac{k_s}{k_i}\alpha_s,\]
@@ -188,7 +188,7 @@
       \(\mathbb{F}^n\) 中 \(\alpha_1,\ldots,\alpha_s\) 线性相关（无关）\(\iff\) 齐次线性方程组 \(x_1\alpha_1+\cdots+x_s\alpha_s=0\) 有非零解（只有零解）。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>展开一目了然。
+      <span class="env-name">证明.</span> 展开一目了然。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e11"><span class="env-name">推论2.4.</span>
@@ -249,7 +249,7 @@
       等价地，若线性无关的 \(\alpha_1,\ldots,\alpha_r\) 可被 \(\beta_1,\ldots,\beta_s\) 线性表出，则 \(r\leqslant s\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>设 \(k_1\alpha_1+\cdots+k_r\alpha_r=0\)，不妨设
+      <span class="env-name">证明.</span> 设 \(k_1\alpha_1+\cdots+k_r\alpha_r=0\)，不妨设
       \[\begin{aligned}
         a_{11}\beta_1+a_{12}\beta_2+\cdots+a_{1s}\beta_s&amp;=\alpha_1,\\
         a_{21}\beta_1+a_{22}\beta_2+\cdots+a_{2s}\beta_s&amp;=\alpha_2,\\
@@ -269,7 +269,7 @@
       求 \(\alpha_1=(3,0,-1)^{\mathrm T}\)、\(\alpha_2=(-2,5,4)^{\mathrm T}\)、\(\alpha_3=(6,15,8)^{\mathrm T}\) 的极大线性无关组和秩。</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>对 \((\alpha_1,\alpha_2,\alpha_3)\) 施初等行变换，变为简化的阶梯形矩阵：
+      <span class="env-name">解.</span> 对 \((\alpha_1,\alpha_2,\alpha_3)\) 施初等行变换，变为简化的阶梯形矩阵：
       \[(\alpha_1,\alpha_2,\alpha_3)=\left(\begin{array}{ccc}
          3&amp;-2&amp;6\\
          0&amp;5&amp;15\\
@@ -306,7 +306,7 @@
       任意线性空间都有基。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>不妨设线性空间 \(V\) 非零，任取 \(0\ne \alpha_1\in V\)。若 \(V\) 中任意元素都可由 \(\alpha_1\) 线性表出，则 \(\alpha_1\) 是 \(V\) 一组基。否则存在 \(0\ne \alpha_2\in V\)，使得 \(\alpha_1,\alpha_2\) 线性无关。<p>若 \(V\) 中任意元素都可由 \(\alpha_1,\alpha_2\) 线性表出，则 \(\alpha_1,\alpha_2\) 是 \(V\) 一组基。否则存在 \(0\ne \alpha_3\in V\)，使得 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关。
+      <span class="env-name">证明.</span> 不妨设线性空间 \(V\) 非零，任取 \(0\ne \alpha_1\in V\)。若 \(V\) 中任意元素都可由 \(\alpha_1\) 线性表出，则 \(\alpha_1\) 是 \(V\) 一组基。否则存在 \(0\ne \alpha_2\in V\)，使得 \(\alpha_1,\alpha_2\) 线性无关。<p>若 \(V\) 中任意元素都可由 \(\alpha_1,\alpha_2\) 线性表出，则 \(\alpha_1,\alpha_2\) 是 \(V\) 一组基。否则存在 \(0\ne \alpha_3\in V\)，使得 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关。
       <p>重复上述过程，如果在有限步内结束，就得到了一组基；对有限步内无法结束的过程，根据<em>选择公理</em>，也可以找出一组基。
       <span class="qed">∎</span></div>
 
@@ -316,21 +316,21 @@
       基中元素的个数是唯一的，不依赖于基的选取。称这个不变量为线性空间 \(V\) 的<em>维数(dimension)</em>，记为 <em>\(\dim V\)</em>。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>两组基都线性无关，且可以互相线性表出，根据之前命题就知元素个数唯一。
+      <span class="env-name">证明.</span> 两组基都线性无关，且可以互相线性表出，根据之前命题就知元素个数唯一。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e30"><span class="env-name">命题4.6.</span>
       向量组 \(a_1,\ldots,a_s\) 的秩 \(\operatorname{rank}(a_1,\ldots,a_s)=\dim\operatorname{span}\{a_1,\ldots,a_s\}\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>实际上，\(a_1,\ldots,a_s\) 的一个极大线性无关组是 \(\operatorname{span}\{a_1,\ldots,a_s\}\) 的一个基。
+      <span class="env-name">证明.</span> 实际上，\(a_1,\ldots,a_s\) 的一个极大线性无关组是 \(\operatorname{span}\{a_1,\ldots,a_s\}\) 的一个基。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e31"><span class="env-name">命题4.7.</span>
       若 \(W\subseteq V\) 是子空间，则 \(\dim W\leqslant \dim V\)，当且仅当 \(W=V\) 时取到等号。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>\(\dim W\leqslant \dim V\) 很明显。如果 \(\dim W=\dim V\)，取 \(W\) 的一组基，它就是 \(V\) 的基，从而 \(W=V\)。
+      <span class="env-name">证明.</span> \(\dim W\leqslant \dim V\) 很明显。如果 \(\dim W=\dim V\)，取 \(W\) 的一组基，它就是 \(V\) 的基，从而 \(W=V\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e32"><span class="env-name">命题4.8.</span>
@@ -370,14 +370,14 @@
       <p>矩阵的行秩总等于列秩，统记为矩阵的<em>秩</em>，记为 \(\operatorname{rank}\boldsymbol{A}\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>对简化的阶梯形矩阵，结论一眼看穿：行秩和列秩都等于主元的个数。<p>下面证明：初等行变换不改变矩阵的行秩与列秩。行秩的情形是明显的。注意到初等行变换不改变矩阵列向量之间的线性关系，因此列秩的情形也正确。
+      <span class="env-name">证明.</span> 对简化的阶梯形矩阵，结论一眼看穿：行秩和列秩都等于主元的个数。<p>下面证明：初等行变换不改变矩阵的行秩与列秩。行秩的情形是明显的。注意到初等行变换不改变矩阵列向量之间的线性关系，因此列秩的情形也正确。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e36"><span class="env-name">定理5.2.</span>
       矩阵 \(\boldsymbol{A}\in\mathrm{M}_{m\times n}(\mathbb{F})\) 的秩为 \(r\) 的充要条件是存在一个 \(r\) 阶子式不为零，且所有 \((r+1)\) 阶子式全为零。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>\((\Rightarrow)\) 如果 \(\boldsymbol{A}\) 的秩为 \(r\)，那么 \(\boldsymbol{A}\) 有 \(r\) 行线性无关，组成一个新的矩阵，该矩阵的秩也为 \(r\)。那么该矩阵有 \(r\) 列线性无关，组成一个新的矩阵，这是 \(\boldsymbol{A}\) 的一个非零 \(r\) 阶子式。<p>若 \(\boldsymbol{A}\) 有一个 \((r+1)\) 阶子式不为零，那么该子式的列向量线性无关，从而该子式所在列线性无关，矛盾。
+      <span class="env-name">证明.</span> \((\Rightarrow)\) 如果 \(\boldsymbol{A}\) 的秩为 \(r\)，那么 \(\boldsymbol{A}\) 有 \(r\) 行线性无关，组成一个新的矩阵，该矩阵的秩也为 \(r\)。那么该矩阵有 \(r\) 列线性无关，组成一个新的矩阵，这是 \(\boldsymbol{A}\) 的一个非零 \(r\) 阶子式。<p>若 \(\boldsymbol{A}\) 有一个 \((r+1)\) 阶子式不为零，那么该子式的列向量线性无关，从而该子式所在列线性无关，矛盾。
       <p>\((\Leftarrow)\) 由于存在一个 \(r\) 阶子式不为零，所以 \(\operatorname{rank}(\boldsymbol{A})\geqslant r\)。若 \(\operatorname{rank} A&gt;r\)，那么有一个更高阶的子式不为零，矛盾。
       <span class="qed">∎</span></div>
 
@@ -429,7 +429,7 @@
       <a class="eqref" href="#eq-star-6">\((*)\)</a>的解集作为 \(\mathbb{F}^n\) 的子集，是 \(\mathbb{F}^n\) 的一个子空间，称为<a class="eqref" href="#eq-star-6">\((*)\)</a>的<em>解空间</em>。解空间的一组基称为<em>基础解系</em>。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>解集显然非空。任取两个解 \(X=(x_1,\ldots,x_n)^{\intercal}\)、\(Y=(y_1,\ldots,y_n)^{\intercal}\)，显然
+      <span class="env-name">证明.</span> 解集显然非空。任取两个解 \(X=(x_1,\ldots,x_n)^{\intercal}\)、\(Y=(y_1,\ldots,y_n)^{\intercal}\)，显然
       \[X+Y=\left(\begin{array}{c}
       x_1+y_1\\
       \cdots\\
@@ -455,7 +455,7 @@
       </div>
 
     <div class="proof">
-      <span class="env-name">解.</span>用初等行变换将原方程组的系数矩阵变为简化阶梯形矩阵：
+      <span class="env-name">解.</span> 用初等行变换将原方程组的系数矩阵变为简化阶梯形矩阵：
       \[\left(\begin{array}{cccc}
       1&amp;3&amp;-5&amp;-2\\
       -3&amp;-2&amp;1&amp;1\\
@@ -566,7 +566,7 @@
       </div>
 
     <div class="proof">
-      <span class="env-name">解.</span>用初等行变换将原方程组的增广矩阵变为简化阶梯形矩阵：
+      <span class="env-name">解.</span> 用初等行变换将原方程组的增广矩阵变为简化阶梯形矩阵：
       \[\left(\begin{array}{ccccc}
       1&amp;2&amp;-3&amp;-4&amp;-5\\
       3&amp;-1&amp;5&amp;6&amp;-1\\
@@ -633,7 +633,7 @@
       <figure style="text-align:center"><img class="dia-img" src="dia/aa-04-f1.svg" alt="线性映射与矩阵的双射示意图：Hom(V,W) 与 M_{m×n}(F) 之间 1:1 对应">.</figure></div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>取定 \(\mathcal A\in\operatorname{Hom}(V,W)\)。设
+      <span class="env-name">证明.</span> 取定 \(\mathcal A\in\operatorname{Hom}(V,W)\)。设
       \[\mathcal A(\eta_i)=a_{1i}\xi_1+a_{2i}\xi_2+\cdots+a_{mi}\xi_m,\quad i=1,\ldots,n,
       \]
       则 \(\mathcal A\) 由矩阵 \(\boldsymbol{A}=(a_{ij})_{m\times n}\) 唯一确定。
@@ -992,7 +992,7 @@
       \(\mathbb{F}\) 上所有可逆矩阵的全体记为 <em>\(\operatorname{GL}_n(\mathbb{F})\)</em>，它与矩阵乘法构成一个群，称为<em>一般线性群(general linear group)</em>。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>只需验证 \(\boldsymbol{I_n}\in\operatorname{GL}_n(\mathbb{F})\)（显然）；若 \(\boldsymbol{A},\boldsymbol{B}\in\operatorname{GL}_n(\mathbb{F})\)，则
+      <span class="env-name">证明.</span> 只需验证 \(\boldsymbol{I_n}\in\operatorname{GL}_n(\mathbb{F})\)（显然）；若 \(\boldsymbol{A},\boldsymbol{B}\in\operatorname{GL}_n(\mathbb{F})\)，则
       \[(\boldsymbol{AB})(\boldsymbol{B}^{-1}\boldsymbol{A}^{-1})=\boldsymbol{A}(\boldsymbol{BB}^{-1})\boldsymbol{A}^{-1}=\boldsymbol{AA}^{-1}=\boldsymbol{I},
       \]
       即 \((\boldsymbol{AB})^{-1}=\boldsymbol{B}^{-1}\boldsymbol{A}^{-1}\)，也即 \(\boldsymbol{AB}\in\operatorname{GL}_n(\mathbb{F})\)；显然 \(\boldsymbol{A}^{-1}\in\operatorname{GL}_n(\mathbb{F})\)。

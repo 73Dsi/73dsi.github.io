@@ -116,7 +116,7 @@
       是一个守恒量。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>求导
+      <span class="env-name">证明.</span> 求导
       \[\frac{\mathrm{d} E}{\mathrm{d} t}=m\dot x\ddot x+\frac{\mathrm{d} V}{\mathrm{d} x}\frac{\mathrm{d} x}{\mathrm{d} t}=\dot x(m\ddot x-F)=0,\]
       所以 \(E\) 是守恒量。
       <span class="qed">∎</span></div>
@@ -125,7 +125,7 @@
       若粒子只受一个一维保守力，我们有算法解出 \(x(t)\)。</div>
 
     <div class="proof">
-      <span class="env-name">物理学家的解.</span>根据能量守恒，
+      <span class="env-name">物理学家的解.</span> 根据能量守恒，
       \[\frac{\mathrm{d} x}{\mathrm{d} t}=\pm\sqrt{\frac{2}{m}\bigl(E-V(x)\bigr)}.\]
       那么就有
       \[\mathrm{d} t=\pm \frac{\mathrm{d} x}{\sqrt{2(E-V(x))/m}},\]
@@ -168,7 +168,7 @@
       稳定平衡点 \(x_0\) 附近的运动都是简谐振子。</div>
 
     <div class="proof">
-      <span class="env-name">物理学家的证明.</span>不妨设 \(x_0=0\)。条件给出 \(V(0)=0\)，\(V'(0)=0\)，Taylor 展开给出
+      <span class="env-name">物理学家的证明.</span> 不妨设 \(x_0=0\)。条件给出 \(V(0)=0\)，\(V'(0)=0\)，Taylor 展开给出
       \[V(x)=\frac{1}{2}V''(0)x^2+O(x^3),\]
       其中 \(V''(0)>0\)。忽略小量后与简谐振子的势能项 \(V=kx^2/2\) 相同。
       <span class="qed">∎</span></div>
@@ -225,7 +225,7 @@
       是一个守恒量的充要条件是 \(\vec F\) 为保守力。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>\((\Leftarrow)\) 求导
+      <span class="env-name">证明.</span> \((\Leftarrow)\) 求导
       \[\begin{aligned}
       \frac{\mathrm{d} E}{\mathrm{d} t}&=m(\dot x_1\ddot x_1 +\dot x_2 \ddot x_2 +\dot x_3 \ddot x_3 )\\
       &+\frac{\partial V}{\partial x_1}\dot x_1+\frac{\partial V}{\partial x_2}\dot x_2 +\frac{\partial V}{\partial x_3}\dot x_3 \\
@@ -253,7 +253,7 @@
       \end{vmatrix}=\Bigl(\frac{\partial F_3}{\partial x_2}-\frac{\partial F_2}{\partial x_3},\ \frac{\partial F_1}{\partial x_3}-\frac{\partial F_3}{\partial x_1},\ \frac{\partial F_2}{\partial x_1}-\frac{\partial F_1}{\partial x_2}\Bigr).\]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>\((\Rightarrow)\) 直接计算
+      <span class="env-name">证明.</span> \((\Rightarrow)\) 直接计算
       \[\nabla\times (\nabla V)=\begin{vmatrix}
         \hat e_1&\hat e_2&\hat e_3\\
         {\partial}/{\partial x_1}&{\partial}/{\partial x_2}&{\partial}/{\partial x_3}\\
@@ -271,7 +271,7 @@
       \[\int_{\partial\Sigma}\vec F\cdot\mathrm{d}\vec x=\int_{\Sigma}(\nabla\times \vec F)\cdot\vec n\mathrm{d} s.\]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>严格的证明很复杂，请参考叶东老师在数学分析III课程中的讲解。
+      <span class="env-name">证明.</span> 严格的证明很复杂，请参考叶东老师在数学分析III课程中的讲解。
       <span class="qed">∎</span></div>
 
     <h3 id="s3">3. 重力与引力</h3>
@@ -283,7 +283,7 @@
       万有引力和 Coulomb 力是中心力、保守力，且势能只与和中心点的距离有关。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>这两个力根据定义都是中心力，不妨下面只考虑万有引力。
+      <span class="env-name">证明.</span> 这两个力根据定义都是中心力，不妨下面只考虑万有引力。
       <p>设质量为 \(M\) 的固定点为原点，质量为 \(m\) 的粒子到其的距离为 \(r\)，记 \(\hat r\) 为原点指向粒子方向的单位向量，\(G\) 为万有引力常数，则
       \[\vec F=-\frac{GMm}{r^2}\hat r.\]
       考虑势能
@@ -306,7 +306,7 @@
       质量为 \(M\) 的球对称物体对外的引力等于球心质量为 \(M\) 的粒子产生的引力。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>设球的半径为 \(R\)、密度为 \(\rho(\vec x)\)。记 \(\vec x\) 的球坐标表示为 \((x,\theta,\phi)\)，那么由对称性，\(\rho(\vec x)=\rho(x)\)。所以
+      <span class="env-name">证明.</span> 设球的半径为 \(R\)、密度为 \(\rho(\vec x)\)。记 \(\vec x\) 的球坐标表示为 \((x,\theta,\phi)\)，那么由对称性，\(\rho(\vec x)=\rho(x)\)。所以
       \[\begin{aligned}
       M&=\int_{|\vec x|\le R}\rho(\vec x)\mathrm{d} x_1\mathrm{d} x_2\mathrm{d} x_3\\
       &=\int_{0}^R\int_0^\pi\int_0^{2\pi}\rho(x)x^2\sin\theta\mathrm{d} \phi\mathrm{d} \theta\mathrm{d} x=4\pi\int_0^R\rho(x)x^2\mathrm{d} x.
@@ -371,7 +371,7 @@
       守恒，其中<em>电势能</em> \(\phi(\vec x)\) 满足 \(\mathbf E=-\nabla\phi\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>Maxwell 方程给出 \(\nabla\times \mathbf E=0\)，因此电势能的定义合理。求导
+      <span class="env-name">证明.</span> Maxwell 方程给出 \(\nabla\times \mathbf E=0\)，因此电势能的定义合理。求导
       \[\frac{\mathrm{d} E}{\mathrm{d} t}=m\dot{\vec x}\ddot{\vec x}+q\nabla\phi\cdot \dot{\vec x}=\dot{\vec x}\cdot (\vec F-q\mathbf E)=\dot{\vec x}\cdot( q\dot{\vec x}\times \mathbf B)=q(\dot{\vec x} \times \dot{\vec x})\cdot \mathbf B=0,\]
       最后一步用到了混合积的性质。
       <span class="qed">∎</span></div>

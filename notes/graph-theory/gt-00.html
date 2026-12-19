@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图论及其应用 · 第零章 几个与图论有关的问题 · 笔记</title>
+<meta name="description" content="图论及其应用第零章：几个与图论有关的问题">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}]});"></script>
+</head>
+<body>
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../graph-theory.html">←
+          <span data-lang="zh">返回《图论及其应用》</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">图论及其应用 · 第零章 · 几个与图论有关的问题</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1. Königsberg（柯尼斯堡）七桥问题</a></li>
+    <li><a href="#s2">2. 中国邮递员问题</a></li>
+    <li><a href="#s3">3. Euler棋盘问题</a></li>
+    <li><a href="#s4">4. 旅行销售员问题</a></li>
+    <li><a href="#s5">5. 鸽巢原理</a></li>
+    <li><a href="#s6">6. Ramsey 定理</a></li>
+    <li><a href="#s7">7. 四色问题</a></li>
+    <li><a href="#s8">8. 正多面体问题</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="gt0-notes">
+
+    <!-- ============================================================
+         改这里：本章正文（照录讲义）。图源 dia/SOURCES.tex。
+         ============================================================ -->
+
+    <h3 id="s1">1. Königsberg（柯尼斯堡）七桥问题</h3>
+    <figure><img class="dia-img" src="dia/gt-00-f1.svg" alt="七桥问题示意：左为两条河流与四块陆地 A、B、C、D 及七座桥，右为对应的多重图"></figure>
+    <p>问题：能否从某点出发，经过每座桥恰好一次，到达另一点？构造图 \(G\)：</p>
+    <ol>
+      <li>每个区域简化成一个点；</li>
+      <li>两区域有桥连接，就连一条边。</li>
+    </ol>
+    <p>七桥问题等价于<em>一笔画问题</em>：从图 \(G\) 的某点出发，经过每条边恰好一次，到达另一点。</p>
+    <div class="env thm" id="e1"><span class="env-name">定理0.1（Euler, 1735）</span> 一笔画问题有解当且仅当图 \(G\) 有 0 或 2 个奇度数顶点。</div>
+    <div class="env thm" id="e2"><span class="env-name">推论0.2</span> 七桥问题没有解。</div>
+
+    <h3 id="s2">2. 中国邮递员问题</h3>
+    <!-- 源文 \vspace{0.15cm} 为纯间距，略 -->
+    <p>一名邮递员从某点出发，经过每条边（街道）至少 1 次，最后回到出发点。问：如何安排路线可以使得总路程最短？街道图的示意图：</p>
+    <figure><img class="dia-img" src="dia/gt-00-f2.svg" alt="中国邮递员问题街道图：例 1 为五顶点带权图，例 2 为五顶点带权图"></figure>
+
+    <h3 id="s3">3. Euler棋盘问题</h3>
+    <p>\(n\times n\) 的棋盘上. 马是否可以某一点出发跳遍（马走日）棋盘上所有点恰好一次，再返回出发点？（或不要求返回出发点？）构造图 \(G\)：</p>
+    <ol>
+      <li>棋盘上的格子看成个顶点；</li>
+      <li>两顶点相连等价于马可以从比格子走到另一个格子（马走日）。</li>
+    </ol>
+    <p>示意图如下：</p>
+    <figure><img class="dia-img" src="dia/gt-00-f3.svg" alt="马步图：左为 3×3 棋盘上的马步连接图，右为 4×4 棋盘上的马步连接图"></figure>
+    <p>Euler棋盘问题等价于：能否从图上一点出发，沿着边经过每个<em>顶点</em>恰好一次，再返回出发点？（或不要求返回出发点？）</p>
+
+    <h3 id="s4">4. 旅行销售员问题</h3>
+    <p>一名销售员从某点出发，沿着边经过每个点至少 1 次，回到出发点。问：如何安排路线可以使得总路程最短？城市图示意如下：</p>
+    <figure><img class="dia-img" src="dia/gt-00-f4.svg" alt="旅行销售员问题城市图：五顶点带权图，边权 2、3、4、5、6"></figure>
+
+    <h3 id="s5">5. 鸽巢原理</h3>
+    <p>把 5 个物品放入盒子 A 和盒子 B 中。要么盒子 A 中有至少 3 个物品，要么盒子 B 中有至少 3 个物品。构造图 \(G\)：</p>
+    <ol>
+      <li>每个物品对应 1 个顶点，共有 5 个顶点。任意 2 个点之间都连边。</li>
+      <li>物品在 A 盒，则将其对应顶点染成红色；物品在 B 盒，则将其对应顶点染成蓝色。</li>
+    </ol>
+    <div class="env thm" id="e3"><span class="env-name">命题0.3（鸽巢原理）</span> 无论如何对点染色，图 \(G\) 中一定存在红色三角形（指3个顶点都是红色的三角形）或者蓝色三角形。</div>
+    <figure><img class="dia-img" src="dia/gt-00-f5.svg" alt="五边形及其五角星：顶点 1、2、3 为红色空心圆，4、5 为蓝色空心圆"></figure>
+
+    <h3 id="s6">6. Ramsey 定理</h3>
+    <div class="env thm" id="e4"><span class="env-name">定理0.4（Ramsey）</span> 6 个人中一定 3 个人互相都认识，或者有 3 个人互相都不认识。</div>
+    <!-- 源文 \vspace{0.1cm} 为纯间距，略 -->
+    <p>构造图 \(G\)：</p>
+    <ol>
+      <li>每个人对应 1 个顶点，共有 6 个顶点。</li>
+      <li>两个人如果认识则将他们的之间的边染红色，如果不认识则将他们之间的边染蓝色。</li>
+    </ol>
+    <div class="env thm" id="e5"><span class="env-name">命题0.5（Ramsey）</span> 无论如何对边染色，图 \(G\) 中一定存在红色三角形（指 3 条边都是红色的三角形）或者蓝色三角形。</div>
+    <figure><img class="dia-img" src="dia/gt-00-f6.svg" alt="六边形完全图：边染红蓝两色，红色边与蓝色边各若干"></figure>
+
+    <h3 id="s7">7. 四色问题</h3>
+    <!-- 源文 \vspace{0.15cm} 为纯间距，略 -->
+    <div class="env def" id="e6"><span class="env-name">定义0.6</span> <em>平面图</em>就是该图可以画在平面上，使得边仅在顶点处相连。</div>
+    <p>例如下面前三个都是平面图，但最后一个不是：</p>
+    <figure><img class="dia-img" src="dia/gt-00-f7.svg" alt="四个子图：前三个为平面图（四边形加对角线、四边形加蓝色对角线、五边形加高亮边），第四个为完全图 K5"></figure>
+    <div class="env thm" id="e7"><span class="env-name">定理0.7（四色定理）</span> 任意地图（无飞地）都可用 4 种颜色对城市上色，使得相邻城市不同色。</div>
+    <ul>
+      <li>1852. Francis Guthrie：提出四色猜想。</li>
+      <li>1879. Kempe：“证明”四色猜想。</li>
+      <li>1891. Heawood：Kempe 的证明是错的；证明了五色定理。</li>
+      <li>1976. Appel &amp; Haken：计算机辅助证明四色猜想。</li>
+      <li>1989. 修正漏洞。</li>
+    </ul>
+    <!-- 源文 \newpage 在网页版无意义，略 -->
+
+    <h3 id="s8">8. 正多面体问题</h3>
+    <div class="env def" id="e8"><span class="env-name">定义0.8</span> <em>正多面体</em>就是满足每个面都相等，且每个顶点都是相同数量且相同种类的正多边形的公共顶点的凸多面体。</div>
+    <div class="env thm" id="e9"><span class="env-name">定理0.9（Euclid）</span> 仅有 5 个正多面体。</div>
+    <figure><img class="dia-img" src="dia/gt-00-f8.svg" alt="五种正多面体的线框图：四面体、八面体、立方体、十二面体、二十面体"></figure>
+    <div class="env thm" id="e10"><span class="env-name">命题0.10</span> 每个凸多面体都对应一个平面图，即边只在顶点处相交。</div>
+    <p>构造图 \(G\)：</p>
+    <ol>
+      <li>多面体的每个顶点对应图 \(G\) 的 1 个顶点。</li>
+      <li>多面体的每条棱 对应图 \(G\) 的 1 条边。</li>
+    </ol>
+
+    <!-- ========== 改这里：上/下一章链接（第一章建好后同步补 chap-nav） ========== -->
+    <!-- ========== 改这里结束 ========== -->
+  </article>
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+
+</body>
+</html>

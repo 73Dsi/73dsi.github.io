@@ -82,14 +82,14 @@
       若 \(\{a_n\}\) 是有界数列，则 \(\{a_n\}\) 至少有一个聚点。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>因为 \(\{a_n\}\) 有界，因此存在子列 \(\{a_{n_k}\}\) 收敛，设 \(a_{n_k}\to a\)。那么对任意 \(\varepsilon>0\)，在 \(U(a,\varepsilon)\) 外只有 \(\{a_{n_k}\}\) 的有限项，即在 \(U(a,\varepsilon)\) 内有 \(\{a_{n_k}\}\) 的无限项，也有 \(\{a_{n}\}\) 的无限项，从而 \(a\) 是 \(\{a_n\}\) 的聚点。
+      <span class="env-name">证明.</span> 因为 \(\{a_n\}\) 有界，因此存在子列 \(\{a_{n_k}\}\) 收敛，设 \(a_{n_k}\to a\)。那么对任意 \(\varepsilon>0\)，在 \(U(a,\varepsilon)\) 外只有 \(\{a_{n_k}\}\) 的有限项，即在 \(U(a,\varepsilon)\) 内有 \(\{a_{n_k}\}\) 的无限项，也有 \(\{a_{n}\}\) 的无限项，从而 \(a\) 是 \(\{a_n\}\) 的聚点。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e4"><span class="env-name">定义定理1.4.</span>
       有界数列 \(\{a_n\}\) 的最大（小）聚点一定存在，称为数列 \(\{a_n\}\) 的<em>上（下）极限</em>，记作 <em>\(\displaystyle \limsup_{n\to\infty} a_n\)（\(\displaystyle \liminf_{n\to\infty} a_n\)）</em>。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>记
+      <span class="env-name">证明.</span> 记
       \[E:=\{x\mid \text{\(x\) 是 \(\{a_n\}\) 的聚点}\},\]
       设 \(\{a_n\}\) 有上界 \(M\)，则对任意 \(|b|>M\)，邻域 \(U\bigl(b,(|b|-M)/2\bigr)\) 中不含 \(\{a_n\}\) 中的任何元素，从而 \(b\notin E\)，因此 \(E\subseteq[-M,M]\)。因此 \(\sup E\)、\(\inf E\) 都存在，分别记为 \(\overline a\)、\(\underline a\)。<p>只证 \(\overline a\in E\)，另一边完全同理。由条件知对任意 \(\varepsilon>0\)，存在 \(a^*\in E\)，使得
       <p>\[\overline a-\frac{\varepsilon}{2}&lt;a^*\le \overline a.\]<p>由于 \(a^*\) 是聚点，因此邻域 \(U(a^*,\varepsilon/2)\) 中含有 \(\{a_n\}\) 的无穷多个元素。那么邻域 \(U(\overline a,\varepsilon)\) 中也含有 \(\{a_n\}\) 的无穷多个元素，推出 \(\overline a\) 也是一个聚点，证毕。</p>
@@ -107,7 +107,7 @@
       对下极限有类似的命题。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>\((\Rightarrow)\) 由条件知 \(\{a_n\}\) 有界，设 \(a_n\in[-M,M]\)。由 \(a\) 是上极限知对任意 \(b>a\)，\(b\) 都不是 \(\{a_n\}\) 的聚点。第二条自然成立，下面证明第一条。<p>若存在 \(\varepsilon>0\)，使得存在 \(\{a_n\}\) 的无限项不小于 \(a+\varepsilon\)，则在 \([a+\varepsilon,M]\) 中有 \(\{a_n\}\) 的无限多项。那么 \(\{a_n\}\) 就有一个子列 \(\{a_{n_k}\}\subset[a+\varepsilon,M]\) 收敛。记 \(a_{n_k}\to c\)，那么在 \([a+\varepsilon,M]\) 中就含有 \(\{a_n\}\) 的一个聚点 \(c\)，矛盾。
+      <span class="env-name">证明.</span> \((\Rightarrow)\) 由条件知 \(\{a_n\}\) 有界，设 \(a_n\in[-M,M]\)。由 \(a\) 是上极限知对任意 \(b>a\)，\(b\) 都不是 \(\{a_n\}\) 的聚点。第二条自然成立，下面证明第一条。<p>若存在 \(\varepsilon>0\)，使得存在 \(\{a_n\}\) 的无限项不小于 \(a+\varepsilon\)，则在 \([a+\varepsilon,M]\) 中有 \(\{a_n\}\) 的无限多项。那么 \(\{a_n\}\) 就有一个子列 \(\{a_{n_k}\}\subset[a+\varepsilon,M]\) 收敛。记 \(a_{n_k}\to c\)，那么在 \([a+\varepsilon,M]\) 中就含有 \(\{a_n\}\) 的一个聚点 \(c\)，矛盾。
       <p>\((\Leftarrow)\) 第一条蕴涵了没有比 \(a\) 大的聚点，第二条蕴涵了 \(a\) 是聚点，因此 \(a\) 是最大的聚点。</p>
       <span class="qed">∎</span></div>
 
@@ -124,7 +124,7 @@
       \[\limsup_{n\to\infty}a_n=\lim_{n\to\infty}\sup_{k\ge n}a_k,\quad \liminf_{n\to\infty}a_n=\lim_{n\to\infty}\inf_{k\ge n}a_k.\]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>我们只证明下极限的等式。<p>记 \(b_n=\inf_{k\ge n}\{a_k\}\)，则 \(\{b_n\}\) 单调递增且有界，故极限存在，设为 \(b\)。下证 \(b=\displaystyle \liminf_{n\to\infty}a_n\)。
+      <span class="env-name">证明.</span> 我们只证明下极限的等式。<p>记 \(b_n=\inf_{k\ge n}\{a_k\}\)，则 \(\{b_n\}\) 单调递增且有界，故极限存在，设为 \(b\)。下证 \(b=\displaystyle \liminf_{n\to\infty}a_n\)。
       <p>由条件知对任意 \(\varepsilon>0\)，存在 \(N>0\)，使当 \(n>N\) 时，\(b-\varepsilon&lt;b_n&lt;b+\varepsilon\)。</p>
       <p>令 \(\varepsilon=1\)，则存在 \(b_{n_1}\) 使得 \(b-1&lt;b_{n_1}&lt;b+1\)。由 \(b_{n_1}=\inf_{k\ge n_1}\{a_k\}\)，知存在 \(n_1^*\ge n_1\)，使得</p>
       <p>\[b-1&lt;b_{n_1}\le a_{n_1^*}&lt;b+1.\]</p><p>类似地，令 \(\varepsilon=1/2\)，就存在 \(n_2^*>n_1^*\)，使得</p>
@@ -147,14 +147,14 @@
       若存在 \(N>0\)，使当 \(n>N\) 时，\(a_n\le b_n\)，则 \(\displaystyle \limsup_{n\to\infty}a_n\le \displaystyle \limsup_{n\to\infty}b_n\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>注意到 \(\sup_{k\ge n}a_k\le \sup_{k\ge n}b_k\) 对 \(n>N\) 成立，两边取极限就有 \(\displaystyle \limsup_{n\to\infty}a_n\le \displaystyle \limsup_{n\to\infty}b_n\)。
+      <span class="env-name">证明.</span> 注意到 \(\sup_{k\ge n}a_k\le \sup_{k\ge n}b_k\) 对 \(n>N\) 成立，两边取极限就有 \(\displaystyle \limsup_{n\to\infty}a_n\le \displaystyle \limsup_{n\to\infty}b_n\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e12"><span class="env-name">命题1.12.</span>
       \(\displaystyle \limsup_{n\to\infty}(a_n+b_n)\le \displaystyle \limsup_{n\to\infty}a_n+\displaystyle \limsup_{n\to\infty}b_n\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>首先成立不等式
+      <span class="env-name">证明.</span> 首先成立不等式
       \[\sup_{k\ge n}(a_k+b_k)\le \sup_{k\ge n}a_k+\sup_{k\ge n}b_k,\]
       两边取极限即可。
       <span class="qed">∎</span></div>
@@ -165,7 +165,7 @@
       且存在一个 \(\displaystyle \lim_{n\to\infty}\sqrt[n]{a_n}\) 存在，但 \(\displaystyle \lim_{n\to\infty}a_{n+1}/a_n\) 不存在的例子。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>只证明最左侧的不等式。设 \(m=\displaystyle \liminf_{n\to\infty}a_{n+1}/a_n\)。我们证明对任意 \(\varepsilon>0\) 都成立
+      <span class="env-name">证明.</span> 只证明最左侧的不等式。设 \(m=\displaystyle \liminf_{n\to\infty}a_{n+1}/a_n\)。我们证明对任意 \(\varepsilon>0\) 都成立
       \[\liminf_{n\to\infty}\sqrt[n]{a_n}\ge m-\varepsilon.\]<p>对任意 \(\varepsilon>0\) 都存在正整数 \(N\)，使 \(a_{n+1}/a_n>m-\varepsilon\) 对 \(n\ge N\) 成立。那么
       <p>\[\sqrt[n]{a_n}=\Bigl(a_{N}\cdot\frac{a_{N+1}}{a_N}\cdots\frac{a_{n}}{a_{n-1}}\Bigr)^{1/n}>a_{N}^{1/n}\cdot(m-\varepsilon)^{(n-N)/n},\]<p>两边取下极限即可。
       <p>例子可以取 \(1,2,1,4,1,6,1,8,\ldots\)。</p>
@@ -177,7 +177,7 @@
       证明：\(\{\ln a_n/{n}\}\) 极限存在且等于 \(\alpha\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>由 \(\alpha\) 定义知对任意正整数 \(n\)，都有 \(\alpha\le \ln a_n/n\)，因此
+      <span class="env-name">证明.</span> 由 \(\alpha\) 定义知对任意正整数 \(n\)，都有 \(\alpha\le \ln a_n/n\)，因此
       \[\alpha\le \liminf_{n\to\infty}\frac{\ln a_n}{n}.\]
       由 \(\alpha\) 定义知对任意 \(\varepsilon>0\)，存在 \(N\)，使得
       \[\frac{\ln a_N}{N}&lt;\alpha+\varepsilon.\]
@@ -201,7 +201,7 @@
       则 \([A,B]\) 中任一点均为 \(\{a_n\}\) 的聚点。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>若不然，设 \(a_0\in[A,B]\) 不是 \(\{a_n\}\) 的聚点，则存在 \(\delta>0\)，使得 \(U(a_0,\delta)\) 中不含 \(\{a_n\}\) 的其他元素。由条件知 \(A\)、\(B\) 均为 \(\{a_n\}\) 的聚点，则 \(\delta&lt;\min\{|A-a_0|,|B-a_0|\}\)。<p>根据 \(\displaystyle \lim_{n\to\infty}(a_{n+1}-a_n)=0\) 知存在 \(N>0\)，使当 \(n>N\) 时，\(|a_{n+1}-a_n|&lt;\delta/2\)。
+      <span class="env-name">证明.</span> 若不然，设 \(a_0\in[A,B]\) 不是 \(\{a_n\}\) 的聚点，则存在 \(\delta>0\)，使得 \(U(a_0,\delta)\) 中不含 \(\{a_n\}\) 的其他元素。由条件知 \(A\)、\(B\) 均为 \(\{a_n\}\) 的聚点，则 \(\delta&lt;\min\{|A-a_0|,|B-a_0|\}\)。<p>根据 \(\displaystyle \lim_{n\to\infty}(a_{n+1}-a_n)=0\) 知存在 \(N>0\)，使当 \(n>N\) 时，\(|a_{n+1}-a_n|&lt;\delta/2\)。
       <p>取 \(\widetilde{N}>N\) 且 \(a_{\widetilde{N}}\ne a_0\)，不妨设 \(a_{\widetilde{N}}\in[a_0+\delta,B]\)，则 \(a_{\widetilde{N}+1}\in (a_{\widetilde{N}}-\delta/2,a_{\widetilde{N}}+\delta/2)\)，即
       <p>\[a_{\widetilde{N}+1}>a_{\widetilde{N}}-\frac{\delta}2\ge a_0+\frac{\delta}2.\]</p><p>而由 \(U(a_0,\delta)\) 中不含 \(\{a_n\}\) 的其他元素，知 \(a_{\widetilde{N}+1}\in[a_0+\delta,B]\)。这导致 \(a_n\in[a_0+\delta,B]\) 对充分大的 \(n\) 均成立，使 \([A,a_0-\delta]\) 只有 \(\{a_n\}\) 的有限项，矛盾。</p>
       <span class="qed">∎</span></div>
@@ -254,7 +254,7 @@
       若 \(G\) 非空，问 \(\sup G\)、\(\inf G\) 是否属于 \(F\)？</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>体力活。
+      <span class="env-name">证明.</span> 体力活。
       <span class="qed">∎</span></div>
 
     <div class="env def" id="e24"><span class="env-name">定义2.9.</span>
@@ -273,7 +273,7 @@
       设 \(\mathcal H\) 是 \([a,b]\) 的一个开覆盖，则存在 \(\delta>0\)，使得若 \(x_1,x_2\in [a,b]\) 满足 \(|x_1-x_2|&lt;\delta\)，则存在 \((p,q)\in \mathcal H\)，使得 \(x_1,x_2\in(p,q)\)。称 \(\delta\) 为开覆盖的 <em>Lebesgue数</em>。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>由条件知 \(\mathcal H\) 存在有限子覆盖，将这些开区间的端点从小到大排列为 \(\{a_0,\ldots,a_N\}\)。令 \(\delta=\min\{a_1-a_0,\ldots,a_N-a_{N-1}\}\)。考虑 \(|x_1-x_2|&lt;\delta\)。若 \(x_1\) 与 \(x_2\) 间没有 \(a_i\)，已经证毕；若不然，则恰好存在一个 \(a_i\)。根据 \(\delta\) 的定义，覆盖 \(a_i\) 的开区间一定也覆盖 \(x_1\) 与 \(x_2\)。
+      <span class="env-name">证明.</span> 由条件知 \(\mathcal H\) 存在有限子覆盖，将这些开区间的端点从小到大排列为 \(\{a_0,\ldots,a_N\}\)。令 \(\delta=\min\{a_1-a_0,\ldots,a_N-a_{N-1}\}\)。考虑 \(|x_1-x_2|&lt;\delta\)。若 \(x_1\) 与 \(x_2\) 间没有 \(a_i\)，已经证毕；若不然，则恰好存在一个 \(a_i\)。根据 \(\delta\) 的定义，覆盖 \(a_i\) 的开区间一定也覆盖 \(x_1\) 与 \(x_2\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e28"><span class="env-name">定理2.13.</span>
@@ -289,7 +289,7 @@
       </ol></div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>(\(2\Rightarrow 3\))
+      <span class="env-name">证明.</span> (\(2\Rightarrow 3\))
       设 \([a_n,b_n]\) 是一个闭区间套，满足 \(\displaystyle \lim_{n\to\infty}(b_n-a_n)=0\)。则
       \[a_1\le a_2\le \cdots\le a_n\le \cdots\le b_n\le b_2\le b_1,\]
       从而 \(\{a_n\}\) 与 \(\{b_n\}\) 均单调有界，有极限 \(a\)、\(b\)。根据 \(\displaystyle \lim_{n\to\infty}(b_n-a_n)=b-a=0\) 知 \(a=b\)，记为 \(\xi\)，则
@@ -298,7 +298,7 @@
       <span class="qed">∎</span></div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>(\(3\Rightarrow 4\))
+      <span class="env-name">证明.</span> (\(3\Rightarrow 4\))
       设无限点集 \(E\subset[a_1,b_1]\)，我们构造闭区间套：考虑
       \[\Bigl[a_1,\frac{a_1+b_1}{2}\Bigr],\quad \Bigl[\frac{a_1+b_1}{2},b_1\Bigr],\]
       由于 \(E\) 是无限点集，则上述区间至少有一个含 \(E\) 中无限多个点，记为 \([a_2,b_2]\)。以此类推，得到一个闭区间套。由于
@@ -307,7 +307,7 @@
       <span class="qed">∎</span></div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>(\(3\Rightarrow 5\))
+      <span class="env-name">证明.</span> (\(3\Rightarrow 5\))
       若不然，考虑
       \[\Bigl[a_1,\frac{a_1+b_1}{2}\Bigr],\quad \Bigl[\frac{a_1+b_1}{2},b_1\Bigr],\]
       其中至少有一个集合不能被 \(\mathcal H\) 中有限个元素覆盖，记为 \([a_2,b_2]\)，以此类推，得到一个闭区间套。由于
@@ -316,12 +316,12 @@
       <span class="qed">∎</span></div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>(\(5\Rightarrow 1\))
+      <span class="env-name">证明.</span> (\(5\Rightarrow 1\))
       设非空数集 \(S\) 有上界 \(M\)，设 \(x_0\in S\)。<p>反设 \(\sup S\) 不存在，则对任意 \(x\in \mathbb{R}\)，若 \(x\) 不是 \(S\) 的上界，则存在 \(s\in S\) 使得 \(s>x\)，考虑邻域 \(U(x,s-x)\)；若 \(x\) 是 \(S\) 的上界，则存在更小的上界 \(x'\)，考虑邻域 \(U(x,x-x')\)。上述开区间覆盖了 \([x_0,M]\)，从而存在一个有限子覆盖。注意到每个覆盖内的元素要么都是上界，要么都不是上界，从而 \([x_0,M]\) 中元素要么都是上界，要么都不是上界，矛盾。
       <span class="qed">∎</span></div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>(\(6\Rightarrow 1\))
+      <span class="env-name">证明.</span> (\(6\Rightarrow 1\))
       不妨设 \(\{a_n\}\) 有上界，且至少有一项为正。对任意 \(\alpha>0\)，由Archimedes原理，存在正数列 \(\{\lambda_n\}\)，使得 \(\lambda_n\) 是 \(\{a_n\}\) 的上界，但 \(\lambda_n-1/n\) 不是 \(\{a_n\}\) 的上界。<p>对任意 \(\varepsilon>0\)，令 \(N=1/\varepsilon+1\)，则当 \(m,n>N\) 时，
       <p>\[\lambda_m-\frac{1}{m}&lt;\lambda_n,\quad \lambda_n-\frac1n&lt;\lambda_m,\]<p>因此
       <p>\[|\lambda_m-\lambda_n|&lt;\max\Bigl\{\frac{1}{m},\frac{1}{n}\Bigr\}&lt;\varepsilon,\]<p>从而 \(\{\lambda_n\}\) 是Cauchy列，根据Cauchy收敛准则，可设 \(\lambda_n\to \lambda\)。下证 \(\lambda\) 是 \(\{a_n\}\) 的上确界。
@@ -329,14 +329,14 @@
       <span class="qed">∎</span></div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>(\(6\Rightarrow 7\))
+      <span class="env-name">证明.</span> (\(6\Rightarrow 7\))
       设 \((X,Y)\) 是一个分割，下证要么 \(X\) 中有最大元，要么 \(Y\) 中有最小元。<p>令 \(a_1\in X\)、\(b_1\in Y\)。考虑 \(m=(a_1+b_1)/2\)：若 \(m\in X\)，则令 \(a_2=m\)、\(b_2=b_1\)；若 \(m\in Y\)，则令 \(a_2=a_1\)、\(b_2=m\)。以此类推，得到一个闭区间套。考虑数列 \(\{c_n\}\)：
       <p>\[a_1,\quad b_1,\quad a_2,\quad b_2,\quad \ldots,\quad a_n,\quad b_n,\quad \ldots,\]</p><p>对任意 \(\varepsilon>0\)，存在充分大的 \(N\)，使当 \(m>n>N\) 时，</p>
       <p>\[\max\bigl\{|a_n-a_m|,|b_n-b_m|,|a_n-b_m|,|a_m-b_n|\bigr\}\le \frac{|b_1-a_1|}{2^{n-1}}&lt;\varepsilon.\]</p><p>因此由Cauchy收敛准则，\(\{c_n\}\) 收敛，设极限为 \(c\)。下证 \(c\) 要么是 \(X\) 中的最大元，要么是 \(Y\) 中的最小元。不妨设 \(c\in X\)。若 \(c\) 不是最大元，取 \(x\in X\) 且 \(x>c\)；由分割性质，\(x\) 小于 \(Y\) 中一切元素，故 \(b_n>x\) 对一切 \(n\) 成立，与 \(b_n\to c&lt;x\) 矛盾。证毕。</p>
       <span class="qed">∎</span></div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>(\(7\Rightarrow 1\))
+      <span class="env-name">证明.</span> (\(7\Rightarrow 1\))
       设 \(S\) 是有上界的数集，且没有最大元，因此 \(S\) 中元素有无限多个。<p>记 \(S\) 的所有上界构成的集合为 \(Y\)，\(X=\mathbb{R}\setminus Y\)，容易证明 \((X,Y)\) 是一个Dedekind分割，所以要么 \(X\) 中有最大元，要么 \(Y\) 中有最小元。若 \(X\) 中有最大元，则该最大元是 \(S\) 的上界，从而 \(X\cap Y\ne\varnothing\)，矛盾；因此 \(Y\) 中有最小元 \(\alpha\)，这是 \(S\) 的最小上界，即上确界。
       <span class="qed">∎</span></div>
 

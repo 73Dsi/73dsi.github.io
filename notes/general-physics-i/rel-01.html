@@ -66,7 +66,7 @@
 
     <h3 id="s1">1. Lorentz 变换</h3>
 
-    <div class="env rem" id="e1"><span class="env-name">注记1.1</span>设 \(S\) 是惯性系。设参考系 \(S'\) 以速度 \(\vec v=(v,0,0)\) 匀速远离 \(S\)，且 \(t=0\) 时，\(S'\) 与 \(S\) 重合，\(t'=0\)。根据 Newton 力学的假设，\(S'\) 也是惯性系。
+    <div class="env rem" id="e1"><span class="env-name">注记1.1</span> 设 \(S\) 是惯性系。设参考系 \(S'\) 以速度 \(\vec v=(v,0,0)\) 匀速远离 \(S\)，且 \(t=0\) 时，\(S'\) 与 \(S\) 重合，\(t'=0\)。根据 Newton 力学的假设，\(S'\) 也是惯性系。
       <p>设一个粒子在 \(S\) 中的速度为 \(\vec w=(w,0,0)\)，则 Newton 力学给出它在 \(S'\) 中的速度为 \(\vec w-\vec v\)。现在令 \(w=c\) 为 <em>光速</em>，那么粒子在 \(S'\) 中的速度大小为 \(c-v\)。</p>
       <p>然而实验发现：任何惯性系中光速都是相同的。这说明 Newton 力学的假设需要修正。</p>
     </div>
@@ -77,21 +77,21 @@
     <div class="env def" id="e3"><span class="env-name">假设1.3</span>
       任何惯性系中的物理定律都是一样的。
     </div>
-    <div class="env rem" id="e4"><span class="env-name">注记1.4</span>对上一个例子，Newton 力学给出的参考系变换关系是
+    <div class="env rem" id="e4"><span class="env-name">注记1.4</span> 对上一个例子，Newton 力学给出的参考系变换关系是
       <p>\[x_1'=x_1-vt,\quad x_2'=x_2,\quad x_3'=x_3,\quad t'=t.\]</p>
       <p>但按照这种变换关系，无法得到不变的光速，所以我们要找到一种更合适的变换关系。</p>
     </div>
-    <div class="env thm" id="e5"><span class="env-name">命题1.5</span>设两个惯性系 \(S\) 与 \(S'\) 间有可逆的变换关系
+    <div class="env thm" id="e5"><span class="env-name">命题1.5</span> 设两个惯性系 \(S\) 与 \(S'\) 间有可逆的变换关系
       <p>\[\mathbb{R}^{3+1}\to\mathbb{R}^{3+1},\quad (\vec x,t)\mapsto (\vec x',t').\]</p>
       <p>设变换把原点送到原点，那么该变换是线性变换。</p>
     </div>
-    <div class="proof"><span class="env-name">证明.</span>注意到若粒子在 \(S\) 中匀速直线运动，则粒子在 \(S'\) 中也匀速直线运动，那么变换把直线送到直线。古典的解析几何理论给出变换是仿射变换，结合 \(0\mapsto0\) 就知线性。<span class="qed">∎</span>
+    <div class="proof"><span class="env-name">证明.</span> 注意到若粒子在 \(S\) 中匀速直线运动，则粒子在 \(S'\) 中也匀速直线运动，那么变换把直线送到直线。古典的解析几何理论给出变换是仿射变换，结合 \(0\mapsto0\) 就知线性。<span class="qed">∎</span>
     </div>
-    <div class="env thm" id="e6"><span class="env-name">定理1.6（Lorentz 变换）</span>考虑一维空间。在上述假设下，\(S\) 与 \(S'\) 间的变换关系为
+    <div class="env thm" id="e6"><span class="env-name">定理1.6（Lorentz 变换）</span> 考虑一维空间。在上述假设下，\(S\) 与 \(S'\) 间的变换关系为
       <p>\[x'=\gamma(x-vt),\quad t'=\gamma\Bigl(t-\frac{v}{c^2}x\Bigr),\]</p>
       <p>其中 \(c\) 是光速，\(\gamma=(1-v^2/c^2)^{-1/2}\)，\(S'\) 的坐标原点在 \(S\) 中以速度 \(v\) 匀速直线运动。</p>
     </div>
-    <div class="proof"><span class="env-name">证明.</span>设该线性变换为
+    <div class="proof"><span class="env-name">证明.</span> 设该线性变换为
       <p>\[x'=f(x,t)=a_1x+a_2t,\quad t'=g(x,t)=a_3x+a_4t.\]</p>
       <p>考虑 \(S'\) 坐标原点的变换，那么 \(f(vt,t)=0\) 恒成立，即 \(a_2=-a_1v\)。记 \(\gamma_v=a_1\)，那么</p>
       <p>\[x'=f(x,t)=\gamma_v(x-vt).\]</p>
@@ -114,11 +114,11 @@
     <div class="env thm" id="e7"><span class="env-name">推论1.7</span>
       参考系运动，时间也随之变化。
     </div>
-    <div class="env thm" id="e8"><span class="env-name">定理1.8</span>在三维空间中，设 \(S'\) 的坐标原点在 \(S\) 中以速度 \(\vec v=(v,0,0)\) 匀速直线运动，且变换把原点送到原点，那么 \(S\) 与 \(S'\) 间的变换关系为
+    <div class="env thm" id="e8"><span class="env-name">定理1.8</span> 在三维空间中，设 \(S'\) 的坐标原点在 \(S\) 中以速度 \(\vec v=(v,0,0)\) 匀速直线运动，且变换把原点送到原点，那么 \(S\) 与 \(S'\) 间的变换关系为
       <p>\[x_1'=\gamma(x_1-vt),\quad x_2'=x_2,\quad x_3'=x_3,\quad ct'=\gamma\Bigl(ct-\frac{v}{c}x_1\Bigr),\]</p>
       <p>其中 \(c\) 是光速，\(\gamma=(1-v^2/c^2)^{-1/2}\)。</p>
     </div>
-    <div class="proof"><span class="env-name">证明.</span>显然这个变换也是线性变换。设该线性变换的第二个分量为
+    <div class="proof"><span class="env-name">证明.</span> 显然这个变换也是线性变换。设该线性变换的第二个分量为
       <p>\[x_2'=f(\vec x,t)=a_1x_1+a_2 x_2+a_3x_3+a_4t.\]</p>
       <p>考虑 \(S\) 坐标原点的变换，那么 \(f(0,t)=0\) 恒成立，解得 \(a_4=0\)。考虑 \(S\) 中坐标为 \((x_{10},0,x_{30})\) 的点的变换，那么 \(a_1x_{10}+a_3x_{30}=0\) 恒成立，即 \(a_1=a_3=0\)。总之记 \(\kappa_v=a_2\)，则</p>
       <p>\[x_2'=f(\vec x,t)=\kappa_v  x_2.\]</p>
@@ -128,7 +128,7 @@
       <p>\[\tilde{x}_2'=\kappa_{-v}\tilde {x}_2,\]</p>
       <p>即 \(-\tilde{x}_2'=\kappa_{-v}(-\tilde x_2)\)，比较系数就知 \(\kappa_v=\kappa_{-v}\)。所以 \(\kappa_v=\pm 1\)。注意 \(v=0\) 时为恒等变换，所以 \(\kappa_v=\kappa_0=1\)。综上所述，我们证明了 \(x_2'=x_2\)。类似地，\(x_3'=x_3\)，这就退回一维 情形。<span class="qed">∎</span></p>
     </div>
-    <div class="env rem" id="e9"><span class="env-name">注记1.9</span>Lorentz 变换与其逆变换相容：考虑
+    <div class="env rem" id="e9"><span class="env-name">注记1.9</span> Lorentz 变换与其逆变换相容：考虑
       <p>\[x'=\gamma(x-vt),\quad t'=\gamma\Bigl(t-\frac{v}{c^2}x\Bigr);\quad x=\gamma(x'+vt'),\quad t=\gamma\Bigl(t'+\frac{v}{c^2}x'\Bigr),\]</p>
       <p>那么</p>
       <p>\[\begin{aligned}x&=\gamma\Bigl(\gamma(x-vt)+v\gamma\Bigl(t-\frac{v}{c^2}x\Bigr)\Bigr)=\gamma^2x\Bigl(1-\frac{v^2}{c^2}\Bigr)=x,\\t&=\gamma\Bigl(\gamma\Bigl(t-\frac{v}{c^2}x\Bigr)+\frac{v}{c^2}\gamma(x-vt)\Bigr)=\gamma^2t\Bigl(1-\frac{v^2}{c^2}\Bigr)=t.\end{aligned}\]</p>

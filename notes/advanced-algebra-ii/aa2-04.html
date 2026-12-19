@@ -84,7 +84,7 @@
       \(V\) 上的双线性函数 \(f\) 由它在 \(V\) 的一组基上的取值唯一确定。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>取 \(V\) 的一组基 \(\eta_1,\ldots,\eta_n\)，\(\alpha=k_1\eta_1+\cdots+k_n\eta_n\)，\(\beta=\ell_1\eta_1+\cdots+\ell_n\eta_n\)，则
+      <span class="env-name">证明.</span> 取 \(V\) 的一组基 \(\eta_1,\ldots,\eta_n\)，\(\alpha=k_1\eta_1+\cdots+k_n\eta_n\)，\(\beta=\ell_1\eta_1+\cdots+\ell_n\eta_n\)，则
       \[f(\alpha,\beta)=f\left(\sum_{i=1}^nk_i\eta_i,\sum_{j=1}^n\ell_j\eta_j\right)=\sum_{1\leqslant i,j\leqslant n}k_i\ell_jf(\eta_i,\eta_j)\]
       被所有 \(f(\eta_i,\eta_j)\) 唯一确定。
       <span class="qed">∎</span></div>
@@ -126,7 +126,7 @@
       \(f\) 非退化等价于 \(f\) 的度量矩阵满秩，也等价于左右根基中一个为零。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>设 \(\alpha\) 对应向量 \(\boldsymbol{X}\)。注意 \(\alpha\in\operatorname{rad}_Lf\) 等价于 \({\boldsymbol{X}}^{\intercal}\boldsymbol{MY}=0\) 对任意向量 \(\boldsymbol{Y}\)，也等价于 \({\boldsymbol{X}}^{\intercal}\boldsymbol{M}=0\)，所以 \(\operatorname{rad}_Lf=0\) 等价于 \({\boldsymbol{X}}^{\intercal}\boldsymbol{M}=0\) 只有零解，也等价于 \(\boldsymbol{M}\) 满秩。同理，\(\operatorname{rad}_Rf=0\) 也等价于 \(\boldsymbol{M}\) 满秩。
+      <span class="env-name">证明.</span> 设 \(\alpha\) 对应向量 \(\boldsymbol{X}\)。注意 \(\alpha\in\operatorname{rad}_Lf\) 等价于 \({\boldsymbol{X}}^{\intercal}\boldsymbol{MY}=0\) 对任意向量 \(\boldsymbol{Y}\)，也等价于 \({\boldsymbol{X}}^{\intercal}\boldsymbol{M}=0\)，所以 \(\operatorname{rad}_Lf=0\) 等价于 \({\boldsymbol{X}}^{\intercal}\boldsymbol{M}=0\) 只有零解，也等价于 \(\boldsymbol{M}\) 满秩。同理，\(\operatorname{rad}_Rf=0\) 也等价于 \(\boldsymbol{M}\) 满秩。
       <span class="qed">∎</span></div>
 
     <h3 id="s2">2. 对称与反对称双线性函数</h3>
@@ -143,7 +143,7 @@
       \(V\) 上的对称双线性函数一定存在一个对角度量矩阵。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>对 \(n=\dim V\) 施数学归纳法。归纳奠基平凡，以下假设结论对维数小于 \(n\) 时成立。<p>\(f=0\) 时结论平凡，以下假设 \(f\ne 0\)，即存在 \(\alpha_1,\beta\in V\)，使得 \(f(\alpha_1,\beta)\ne 0\)。又因为恒等式
+      <span class="env-name">证明.</span> 对 \(n=\dim V\) 施数学归纳法。归纳奠基平凡，以下假设结论对维数小于 \(n\) 时成立。<p>\(f=0\) 时结论平凡，以下假设 \(f\ne 0\)，即存在 \(\alpha_1,\beta\in V\)，使得 \(f(\alpha_1,\beta)\ne 0\)。又因为恒等式
       \[f(\alpha_1,\beta)=\frac{f(\alpha_1+\beta,\alpha_1+\beta)-f(\alpha_1,\alpha_1)-f(\beta,\beta)}{2},\]
       因此可取 \(0\ne\alpha_1\in V\) 使得 \(f(\alpha_1,\alpha_1)\ne 0\)。由 \(\alpha_1\) 扩充成 \(V\) 的一组基 \(\alpha_1,\beta_2,\ldots,\beta_n\)。令 \[\gamma_i=\beta_i-\frac{f(\alpha_1,\beta_i)}{f(\alpha_1,\alpha_1)}\alpha_1,\quad i=2,\ldots,n\]
       则 \(f(\alpha_1,\gamma_i)=0\)，且 \(\alpha_1,\gamma_2,\ldots,\gamma_n\) 也是 \(V\) 的一组基。
@@ -157,7 +157,7 @@
   \end{pmatrix},0,\ldots,0\right\}.\]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>对 \(n=\dim V\) 施数学归纳法。归纳奠基平凡，以下假设结论对维数小于 \(n\) 时成立。<p>\(f=0\) 时结论平凡，以下假设 \(f\ne 0\)，即存在线性无关的 \(\alpha_1,\alpha_2\in V\)，使得 \(f(\alpha_1,\alpha_2)=1\)。
+      <span class="env-name">证明.</span> 对 \(n=\dim V\) 施数学归纳法。归纳奠基平凡，以下假设结论对维数小于 \(n\) 时成立。<p>\(f=0\) 时结论平凡，以下假设 \(f\ne 0\)，即存在线性无关的 \(\alpha_1,\alpha_2\in V\)，使得 \(f(\alpha_1,\alpha_2)=1\)。
       由 \(\alpha_1,\alpha_2\) 扩充成 \(V\) 的一组基 \(\alpha_1,\alpha_2,\beta_3,\ldots,\beta_n\)，令
       \[\gamma_i=\beta_i+f(\alpha_2,\beta_i)\alpha_1-f(\alpha_1,\beta_i)\alpha_2,\quad i=3,\ldots,n\]
       则 \(f(\alpha_1,\gamma_i)=f(\alpha_2,\gamma_i)=0\)，且 \(\alpha_1,\alpha_2,\gamma_3,\ldots,\gamma_n\) 也是 \(V\) 的一组基。所以 \(f\) 关于上述基的度量矩阵为
@@ -172,7 +172,7 @@
       任意双线性型可以唯一分解为一个对称双线性型和一个反对称双线性型之和。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>直接分解
+      <span class="env-name">证明.</span> 直接分解
       \[f(\alpha,\beta)=\underbrace{\frac{f(\alpha,\beta)+f(\beta,\alpha)}{2}}_{\text{对称}}+\underbrace{\frac{f(\alpha,\beta)-f(\beta,\alpha)}{2}}_{\text{反对称}}\]
       给出存在性。若有两个分解 \(f=h+g=h'+g'\)，则 \(h-h'=g'-g\) 既对称又反对称，只能为零。这就证明了唯一性。
       <span class="qed">∎</span></div>
@@ -218,7 +218,7 @@
       特别地，上述 \(T_2(V)\) 的定义与双线性函数空间的定义不矛盾。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>记 \(T_2(V)\) 为双线性函数空间，\(V^*\otimes V^*\) 为对偶空间的张量积。我们要建立同构。
+      <span class="env-name">证明.</span> 记 \(T_2(V)\) 为双线性函数空间，\(V^*\otimes V^*\) 为对偶空间的张量积。我们要建立同构。
       考虑
       \[\Phi\colon\quad V^*\otimes V^*\to T_2(V),\quad f\otimes g\mapsto \bigl[(\alpha,\beta)\mapsto f(\alpha)g(\beta)\bigr],\]
       下面证明这是一个一一的线性映射。
@@ -285,7 +285,7 @@ f(\alpha_n,\alpha_1)&amp;\cdots&amp;f(\alpha_n,\alpha_n)
       设 \(V\) 是Euclid空间。对任意 \(f\in V^*\)，存在唯一的 \(\alpha\in V\)，使 \(f=\alpha_L\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>取 \(V\) 的一组标准正交基 \(\eta_1,\ldots,\eta_n\)，其在 \(V^*\) 中的对偶基记为 \(f_1,\ldots,f_n\)。<p>先证明存在性。对任意 \(f=k_1f_1+\cdots+k_nf_n\in V^*\)，考虑 \(\alpha=k_1\eta_1+\cdots+k_n\eta_n\)，则
+      <span class="env-name">证明.</span> 取 \(V\) 的一组标准正交基 \(\eta_1,\ldots,\eta_n\)，其在 \(V^*\) 中的对偶基记为 \(f_1,\ldots,f_n\)。<p>先证明存在性。对任意 \(f=k_1f_1+\cdots+k_nf_n\in V^*\)，考虑 \(\alpha=k_1\eta_1+\cdots+k_n\eta_n\)，则
       \[f(\beta)=\sum_{i=1}^nk_if_i(\beta)=\sum_{i=1}^nk_i(\eta_i,\beta)=(\alpha,\beta)=\alpha_L(\beta),\quad \beta\in V,\]
       其中 \(f_i(\beta)=(\eta_i,\beta)\) 是因为在基上验证 \(f_i(\eta_j)=(\eta_i,\eta_j)\) 都成立。<p>再证明唯一性，若 \(\alpha_L=f=\alpha_L'\)，则
       \[(\alpha-\alpha',\beta)=(\alpha,\beta)-(\alpha',\beta)=f(\beta)-f(\beta)=0,\quad \beta\in V.\]
@@ -300,7 +300,7 @@ f(\alpha_n,\alpha_1)&amp;\cdots&amp;f(\alpha_n,\alpha_n)
       就称 \(\mathcal A\) 是<em>保持内积的映射</em>，它一定是线性单射，且保持长度不变。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>保持长度不变是显然的。先验证 \(\mathcal A(\alpha+\beta)=\mathcal A(\alpha)+\mathcal A(\beta)\)。这是因为
+      <span class="env-name">证明.</span> 保持长度不变是显然的。先验证 \(\mathcal A(\alpha+\beta)=\mathcal A(\alpha)+\mathcal A(\beta)\)。这是因为
       \[\begin{aligned}
         |\mathcal A(\alpha+\beta)-\mathcal A(\alpha)-\mathcal A(\beta)|^2&=\bigl(\mathcal A(\alpha+\beta)-\mathcal A(\alpha)-\mathcal A(\beta),\\
         &\mathcal A(\alpha+\beta)-\mathcal A(\alpha)-\mathcal A(\beta)\bigr)\\
@@ -321,7 +321,7 @@ f(\alpha_n,\alpha_1)&amp;\cdots&amp;f(\alpha_n,\alpha_n)
       设 \(V\) 和 \(W\) 是Euclid空间，则 \(V\) 和 \(W\) 作为Euclid空间同构等价于它们作为线性空间同构。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>\((\Rightarrow)\) 显然，下面考虑 \((\Leftarrow)\) 的证明。取定 \(V\)，\(W\) 的标准正交基 \(\alpha_1,\ldots,\alpha_n\)；\(\beta_1,\ldots,\beta_n\)，下证线性同构 \(\mathcal A\colon\alpha_i\mapsto\beta_i\) 保持内积。设 \(x=k_1\alpha_1+\cdots+k_n\alpha_n\)，\(y=\ell_1\alpha_1+\cdots+\ell_n\alpha_n\)，则
+      <span class="env-name">证明.</span> \((\Rightarrow)\) 显然，下面考虑 \((\Leftarrow)\) 的证明。取定 \(V\)，\(W\) 的标准正交基 \(\alpha_1,\ldots,\alpha_n\)；\(\beta_1,\ldots,\beta_n\)，下证线性同构 \(\mathcal A\colon\alpha_i\mapsto\beta_i\) 保持内积。设 \(x=k_1\alpha_1+\cdots+k_n\alpha_n\)，\(y=\ell_1\alpha_1+\cdots+\ell_n\alpha_n\)，则
       \[(x,y)=\sum_{1\leqslant i,j\leqslant n}k_i\ell_j(\alpha_i,\alpha_j)=\sum_{1\leqslant i,j\leqslant n}k_i\ell_j(\beta_i,\beta_j)=(\mathcal A(x),\mathcal A(y)).\]
       得证。
       <span class="qed">∎</span></div>
@@ -344,7 +344,7 @@ f(\alpha_n,\alpha_1)&amp;\cdots&amp;f(\alpha_n,\alpha_n)
       \(V=W\oplus W^\perp\)，且正交的补空间是唯一的。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>首先若 \(\alpha\in W\cap W^\perp\)，则 \((\alpha,\alpha)=0\)，得 \(\alpha=0\)，所以 \(W\cap W^\perp=\{0\}\)；<p>任取 \(W\) 的一组标准正交基 \(\eta_1,\ldots,\eta_s\)，由此扩充成 \(V\) 的一组标准正交基 \(\eta_1,\ldots,\eta_n\)。注意
+      <span class="env-name">证明.</span> 首先若 \(\alpha\in W\cap W^\perp\)，则 \((\alpha,\alpha)=0\)，得 \(\alpha=0\)，所以 \(W\cap W^\perp=\{0\}\)；<p>任取 \(W\) 的一组标准正交基 \(\eta_1,\ldots,\eta_s\)，由此扩充成 \(V\) 的一组标准正交基 \(\eta_1,\ldots,\eta_n\)。注意
       \[\alpha=\sum_{i=1}^nk_i\eta_i\in W^\perp\ \iff\ \left(\sum_{i=1}^nk_i\eta_i,\eta_j\right)=0,j=1,\ldots,s\ \iff\ \alpha=\sum_{i=s+1}^nk_i\eta_i,\]
       因此 \(W^\perp=\operatorname{span}\{\eta_{s+1},\ldots,\eta_n\}\)，从而 \(\dim V=\dim W+\dim W^\perp\)。唯一性由定义给出。<span class="qed">∎</span></div>
 

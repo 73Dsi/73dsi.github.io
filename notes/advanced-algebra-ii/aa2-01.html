@@ -82,7 +82,7 @@
       相抵是等价关系，彼此相抵的矩阵是同一线性映射在不同基下的表示。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>显然是等价关系。后一句话从下面的交换图中一眼看穿：<figure><img class="dia-img" src="dia/aa2-01-f1.svg" alt="交换图：左上 \F^n 与右上 \F^m 经 A 相连，左侧竖箭头 Q 向下、右侧竖箭头 P 向上，中间 V 经 𝒜 到 W，斜箭头 η、ξ、η′、ξ′ 连接四角与 V、W"></figure>
+      <span class="env-name">证明.</span> 显然是等价关系。后一句话从下面的交换图中一眼看穿：<figure><img class="dia-img" src="dia/aa2-01-f1.svg" alt="交换图：左上 \F^n 与右上 \F^m 经 A 相连，左侧竖箭头 Q 向下、右侧竖箭头 P 向上，中间 V 经 𝒜 到 W，斜箭头 η、ξ、η′、ξ′ 连接四角与 V、W"></figure>
       <p>具体地，设 \(\boldsymbol A\)、\(\boldsymbol B\) 分别是同一线性映射 \(\mathcal A\colon V\to W\) 在基 \((\xi,\eta)\)、\((\xi',\eta')\) 下的矩阵。若 \(\xi'=\xi\boldsymbol Q\)、\(\eta'=\eta\boldsymbol P\)（\(\boldsymbol P\)、\(\boldsymbol Q\) 可逆），则由坐标变换 \(\boldsymbol A=\boldsymbol P\boldsymbol B\boldsymbol Q^{-1}\)，故 \(\boldsymbol A\) 与 \(\boldsymbol B\) 相抵。（交换图即上述基变换的图示，可参考矩阵的相似对应命题）
       <span class="qed">∎</span></div>
 
@@ -90,7 +90,7 @@
       秩是相抵关系的<em>完全不变量</em>，即秩是一组能确定等价类的不变量。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>若 \(\boldsymbol{A}\) 与 \(\boldsymbol{B}\) 相抵，则可设 \(\boldsymbol{A}=\boldsymbol{PBQ}\)，其中 \(\boldsymbol{P}\)，\(\boldsymbol{Q}\) 可逆。两边取秩即得结论。<p>若 \(\operatorname{rank}\boldsymbol{A}=\operatorname{rank}\boldsymbol{B}=r\)，则它们都能通过初等变换得到同一矩阵
+      <span class="env-name">证明.</span> 若 \(\boldsymbol{A}\) 与 \(\boldsymbol{B}\) 相抵，则可设 \(\boldsymbol{A}=\boldsymbol{PBQ}\)，其中 \(\boldsymbol{P}\)，\(\boldsymbol{Q}\) 可逆。两边取秩即得结论。<p>若 \(\operatorname{rank}\boldsymbol{A}=\operatorname{rank}\boldsymbol{B}=r\)，则它们都能通过初等变换得到同一矩阵
       \[\begin{pmatrix}
           \boldsymbol{I}_r&\boldsymbol{0}\\
           \boldsymbol{0}&\boldsymbol{0}
@@ -122,7 +122,7 @@
       \end{pmatrix}\boldsymbol{P}^{-1},\quad \forall \boldsymbol{B},\boldsymbol{C},\boldsymbol{D}.\]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>由条件知
+      <span class="env-name">证明.</span> 由条件知
       \[\begin{pmatrix}
           \boldsymbol{I}_r&\boldsymbol{0}\\
           \boldsymbol{0}&\boldsymbol{0}
@@ -153,7 +153,7 @@
       相似是等价关系。彼此相似的方阵是同一线性变换在不同基下的表示。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>显然是等价关系。给定线性变换 \(\mathscr A\colon V\to V\)，设 \(\eta_1,\ldots,\eta_n\)；\(\xi_1,\ldots,\xi_n\) 是 \(V\) 的两组基，且
+      <span class="env-name">证明.</span> 显然是等价关系。给定线性变换 \(\mathscr A\colon V\to V\)，设 \(\eta_1,\ldots,\eta_n\)；\(\xi_1,\ldots,\xi_n\) 是 \(V\) 的两组基，且
       \[\mathscr A(\eta_1,\ldots,\eta_n)=(\eta_1,\ldots,\eta_n)\boldsymbol{A},\quad \mathscr A(\xi_1,\ldots,\xi_n)=(\xi_1,\ldots,\xi_n)\boldsymbol{B},\]
       设过渡矩阵 \(\boldsymbol{P}\in\operatorname{GL}_n(\mathbb{F})\)，\((\xi_1,\ldots,\xi_n)=(\eta_1,\ldots,\eta_n)\boldsymbol{P}\)，则
       \[\mathscr A(\eta_1,\ldots,\eta_n)=(\eta_1,\ldots,\eta_n)\boldsymbol{P}\boldsymbol{BP}^{-1},\]
@@ -329,7 +329,7 @@
       是否可对角化？若可以，求对角矩阵 \(\boldsymbol{D}\) 及过渡矩阵 \(\boldsymbol{P}\)，使得 \(\boldsymbol{A}=\boldsymbol{P}^{-1}\boldsymbol{DP}\)。</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>注意 \(\lambda_2,\lambda_3\notin\mathbb R\)，故 \(\boldsymbol A\) 在 \(\mathbb R\) 上不可对角化；以下在 \(\mathbb C\) 上考虑。
+      <span class="env-name">解.</span> 注意 \(\lambda_2,\lambda_3\notin\mathbb R\)，故 \(\boldsymbol A\) 在 \(\mathbb R\) 上不可对角化；以下在 \(\mathbb C\) 上考虑。
       计算得特征多项式
       \[\chi_{\boldsymbol{A}}(\lambda)=(\lambda-2)(\lambda^2-2\lambda+2),\]
       那么 \(\boldsymbol{A}\) 有三个特征值 \(\lambda_1=2\)，\(\lambda_2=1+\mathrm{i}\)，\(\lambda_3=1-\mathrm{i}\)。对应的特征向量分别为
