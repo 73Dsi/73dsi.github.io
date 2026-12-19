@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狭义相对论 · 第一章 狭义相对论的假设 · 笔记</title>
+<meta name="description" content="基础物理 I（H）狭义相对论第一章：狭义相对论的假设">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../general-physics-i.html">←
+          <span data-lang="zh">返回《基础物理 I（H）》</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">狭义相对论 · 第一章 · 狭义相对论的假设</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1. Lorentz 变换</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="sr-ch">
+
+    <h3 id="s1">1. Lorentz 变换</h3>
+
+    <div class="env rem" id="e1"><span class="env-name">注记1.1</span>设 \(S\) 是惯性系。设参考系 \(S'\) 以速度 \(\vec v=(v,0,0)\) 匀速远离 \(S\)，且 \(t=0\) 时，\(S'\) 与 \(S\) 重合，\(t'=0\)。根据 Newton 力学的假设，\(S'\) 也是惯性系。
+      <p>设一个粒子在 \(S\) 中的速度为 \(\vec w=(w,0,0)\)，则 Newton 力学给出它在 \(S'\) 中的速度为 \(\vec w-\vec v\)。现在令 \(w=c\) 为 <em>光速</em>，那么粒子在 \(S'\) 中的速度大小为 \(c-v\)。</p>
+      <p>然而实验发现：任何惯性系中光速都是相同的。这说明 Newton 力学的假设需要修正。</p>
+    </div>
+    <p>我们需要承认两个前提：</p>
+    <div class="env def" id="e2"><span class="env-name">假设1.2</span>
+      任何惯性系中光速都是相同的。
+    </div>
+    <div class="env def" id="e3"><span class="env-name">假设1.3</span>
+      任何惯性系中的物理定律都是一样的。
+    </div>
+    <div class="env rem" id="e4"><span class="env-name">注记1.4</span>对上一个例子，Newton 力学给出的参考系变换关系是
+      <p>\[x_1'=x_1-vt,\quad x_2'=x_2,\quad x_3'=x_3,\quad t'=t.\]</p>
+      <p>但按照这种变换关系，无法得到不变的光速，所以我们要找到一种更合适的变换关系。</p>
+    </div>
+    <div class="env thm" id="e5"><span class="env-name">命题1.5</span>设两个惯性系 \(S\) 与 \(S'\) 间有可逆的变换关系
+      <p>\[\mathbb{R}^{3+1}\to\mathbb{R}^{3+1},\quad (\vec x,t)\mapsto (\vec x',t').\]</p>
+      <p>设变换把原点送到原点，那么该变换是线性变换。</p>
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>注意到若粒子在 \(S\) 中匀速直线运动，则粒子在 \(S'\) 中也匀速直线运动，那么变换把直线送到直线。古典的解析几何理论给出变换是仿射变换，结合 \(0\mapsto0\) 就知线性。<span class="qed">∎</span>
+    </div>
+    <div class="env thm" id="e6"><span class="env-name">定理1.6（Lorentz 变换）</span>考虑一维空间。在上述假设下，\(S\) 与 \(S'\) 间的变换关系为
+      <p>\[x'=\gamma(x-vt),\quad t'=\gamma\Bigl(t-\frac{v}{c^2}x\Bigr),\]</p>
+      <p>其中 \(c\) 是光速，\(\gamma=(1-v^2/c^2)^{-1/2}\)，\(S'\) 的坐标原点在 \(S\) 中以速度 \(v\) 匀速直线运动。</p>
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>设该线性变换为
+      <p>\[x'=f(x,t)=a_1x+a_2t,\quad t'=g(x,t)=a_3x+a_4t.\]</p>
+      <p>考虑 \(S'\) 坐标原点的变换，那么 \(f(vt,t)=0\) 恒成立，即 \(a_2=-a_1v\)。记 \(\gamma_v=a_1\)，那么</p>
+      <p>\[x'=f(x,t)=\gamma_v(x-vt).\]</p>
+      <p>断言 \(\gamma_v=\gamma_{-v}\)：考虑 \(\tilde{S}\) 与 \(\tilde{S'}\) 是只把 \(S\) 与 \(S'\) 的位置取相反数的参考系，但运动方向不变，那么</p>
+      <p>\[\tilde{x}'=\gamma_{-v}(\tilde x-(-v)t),\]</p>
+      <p>即 \(-\tilde{x}'=\gamma_{-v}(-\tilde x-vt)\)。比较系数就知 \(\gamma_v=\gamma_{-v}\)。</p>
+      <p>又考虑 \(S\) 相对 \(S'\) 以 \(-v\) 的速度运动，那么</p>
+      <p>\[x=\gamma_{-v}(x'+vt')=\gamma_v(x'+vt').\]</p>
+      <p>现在考虑光速在 \(S\) 中和 \(S'\) 中都是 \(c\)，那么</p>
+      <p>\[ct'=\gamma_v(ct-vt),\quad ct=\gamma_v(ct'+vt'),\]</p>
+      <p>即</p>
+      <p>\[\frac{c}{\gamma_v(c-v)}=\frac{t}{t'}=\frac{\gamma_v(c+v)}{c}\]</p>
+      <p>解得</p>
+      <p>\[\gamma_v=\sqrt{\frac{1}{1-v^2/c^2}}=\gamma\ge 1.\]</p>
+      <p>最后代入得</p>
+      <p>\[x=\gamma(x'+vt')=\gamma\bigl(\gamma(x-vt)+vt'\bigr),\]</p>
+      <p>解得</p>
+      <p>\[t'=\frac{(1-\gamma^2)x+\gamma^2vt}{\gamma v}=\gamma\Bigl(t-\frac{v}{c^2}x\Bigr).\]<span class="qed">∎</span></p>
+    </div>
+    <div class="env thm" id="e7"><span class="env-name">推论1.7</span>
+      参考系运动，时间也随之变化。
+    </div>
+    <div class="env thm" id="e8"><span class="env-name">定理1.8</span>在三维空间中，设 \(S'\) 的坐标原点在 \(S\) 中以速度 \(\vec v=(v,0,0)\) 匀速直线运动，且变换把原点送到原点，那么 \(S\) 与 \(S'\) 间的变换关系为
+      <p>\[x_1'=\gamma(x_1-vt),\quad x_2'=x_2,\quad x_3'=x_3,\quad ct'=\gamma\Bigl(ct-\frac{v}{c}x_1\Bigr),\]</p>
+      <p>其中 \(c\) 是光速，\(\gamma=(1-v^2/c^2)^{-1/2}\)。</p>
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>显然这个变换也是线性变换。设该线性变换的第二个分量为
+      <p>\[x_2'=f(\vec x,t)=a_1x_1+a_2 x_2+a_3x_3+a_4t.\]</p>
+      <p>考虑 \(S\) 坐标原点的变换，那么 \(f(0,t)=0\) 恒成立，解得 \(a_4=0\)。考虑 \(S\) 中坐标为 \((x_{10},0,x_{30})\) 的点的变换，那么 \(a_1x_{10}+a_3x_{30}=0\) 恒成立，即 \(a_1=a_3=0\)。总之记 \(\kappa_v=a_2\)，则</p>
+      <p>\[x_2'=f(\vec x,t)=\kappa_v  x_2.\]</p>
+      <p>注意到 \(S\) 相对 \(S'\) 以 \(-\vec v\) 速度运动，那么</p>
+      <p>\[x_2=\kappa_{-v}x_2'=\kappa_v\kappa_{-v}x_2,\]</p>
+      <p>所以 \(\kappa_v\kappa_{-v}=1\)。另一方面考虑 \(\tilde{S}\) 与 \(\tilde{S'}\) 是只把 \(S\) 与 \(S'\) 的位置取相反数的参考系，那么</p>
+      <p>\[\tilde{x}_2'=\kappa_{-v}\tilde {x}_2,\]</p>
+      <p>即 \(-\tilde{x}_2'=\kappa_{-v}(-\tilde x_2)\)，比较系数就知 \(\kappa_v=\kappa_{-v}\)。所以 \(\kappa_v=\pm 1\)。注意 \(v=0\) 时为恒等变换，所以 \(\kappa_v=\kappa_0=1\)。综上所述，我们证明了 \(x_2'=x_2\)。类似地，\(x_3'=x_3\)，这就退回一维 情形。<span class="qed">∎</span></p>
+    </div>
+    <div class="env rem" id="e9"><span class="env-name">注记1.9</span>Lorentz 变换与其逆变换相容：考虑
+      <p>\[x'=\gamma(x-vt),\quad t'=\gamma\Bigl(t-\frac{v}{c^2}x\Bigr);\quad x=\gamma(x'+vt'),\quad t=\gamma\Bigl(t'+\frac{v}{c^2}x'\Bigr),\]</p>
+      <p>那么</p>
+      <p>\[\begin{aligned}x&=\gamma\Bigl(\gamma(x-vt)+v\gamma\Bigl(t-\frac{v}{c^2}x\Bigr)\Bigr)=\gamma^2x\Bigl(1-\frac{v^2}{c^2}\Bigr)=x,\\t&=\gamma\Bigl(\gamma\Bigl(t-\frac{v}{c^2}x\Bigr)+\frac{v}{c^2}\gamma(x-vt)\Bigr)=\gamma^2t\Bigl(1-\frac{v^2}{c^2}\Bigr)=t.\end{aligned}\]</p>
+    </div>
+
+  <nav class="chap-nav">
+    <a class="prev" href="mech-05.html">← 上一章：第五章 非惯性系</a>
+    <a class="next" href="rel-02.html">第二章 狭义相对论与经典力学的区别 → 下一章</a>
+  </nav>
+  <!-- ========== 改这里结束 ========== -->
+  </article>
+</main>
+
+</div>
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+</body>
+</html>

@@ -36,7 +36,7 @@
 <div class="top-bar">
   <div class="container top-bar-inner">
         <a class="back-link" href="../general-physics-i.html">←
-          <span data-lang="zh">返回《大学物理 I》</span>
+          <span data-lang="zh">返回《基础物理 I（H）》</span>
         </a>
         <div class="controls">
           <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
@@ -83,9 +83,7 @@
       称为系统<em>合外力</em>。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      直接计算
+      <span class="env-name">证明.</span>直接计算
       \[\vec F=\sum_{i=1}^N\vec F_i=\sum_{i=1}^n\Biggl(\vec F_i^{\text{ext}}+\sum_{j\ne i}\vec F_{ij}\Biggr)=\sum_{i=1}^N\vec F_i^{\text{ext}}+\sum_{1\le i&lt;j\le N}(\vec F_{ij}+\vec F_{ji})=\sum_{i=1}^N\vec F_i^{\text{ext}},\]
       其中最后一步是因为 Newton 第三定律给出的 \(\vec F_{ij}=-\vec F_{ji}\)。
       <span class="qed">∎</span></div>
@@ -95,9 +93,7 @@
       \[\vec R=\frac{1}{M}\sum_{i=1}^Nm_i\vec x_i.\]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      由条件知
+      <span class="env-name">证明.</span>由条件知
       \[M\ddot{\vec R}=\vec F=\sum_{i=1}^N\vec F_i=\sum_{i=1}^Nm_i\ddot{\vec {x}}_i,\]
       积两次分，得到
       \[\vec R=\frac{1}{M}\sum_{i=1}^Nm_i\vec x_i+\vec C_1t+\vec C_2,\]
@@ -132,9 +128,7 @@
       有关。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      直接计算
+      <span class="env-name">证明.</span>直接计算
       \[\begin{aligned}
       \frac{\mathrm{d} \vec L}{\mathrm{d} t}&=\sum_{i=1}^N\bigl(\dot{\vec x}_i\times (m\dot{\vec x}_i)+\vec x_i\times \dot{\vec p}_i\bigr)\\
       &=\sum_{i=1}^N\vec x_i\times\Biggl(\vec F_i^{\text{ext}}+\sum_{j\ne i}\vec F_{ij}\Biggr)\\
@@ -149,9 +143,7 @@
       \[T=\frac{1}{2}M|\dot{\vec R}|^2+\frac{1}{2}\sum_{i=1}^Nm_i|\dot{\vec y}_i|^2.\]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      直接计算
+      <span class="env-name">证明.</span>直接计算
       \[T=\frac{1}{2}\sum_{i=1}^Nm_i|\dot {\vec R}+\dot{\vec y}_i|^2=\frac{1}{2}\sum_{i=1}^Nm_i|\dot{\vec R}|^2+\sum_{i=1}^Nm_i\dot{\vec R}\cdot\dot{\vec y}_i+\frac{1}{2}\sum_{i=1}^Nm_i|\dot{\vec y}_i|^2.\]
       整理中间一项
       \[\sum_{i=1}^Nm_i\dot{\vec R}\cdot\dot{\vec y}_i=\dot{\vec R}\cdot\sum_{i=1}^Nm_i(\dot{\vec x}_i-\dot{\vec R})=\dot{\vec R}\cdot\Biggl(\sum_{i=1}^Nm_i\dot{\vec x}_i-M\dot{\vec R}\Biggr)=0,\]
@@ -166,9 +158,7 @@
       其中 \(\nabla _i\) 指的是对第 \(i\) 个质点求梯度。保守系统的能量 \(E=T+V\) 守恒，但这不是充要条件。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      求导立得保守系统的能量守恒。如果系统能量守恒，考虑系统做的<em>总功</em>
+      <span class="env-name">证明.</span>求导立得保守系统的能量守恒。如果系统能量守恒，考虑系统做的<em>总功</em>
       <div class="eqw" id="eq-1">
       \[\begin{aligned}
       W&=\sum_{i=1}^N\int_{C_i}\vec F_i\cdot\mathrm{d} \vec x_i\\
@@ -199,12 +189,12 @@
 
     <div class="env thm" id="e17"><span class="env-name">例1.17（弹性碰撞）.</span>
       如果碰撞前后动量与能量均守恒，就称为<em>弹性碰撞</em>。
-      <p>将质量为 \(m\) 的小球放在质量为 \(M\) 的大球后并同时释放，使它们以速度 \(u\) 匀速撞向墙面。规定朝向墙面为正方向。</p>
+      <p>将质量为 \(m\) 的小球放在质量为 \(M\) 的大球后并同时释放，使它们以速度 \(u\) 匀速撞向墙面。规定朝向墙面为正方向。
       <p>大球先与墙碰撞，设速度变为 \(u'\)。设墙面质量为 \(\mathcal M\)，碰撞后获得速度 \(\mathcal V\)，则动量守恒和能量守恒给出
       \[Mu=Mu'+\mathcal{MV},\quad Mu^2=Mu'^2+\mathcal{MV}^2.\]
       解得
       \[u'=\frac{M-\mathcal M}{M+\mathcal M}u,\quad \mathcal V=\frac{2M}{M+\mathcal M}u.\]
-      可以认为 \(\mathcal M\gg M\)，因此 \(u'=-u\)，\(\mathcal V=0\)。</p>
+      可以认为 \(\mathcal M\gg M\)，因此 \(u'=-u\)，\(\mathcal V=0\)。
       <p>大球再与小球碰撞，设大球速度变为 \(V\)，小球速度变为 \(v\)，则动量守恒和能量守恒给出
       \[-Mu+mu=MV+mv,\quad Mu^2+mu^2=MV^2+mv^2.\]
       利用平方差公式，可以把两式改写为
@@ -213,12 +203,12 @@
       \[V-u=v+u.\]
       利用这个式子和动量守恒，解得
       \[v=-\frac{3M-m}{M+m}u.\]
-      当 \(M\gg m\) 时，\(v=-3u\)，\(v^2=9u^2\)，这意味着小球的动能变为原来的 9 倍。</p></div>
+      当 \(M\gg m\) 时，\(v=-3u\)，\(v^2=9u^2\)，这意味着小球的动能变为原来的 9 倍。</div>
 
     <div class="env thm" id="e18"><span class="env-name">例1.18（理想火箭）.</span>
       火箭向后喷射燃料，推动自己沿直线前进。设火箭剩余质量为 \(m(t)\)，速度为 \(v(t)\)。设燃料相对火箭以恒定速度 \(-u\) 喷出。
       <p>在时刻 \(t\)，总动量 \(p(t)=m(t)v(t)\)；在时刻 \(t+\Delta t\)，总动量
-      \[p(t+\Delta t)=p_{\text{rocket}}(t+\Delta t)+p_{\text{fuel}}(t+\Delta t).\]</p>
+      \[p(t+\Delta t)=p_{\text{rocket}}(t+\Delta t)+p_{\text{fuel}}(t+\Delta t).\]
       <p>分别展开火箭与燃料的动量：
       \[\begin{aligned}
       p_{\text{rocket}}(t+\Delta t)&=m(t+\Delta t)v(t+\Delta t)\\
@@ -227,7 +217,7 @@
       p_{\text{fuel}}(t+\Delta t)&=\bigl(m(t)-m(t+\Delta t)\bigr)\bigl(v(t+\Delta t)-u\bigr)\\
       &=\Bigl(-\frac{\mathrm{d} m}{\mathrm{d} t}\Delta t+O(\Delta t^2)\Bigr)\bigl(v(t)-u+O(\Delta t)\bigr)\\
       &=-\frac{\mathrm{d} m}{\mathrm{d} t}\bigl(v-u\bigr)\Delta t+O(\Delta t^2).
-      \end{aligned}\]</p>
+      \end{aligned}\]
       <p>总之
       \[p(t+\Delta t)=m(t)v(t)+\Bigl(\frac{\mathrm{d} v}{\mathrm{d} t}m+\frac{\mathrm{d} m}{\mathrm{d} t}u\Bigr)\Delta t+O(\Delta t^2)\]
       代入 Newton 第二定律的等价形式，
@@ -258,9 +248,7 @@
       考虑粒子绕轴旋转，则存在矢量 \(\vec \omega\)（称为<em>角速度</em>），使得 \(\dot{\vec x}=\vec\omega\times \vec x\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      不妨设粒子绕 \(e_3\) 轴旋转，到轴距离为 \(d\)，在 \(e_3\) 方向坐标为 \(x_3\)。那么粒子位置的极坐标形式为 \[\vec x=(d\cos\theta,d\sin\theta,x_3)\]
+      <span class="env-name">证明.</span>不妨设粒子绕 \(e_3\) 轴旋转，到轴距离为 \(d\)，在 \(e_3\) 方向坐标为 \(x_3\)。那么粒子位置的极坐标形式为 \[\vec x=(d\cos\theta,d\sin\theta,x_3)\]
       则 \(\dot{\vec x}=(-d\sin\theta\dot\theta,d\cos\theta\dot\theta,0)\)。取 \(\vec \omega=(0,0,\dot\theta)\) 即可。
       <span class="qed">∎</span></div>
 
@@ -271,8 +259,7 @@
       刚体绕轴旋转时，刚体上不在轴上的每个粒子的角速度都相同。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       考虑粒子的柱坐标 \(\vec{x}_i=(d_i,\theta_i,x_{3i})\)。由于刚体绕轴旋转，因此 \(d_i\) 与 \(x_{3i}\) 不变。那么
       \[\begin{aligned}
       0&=\frac{\mathrm{d}}{\mathrm{d} t}|\vec x_i(t)-\vec x_j(t)|^2\\
@@ -285,8 +272,7 @@
       记刚体的<em>转动惯量</em> \(I=m_1d_1^2+\cdots+m_Nd_N^2\)，则刚体的动能 \(T=I\omega^2/2\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       直接计算
       \[T=\frac{1}{2}\sum_{i=1}^Nm_i\dot{\vec {x}}_i\cdot\dot{\vec {x}}_i=\frac{1}{2}\sum_{i=1}^Nm_id_i^2\omega^2=\frac{1}{2} I\omega^2.\]
       <span class="qed">∎</span></div>
@@ -298,8 +284,7 @@
       \(\vec L\cdot\vec\omega=I\omega^2=2T\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       直接计算
       <div class="eqw" id="eq-2">
       \[\begin{aligned}
@@ -321,8 +306,7 @@
       惯性张量是刚体的内在属性，不依赖于转动轴。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       直接根据 <a class="eqref" href="#eq-2">\((2)\)</a> 将向量内积改写成矩阵乘法
       \[\vec L=\sum_{i=1}^Nm_i\Bigl(\vec \omega(|\vec x_i|^2\boldsymbol{I}_3)-(\vec \omega\vec x_i^\intercal)\vec x_i\Bigr)=\vec\omega\underbrace{\sum_{i=1}^Nm_i\Bigl(|\vec x_i|^2\boldsymbol{I}_3-\vec x_i^\intercal\vec x_i\Bigr)}_{=\boldsymbol{\mathcal I}},\]
       因此 \(\boldsymbol{\mathcal I}\) 确实与转动轴无关。
@@ -335,7 +319,7 @@
       考虑一个质量为 \(M\)，半径为 \(a\) 的均匀圆环，旋转轴过圆心且垂直于圆环平面。将圆环分为 \(N\) 份，每份长度为 \(\Delta x_i\)，质量为 \(M\Delta x_i/2\pi a\)，那么转动惯量
       \[I=\sum_{i=1}^Nm_id_i^2=\sum_{i=1}^NM\frac{\Delta x_i}{2\pi a}a^2=Ma^2.\]
       <p>现在假设圆环不一定均匀，密度为 \(\rho(x)\)，那么让 \(N\to\infty\)，转动惯量
-      \[I=\sum_{i=1}^N\rho(x_i)\Delta x_ia^2=a^2\int_{0}^{2\pi a}\rho(x)\mathrm{d} x=Ma^2.\]</p></div>
+      \[I=\sum_{i=1}^N\rho(x_i)\Delta x_ia^2=a^2\int_{0}^{2\pi a}\rho(x)\mathrm{d} x=Ma^2.\]</div>
 
     <div class="env thm" id="e33"><span class="env-name">例2.14.</span>
       设长度为 \(L\)，质量为 \(M\) 的均匀细杆，旋转轴垂直于细杆并且通过一个端点。将细杆分为 \(N\) 份，每份长度为 \(\Delta x_i\)。考虑线密度 \(\rho=M/L\)，那么让 \(N\to\infty\)，转动惯量
@@ -345,9 +329,7 @@
       假设刚体绕通过质心的转动轴 \(A\) 的转动惯量为 \(I_C\)。设直线 \(B\) 与 \(A\) 平行，距离为 \(h\)，则刚体绕 \(B\) 的转动惯量为 \(I=I_C+Mh^2\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      不妨新轴是坐标系的 \(e_3\) 轴，设质心位置为 \(\vec R\)，记 \(\vec y_i=\vec x_i-\vec R\)，那么
+      <span class="env-name">证明.</span>不妨新轴是坐标系的 \(e_3\) 轴，设质心位置为 \(\vec R\)，记 \(\vec y_i=\vec x_i-\vec R\)，那么
       \[\begin{aligned}
       I=\sum_{i=1}^Nm_i(\hat e_3\times \vec x_i)^2&=\sum_{i=1}^Nm_i|\hat e_3\times (\vec R+\vec y_i)|^2\\
       &=\sum_{i=1}^Nm_i\Bigl(|\hat e_3\times \vec R|^2+2(\hat e_3\times \vec R)\cdot(\hat e_3\times \vec y_i)+|\hat e_3\times \vec y_i|^2\Bigr).
@@ -371,8 +353,7 @@
       \[T=\frac{1}{2}M|\dot{\vec R}|^2+\frac{1}{2}I_C\omega^2.\]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       直接计算
       \[\begin{aligned}
       2T=\sum_{i=1}^Nm_i|\dot{\vec x}_i|^2&=\sum_{i=1}^Nm_i|\dot{\vec{R}}+\vec\omega\times {\vec y}_i|^2\\
@@ -413,7 +394,6 @@
   <div class="container">
     <p>
       <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
-    </p>
   </div>
 </footer>
 

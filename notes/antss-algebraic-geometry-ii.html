@@ -127,9 +127,7 @@
       is closed in \(U\).
     </div>
     <div class="proof">
-      <span class="env-name">Proof.</span>
-      <p>
-      For every \(a\in U\), there exists \(U_a\subseteq U\) such that \(\phi(x)=g_a(x)/f_a(x)\)
+      <span class="env-name">Proof.</span>For every \(a\in U\), there exists \(U_a\subseteq U\) such that \(\phi(x)=g_a(x)/f_a(x)\)
       for every \(x\in U_a\). Hence,
       \[U_a\setminus V(\phi)=U_a\setminus V(g_a)\]
       is open in \(U_a\), and therefore open in \(U\). Since \(U=\bigcup_aU_a\), we have
@@ -156,11 +154,9 @@
       \[\mathcal O_X\bigl(D(f)\bigr)=\bigl\{g/f^n\bigm|g\in A(X),\ n\in\mathbb{N}\bigr\}.\]
     </div>
     <div class="proof">
-      <span class="env-name">Proof.</span>
-      <p>
-      The “\(\supseteq\)” inclusion is immediate; it remains to prove “\(\subseteq\)”.<p>Let \(\phi\in\mathcal O_X\bigl(D(f)\bigr)\). Then for every \(a\in D(f)\), there exists an
+      <span class="env-name">Proof.</span>The “\(\supseteq\)” inclusion is immediate; it remains to prove “\(\subseteq\)”.<p>Let \(\phi\in\mathcal O_X\bigl(D(f)\bigr)\). Then for every \(a\in D(f)\), there exists an
       open set \(U_a\subseteq D(f)\) such that
-      \[\phi(x)=\frac{g_a(x)}{f_a(x)},\quad \forall x\in U_a.\]</p>
+      \[\phi(x)=\frac{g_a(x)}{f_a(x)},\quad \forall x\in U_a.\]
       <p>Without loss of generality, we may
         <ul>
           <li>assume \(U_a=D(h_a)\);</li>
@@ -169,7 +165,7 @@
           <li>replace \(D(h_a)\) by \(D(f_a)\).</li>
         </ul>
         On \(D(f_a)\cap D(f_b)\), we have \(g_a/f_a=g_b/f_b\), that is, \(g_af_b-g_bf_a=0\) on
-        \(D(f_a)\cap D(f_b)\). By <a class="ref" href="#e5">Corollary 1.5</a>, we have \(g_af_b=g_bf_a\) in \(A(X)\).</p>
+        \(D(f_a)\cap D(f_b)\). By <a class="ref" href="#e5">Corollary 1.5</a>, we have \(g_af_b=g_bf_a\) in \(A(X)\).
       <p>Now \(D(f)=\bigcup_aD(f_a)\), so
         \[V(f)=\bigcap_aV(f_a)=V\bigl(\{f_a\mid a\in D(f)\}\bigr).\]
         By Hilbert's Nullstellensatz, we have \(f\in\sqrt{\{f_a\mid a\in D(f)\}}\), so for some
@@ -184,9 +180,7 @@
       \(\mathcal O_X\bigl(D(f)\bigr)\simeq A(X)_f\).
     </div>
     <div class="proof">
-      <span class="env-name">Hint.</span>
-      <p>
-      Construct \(A(X)_f\to \mathcal O_X\bigl(D(f)\bigr)\), \(g/f^n\mapsto g/f^n\), and verify that
+      <span class="env-name">Hint.</span>Construct \(A(X)_f\to \mathcal O_X\bigl(D(f)\bigr)\), \(g/f^n\mapsto g/f^n\), and verify that
       it is well defined. <span class="qed">∎</span></div>
 
     <!-- ============ 2. Sheaves & Ringed Spaces ============ -->
@@ -228,20 +222,18 @@
       ideal of \(a\).
     </div>
     <div class="proof">
-      <span class="env-name">Proof.</span>
-      <p>
-      Consider the homomorphism
+      <span class="env-name">Proof.</span>Consider the homomorphism
       \[A(X)_{\mathfrak m(a)}\to \mathcal O_{X,a},\quad g/f\mapsto\overline{\bigl(D(f),g/f\bigr)}.\]
       We only check that it is well-defined; the remainder of the proof is left as an exercise.<p>If \(g/f=g'/f'\in A(X)_{\mathfrak m(a)}\), by definition there is some
       \(h\in A(X)\setminus\mathfrak m(a)\) such that
       \[h(gf'-g'f)=0\in A(X).\]
       On the open subset \(D(h)\cap D(f)\cap D(f')\), we have
-      \[g/f=g'/f'\in\mathcal O_X\bigl(D(h)\cap D(f)\cap D(f')\bigr).\] <span class="qed">∎</span></p>
+      \[g/f=g'/f'\in\mathcal O_X\bigl(D(h)\cap D(f)\cap D(f')\bigr).\] <span class="qed">∎</span>
     </div>
 
     <p>Note that we have two distinct copies of \(\mathbb{A}^1\): one is the affine line itself, and the other
       is a line embedded in \(\mathbb{A}^2\). Although they lie in different ambient affine spaces, we aim to
-      find an “isomorphism” between these two \(\mathbb{A}^1\)'s as algebraic varieties.</p>
+      find an “isomorphism” between these two \(\mathbb{A}^1\)'s as algebraic varieties.
 
     <div class="env def" id="e14"><span class="env-name">2.6. Definition.</span>
       A <strong>ringed space</strong> is a topological space \(X\) together with a sheaf of rings.
@@ -272,14 +264,12 @@
       \[x\mapsto\bigl(\phi_1(x),\ldots,\phi_n(x)\bigr),\quad \phi_1,\ldots,\phi_n\in\mathcal O_X(U).\]
     </div>
     <div class="proof">
-      <span class="env-name">Proof.</span>
-      <p>
-      \((\Rightarrow)\) Suppose \(f\) is a morphism. Since the projections
+      <span class="env-name">Proof.</span>\((\Rightarrow)\) Suppose \(f\) is a morphism. Since the projections
       \(y_1,\ldots,y_n\in\mathcal O_Y(Y)\), we have \(\phi_1,\ldots,\phi_n\in\mathcal O_X(U)\) by definition.<p>\((\Leftarrow)\) Given a map \(f\colon U\to Y\), \(x\mapsto \bigl(\phi_1(x),\ldots,\phi_n(x)\bigr)\),
       where \(\phi_1,\ldots,\phi_n\in\mathcal O_X(U)\). Suppose \(Z\subseteq Y\) is closed, assume
       \(Z=V(g_1,\ldots,g_\ell)\). Then
       \[f^{-1}(Z)=\bigl\{x\in U\bigm|g_j\bigl(\phi_1(x),\ldots,\phi_n(x)\bigr)=0,\ \forall j\bigr\}\]
-      is closed. The latter property of a morphism is easy to check. <span class="qed">∎</span></p>
+      is closed. The latter property of a morphism is easy to check. <span class="qed">∎</span>
     </div>
 
     <div class="env thm" id="e19"><span class="env-name">2.11. Corollary.</span>
@@ -310,9 +300,7 @@
       whose coordinate ring is \(A(X)_f\).
     </div>
     <div class="proof">
-      <span class="env-name">Sketch of Proof.</span>
-      <p>
-      Define \(Y=\bigl\{(x,t)\bigm|x\in X\subseteq \mathbb{A}^n,\ tf(x)=1\bigr\}\subseteq \mathbb{A}^{n+1}\).
+      <span class="env-name">Sketch of Proof.</span>Define \(Y=\bigl\{(x,t)\bigm|x\in X\subseteq \mathbb{A}^n,\ tf(x)=1\bigr\}\subseteq \mathbb{A}^{n+1}\).
       Consider the map
       <img class="dia-img" src="dia/algebraic-geometry-ii/d04.svg" alt="Two rows of maps defining g and g inverse for the affine cone of D(f)" />
       Check carefully that they are inverse morphisms. <span class="qed">∎</span></div>
@@ -331,7 +319,7 @@
     </div>
 
     <p class="sub" id="e26"><span class="sub-head">3.2. What is “\(=0\)”?</span> Let \(\mathfrak p\) be a prime ideal, \(k(\mathfrak p)\) be the field of fractions of
-      \(R/\mathfrak p\), then we can define “\(f(\mathfrak p)=0\)” as follows:</p>
+      \(R/\mathfrak p\), then we can define “\(f(\mathfrak p)=0\)” as follows:
     <img class="dia-img" src="dia/algebraic-geometry-ii/d05.svg" alt="R surjects onto R mod p which injects into its fraction field k(p)" />
 
     <div class="env def" id="e27"><span class="env-name">3.3. Definition.</span>
@@ -379,9 +367,7 @@
       \(\mathcal O_{\operatorname{Spec} R, \mathfrak p}\simeq R_{\mathfrak p}\).
     </div>
     <div class="proof">
-      <span class="env-name">Proof.</span>
-      <p>
-      Consider the ring homomorphism
+      <span class="env-name">Proof.</span>Consider the ring homomorphism
       \[\mathcal O_{\operatorname{Spec} R, \mathfrak p}\to R_{\mathfrak p}, \quad
         \overline{(U,\phi)}\mapsto\phi_{\mathfrak p}. \]
       One can easily check that it is well-defined and surjective. Now we show injectivity.<p>Given \(\phi\in\mathcal O_{\operatorname{Spec} R, \mathfrak p}\) such that
@@ -390,16 +376,14 @@
       such that \(hg=0\in R\). Thus we have
       \[g/f=0\in R_{\mathfrak q},\quad \forall  \mathfrak q\in D(f)\cap D(h)\cap U,\]
       so \(\overline{(U,\phi)}=0\in \mathcal O_{\operatorname{Spec} R, \mathfrak p}\).
-      <span class="qed">∎</span></p>
+      <span class="qed">∎</span>
     </div>
 
     <div class="env thm" id="e34"><span class="env-name">3.10. Proposition.</span>
       For every \(f\in R\), we have \(\mathcal O_{\operatorname{Spec} R}\bigl(D(f)\bigr)\simeq R_{f}\).
     </div>
     <div class="proof">
-      <span class="env-name">Proof.</span>
-      <p>
-      Consider the ring homomorphism
+      <span class="env-name">Proof.</span>Consider the ring homomorphism
       \[R_f\to \mathcal O_{\operatorname{Spec} R}\bigl(D(f)\bigr),\quad
         g/f^r\mapsto (\phi_{\mathfrak q}=g/f^r)_{\mathfrak q\in D(f)}.\]<p>Firstly we show injectivity. If \(g/f^r=0\in R_{\mathfrak p}\) for all \(\mathfrak p\in D(f)\),
       then there exists \(h_{\mathfrak p}\in R\setminus{\mathfrak p}\) such that
@@ -407,7 +391,7 @@
       \[J=\{h\in R\mid hg=0\}\]
       be an ideal, then \(h_{\mathfrak p}\in J\not\subseteq {\mathfrak p}\), so by definition
       \(\mathfrak p\notin V(J)\). Thus \(V(J)\subseteq V(f)\), so \(f\in\sqrt{J}\), then there is some
-      \(k\) such that \(f^kg=0\in R\), done.</p>
+      \(k\) such that \(f^kg=0\in R\), done.
       <p>Then we show surjectivity. By the proof of <a class="ref" href="#e8">Proposition 1.8</a>, we can assume that
       \[f^r=\sum_{\mathfrak p}k_{\mathfrak p}f_{\mathfrak p}\]
       is a finite sum, where \(D(f)=\bigcup_{\mathfrak p}D(f_{\mathfrak p})\), and
@@ -458,9 +442,7 @@
       <img class="dia-img" src="dia/algebraic-geometry-ii/d06.svg" alt="Bijection between morphisms Spec R to Spec S and ring homomorphisms S to R" />
     </div>
     <div class="proof">
-      <span class="env-name">Sketch of Proof.</span>
-      <p>
-      From \(f\) to \(f^*\) by definition; from \(f^*\) to \(f\) first construct
+      <span class="env-name">Sketch of Proof.</span>From \(f\) to \(f^*\) by definition; from \(f^*\) to \(f\) first construct
       \(\operatorname{Spec} R\to\operatorname{Spec} S\) as maps between sets. <span class="qed">∎</span></div>
 
     <div class="env def" id="e39"><span class="env-name">4.5. Definition.</span>
@@ -485,9 +467,7 @@
       Let \(R\) be a ring and \(f\in R\), then \(D(f)\simeq \operatorname{Spec} R_f\) is an affine subscheme.
     </div>
     <div class="proof">
-      <span class="env-name">Sketch of Proof.</span>
-      <p>
-      We already have a ring homomorphism \(R\to R_f\), which induces a morphism
+      <span class="env-name">Sketch of Proof.</span>We already have a ring homomorphism \(R\to R_f\), which induces a morphism
       \(\operatorname{Spec} R_f\to\operatorname{Spec} R\). Show that it is actually
       <img class="dia-img" src="dia/algebraic-geometry-ii/d07.svg" alt="Spec R_f mapping onto the distinguished open D(f) inside Spec R" />
       then lift it to isomorphisms between locally ringed spaces. <span class="qed">∎</span></div>
@@ -501,7 +481,7 @@
       affine varieties.
     </div>
 
-    <p class="sub" id="e45"><span class="sub-head">4.11. How to get a prevariety?</span> We introduce the <strong>gluing construction</strong>. Let</p>
+    <p class="sub" id="e45"><span class="sub-head">4.11. How to get a prevariety?</span> We introduce the <strong>gluing construction</strong>. Let
     <ul>
       <li>\(X_i\) (\(i\in I\)) be affine varieties;</li>
       <li>\(U_{ij}\) (\(i,j\in I\)) be open subsets of \(X_i\), such that \(U_{ii}=X_i\);</li>
@@ -509,7 +489,7 @@
           \(f_{ij}=f_{ji}^{-1}\) and
           \[f_{ij}^{-1}(U_{jk})\subseteq U_{ik},\quad f_{jk}\circ f_{ij}=f_{ik}\ \text{on}\ f_{ij}^{-1}(U_{jk}),\quad \forall i,j,k\in I.\]</li>
     </ul>
-    <p>Then define a prevariety \(X\) consisting of the following data:</p>
+    <p>Then define a prevariety \(X\) consisting of the following data:
     <ul>
       <li>as a set, \(X=\coprod X_i/\sim\), where \(a\sim f_{ij}(a)\) for every \(i,j\in I\);</li>
       <li>as a topological space, \(U\subseteq X\) is open if and only if for every \(i\in I\),
@@ -567,13 +547,11 @@
       The product \(X\times Y\) exists and is unique up to isomorphism.
     </div>
     <div class="proof">
-      <span class="env-name">Sketch of Proof.</span>
-      <p>
-      Let \(X\subseteq \mathbb{A}^m\), \(Y\subseteq \mathbb{A}^n\) be affine varieties, we can define
+      <span class="env-name">Sketch of Proof.</span>Let \(X\subseteq \mathbb{A}^m\), \(Y\subseteq \mathbb{A}^n\) be affine varieties, we can define
       \(X\times Y\subseteq\mathbb{A}^{m+n}\).<p>In general, let \(X=\bigcup_i U_i\), \(Y=\bigcup_j V_j\) be open covers by affine varieties.
       Then \(\{U_i\times V_j\}\) are well-defined, so we can glue \(U_{i_1}\times V_{j_1}\) and
       \(U_{i_2}\times V_{j_2}\) via \((U_{i_1}\cap U_{i_2})\times (V_{j_1}\cap V_{j_2})\).
-      Uniqueness follows from standard category theory. <span class="qed">∎</span></p>
+      Uniqueness follows from standard category theory. <span class="qed">∎</span>
     </div>
 
     <div class="env ex" id="e52"><span class="env-name">4.18. Example.</span>
@@ -584,9 +562,7 @@
       Open or closed subsets of a variety are also varieties.
     </div>
     <div class="proof">
-      <span class="env-name">Sketch of Proof.</span>
-      <p>
-      The open/closed condition gives the prevariety structure. Since \(Y\times Y\to X\times X\) is
+      <span class="env-name">Sketch of Proof.</span>The open/closed condition gives the prevariety structure. Since \(Y\times Y\to X\times X\) is
       continuous, \(\Delta_Y\), which is the preimage of \(\Delta_X\), is closed. <span class="qed">∎</span></div>
 
     <!-- ============ 5. Projective Varieties ============ -->
@@ -600,7 +576,7 @@
       is defined by taking the closed subsets to be all projective varieties in \(\mathbb{P}^n\).
       <p>Let \(X\subseteq\mathbb{P}^n\) be a projective variety, the <strong>ideal</strong> of \(X\), denoted by
       \(I(X)\), is the ideal generated by
-      \[\{f\ \text{homogeneous}\mid f(x)=0,\ \forall x\in X\}.\]</p>
+      \[\{f\ \text{homogeneous}\mid f(x)=0,\ \forall x\in X\}.\]
       <p>Let \(J\subseteq k[X_0,\ldots,X_n]\) be a <strong>homogeneous ideal</strong> (an ideal generated
       by homogeneous polynomials), we can define
       \(V(J)=\{P\in\mathbb{P}^n\mid f(P)=0,\ \forall f\in J\}\).</p>
@@ -645,9 +621,7 @@
       \(\mathbb{P}^n\) is a variety, so every projective variety is a variety.
     </div>
     <div class="proof">
-      <span class="env-name">Proof.</span>
-      <p>
-      We only prove that \(\mathbb{P}^1\) is a variety. By definition, we want to show \(\Delta_{\mathbb{P}^1}\) is closed
+      <span class="env-name">Proof.</span>We only prove that \(\mathbb{P}^1\) is a variety. By definition, we want to show \(\Delta_{\mathbb{P}^1}\) is closed
       in \(\mathbb{P}^1\times \mathbb{P}^1\), where
       \[(W_0\cup W_1)=\mathbb{P}^1\to\mathbb{P}^1\times \mathbb{P}^1=(U_0\cup U_1)\times (V_0\cup V_1).\]
       \(\mathbb{P}^1\times \mathbb{P}^1\) is obtained via \(U_0\times V_0\), \(U_0\times V_1\), \(U_1\times V_0\) and
@@ -659,7 +633,7 @@
       Consider the “line with two origins”. By the proof above, it is not closed.
     </div>
 
-    <p class="sub" id="e63"><span class="sub-head">5.11. Difference between affine and projective varieties</span></p>
+    <p class="sub" id="e63"><span class="sub-head">5.11. Difference between affine and projective varieties</span>
     <ul>
       <li>Let \(X\subseteq \mathbb{A}^n\) be an irreducible affine variety, then \(\mathcal O_X(X)\simeq A(X)\);</li>
       <li>Let \(X\subseteq \mathbb{P}^n\) be an irreducible projective variety, then
@@ -713,15 +687,13 @@
       stalks for all \(\mathfrak p\in X\).
     </div>
     <div class="proof">
-      <span class="env-name">Proof.</span>
-      <p>
-      “\((\Rightarrow)\)” is trivial; we show “\((\Leftarrow)\)”.<p>We first show injectivity. For every \(\phi\in\mathcal F(U)\) such that
+      <span class="env-name">Proof.</span>“\((\Rightarrow)\)” is trivial; we show “\((\Leftarrow)\)”.<p>We first show injectivity. For every \(\phi\in\mathcal F(U)\) such that
       \(f_U(\phi)=0\in\mathcal G(U)\), we have
       \[\overline{(U,f_{\mathfrak p}(\phi_{\mathfrak p}))}=0\in\mathcal G_{\mathfrak p},\quad \forall \mathfrak p\in U.\]
       By the injectivity of \(f_{\mathfrak p}\), there is \(U_{\mathfrak p}\subseteq U\) open and
       \(\phi_{\mathfrak p}\in\mathcal F(U_{\mathfrak p})\), such that \(\phi_{\mathfrak p}=0\in\mathcal F(U_{\mathfrak p})\)
       and for every \(\mathfrak p\in U\), \(\phi|_{U_{\mathfrak p}}=\phi_{\mathfrak p}\). Since
-      \(\mathcal{F}\) is a sheaf, \(\phi=0\in\mathcal F(U)\).</p>
+      \(\mathcal{F}\) is a sheaf, \(\phi=0\in\mathcal F(U)\).
       <p>Then we show surjectivity. For every \(\psi\in\mathcal G(U)\), since \(f_{\mathfrak p}\) is
       surjective, there is \(U_{\mathfrak p}\subseteq U\) open and
       \(\phi_{\mathfrak p}\in\mathcal F(U_{\mathfrak p})\) such that
@@ -807,9 +779,7 @@
       In fact, \(\ker f\) is a sheaf.
     </div>
     <div class="proof">
-      <span class="env-name">Proof.</span>
-      <p>
-      Let \(\{U_i\}\) be an open cover of \(U\), and \(\phi_i\in(\ker f)(U_i)\), such that
+      <span class="env-name">Proof.</span>Let \(\{U_i\}\) be an open cover of \(U\), and \(\phi_i\in(\ker f)(U_i)\), such that
       \(\phi_i|_{U_i\cap U_j}=\phi_j|_{U_i\cap U_j}\). Since \(\mathcal F\) is a sheaf, there is a
       \(\phi\in\mathcal F(U)\) such that \(\phi|_{U_i}=\phi_i\), so \(\phi\in\ker f\).
       <span class="qed">∎</span></div>
@@ -841,7 +811,7 @@
       &\text{s.t.}\ \phi_{\mathfrak q}=\psi_{\mathfrak q},\ \forall \mathfrak q\in U_{\mathfrak p}\bigr\}.
       \end{aligned}\]
       In fact, \(\operatorname{im} f\) is a sheaf.
-      <p>Now we can talk about \(f\) being injective or surjective.</p>
+      <p>Now we can talk about \(f\) being injective or surjective.
     </div>
 
     <!-- ============ 7. Projective Varieties, Revisited ============ -->
@@ -873,9 +843,7 @@
       subset. Then \(\bigl(\mathcal O_{\mathbb{P}^n}(d)\bigr)\bigl(D(f)\bigr)\simeq (R_f)_d\).
     </div>
     <div class="proof">
-      <span class="env-name">Sketch of Proof.</span>
-      <p>
-      Similar to the affine case. Consider
+      <span class="env-name">Sketch of Proof.</span>Similar to the affine case. Consider
       \[(R_f)_d\to \bigl(\mathcal O_{\mathbb{P}^n}(d)\bigr)\bigl(D(f)\bigr), \quad g/f^r\mapsto (\phi_{\mathfrak q}=g/f^r)_{\mathfrak q\in D(f)},\]
       where \(\deg g-re=d\). Check injectivity and surjectivity. <span class="qed">∎</span></div>
 
@@ -911,9 +879,7 @@
       \(d^{p+1}\circ d^p\colon C^{p}(\mathcal F)\to C^{p+2}(\mathcal F)\) is the zero map.
     </div>
     <div class="proof">
-      <span class="env-name">Proof.</span>
-      <p>
-      Just trust it! Use the alternating sum to eliminate terms. <span class="qed">∎</span></div>
+      <span class="env-name">Proof.</span>Just trust it! Use the alternating sum to eliminate terms. <span class="qed">∎</span></div>
 
     <div class="env def" id="e93"><span class="env-name">8.4. Definition.</span>
       We have a <strong>complex</strong>
@@ -936,9 +902,7 @@
       </ol>
     </div>
     <div class="proof">
-      <span class="env-name">Sketch of Proof.</span>
-      <p>
-      (1) Just the definition of a sheaf.
+      <span class="env-name">Sketch of Proof.</span>(1) Just the definition of a sheaf.
       (2) Take \(X\) itself as the affine cover.
       (3) Cover \(Y\) by \(U_1,\ldots,U_r\) such that
       \(X\cap U_1,\ldots,X\cap U_r\) form an affine cover of \(X\), then use the definition of \(i_*\).
@@ -950,9 +914,7 @@
       <img class="dia-img" src="dia/algebraic-geometry-ii/d12.svg" alt="Long exact sequence in cohomology of a short exact sequence of sheaves" />
     </div>
     <div class="proof">
-      <span class="env-name">Sketch of Proof.</span>
-      <p>
-      Use the snake lemma twice. <span class="qed">∎</span></div>
+      <span class="env-name">Sketch of Proof.</span>Use the snake lemma twice. <span class="qed">∎</span></div>
 
     <div class="env thm" id="e97"><span class="env-name">8.8. Proposition.</span>
       Let \(X=\mathbb{P}^n\), \(\mathcal F=\bigoplus_d\mathcal O_{\mathbb{P}^n}(d)\). Then
@@ -963,8 +925,7 @@
       \end{cases}\]
     </div>
     <div class="proof">
-      <span class="env-name">Sketch of Proof.</span>
-      <p>
+      
       (1) Calculate directly.
       (2) Cover \(\mathbb{P}^n\) by \(U_i=\{X_i\ne 0\}\). Note that
       \[\mathcal F(U_{i_1}\cap \cdots\cap U_{i_p})=k[X_0,\ldots,X_n]_{X_{i_0}\cdots X_{i_p}}.\]
@@ -984,10 +945,10 @@
       contributed to the field some very abstract and very powerful ideas which are quite hard to digest.
       But this subject, like all subjects, has a dual aspect in that all these abstract ideas would
       collapse of their own weight were it not for the underpinning supplied by concrete classical
-      geometry.</p>
+      geometry.
       <p>For me it has been a real adventure to perceive the interactions of all these aspects, and to
-      learn as much as I could about the theorems both old and new of algebraic geometry.”</p>
-      <p class="src">——David Mumford, <em>The red book of varieties and schemes</em></p>
+      learn as much as I could about the theorems both old and new of algebraic geometry.”
+      <p class="src">——David Mumford, <em>The red book of varieties and schemes</em>
     </blockquote>
 
   </article>
@@ -998,7 +959,7 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p>© 2026 73Dsi · Last updated: December 2026</p>
+    <p>© 2026 73Dsi · Last updated: December 2026
   </div>
 </footer>
 

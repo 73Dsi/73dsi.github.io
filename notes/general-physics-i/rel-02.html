@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狭义相对论 · 第二章 狭义相对论与经典力学的区别 · 笔记</title>
+<meta name="description" content="基础物理 I（H）狭义相对论第二章：狭义相对论与经典力学的区别">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../general-physics-i.html">←
+          <span data-lang="zh">返回《基础物理 I（H）》</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">狭义相对论 · 第二章 · 狭义相对论与经典力学的区别</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1. 时间膨胀</a></li>
+    <li><a href="#s2">2. 同时性与因果关系</a></li>
+    <li><a href="#s3">3. 长度收缩与速度叠加</a></li>
+    <li><a href="#s4">4. 时空的几何</a></li>
+    <li><a href="#s5">5. 狭义相对论的运动学</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="sr-ch2">
+
+    <p>我们总假设 \(t=t'=0\) 时，两个惯性系 \(S'\) 与 \(S\) 重合。</p>
+
+    <h3 id="s1">1. 时间膨胀</h3>
+    <p>设参考系 \(S'\) 以速度 \(\vec v=(v,0,0)\) 远离 \(S\)。</p>
+
+    <div class="env thm" id="e1"><span class="env-name">命题1.1</span>
+      设参考系 \(S'\) 中的一个铯原子钟在坐标原点以时间间隔 \(T\) 震荡。那么在参考系 \(S\) 中观测到的时间间隔为 \(\gamma T\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+      直接写出Lorentz变换
+      <p>\[t=\gamma\Bigl(t'+\frac{vx'}{c^2}\Bigr)=\gamma t'.\]</p>
+      <p>一目了然。<span class="qed">∎</span></p>
+    </div>
+    <div class="env ex" id="e2"><span class="env-name">例1.2（缪子）</span>
+      缪子的半衰期为 \(\tau\approx 2\times10^{-6}\,\mathrm{s}\)。宇宙射线撞击大气产生缪子，到达海平面大约需要 \(t\approx 7\times10^{-6}\,\mathrm{s}\)，时间长于半衰期。但是在地球上<strong>可以</strong>观测到缪子，因为缪子的速度 \(v\approx 0.99c\)，那么 \(\gamma\approx 10\)。所以在缪子的参考系中，它的到达海平面需要的时间为 \(t'=t/\gamma\approx 7\times10^{-7}\,\mathrm{s}\)，时间短于半衰期。
+    </div>
+    <div class="env ex" id="e3"><span class="env-name">例1.3</span>
+      俗话说，天上一天，地上一年。如果认为天庭相对地面以一个非常大的速度 \(v\) 运动，那么 \(365=\gamma=(1-v^2/c^2)^{-1/2}\)，解得 \(v=0.999996c\)。那我们渡劫上天时要克服一个非常大的速度，这需要广义相对论。
+    </div>
+    <div class="env ex" id="e4"><span class="env-name">例1.4</span>设高度为 \(h\) 的火车以速度 \(v\) 运动，车顶有一盏灯。火车上一名乘客打开灯，测得光垂直传播到地板中间的时间为 \(t'=h/c\)。但站台上的乘客观测光传播的距离为 \(\sqrt{h^2+(vt)^2}\)，因此观测到的时间为
+      <p>\[t=\frac{\sqrt{h^2+(vt)^2}}{c},\]</p>
+      <p>这也能推出 \(t=\gamma t'\)。</p>
+    </div>
+    <div class="env ex" id="e5"><span class="env-name">例1.5（双生子佯谬）</span>刘博目送程涛从地球以速度 \(v=0.8c\) 前往三体星系出差再返回。设地球到三体星系距离为 \(L=4\,\mathrm{ly}\)。在刘博参考系的观测下，程涛经过 \(T=2L/v=10\) 年回到地球，而在程涛参考系的观测下，时间是 \(T'=T/\gamma=6\) 年。
+      <p>但在程涛参考系的观测下，地球只过了 \(T=T'/\gamma=3.6\) 年，这就产生矛盾。问题出在掉头，这涉及减速再加速的过程，必须引入广义相对论。</p>
+      <p>如果有一艘飞船从三体星以速度 \(v=0.8c\) 出发前往地球，程涛在到达三体星的瞬间跳上回地球的飞船（这需要技术），理论上他会发现刘博一瞬间老了很多岁。但这里涉及参考系的突变，狭义相对论也不适用。</p>
+    </div>
+    <div class="env ex" id="e6"><span class="env-name">例1.6</span>程涛以 \(v=0.5c\) 匀速直线运动，在 \(t=0\) 时经过刘博。\(t=1\) 时，刘博以速度 \(4c\) 向程涛发送一则消息：“<em>英伟达恢复黄仁勋CEO职务了。</em>”程涛收到消息后立刻将消息以速度 \(4c\) 发回给刘博。设 \(c=1\)，则 \(\gamma=2/\sqrt{3}\)。记四个事件
+      <div style="text-align:center">
+        <table>
+          <tr><td>\(E_0:\)</td><td>相遇，</td><td>\(E_1:\)</td><td>刘博发出消息，</td></tr>
+          <tr><td>\(E_2:\)</td><td>程涛收到消息并转发，</td><td>\(E_3:\)</td><td>刘博收到消息。</td></tr>
+        </table>
+      </div>
+      <p>\(E_0\) 时刻，在两个参考系下观测刘博得到 \((x_0,t_0)=(x_0',t_0')=(0,0)\)。\(E_1\) 时刻，刘博参考系下观测刘博 \((x_1,t_1)=(0,1)\)，程涛参考系下</p>
+      <p>\[x_1'=\gamma(x_1-vt_1)=-\frac{1}{\sqrt{3}},\quad t_1'=\gamma(t_1-vx_1)=\frac{2}{\sqrt{3}}.\]</p>
+      <p>\(E_2\) 时刻，刘博观测程涛，基本约束给出 \(4(t_2-1)=0.5t_2=x_2\)，解得 \((x_2,t_2)=(4/7,8/7)\)。程涛参考系下</p>
+      <p>\[x_2'=\gamma(x_2-vt_2)=0,\quad t_2'=\gamma(t_2-vx_2)=\frac{4}{7}\sqrt{3}.\]</p>
+      <p>\(E_3\) 时刻，\(4c\) 是程涛参考系下的速度，刘博相对程涛以 \(-0.5c\) 的速度远离。程涛观测刘博，基本约束给出 \(-4(t_3'-t_2')=-0.5t_3'=x_3'\)，解得</p>
+      <p>\[(x_3',t_3')=\Bigl(-\frac{16}{49}\sqrt{3},\frac{32}{49}\sqrt{3}\Bigr).\]</p>
+      <p>刘博参考系下，</p>
+      <p>\[x_3=\gamma(x_3'+vt_3')=0,\quad t_3=\gamma(t_3'+vx_3')=\frac{48}{49}.\]</p>
+      <p>最终刘博收到程涛回复的信息比他发出信息早了 \(1/49\) 秒，他利用时间差购买股票发了大财。</p>
+      <p>问题在于：含有信息的粒子速度不可能超过光速，因为这与因果关系矛盾。</p>
+    </div>
+
+    <h3 id="s2">2. 同时性与因果关系</h3>
+    <div class="env def" id="e7"><span class="env-name">定义2.1</span>
+      参考系 \(S\) 的<em>时空图</em>是横轴为空间的一个方向 \(x\)，纵轴为时间的缩放 \(ct\) 的图。时空图中的每个点代表一个事件。粒子运动在时空图中对应的曲线称为<em>世界线</em>，如图所示。
+      <figure><img class="dia-img" src="dia/rel-02-f1.svg" alt="时空图：横轴 x、纵轴 ct；一条略带 S 形的类时世界线，线上一点 P"></figure>
+    </div>
+    <div class="env thm" id="e8"><span class="env-name">命题2.2</span>
+      世界线在每一点的切线与水平方向的夹角不小于 \(45^\circ\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+      因为粒子的速度不能超过光速。<span class="qed">∎</span>
+    </div>
+    <div class="env thm" id="e9"><span class="env-name">命题2.3</span>在参考系 \(S\) 的时空图中画出参考系 \(S'\) 对应时空图的坐标轴，\(x'\) 轴对应的方程为 \(ct=vx/c\)，\(ct'\) 轴对应的方程为 \(x=vt\)。这两根新坐标轴具有对称性，如图所示。
+      <figure><img class="dia-img" src="dia/rel-02-f2.svg" alt="两参考系坐标轴：x、ct 与 x'、ct'；x' 轴与 ct' 轴关于斜率为 1 的虚线对称"></figure>
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+      \(ct'\) 轴对应 \(x'=0\)，根据Lorentz变换就是 \(\gamma(x-vt)=0\)，即 \(x=vt\)；\(x'\) 轴对应 \(t'=0\)，根据Lorentz变换就是 \(\gamma(t-vx/c^2)=0\)，即 \(ct=vx/c\)。观察方程就得对称性。<span class="qed">∎</span>
+    </div>
+    <div class="env thm" id="e10"><span class="env-name">命题2.4</span>
+      在某个参考系中观察，同时发生的事件在时空图上的连线平行于这个参考系对应的空间轴，称为<em>等时线</em>。
+    </div>
+    <div class="env thm" id="e11"><span class="env-name">推论2.5</span>在参考系 \(S\) 中同时发生的事件 \(P_1\)，\(P_2\) 在参考系 \(S'\) 中不同时发生，如图所示。
+      <p>在图中 \(P_2\) 先于 \(P_1\) 发生。</p>
+      <figure><img class="dia-img" src="dia/rel-02-f3.svg" alt="等时线图：两条平行于 x' 轴的虚线各穿过事件 P1、P2，二者落在不同等时线上"></figure>
+    </div>
+    <div class="env def" id="e12"><span class="env-name">定义2.6</span>从时空图中某点 \(P\) 出发的两条与水平方向夹角为 \(45^\circ\) 的直线围成的区域称为<em>光锥</em>。上半区域称为<em>未来光锥</em>，下半区域称为<em>过去光锥</em>。如图所示是点 \(P\) 在原点的情况，这里增加了一个空间维度。
+      <figure><img class="dia-img" src="dia/rel-02-f4.svg" alt="光锥：顶点 P 在原点，上下两个锥面，截面椭圆后半圈为虚线"></figure>
+    </div>
+    <div class="env thm" id="e13"><span class="env-name">命题2.7</span>
+      未来光锥内的事件在所有参考系中都在 \(P\) 后发生；过去光锥内的事件在所有参考系中都在 \(P\) 前发生；光锥外的事件无法判断先后顺序。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+      因为等时线与水平方向的夹角不超过 \(45^\circ\)。<span class="qed">∎</span>
+    </div>
+    <div class="env thm" id="e14"><span class="env-name">推论2.8</span>
+      未来光锥中的事件可能被 \(P\) 影响，过去光锥中的事件可能影响 \(P\)，这两种关系都是因果关系。
+    </div>
+
+    <h3 id="s3">3. 长度收缩与速度叠加</h3>
+    <div class="env thm" id="e15"><span class="env-name">命题3.1</span>
+      设参考系 \(S'\) 中有长为 \(L\) 的杆静止，则在参考系 \(S\) 中观测到的杆长为 \(L/\gamma\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>所谓杆长就是同一时刻下杆两个端点间的距离。设 \(t'=0\) 时，杆两端在参考系 \(S'\) 中的坐标为 \((0,0)\) 与 \((0,L)\)。对应参考系 \(S\) 的时空图中的坐标分别为 \((0,0)\) 与 \((\gamma vL/c,\gamma L)\)。因为杆静止，因此在参考系 \(S\) 的时空图中两端点的世界线平行于 \(ct'\) 轴，一个端点的方程为 \(x=vt\)，如图所示。
+      <figure><img class="dia-img" src="dia/rel-02-f5.svg" alt="杆两端世界线平行于 ct' 轴；虚线为 S 系同时线，端点 A、B 间标注 L/γ，静止长 L 标在 O 到 A"></figure>
+      <p>在参考系 \(S\) 中的某一个时刻观测，杆长就是 \(AB\) 间的距离，不难发现 \(B(\gamma vL/c,\gamma v^2L/c^2)\)，那么长度就是 \(\gamma L-\gamma v^2L/c^2=L/\gamma\)。<span class="qed">∎</span></p>
+    </div>
+    <div class="env rem" id="e16"><span class="env-name">注记3.2</span>
+      在表示时空坐标时，物理学家的习惯是把时间分量放在第一个，即使它在时空图上是纵轴。
+    </div>
+    <div class="env ex" id="e17"><span class="env-name">例3.3（梯子推进谷仓佯谬）</span>长为 \(2L\) 的梯子水平放置，向长为 \(L\) 的谷仓运动。设梯子的速度足够快，使得 \(\gamma>2\)。在谷仓参考系中，梯子长度变为 \(2L/\gamma<L\)，可以完全放进谷仓。但在梯子参考系中，谷仓长度变为 \(L/\gamma<2L\)，放不进去。两种结论是否矛盾？
+      <p>重新定义「放进谷仓」：在某一时刻，梯子两端同时位于谷仓内。但同时性在两个参考系中并不一致。</p>
+      <figure><img class="dia-img" src="dia/rel-02-f6.svg" alt="梯子与谷仓的世界线及两类同时线：谷仓系同时线上梯子两端均在谷仓内"></figure>
+      <p>当梯子的一端到达谷仓尽头时，观察谷仓参考系和梯子参考系的等时线，容易看到梯子另一侧的位置不同。</p>
+    </div>
+    <div class="env thm" id="e18"><span class="env-name">命题3.4</span>设粒子在参考系 \(S'\) 中以速度 \(\vec u'=(u',0,0)\) 运动，参考系 \(S'\) 相对参考系 \(S\) 以速度 \(\vec v=(v,0,0)\) 运动，那么粒子在 \(S\) 中的速度为
+      <p>\[u=\frac{u'+v}{1+u'v/c^2}.\]</p>
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>直接计算。考虑 \(u'=x'/t'\) 与
+      <p>\[u=\frac{x}{t}=\frac{\gamma(x'+vt')}{\gamma(t'+vx'/c^2)}=\frac{u'+v}{1+u'v/c^2}.\]</p>
+      <span class="qed">∎</span>
+    </div>
+    <div class="env rem" id="e19"><span class="env-name">注记3.5</span>这就说明之前超光速炒股的例子不可能。程涛以 \(4c\) 速度发回的信息在刘博的参考系下是
+      <p>\[\frac{-4c+0.5c}{1+(-4c)\cdot 0.5c/c^2}=3.5c,\]</p>
+      <p>方向不对，永远无法传递到刘博处。</p>
+    </div>
+
+    <h3 id="s4">4. 时空的几何</h3>
+    <div class="env def" id="e20"><span class="env-name">定义4.1</span>考虑三维空间中的两个事件 \(P_1\)，\(P_2\)，设参考系 \(S'\) 以速度 \(\vec v=(v,0,0)\) 远离 \(S\)。那么
+      <p>\[\Delta s^2=c^2\Delta t^2-\Delta x_1^2-\Delta x_2^2-\Delta x_3^2\]</p>
+      <p>在这两个惯性系中都不变，称为<em>时空间隔</em>。</p>
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>其实 \(\Delta x_2^2=\Delta x_3^2=0\)。在参考系 \(S'\) 中有
+      <p>\[c\Delta t'=ct_2'-ct_1'=\gamma\Bigl(c\Delta t-\frac{v}{c}\Delta x_1\Bigr),\quad \Delta x'=x_{12}'-x_{11}'=\gamma\Bigl(\Delta x_1-\frac{v}{c}c\Delta t\Bigr).\]</p>
+      <p>那么直接计算</p>
+      <p>\[\begin{aligned}\Delta s'^2=c\Delta t'^2-\Delta x_1'^2&=c^2\gamma^2\Bigl(c\Delta t-\frac{v}{c}\Delta x_1\Bigr)^2-\gamma^2\Bigl(\Delta x_1-\frac{v}{c}c\Delta t\Bigr)^2\\&=\gamma^2\Bigl((c-v)\Delta t+(1-v/c)\Delta x_1\Bigr)\Bigl((c+v)\Delta t-(1+v/c)\Delta x_1\Bigr)\\&=\gamma^2(1-v/c)(1+v/c)(c\Delta t+\Delta x_1)(c\Delta t-\Delta x_1)\\&=c\Delta t^2-\Delta x_1^2.\end{aligned}\]</p>
+      <span class="qed">∎</span>
+    </div>
+    <div class="env thm" id="e21"><span class="env-name">命题4.2</span>
+      考虑三维空间中的两个事件 \(P_1\)，\(P_2\)，设参考系 \(S'\) 以速度 \(\vec v\) 远离 \(S\)，且 \(t=t'=0\) 时，\(S'\) 与 \(S\) 重合。那么时空间隔在这两个惯性系中都不变。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>记 \(v=|\vec v|\)，\(\hat v=\vec v/v\)。注意
+      <p>\[\Delta s^2=c^2\Delta t^2-|\Delta \vec x|^2.\]</p>
+      <p>其中 \(|\Delta\vec x|^2=\Delta x_1^2+\Delta x_2^2+\Delta x_3^2\)。考虑 \(\Delta\vec x\) 在 \(\hat v\) 的分解</p>
+      <p>\[\Delta \vec x_{\parallel}=\Delta\vec x\cdot\hat v,\quad \Delta \vec x_{\perp}=\Delta\vec x-\Delta\vec x_{\parallel},\]</p>
+      <p>从而 \(|\Delta\vec x|^2=|\Delta\vec x_{\parallel}|^2+|\Delta\vec x_{\perp}|^2\)。把新的 \(x_1\) 轴选在 \(\vec v\) 方向，那么</p>
+      <p>\[c\Delta t'=\gamma\Bigl(c\Delta t-\frac{v}{c}\Delta \vec x_{\parallel}\Bigr),\quad \Delta\vec x'_{\parallel}=\gamma\Bigl(\Delta\vec x'_{\parallel}-\frac{v}{c}c\Delta t\Bigr),\]</p>
+      <p>这就退化回一维的情形，立刻得到</p>
+      <p>\[\Delta s'^2=c\Delta t'^2-|\Delta\vec x_{\parallel}|^2-|\Delta\vec x_{\perp}|^2=\Delta s^2.\]</p>
+      <span class="qed">∎</span>
+    </div>
+    <div class="env def" id="e22"><span class="env-name">定义4.3</span>
+      时空间隔不是正定的。若 \(\Delta s^2>0\)，就称为<em>类时间隔</em>；若 \(\Delta s^2<0\)，就称为<em>类空间隔</em>；若 \(\Delta s^2=0\)，就称为<em>类光间隔</em>。
+    </div>
+    <div class="env thm" id="e23"><span class="env-name">命题4.4</span>
+      若两点间是类时间隔，则这两点在彼此的光锥内；若两点间是类空间隔，则这两点在彼此的光锥外；若两点间是类光间隔，则这两点可以用一条光线相连。
+    </div>
+    <div class="env rem" id="e24"><span class="env-name">注记4.5</span>
+      \(\mathrm{d} s^2=c^2\mathrm{d} t^2-\mathrm{d} x^2-\mathrm{d} y^2-\mathrm{d} z^2\) 可以看成 \(\mathbb{R}^4\) 中的“准”弧长。
+    </div>
+    <div class="env def" id="e25"><span class="env-name">定义4.6</span>设时空中的<em>四维矢量</em> \(X=(ct,x_1,x_2,x_3)^{\intercal}=(x^0,x^1,x^2,x^3)^{\intercal}\)。\(X\) 到原点的<em>不变距离</em>记为伪内积
+      <p>\[\langle X,X\rangle_{\boldsymbol{\eta}}=c^2t^2-x_1^2-x_2^2-x_3^2=X^\intercal\boldsymbol{\eta}X,\]</p>
+      <p>其中 \(\boldsymbol{\eta}=\operatorname{diag}\{1,-1,-1,-1\}\)。</p>
+    </div>
+    <div class="env thm" id="e26"><span class="env-name">命题4.7</span>
+      设事件 \(P\) 在参考系 \(S\) 和 \(S'\) 中对应的四维矢量分别为 \(X\) 与 \(f(X)\)，对应一个映射 \(f\colon \mathbb{R}^4\to\mathbb{R}^4\)。证明 \(f=\boldsymbol{\Lambda}X\)，其中 \(\boldsymbol{\Lambda}^\intercal \boldsymbol{\eta \Lambda}=\boldsymbol{\eta}\)。
+    </div>
+    <div class="proof"><span class="env-name">证明一.</span>记 \(\boldsymbol{\eta}\) 定义的伪内积为
+      <p>\[\langle X,Y\rangle_{\boldsymbol{\eta}}=X^\intercal\boldsymbol{\eta}Y.\]</p>
+      <p>那么 \(\langle X-Y,X-Y\rangle_{\boldsymbol{\eta}}\) 就是 \(X\) 与 \(Y\) 的时空间隔。先证明 \(f\) 保持伪内积：</p>
+      <p>\[\begin{aligned}\langle X,Y\rangle_{\boldsymbol{\eta}}&=\frac{1}{2}\Bigl(\langle X,X\rangle_{\boldsymbol{\eta}}+\langle Y,Y\rangle_{\boldsymbol{\eta}}-\langle X-Y,X-Y\rangle_{\boldsymbol{\eta}}\Bigr)\\&=\frac{1}{2}\Bigl(\langle f(X),f(X)\rangle_{\boldsymbol{\eta}}+\langle f(Y),f(Y)\rangle_{\boldsymbol{\eta}}-\langle f(X)-f(Y),f(X)-f(Y)\rangle_{\boldsymbol{\eta}}\Bigr)=\langle f(X),f(Y)\rangle_{\boldsymbol{\eta}}.\end{aligned}\]</p>
+      <p>再证明 \(f\) 线性。对任意 \(r,s\in\mathbb{R}\)，\(X,Y,Z\in\mathbb{R}^4\)，记 \(W=f(rX+sY)-rf(X)-sf(Y)\)，则</p>
+      <p>\[\begin{aligned}\langle W,f(Z)\rangle_{\boldsymbol{\eta}}&=\langle f(rX+sY),f(Z)\rangle_{\boldsymbol{\eta}}-r\langle f(X),f(Z)\rangle_{\boldsymbol{\eta}}-s\langle f(Y),f(Z)\rangle_{\boldsymbol{\eta}}\\&=\langle rX+sY,Z\rangle_{\boldsymbol{\eta}}-r\langle X,Z\rangle_{\boldsymbol{\eta}}-s\langle Y,Z\rangle_{\boldsymbol{\eta}}\\&=r\langle X,Z\rangle_{\boldsymbol{\eta}}+s\langle Y,Z\rangle_{\boldsymbol{\eta}}-r\langle X,Z\rangle_{\boldsymbol{\eta}}-s\langle Y,Z\rangle_{\boldsymbol{\eta}}\\&=0.\end{aligned}\]</p>
+      <p>由于 \(f\) 可逆，因此 \(f(Z)\) 可以生成 \(\mathbb{R}^4\)。结合 \(\eta\) 定义的伪内积非退化，就得到 \(W=0\)，即 \(f\) 线性。</p>
+      <p>最后设 \(f(X)=\boldsymbol{\Lambda}X\)，则</p>
+      <p>\[X^\intercal(\boldsymbol{\Lambda}^\intercal \boldsymbol{\eta \Lambda})Y=(\boldsymbol{\Lambda}X)^\intercal \boldsymbol{\eta} (\boldsymbol{\Lambda}Y)=\langle f(X),f(Y)\rangle=\langle X,Y\rangle=X^\intercal \boldsymbol{\eta} Y,\]</p>
+      <p>即 \(\boldsymbol{\Lambda}^\intercal \boldsymbol{\eta A}=\boldsymbol{\eta}\)。<span class="qed">∎</span></p>
+    </div>
+    <div class="proof"><span class="env-name">证明二.</span>考虑旋转矩阵
+      <p>\[\boldsymbol{\mathcal R}=\begin{pmatrix}1&0\\0&\boldsymbol{R}\end{pmatrix},\quad \boldsymbol{R}\in\mathrm{SO}(3)\]</p>
+      <p>把参考系 \(S\) 的 \(x_1\) 轴旋转到 \(\hat v\) 方向。现在只需要考虑退化到一维的情形，此时</p>
+      <p>\[\begin{pmatrix}ct'\\x_1'\\x_2'\\x_3'\end{pmatrix}=\underbrace{\begin{pmatrix}\gamma&-\gamma v/c\\-\gamma v/c&\gamma\\&&1\\&&&1\end{pmatrix}}_{=\boldsymbol{A}}\begin{pmatrix}ct\\x_1\\x_2\\x_3\end{pmatrix}.\]</p>
+      <p>所以 \(f(X)=\boldsymbol{\mathcal RA\mathcal R}^{-1}X\)。<span class="qed">∎</span></p>
+    </div>
+    <div class="proof"><span class="env-name">证明三.</span>我们其实可以具体写出线性变换的矩阵 \(\boldsymbol{\Lambda}\)。记 \(s=\vec x\cdot\hat v\)，\(\vec x_{\perp}=\vec x-s\hat v\)，再把 \(\hat v\) 视为 \(x_1\) 轴，就退化为一维的情形，有
+      <p>\[ct'=\gamma\Bigl(ct-\frac{v}{c}s\Bigr),\quad s'=\gamma\Bigl(s-\frac{v}{c}ct\Bigr),\quad \vec{x}_\perp'=\vec x_\perp.\]</p>
+      <p>注意到 \(vs=\vec x\cdot\vec v\)，那么时间部分</p>
+      <p>\[ct'=\gamma_v\Bigl(ct-\frac{1}{c}\vec v^{\intercal} \vec x\Bigr).\]</p>
+      <p>还有</p>
+      <p>\[\vec x'=s'\hat v+\vec{x}_\perp'=\gamma\Bigl(s-\frac{v}{c}ct\Bigr)\hat v+(\vec x-s\hat v)=-\frac{\gamma}{c}ct\vec v+\vec x+(\gamma-1)s\hat v,\]</p>
+      <p>其中</p>
+      <p>\[s\hat v=(\vec x\cdot\hat v)\hat v=\hat v(\hat v^{\intercal}\vec x)=(\hat v\hat v^{\intercal})\vec x=\frac{\vec v\vec v^{\intercal}}{v^2}\vec x,\]</p>
+      <p>那么</p>
+      <p>\[\vec x'=-\frac{\gamma_v}{c}ct\vec v+\Bigl(\boldsymbol{I}_3+(\gamma-1)\frac{\vec v\vec v^{\intercal}}{v^2}\Bigr)\vec x.\]</p>
+      <p>所以</p>
+      <p>\[\boldsymbol{\Lambda}_{\vec v}=\begin{pmatrix}\gamma&-\gamma \vec v^{\intercal}/c \\-\gamma\vec v/c&\boldsymbol{I}_3+(\gamma-1)\vec v\vec v^{\intercal}/v^2\end{pmatrix}.\]</p>
+      <p>剩下的工作都容易验证。<span class="qed">∎</span></p>
+    </div>
+    <div class="env def" id="e27"><span class="env-name">定义4.8</span>所有满足上述条件的变换 \(f\) 组成一个群，称为 <em>Lorentz群</em>
+      <p>\[\mathrm{SO}(1,3)=\{\boldsymbol{\Lambda}\in\mathrm{GL}_4(\mathbb{R})\mid \boldsymbol{\Lambda}^{\intercal}\boldsymbol{\eta \Lambda}=\boldsymbol{\eta},\det\boldsymbol{\Lambda}>0\}.\]</p>
+    </div>
+    <div class="env rem" id="e28"><span class="env-name">注记4.9</span>
+      作为流形的维数 \(\dim \mathrm{SO}(1,3)=6\)，\(\dim\mathrm{SO}(3)=3\)。
+    </div>
+
+    <h3 id="s5">5. 狭义相对论的运动学</h3>
+    <div class="env rem" id="e29"><span class="env-name">注记5.1</span>
+      我们想在四维时空里定义速度，但 \(\vec x\) 和 \(t\) 都在向量中，不容易谈论 \(\mathrm{d} X/\!\mathrm{d} t\)。
+    </div>
+    <div class="env def" id="e30"><span class="env-name">定义5.2</span>
+      <em>固有时</em>定义为 \(\Delta\tau=\Delta s/c\)，它在所有惯性系下都不变。
+    </div>
+    <div class="env def" id="e31"><span class="env-name">定义5.3</span>设四维向量 \(X=(ct,\vec x)^{\intercal}\)，定义<em>四维速度</em>
+      <p>\[U:=\lim_{\Delta\tau\to 0}\frac{\Delta X}{\Delta \tau}=\gamma_u\begin{pmatrix}c\\\vec u\end{pmatrix},\]</p>
+      <p>其中 \(\vec u=\mathrm{d} \vec x/\!\mathrm{d} t\)。</p>
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>记 \(u=|\vec u|\)。注意到
+      <p>\[\frac{\Delta t}{\Delta \tau}=\sqrt{\frac{\Delta t^2}{(c^2\Delta t^2-|\Delta\vec x|^2)/c^2}}=\frac{1}{\sqrt{1-|\Delta\vec x|^2/(\Delta t^2c^2)}}\quad \Longrightarrow\quad\frac{\mathrm{d} t}{\mathrm{d}\tau}=\frac{1}{\sqrt{1-U^2/c^2}}=\gamma_u,\]</p>
+      <p>那么</p>
+      <p>\[U=\begin{pmatrix}c\mathrm{d} t/\!\mathrm{d} \tau\\(\mathrm{d}\vec x/\!\mathrm{d} t)(\mathrm{d} t/\!\mathrm{d}\tau)\end{pmatrix}=\gamma_u\begin{pmatrix}c\\\vec u\end{pmatrix}.\]</p>
+      <span class="qed">∎</span>
+    </div>
+    <div class="env thm" id="e32"><span class="env-name">命题5.4（一般的速度叠加）</span>
+      设粒子在参考系 \(S'\) 中以速度 \(U'\) 运动，参考系 \(S'\) 相对参考系 \(S\) 以速度 \(\vec v\) 运动，那么粒子在 \(S\) 中的速度为 \(U=\boldsymbol{\Lambda}_{-\vec v}U'\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>
+      注意 \(X'=\boldsymbol{\Lambda}_{\vec v}X\)，那么 \(U'=\mathrm{d} X'/\mathrm{d}\tau=\boldsymbol{\Lambda}_{\vec v}\mathrm{d} X/\mathrm{d}\tau=\boldsymbol{\Lambda}_{\vec v}U\)，即 \(U=\boldsymbol{\Lambda}_{-\vec v}U'\)。<span class="qed">∎</span>
+    </div>
+    <div class="env def" id="e33"><span class="env-name">定义5.5</span>
+      在Lorentz变换下按照 \(A\mapsto\boldsymbol{\Lambda}_{\vec v}A\) 变换的四维向量称为 <em>4-vector</em>。
+    </div>
+    <div class="env thm" id="e34"><span class="env-name">推论5.6</span>
+      对4-vector，可以定义不依赖于参考系的伪内积 \(\langle A,B\rangle_{\boldsymbol{\eta}}= A^\intercal\boldsymbol{\eta}B\)。
+    </div>
+    <div class="env thm" id="e35"><span class="env-name">命题5.7</span>
+      对无外力粒子成立 \(\langle U,U\rangle _{\boldsymbol{\eta}}=c^2\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>直接计算
+      <p>\[\langle U,U\rangle _{\boldsymbol{\eta}}=\gamma_u^2\begin{pmatrix}c&\vec u^\intercal\end{pmatrix}\begin{pmatrix}1\\&-\boldsymbol{I}_3\end{pmatrix}\begin{pmatrix}c\\\vec u\end{pmatrix}=\gamma_u^2(c^2-u^2)=c^2.\]</p>
+      <span class="qed">∎</span>
+    </div>
+    <div class="env def" id="e36"><span class="env-name">定义5.8</span>定义<em>四维动量</em> \(P=mU\) 与<em>三维相对论动量</em> \(\vec p=m\gamma_u\vec u\)。那么
+      <p>\[P=\begin{pmatrix}m\gamma_uc\\\vec p\end{pmatrix}.\]</p>
+    </div>
+    <div class="env rem" id="e37"><span class="env-name">注记5.9</span>
+      利用Lagrange力学的技术可以证明：相对论动量守恒。
+    </div>
+    <div class="env ex" id="e38"><span class="env-name">例5.10</span>
+      有质量粒子无法突破光速屏障，因为当 \(|\vec u|\to c\) 时，\(\gamma_u\to+\infty\)，从而 \(|\vec p|\to+\infty\)，但相对论动量是一个守恒的有限值。
+    </div>
+    <div class="env rem" id="e39"><span class="env-name">注记5.11</span>
+      有些材料会记<em>运动质量</em>为 \(m_u=m\gamma_u\)，但这种记号会让人疑惑。
+    </div>
+    <div class="env def" id="e40"><span class="env-name">定义5.12</span>
+      记 \(P\) 的时间分量为 \(P_0\)，则 \(cP_0\) 称为<em>相对论能量</em>。
+    </div>
+    <div class="env rem" id="e41"><span class="env-name">注记5.13</span>注意到
+      <p>\[cP_0=m\gamma_uc^2=mc^2\Bigl(1-\frac{u^2}{c^2}\Bigr)^{-1/2}=mc^2\Bigl(1+\frac{u^2}{2c^2}+o(u^2)\Bigr)=mc^2+\frac{1}{2}mu^2+o(u^2),\]</p>
+      <p>第二项为Newton力学中的动能，这启示我们 \(cP_0\) 确实是某种能量。</p>
+    </div>
+    <div class="env thm" id="e42"><span class="env-name">命题5.14</span>
+      速度为 \(u\) 的粒子的<em>相对论动能</em>为 \(K=m(\gamma_u-1)c^2\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>我们计算粒子微小位移做的功
+      <p>\[\delta W=\vec F\cdot\mathrm{d}\vec x=\frac{\mathrm{d}\vec p}{\mathrm{d} t}\cdot\frac{\mathrm{d} \vec x}{\mathrm{d} t}\mathrm{d} t=\frac{\mathrm{d}\vec p}{\mathrm{d} t}\cdot\vec u\mathrm{d} t.\]</p>
+      <p>其中结合 \(\vec p=m\gamma_u\vec u\) 有</p>
+      <p>\[\frac{\mathrm{d} \vec p}{\mathrm{d} t}=m\Bigl(\frac{\mathrm{d}\gamma_u}{\mathrm{d} t}\vec u+\gamma_u\frac{\mathrm{d}\vec u}{\mathrm{d} t}\Bigr),\]</p>
+      <p>再结合 \(\gamma_u=(1-u^2/c^2)^{-1/2}\) 可计算</p>
+      <p>\[\frac{\mathrm{d}\gamma_u}{\mathrm{d} t}=-\frac{1}{2}\gamma_u^3\cdot\Bigl(-\frac{1}{c^2}\frac{\mathrm{d}(|\vec u|^2)}{\mathrm{d} t}\Bigr)=\frac{\gamma_u^3}{c^2}\vec u\cdot\frac{\mathrm{d}\vec u}{\mathrm{d} t}.\]</p>
+      <p>因此</p>
+      <p>\[\delta W=\frac{\mathrm{d}\vec p}{\mathrm{d} t}\cdot\vec u\mathrm{d} t=m\Bigl(\frac{\mathrm{d}\gamma_u}{\mathrm{d} t}\vec u+\gamma_u\frac{\mathrm{d}\vec u}{\mathrm{d} t}\Bigr)\cdot \vec u\mathrm{d} t=m\frac{\mathrm{d}\gamma_u}{\mathrm{d} t}\Bigl(|\vec u|^2+\frac{c^2}{\gamma_u^2}\Bigr)\mathrm{d} t=\mathrm{d}(mc^2\gamma_u).\]</p>
+      <p>粒子从静止加速到速度 \(u\)，做的功就是相对论动能</p>
+      <p>\[K=W=mc^2\gamma_u-mc^2\gamma_0=mc^2(\gamma_u-1).\]</p>
+      <span class="qed">∎</span>
+    </div>
+    <div class="env rem" id="e43"><span class="env-name">注记5.15</span>
+      物理学家进行如下实验：用一个粒子轰击另一个粒子，发散出三个粒子，计算得到这三个粒子的能量之和比原来粒子的能量大，而质量变小了。这说明静止的粒子也有能量 \(E_0\)，质量损失会转化为能量。
+    </div>
+    <div class="env def" id="e44"><span class="env-name">定义5.16</span>
+      质量为 \(M\) 的粒子的<em>静止能量</em>为 \(E_0=Mc^2\)。
+    </div>
+    <div class="env rem" id="e45"><span class="env-name">注记5.17</span>
+      有质量物体可以把质量转化为能量。1945年在广岛的一场小实验充分证明了这一点。
+    </div>
+    <div class="env thm" id="e46"><span class="env-name">命题5.18</span>
+      相对论能量守恒。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>考虑一个质量为 \(M\) 的粒子在参考系 \(S\) 中静止。某一时刻原来的粒子分裂为 \(N\) 个粒子，质量和速度分别为 \(m_i\) 和 \(\vec u_i\)。由于相对论动量守恒，新质点系的总相对论动量为零，即
+      <p>\[P=\begin{pmatrix}\sum_{i=1}^Nm_i\gamma_{u_i}c\\0\end{pmatrix}.\]</p>
+      <p>在参考系 \(S'\) 中考虑，有</p>
+      <p>\[P'=\boldsymbol{\Lambda}_{\vec v}P=\Biggl(\sum_{i=1}^Nm_i\gamma_{u_i}\Biggr)\cdot \begin{pmatrix}\gamma_v&-\gamma_v \vec v^{\intercal}/c \\-\gamma_v\vec v/c&\boldsymbol{I}_3+(\gamma_v-1)\vec v\vec v^{\intercal}/v^2\end{pmatrix}\begin{pmatrix}c\\0\end{pmatrix}=\Biggl(\gamma_v\sum_{i=1}^Nm_i\gamma_{u_i}\Biggr)\begin{pmatrix}c\\-\vec v\end{pmatrix}\]</p>
+      <p>在参考系 \(S'\) 中原先粒子的动量为 \(-\gamma_vM\vec v\)，那么根据相对论动量守恒，</p>
+      <p>\[-\gamma_vM\vec v=-\gamma_v\sum_{i=1}^Nm_i\gamma_{u_i}\vec v,\]</p>
+      <p>即</p>
+      <p>\[M=\sum_{i=1}^Nm_i\gamma_{u_i}.\]</p>
+      <p>所以质点系在分裂后的能量</p>
+      <p>\[E_{\text{末}}=E_0+K=\sum_{i=1}^Nm_ic^2+\sum_{i=1}^N(\gamma_{u_i}-1)m_ic^2=Mc^2=E_{\text{初}},\]</p>
+      <p>这就证明了相对论能量守恒。<span class="qed">∎</span></p>
+    </div>
+    <div class="env thm" id="e47"><span class="env-name">推论5.19</span>
+      质量为 \(M\)，速度为 \(\vec u\) 的粒子的<em>能量</em>为 \(E=M\gamma_{u}c^2\)。
+    </div>
+    <div class="env thm" id="e48"><span class="env-name">推论5.20</span>
+      \(P=(E/c,\vec p^\intercal)^\intercal\)。
+    </div>
+    <div class="env thm" id="e49"><span class="env-name">命题5.21</span>
+      运动能量与动量有关系 \(E^2=m^2c^4+|\vec p|^2c^2\)。
+    </div>
+    <div class="proof"><span class="env-name">证明.</span>由于 \(\langle U,U\rangle _{\boldsymbol{\eta}}=c^2\)，因此
+      <p>\[m^2c^2=\langle P,P\rangle _{\boldsymbol{\eta}}=\begin{pmatrix}E/c&\vec p^\intercal\end{pmatrix}\begin{pmatrix}1\\&-\boldsymbol{I}_3\end{pmatrix}\begin{pmatrix}E/c\\\vec p\end{pmatrix}=\Bigl(\frac{E}{c}\Bigr)^2-|\vec p|^2,\]</p>
+      <p>整理就得到 \(E^2=m^2c^4+|\vec p|^2c^2\)。<span class="qed">∎</span></p>
+    </div>
+
+  <nav class="chap-nav">
+    <a class="prev" href="rel-01.html">← 上一章：第一章 狭义相对论的假设</a>
+    <a class="next" href="thermo-01.html">第一章 热学概述 → 下一章</a>
+  </nav>
+  <!-- ========== 改这里结束 ========== -->
+  </article>
+</main>
+
+</div>
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+</body>
+</html>

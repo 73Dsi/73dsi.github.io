@@ -101,18 +101,14 @@
       相合矩阵是同一二次型在不同变量（非退化线性替换）下的度量矩阵。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      \(f={\boldsymbol{X}}^{\intercal}\boldsymbol{MX}={(\boldsymbol{PY})}^{\intercal}\boldsymbol{M}(\boldsymbol{PY})={\boldsymbol{Y}}^{\intercal}({\boldsymbol{P}}^{\intercal}\boldsymbol{MP})\boldsymbol{Y}\)。
+      <span class="env-name">证明.</span>\(f={\boldsymbol{X}}^{\intercal}\boldsymbol{MX}={(\boldsymbol{PY})}^{\intercal}\boldsymbol{M}(\boldsymbol{PY})={\boldsymbol{Y}}^{\intercal}({\boldsymbol{P}}^{\intercal}\boldsymbol{MP})\boldsymbol{Y}\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e8"><span class="env-name">命题1.8.</span>
       实二次型可以通过一个非退化线性替换，使得其在新变量下只含平方项。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      对实二次型 \(f={\boldsymbol{X}}^{\intercal}\boldsymbol{MX}\)，度量矩阵 \(\boldsymbol{M}\) 为实对称矩阵。存在 \(\boldsymbol{P}\in\mathrm{O}_n(\mathbb{R})\)，使得
+      <span class="env-name">证明.</span>对实二次型 \(f={\boldsymbol{X}}^{\intercal}\boldsymbol{MX}\)，度量矩阵 \(\boldsymbol{M}\) 为实对称矩阵。存在 \(\boldsymbol{P}\in\mathrm{O}_n(\mathbb{R})\)，使得
       \[{\boldsymbol{P}}^{\intercal}\boldsymbol{MP}=\operatorname{diag}\{\lambda_1,\ldots,\lambda_n\},\]
       其中 \(\lambda_1,\ldots,\lambda_n\) 是 \(n\) 个特征值。作非退化的线性替换，得到 \(f=\lambda_1 y_1^2+\cdots+\lambda_n y_n^2\)。
       <span class="qed">∎</span></div>
@@ -124,8 +120,7 @@
       \(f(x_1,x_2,x_3)=x_1^2+2x_2^2-x_3^2+4x_1x_2-4x_1x_3-4x_2x_3\)。</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       直接主元配方
       \[\begin{aligned}
       f(x_1,x_2,x_3)&amp;=(x_1+2x_2-2x_3)^2-2x_2^2+4x_2x_3-5x_3^2\\
@@ -138,8 +133,7 @@
       \(g(x_1,x_2,x_3)=x_1x_2+x_1x_3-3x_2x_3\)。</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       先作替换 \(x_1=y_1+y_2\)，\(x_2=y_1-y_2\)，\(x_3=y_3\)，得到
       \[
       g=y_1^2-y_2^2-2y_1y_3+4y_2y_3,
@@ -157,8 +151,7 @@
       设 \(\operatorname{char}\mathbb{F}\ne 2\)，则 \(\mathbb{F}\) 上的二次型都有标准型。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       设 \(f(x)={\boldsymbol{X}}^{\intercal}\boldsymbol{MX}\)，其中 \(\boldsymbol{M}\) 是对称矩阵。\(\boldsymbol{M}=0\) 的情形显然，下设 \(\boldsymbol{M}\ne 0\)。由于 \(\operatorname{char}\mathbb{F}\ne2\)，若所有对角元为零，则取非零的非对角元 \(a_{ij}\) 并作可逆替换 \(e_i\mapsto e_i+e_j\)，便可使某个对角元非零。于是通过行列变换，不妨设 \(a_{11}\ne 0\)，记
       \[
       \boldsymbol{M}=\begin{pmatrix}
@@ -202,8 +195,7 @@
       对实二次型 \(f\)，\(p\) 与 \(q\) 为定值，分别称为<em>正惯性指数</em>，<em>负惯性指数</em>。\(s=p-q\) 记为<em>符号差</em>。对实对称矩阵也可以作类似的定义。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       设 \(f\) 经过非退化线性变换后得到两个规范型
       \[\begin{aligned}
           f(x)&amp;=y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_r^2\\
@@ -260,8 +252,7 @@
       </ul></div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       后三条彼此等价：由推论2.5，正惯性指数 \(p=n\) 等价于特征值全为正；而 \(p=n\) 又等价于 \(\boldsymbol{A}\) 相合于 \(\boldsymbol{I}_n\)（规范型中 \(q=r=0\)）。下面证明第一条也与它们等价。
       下设 \(\boldsymbol{A}\) 正定。若 \(p&lt;n\)，设存在 \(\boldsymbol{Q}\in\operatorname{GL}_n(\mathbb{R})\)，使得
       \[
@@ -275,8 +266,7 @@
       \[
           {\alpha}^{\intercal}\boldsymbol{A}\alpha={\alpha}^{\intercal}({\boldsymbol{Q}}^{\intercal})^{-1}\boldsymbol{Q}^{-1}\alpha={(\boldsymbol{Q}^{-1}\alpha)}^{\intercal}(\boldsymbol{Q}^{-1}\alpha)&gt;0,
       \]
-      即 \(\boldsymbol{A}\) 正定。
-      </p><span class="qed">∎</span></div>
+      即 \(\boldsymbol{A}\) 正定。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e25"><span class="env-name">推论3.3.</span>
       正定性是实对称矩阵的相合不变量。</div>
@@ -288,9 +278,7 @@
       设 \(\boldsymbol{A}\) 是实对称矩阵，则 \(\boldsymbol{A}\) 正定的充要条件是 \(\boldsymbol{A}\) 的所有顺序主子式大于零。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      \((\Rightarrow)\) 设 \(0\ne \beta\in\mathbb{R}^k\)，\(\alpha={({\beta}^{\intercal},0,\ldots,0)}^{\intercal}\)，\(\boldsymbol{A}\) 的 \(k\) 阶顺序主子式对应的矩阵为 \(\boldsymbol{A}_k\)，那么
+      <span class="env-name">证明.</span>\((\Rightarrow)\) 设 \(0\ne \beta\in\mathbb{R}^k\)，\(\alpha={({\beta}^{\intercal},0,\ldots,0)}^{\intercal}\)，\(\boldsymbol{A}\) 的 \(k\) 阶顺序主子式对应的矩阵为 \(\boldsymbol{A}_k\)，那么
       \[
       {\beta}^{\intercal}\boldsymbol{A}_k\beta={\alpha}^{\intercal}\boldsymbol{A}\alpha&gt;0,
       \]
@@ -316,8 +304,7 @@
           0&amp;b
       \end{pmatrix}(\boldsymbol{P}\alpha)={\beta}_{n-1}^{\intercal}\boldsymbol{A}_{n-1}\beta_{n-1}+bc^2\geqslant 0,
       \]
-      注意等号不能同时取到，因此 \(\boldsymbol{A}\) 正定。
-      </p><span class="qed">∎</span></div>
+      注意等号不能同时取到，因此 \(\boldsymbol{A}\) 正定。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e28"><span class="env-name">推论3.6.</span>
       设 \(\boldsymbol{A}\) 是实对称矩阵，则 \(\boldsymbol{A}\) 正定的充要条件是 \(\boldsymbol{A}\) 的所有主子式大于零。</div>
@@ -361,7 +348,6 @@
   <div class="container">
     <p>
       <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
-    </p>
   </div>
 </footer>
 

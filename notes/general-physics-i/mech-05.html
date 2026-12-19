@@ -36,7 +36,7 @@
 <div class="top-bar">
   <div class="container top-bar-inner">
         <a class="back-link" href="../general-physics-i.html">←
-          <span data-lang="zh">返回《大学物理 I》</span>
+          <span data-lang="zh">返回《基础物理 I（H）》</span>
         </a>
         <div class="controls">
           <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
@@ -91,9 +91,7 @@
       其中 \((\mathrm{d}\vec r/\!\mathrm{d} t)_S\) 与 \((\mathrm{d}^2\vec r/\!\mathrm{d} t^2)_S\) 分别指在参考系 \(S\) 中观察到粒子的速度与加速度。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      先考虑 \(S'\) 中坐标轴的运动：\(\dot{\hat e}_i'=\vec\omega\times\hat e_i'\)，\(i=1,2,3\)。那么
+      <span class="env-name">证明.</span>先考虑 \(S'\) 中坐标轴的运动：\(\dot{\hat e}_i'=\vec\omega\times\hat e_i'\)，\(i=1,2,3\)。那么
       直接计算
       \[\Bigl(\frac{\mathrm{d} \vec r}{\mathrm{d} t}\Bigr)_S=\dot{\vec r}=\frac{\mathrm{d}}{\mathrm{d} t}\sum_{i=1}^3 r_i'\hat e_i'=\sum_{i=1}^3\dot{r}_i'\hat e_i'+\sum_{i=1}^3r_i'(\vec\omega\times \hat e_i')=\Bigl(\frac{\mathrm{d} \vec r}{\mathrm{d} t}\Bigr)_{S'}+\vec\omega\times \vec r.\]
       再求一阶导数
@@ -118,9 +116,7 @@
       离心力的大小 \(|\vec F_{\text{cent}}|=m\omega^2d\)，其中 \(\omega=|\vec\omega|\)，\(d\) 是粒子到旋转轴的距离。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      在坐标系中直接计算
+      <span class="env-name">证明.</span>在坐标系中直接计算
       \[\begin{aligned}
       \vec F_{\text{cent}}=m(\vec\omega\times\vec r)\times \vec\omega
       &=m|\vec\omega|^2\vec r-m(\vec r\cdot\vec\omega)\vec\omega\\
@@ -135,9 +131,7 @@
       离心力 \(\vec F_{\text{cent}}\) 是保守力。</div>
 
     <div class="proof">
-      <span class="env-name">证明一.</span>
-      <p>
-      显然离心力只与位置有关。直接计算
+      <span class="env-name">证明一.</span>显然离心力只与位置有关。直接计算
       \[\nabla\times \vec F_{\text{cent}}=\begin{vmatrix}
       \hat e_1&\hat e_2&\hat e_3\\
       {\partial}/{\partial r_1}&{\partial}/{\partial r_2}&{\partial}/{\partial r_3}\\
@@ -146,9 +140,7 @@
       <span class="qed">∎</span></div>
 
     <div class="proof">
-      <span class="env-name">证明二.</span>
-      <p>
-      也可以直接找到势能函数
+      <span class="env-name">证明二.</span>也可以直接找到势能函数
       \[V(\vec r)=-\frac{m}{2}|\vec \omega\times \vec r|^2=-\frac{m}{2}\omega^2(r_1^2+r_2^2)=-\frac{m}{2}\omega^2d^2,\]
       求梯度得 \(-\nabla V(\vec r)=(m\omega^2r_1,m\omega^2r_2,0)=\vec F_{\text{cent}}\)。
       <span class="qed">∎</span></div>
@@ -202,13 +194,13 @@
     <div class="env thm" id="e14"><span class="env-name">例3.3（塔上扔球）.</span>
       设地球半径为 \(R\)。在塔上静止释放质量为 \(m\) 的小球。由于地球自西向东自转，直觉上小球可能落在塔西面。但接下来的计算表明，小球实际上落在塔东面。
       <p>设小球的位置为 \(\vec r(t)\)，初值 \(\vec r(0)=\vec R\)，\(\dot{\vec r}(0)=0\)。旋转参考系中的 Newton 第二定律
-      \[\ddot{\vec r}=\vec g-2\vec\omega\times \dot{\vec r}-\vec\omega\times(\vec\omega\times \vec r).\]</p>
+      \[\ddot{\vec r}=\vec g-2\vec\omega\times \dot{\vec r}-\vec\omega\times(\vec\omega\times \vec r).\]
       <p>记线性变换 \(\boldsymbol{W}\colon \vec v\mapsto \vec \omega\times \vec v\)，那么
       \[\vec g=\ddot{\vec r}+2\boldsymbol{W}\dot{\vec r}+\boldsymbol{W}^2\vec r=\Bigl(\frac{\mathrm{d}}{\mathrm{d} t}+\boldsymbol{W}\Bigr)^2\vec r.\]
       记 \(\vec y=(\mathrm{d}/\!\mathrm{d} t+\boldsymbol{W})\vec r\)，那么 \(\vec y(0)=\boldsymbol{W}\vec R\)。原方程变为
       \[\vec g=\frac{\mathrm{d}\vec y}{\mathrm{d} t}+\boldsymbol{W}\vec y,\quad \vec y=\frac{\mathrm{d}\vec r}{\mathrm{d} t}+\boldsymbol{W}\vec r.\]
       这两个都是一阶线性常微分方程，解第一个得
-      \[\vec y(t)=\mathrm{e}^{-\boldsymbol{W}t}\Biggl(\vec y(0)+\int_0^t\mathrm{e}^{\boldsymbol{W}\tau}\cdot\vec g\mathrm{d} \tau\Biggr)=\mathrm{e}^{-\boldsymbol{W}t}\boldsymbol{W}\vec R+\int_0^t\mathrm{e}^{-\boldsymbol{W}(t-\tau)}\cdot\vec g\mathrm{d} \tau.\]</p>
+      \[\vec y(t)=\mathrm{e}^{-\boldsymbol{W}t}\Biggl(\vec y(0)+\int_0^t\mathrm{e}^{\boldsymbol{W}\tau}\cdot\vec g\mathrm{d} \tau\Biggr)=\mathrm{e}^{-\boldsymbol{W}t}\boldsymbol{W}\vec R+\int_0^t\mathrm{e}^{-\boldsymbol{W}(t-\tau)}\cdot\vec g\mathrm{d} \tau.\]
       <p>进一步如法炮制地解第二个得
       \[\begin{aligned}
       \vec r(t)&=\mathrm{e}^{-\boldsymbol{W}t}\Biggl(\vec r(0)+\int_0^t\mathrm{e}^{\boldsymbol{W}\iota}\cdot\vec y(\iota)\mathrm{d} \iota\Biggr)\\
@@ -218,7 +210,7 @@
       &=\mathrm{e}^{-\boldsymbol{W}t}(\boldsymbol{I}+\boldsymbol{W}t)\vec R+\int_0^t(t-\tau)\mathrm{e}^{-\boldsymbol{W}(t-\tau)}\cdot\vec g\mathrm{d} \tau\\
       &=\mathrm{e}^{-\boldsymbol{W}t}(\boldsymbol{I}+\boldsymbol{W}t)\vec R+\int_0^t\tau\mathrm{e}^{-\boldsymbol{W}\tau}\cdot\vec g\mathrm{d} \tau.
       \end{aligned}\]
-      这里所有矩阵都彼此交换，所以所有操作都可以正常处理。</p>
+      这里所有矩阵都彼此交换，所以所有操作都可以正常处理。
       <p>下面将 \(\vec r(t)\) 展开。
       \[\begin{aligned}
       \vec r(t)&=\Bigl(\boldsymbol{I}-\boldsymbol{W}t+\frac{1}{2}\boldsymbol{W}^2t^2+O\bigl(\|\boldsymbol{W}^3t^3\|\bigr)\Bigr)(\boldsymbol{I}+\boldsymbol{W}t)\vec R\\
@@ -229,7 +221,7 @@
       \end{aligned}\]
       其中
       \[|\boldsymbol{W}^2\vec R|\approx 3.4\times 10^{-2}\ \mathrm{m},\quad |\boldsymbol{W}^3\vec R|\approx 2.5\times 10^{-6}\ \mathrm{m},\quad |\boldsymbol{W}^2\vec g|\approx 5.2\times 10^{-8}\ \mathrm{m},\]
-      所以 \(O\bigl(|\boldsymbol{W}^3\vec R|\bigr)+O\bigl(|\boldsymbol{W}^2\vec g|\bigr)\) 项中 \(t\) 的系数特别小（这里与通常的大 \(O\) 记号含义不同）。</p>
+      所以 \(O\bigl(|\boldsymbol{W}^3\vec R|\bigr)+O\bigl(|\boldsymbol{W}^2\vec g|\bigr)\) 项中 \(t\) 的系数特别小（这里与通常的大 \(O\) 记号含义不同）。
       <p>以北、西、上为三个坐标轴正方向，则 \(\vec R=R\hat e_3\)，\(\vec g=-g\hat e_3\)。设塔的纬度为 \(\theta\)，则有
       \[\begin{aligned}
       \boldsymbol{W}\vec g&=\vec\omega\times \vec g=\omega g\cos\theta\hat e_2,\quad\\
@@ -254,6 +246,7 @@
   <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
   <nav class="chap-nav">
     <a class="prev" href="mech-04.html">← 上一章：第四章 质点系</a>
+    <a class="next" href="rel-01.html">第一章 狭义相对论的假设 → 下一章</a>
   </nav>
   <!-- ========== 改这里结束 ========== -->
 </main>

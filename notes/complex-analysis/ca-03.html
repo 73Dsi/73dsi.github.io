@@ -116,9 +116,7 @@
       两个实数部分就是第二型曲线积分。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      记 \(\Delta z_k=\Delta x_k+\mathrm{i}\Delta y_k\)，\(\zeta_k=\xi_k+\mathrm{i}\eta_k\)。那么
+      <span class="env-name">证明.</span>记 \(\Delta z_k=\Delta x_k+\mathrm{i}\Delta y_k\)，\(\zeta_k=\xi_k+\mathrm{i}\eta_k\)。那么
       \[
       S(T)=\sum_{k=1}^n f(\zeta_k)\Delta z_k=\sum_{k=1}^n\Bigl(u(\xi_k,\eta_k)\Delta x_k-v(\xi_k,\eta_k)\Delta y_k\Bigr)+\mathrm{i}\sum_{k=1}^n\Bigl(u(\xi_k,\eta_k)\Delta y_k+v(\xi_k,\eta_k)\Delta x_k\Bigr).
       \]
@@ -138,7 +136,7 @@
       \int_C 1\,\mathrm{d}z=1+\mathrm{i}.
       \]
       这里固定端点，积分路径无论怎么变换，积分值都不变。
-      <p>再考虑 \(z\) 的积分。给定一个分割 \(T\)，两个部分和</p>
+      <p>再考虑 \(z\) 的积分。给定一个分割 \(T\)，两个部分和
       \[
       S_1(T)=\sum_{k=1}^n z_{k-1}\Delta z_k,\quad S_2(T)=\sum_{k=1}^n z_k\Delta z_k,
       \]
@@ -155,9 +153,7 @@
       \]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      记 \(f(z)=u(x,y)+\mathrm{i}v(x,y)\)。那么直接计算
+      <span class="env-name">证明.</span>记 \(f(z)=u(x,y)+\mathrm{i}v(x,y)\)。那么直接计算
       \[\begin{aligned}
       \int_C f(z)\,\mathrm{d}z&=\Biggl(\int_C u\,\mathrm{d}x-v\,\mathrm{d}y\Biggr)+\mathrm{i}\Biggl(\int_{C}v\,\mathrm{d}x+u\,\mathrm{d}y\Biggr)\\
       &=\int_\alpha^\beta\Bigl(u(x(t),y(t))x'(t)-v(x(t),y(t))y'(t)\Bigr)\,\mathrm{d}t\\
@@ -173,9 +169,7 @@
       \]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      考虑 \(C\) 的参数化 \(z=z(\theta)=a+r\mathrm{e}^{\mathrm{i}\theta}\)，\(0\le \theta\le 2\pi\)。那么原积分
+      <span class="env-name">证明.</span>考虑 \(C\) 的参数化 \(z=z(\theta)=a+r\mathrm{e}^{\mathrm{i}\theta}\)，\(0\le \theta\le 2\pi\)。那么原积分
       \[\begin{aligned}
       \int_C\frac{\mathrm{d}z}{(z-a)^n}&=\int_0^{2\pi}\frac{1}{r^n}\mathrm{e}^{-\mathrm{i}n\theta}\mathrm{i}r\mathrm{e}^{\mathrm{i}\theta}\,\mathrm{d}\theta\\
       &=\frac{\mathrm{i}}{r^{n-1}}\int_0^{2\pi}\mathrm{e}^{-\mathrm{i}(n-1)\theta}\,\mathrm{d}\theta\\
@@ -200,9 +194,7 @@
       其中 \(L\) 是曲线的长度。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      对 \(C\) 参数化，前面放到 \(M\)，后面积出来 \(L\)。<span class="qed">∎</span></div>
+      <span class="env-name">证明.</span>对 \(C\) 参数化，前面放到 \(M\)，后面积出来 \(L\)。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e12"><span class="env-name">例1.12.</span>
       考虑积分路径 \(C\colon z=(1+\mathrm{i})t\)，\(0\le t\le 1\)，则积分
@@ -239,8 +231,7 @@
       考虑之前最重要的例子，当 \(n\le 0\) 时，函数是多项式，在 \(\mathbb{C}\) 上解析，根据定理积分为0。但 \(n=1\) 时，函数不在任何包含 \(C\) 的单连通区域内解析，积分也不为0。但 \(n\ge 2\) 时积分仍然是0，因此该定理不是充要条件。</div>
 
     <div class="proof">
-      <span class="env-name">Cauchy的证明.</span>
-      <p>
+      
       直接计算
       \[\begin{aligned}
       \int_C f(z)\,\mathrm{d}z=&\int_C u\,\mathrm{d}x-v\,\mathrm{d}y+\mathrm{i}\int_C u\,\mathrm{d}y+v\,\mathrm{d}x\\
@@ -253,10 +244,9 @@
       问题在于Green公式的条件需要连续可微。但在Cauchy的年代，解析函数的定义就要求连续可微。去掉 \(C^1\) 的条件，命题仍然正确，证明由Goursat给出。</div>
 
     <div class="proof">
-      <span class="env-name">Goursat的证明框架.</span>
-      <p>先证明积分曲线是三角形的情况。反证，不停取中点三角形，通过选取得到一个积分不为0的三角形列，通过一些操作得到矛盾（最优美）。</p>
-      <p>再证明积分曲线是多边形的情况。拆分成三角形即可（最平凡）。</p>
-      <p>最后用多边形逼近一般的积分曲线（最丑陋）。</p></div>
+      先证明积分曲线是三角形的情况。反证，不停取中点三角形，通过选取得到一个积分不为0的三角形列，通过一些操作得到矛盾（最优美）。
+      <p>再证明积分曲线是多边形的情况。拆分成三角形即可（最平凡）。
+      <p>最后用多边形逼近一般的积分曲线（最丑陋）。</div>
 
     <div class="env def" id="e19"><span class="env-name">定义2.7.</span>
       设 \(C_0,\ldots,C_n\) 为 \((n+1)\) 条闭曲线，满足 \(C_1,\ldots,C_n\) 每条都在其余各条外部，且它们都在 \(C_0\) 内部。那么 \(C_0\) 的内部和 \(C_1,\ldots,C_n\) 的外部组成的区域 \(D\) 称为由<em>复周线</em>
@@ -272,9 +262,7 @@
       \]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      对每个孔洞加两根辅助线，变成一些单连通区域的组合即可。<span class="qed">∎</span></div>
+      <span class="env-name">证明.</span>对每个孔洞加两根辅助线，变成一些单连通区域的组合即可。<span class="qed">∎</span></div>
 
     <div class="env rem" id="e21"><span class="env-name">注记2.9.</span>
       函数 \(f(z)\) 不解析怎么办呢？例如之前的例子 \(\int_C 1/(z-a)\,\mathrm{d}z\) 就不解析。</div>
@@ -289,8 +277,7 @@
       根据这个定理，解析函数的边界值决定内部值，一些不那么平凡的积分也得以计算，例如 \(\int_C 1/(z-a)\,\mathrm{d}z\) 的值瞬间得到。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       关键出发点：
       \[
       f(a)=\frac{1}{2\pi\mathrm{i}}\int_{|z-a|=\rho}\frac{f(a)}{z-a}\,\mathrm{d}z=\frac{1}{2\pi\mathrm{i}}\int_C\frac{f(a)}{z-a}\,\mathrm{d}z,
@@ -339,8 +326,7 @@
       \]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       先看 \(n=1\)，即证明
       \[f'(a)=\frac{1}{2\pi\mathrm{i}}\int_C\frac{f(z)}{(z-a)^2}\,\mathrm{d}z.\]
       如果能对Cauchy积分公式两边求导就证完了。所以要证明可导。重要观察是
@@ -387,8 +373,7 @@
       \]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       根据Cauchy导数公式，
       \[\begin{aligned}
       |f^{(n)}(a)|=&\Biggl|\frac{n!}{2\pi\mathrm{i}}\int_{|z-a|=R}\frac{f(z)}{(z-a)^{n+1}}\,\mathrm{d}z\Biggr|\le\frac{n!}{2\pi}\cdot\frac{\max\limits_{|z-a|=R}|f(z)|}{R^{n+1}}\cdot2\pi R\\
@@ -400,8 +385,7 @@
       有界整函数必为常数。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       设 \(M>0\) 满足 \(|f(z)|\le M\) 对任意 \(z\in\mathbb{C}\) 成立。对任意 \(a\in\mathbb{C}\)，考虑圆周 \(|z-a|=R\)，则
       \[
       |f'(a)|\le \frac{M}{R}.
@@ -412,16 +396,14 @@
       任意 \(n\) 次复多项式 \(f(z)=a_nz^n+\cdots+a_0\) 至少有一个零点。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       设 \(f(z)\) 处处不为0，考虑处处解析的函数 \(g(z)=1/f(z)\)，用数学分析I的技术知道它有界，那么Liouville定理给出它是常值函数，矛盾。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e37"><span class="env-name">命题3.4.</span>
       设 \(f(z)\) 是整函数。若存在 \(M\in\mathbb{R}\) 使得 \(\operatorname{Re} f(z)\le M\)，则 \(f(z)\) 为常值。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       考虑 \(g(z)=\mathrm{e}^{f(z)}\) 为整函数，估计模长
       \[
       |g(z)|=\mathrm{e}^{\operatorname{Re} f(z)}\le \mathrm{e}^M,
@@ -439,8 +421,7 @@
       则 \(f(z)\) 在 \(D\) 上解析。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       对任意 \(a\in D\)，只需证明 \(f(z)\) 在含有 \(a\) 的一个圆盘上解析。不妨设 \(D\colon |z-a|&lt;R\)。目标是构造一个解析函数 \(F(z)\)，使得 \(F'(z)=f(z)\)。由Newton–Leibniz公式的启发，考虑
       \[
       F(z)=\int_a^z f(\xi)\,\mathrm{d}\xi,
@@ -465,8 +446,7 @@
       若 \(f(z)\) 为单连通区域 \(D\) 上处处不为零的解析函数，则存在 \(D\) 上的解析函数 \(g(z)\)，使得 \(\mathrm{e}^{g(z)}=f(z)\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       根据上面的定理，存在函数 \(h(z)\)，使得
       \[
       h'(z)=\frac{f'(z)}{f(z)},
@@ -494,7 +474,7 @@
       \triangle=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}.
       \]
       若二元实函数 \(H(x,y)\) 在区域 \(D\) 上存在连续二阶导数，且 \(\triangle H(x,y)\equiv 0\)，则称 \(H(x,y)\) 为 \(D\) 上的<em>调和函数</em>。
-      <p>若区域 \(D\) 上的调和函数 \(u,v\) 满足Cauchy–Riemann方程，则称 \(v\) 为 \(u\) 的<em>共轭调和函数</em>。</p></div>
+      <p>若区域 \(D\) 上的调和函数 \(u,v\) 满足Cauchy–Riemann方程，则称 \(v\) 为 \(u\) 的<em>共轭调和函数</em>。</div>
 
     <div class="env thm" id="e45"><span class="env-name">例4.3.</span>
       解析函数的实部和虚部都是调和函数。虚部是实部的共轭调和函数，反之不然。</div>
@@ -503,9 +483,7 @@
       设 \(u(x,y)\) 为单连通区域 \(D\) 上的调和函数，则在 \(D\) 上，\(u\) 存在共轭调和函数。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      在 \(D\) 中固定一点 \((x_0,y_0)\in D\)，对任意 \((x,y)\in D\)，考虑
+      <span class="env-name">证明.</span>在 \(D\) 中固定一点 \((x_0,y_0)\in D\)，对任意 \((x,y)\in D\)，考虑
       \[
       v(x,y)=\int_{(x_0,y_0)}^{(x,y)}-u_y\,\mathrm{d}x+u_x\,\mathrm{d}y+C,
       \]
@@ -525,8 +503,7 @@
       证明 \(u(x,y)=\mathrm{e}^{x}\sin y\) 为 \(\mathbb{R}^2\) 上的调和函数，并计算其共轭调和函数。</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       显然是调和函数。设 \(v(x,y)\) 为 \(u\) 的共轭调和函数，则 \(v_x=-u_y=-\mathrm{e}^x\cos y\)，那么
       \[
       v(x,y)=-\mathrm{e}^x\cos y+f(y).
@@ -552,7 +529,6 @@
   <div class="container">
     <p>
       <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
-    </p>
   </div>
 </footer>
 

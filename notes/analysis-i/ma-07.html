@@ -76,18 +76,14 @@
       设 \(f\) 在 \([a,b]\) 连续，\((a,b)\) 可导，且 \(f(a)=f(b)\)，那么存在 \(\xi\in(a,b)\)，使得 \(f'(\xi)=0\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      由 \(f\) 在 \([a,b]\) 连续知存在 \(c_1\)、\(c_2\) 使得 \(f(c_1)\) 为最小值、\(f(c_2)\) 为最大值。若 \(f(c_1)=f(c_2)\)，则 \(f\) 为常值函数，结论显然。否则 \(f\) 不是常值函数：若 \(f(c_1)\ne f(a)\)，则 \(c_1\in (a,b)\) 且 \(f(c_1)\) 是极小值，取 \(\xi=c_1\) 即得 \(f'(\xi)=0\)；若 \(f(c_1)=f(a)\)，则 \(f\) 非常值蕴含 \(f(c_2)>f(a)\)，故 \(c_2\in(a,b)\) 且 \(f(c_2)\) 是极大值，取 \(\xi=c_2\) 亦得 \(f'(\xi)=0\)。
+      <span class="env-name">证明.</span>由 \(f\) 在 \([a,b]\) 连续知存在 \(c_1\)、\(c_2\) 使得 \(f(c_1)\) 为最小值、\(f(c_2)\) 为最大值。若 \(f(c_1)=f(c_2)\)，则 \(f\) 为常值函数，结论显然。否则 \(f\) 不是常值函数：若 \(f(c_1)\ne f(a)\)，则 \(c_1\in (a,b)\) 且 \(f(c_1)\) 是极小值，取 \(\xi=c_1\) 即得 \(f'(\xi)=0\)；若 \(f(c_1)=f(a)\)，则 \(f\) 非常值蕴含 \(f(c_2)>f(a)\)，故 \(c_2\in(a,b)\) 且 \(f(c_2)\) 是极大值，取 \(\xi=c_2\) 亦得 \(f'(\xi)=0\)。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e2"><span class="env-name">例题1.2.</span>
       设 \(f\) 在 \(\mathbb{R}\) 上可导，且 \(f'(x)\ne 0\) 恒成立，则 \(f\) 至多有一个零点。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      若存在不相同的 \(x_1\)、\(x_2\)，使得 \(f(x_1)=f(x_2)=0\)，那么Rolle定理给出矛盾。
+      <span class="env-name">证明.</span>若存在不相同的 \(x_1\)、\(x_2\)，使得 \(f(x_1)=f(x_2)=0\)，那么Rolle定理给出矛盾。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e3"><span class="env-name">定理1.3（Lagrange）.</span>
@@ -95,9 +91,7 @@
       \[f(b)-f(a)=f'(\xi)(b-a).\]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      对函数
+      <span class="env-name">证明.</span>对函数
       \[F(x)=f(x)-\frac{f(b)-f(a)}{b-a}(x-a)\] 用Rolle中值定理即可。
       <span class="qed">∎</span></div>
 
@@ -106,8 +100,7 @@
       \[\xi\in(a,b),\quad f'(\xi)=\frac{f(b_1)-f(a_1)}{b_1-a_1}?\]</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       不一定，取 \(f(x)=x^3\)、\(\xi=0\) 即可。
       <span class="qed">∎</span></div>
 
@@ -115,8 +108,7 @@
       证明：对 \(a&lt;b\) 有 \(\arctan b-\arctan a\leqslant b-a\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       记 \(f(x)=\arctan x\)，则存在 \(\xi\in(a,b)\) 使得
       \[f(b)-f(a)=f'(\xi)(b-a)=\frac{b-a}{1+\xi^2}\leqslant b-a.\]
       <span class="qed">∎</span></div>
@@ -125,8 +117,7 @@
       若 \(f'(x)=0\) 恒成立，则 \(f(x)\) 是常值函数；若 \(f'(x)=g'(x)\) 在某区间成立，则 \(f(x)\) 与 \(g(x)\) 差一个常数。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       Lagrange中值定理的推论。
       <span class="qed">∎</span></div>
 
@@ -137,8 +128,7 @@
       设 \(f\) 在 \(U(x_0)\) 连续，\(U^\circ(x_0)\) 可导，且 \(\displaystyle \lim_{x\to x_0}f'(x)\) 存在，则 \(f'(x_0)\) 存在。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       记 \(\displaystyle \lim_{x\to x_0}f'(x)=A\)。对任意 \(x\in U_+^\circ(x_0)\)，存在 \(\xi\in U_+^\circ(x_0)\)，使得 \(x_0&lt;\xi&lt;x\)，且
       \[\frac{f(x)-f(x_0)}{x-x_0}=f'(\xi).\]
       两边取极限，得
@@ -153,8 +143,7 @@
       设 \(f\) 在 \(U(x_0)\) 连续，\(U^\circ(x_0)\) 可导，且 \(\displaystyle \lim_{x\to x_0}f'(x)\) 存在，是否能推出 \(f'(x)\) 在某个 \(U(x_0)\) 连续？</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       不能。考虑构造一列趋于 \(x_0\) 的不连续点。
       <span class="qed">∎</span></div>
 
@@ -167,8 +156,7 @@
       在0处的导数。</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       只需求 \(\displaystyle \lim_{x\to 0}f'(x)\)，显然为1。
       <span class="qed">∎</span></div>
 
@@ -176,8 +164,7 @@
       如果 \(f'(x)>0\) 在 \(U(x_0)\) 中成立，则 \(f(x)\) 在该邻域中严格递增。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       对任意 \(a&lt;b\)，\(a,b\in U(x_0)\)，由Lagrange中值定理，存在 \(\xi\in(a,b)\)，使得
       \[f(b)-f(a)=f'(\xi)(b-a)>0,\]
       得证。
@@ -201,22 +188,19 @@
       对 \(x>y>1\)，讨论两组数的大小：\(x^y\)，\(y^x\)；\(x^{y^x}\)，\(y^{x^y}\)。</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       第一组取对数后只需要考虑 \(f(x)=\ln x/x\) 的性质。下面证明 \(x^{y^x}>y^{x^y}\) 恒成立。<p>只需证明 \(y^x\ln x>x^y\ln y\)，即 \(x\ln y+\ln\ln x>y\ln x+\ln\ln y\)。令 \(m=\ln x\)，\(n=\ln y\)，即证
-      \[n\mathrm{e}^m+\ln m>m\mathrm{e}^n+\ln n.\]</p>
+      \[n\mathrm{e}^m+\ln m>m\mathrm{e}^n+\ln n.\]
       <p>记 \(a=m-n>0\)，要证 \(n\mathrm{e}^{n+a}+\ln(1+a/n)>(n+a)\mathrm{e}^n\)，即
-      \[n(\mathrm{e}^a-1)+\mathrm{e}^{-n}\ln\Bigl(1+\frac{a}{n}\Bigr)>a.\]</p>
-      <p>若 \(n\geqslant a/(\mathrm{e}^a-1)\)，平凡；若 \(0&lt;n&lt;a/(\mathrm{e}^a-1)&lt;1\)，则 \(\ln(1+a/n)>a\)，也得证。</p>
+      \[n(\mathrm{e}^a-1)+\mathrm{e}^{-n}\ln\Bigl(1+\frac{a}{n}\Bigr)>a.\]
+      <p>若 \(n\geqslant a/(\mathrm{e}^a-1)\)，平凡；若 \(0&lt;n&lt;a/(\mathrm{e}^a-1)&lt;1\)，则 \(\ln(1+a/n)>a\)，也得证。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e17"><span class="env-name">定理1.17（Darboux）.</span>
       设 \(f\) 在 \([a,b]\) 可导，\(f_+'(a)\ne f_-'(b)\)。设 \(k\) 介于 \(f_+'(a)\) 与 \(f_-'(b)\) 之间，则存在 \(\xi\in(a,b)\)，使得 \(f'(\xi)=k\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      记 \(F(x)=f(x)-kx\)，则 \(F'(x)=f'(x)-k\)。注意 \(F'_+(a)\) 与 \(F'_-(b)\) 异号，不妨设前者为正。因此存在 \(x_1\in U^\circ(a)\)、\(x_2\in U^\circ(b)\)，使得 \(F(x_1)>F(a)\)，\(F(x_2)>F(b)\)。由于 \(F(x)\) 在 \([a,b]\) 连续，因此存在 \(x_0\in[a,b]\) 是 \(F\) 的最大值点。显然 \(x_0\) 不是端点，因此 \(F'(x_0)=0\)，即 \(f'(x_0)=k\)。
+      <span class="env-name">证明.</span>记 \(F(x)=f(x)-kx\)，则 \(F'(x)=f'(x)-k\)。注意 \(F'_+(a)\) 与 \(F'_-(b)\) 异号，不妨设前者为正。因此存在 \(x_1\in U^\circ(a)\)、\(x_2\in U^\circ(b)\)，使得 \(F(x_1)>F(a)\)，\(F(x_2)>F(b)\)。由于 \(F(x)\) 在 \([a,b]\) 连续，因此存在 \(x_0\in[a,b]\) 是 \(F\) 的最大值点。显然 \(x_0\) 不是端点，因此 \(F'(x_0)=0\)，即 \(f'(x_0)=k\)。
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e18"><span class="env-name">注记1.18.</span>
@@ -231,9 +215,8 @@
       是否对于任意 \(m&lt;k&lt;M\)，都存在 \(\mu\in(a,b)\)，使得 \(f'(\mu)=k\)？</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
-      是。由Darboux定理，只需证明存在 \(x_1\)、\(x_2\)，使得 \(f'(x_1)&lt;k&lt;f'(x_2)\)。<p>若对任意 \(x\in(a,b)\) 都有 \(f'(x)\geqslant k\)，那么 \(m=\inf f'(x)\geqslant k\)，矛盾，另一边同理。</p>
+      
+      是。由Darboux定理，只需证明存在 \(x_1\)、\(x_2\)，使得 \(f'(x_1)&lt;k&lt;f'(x_2)\)。<p>若对任意 \(x\in(a,b)\) 都有 \(f'(x)\geqslant k\)，那么 \(m=\inf f'(x)\geqslant k\)，矛盾，另一边同理。
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e21"><span class="env-name">定理1.21（Cauchy）.</span>
@@ -241,9 +224,7 @@
       \[\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(\xi)}{g'(\xi)}.\]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      对函数
+      <span class="env-name">证明.</span>对函数
       \[F(x)=f(x)-f(a)-\frac{f(b)-f(a)}{g(b)-g(a)}(g(x)-g(a))\] 用Rolle中值定理即可。
       <span class="qed">∎</span></div>
 
@@ -251,8 +232,7 @@
       设 \(f\) 在 \((0,1]\) 可导，且 \(\displaystyle \lim_{x\to 0^+}\sqrt{x}f'(x)=A>0\)，则 \(f\) 在 \((0,1]\) 上一致连续。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       存在 \(\delta>0\)，使得对任意 \(x\in(0,\delta]\)，都有 \(A/2&lt;\sqrt{x}f'(x)&lt;2A\)。那么对任意 \(x,y\in(0,\delta]\)，由Cauchy中值定理，存在 \(\xi\in(0,\delta]\) 使得
       \[\frac{f(x)-f(y)}{\sqrt{x}-\sqrt{y}}=\frac{f'(\xi)}{1/2\sqrt{\xi}}=2\sqrt{\xi}f'(\xi)\in(A,4A),\]
       即
@@ -267,8 +247,7 @@
       设 \(g\) 在 \(I\) 上一致连续，且 \(g(x)/2&lt;f(x)&lt;2g(x)\) 恒成立，能否推出 \(f\) 在 \(I\) 上一致连续？</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       不能，比如 \(f(x)=1+(\sin 1/x)/4\)、\(g(x)=1\)。
       <span class="qed">∎</span></div>
 
@@ -284,8 +263,7 @@
       \]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       补充定义 \(f(x_0)=g(x_0)=0\)，则由Cauchy中值定理，
       \[\frac{f(x)}{g(x)}=\frac{f(x)-f(x_0)}{g(x)-g(x_0)}=\frac{f'(\xi)}{g'(\xi)},\]
       两边取极限 \(x\to x_0\) 即可。
@@ -298,8 +276,7 @@
       求极限 \(\displaystyle \lim_{x\to 0^+}\sqrt{x}/(1-\mathrm{e}^{\sqrt{x}})\)。</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       记 \(t=\sqrt{x}\to 0^+\)，则
       \[\lim_{x\to 0^+}\frac{\sqrt{x}}{1-\mathrm{e}^{\sqrt{x}}}=\lim_{t\to 0^+}\frac{t}{1-\mathrm{e}^{t}}=\lim_{t\to 0^+}\frac{(t)'}{(1-\mathrm{e}^{t})'}=\lim_{t\to 0^+}\frac{1}{-\mathrm{e}^{t}}=-1.\]
       <span class="qed">∎</span></div>
@@ -309,8 +286,7 @@
       \[\lim_{x\to x_0}\frac{f(x)}{g(x)}=\lim_{x\to x_0}\frac{f'(x)}{g'(x)}.\]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       由Cauchy中值定理，
       \[\frac{f'(\xi)}{g'(\xi)}=\frac{f(x)-f(x')}{g(x)-g(x')}=\frac{f(x)-f(x')}{g(x)}\cdot\frac{g(x)}{g(x)-g(x')},\]
       即
@@ -322,8 +298,7 @@
       当 \(x\) 充分大时，\(\ln x\ll x^\alpha\)（\(\alpha>0\)）；\(x^\alpha\ll \mathrm{e}^x\)（\(\alpha>0\)）。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       \[\lim_{x\to+\infty}\frac{\ln x}{x^\alpha}=\lim_{x\to+\infty}\frac{1/x}{\alpha x^{\alpha-1}}=\lim_{x\to+\infty}\frac{1}{\alpha x^\alpha}=0;\]
       \[\lim_{x\to+\infty}\frac{x^\alpha}{\mathrm{e}^x}=\lim_{x\to+\infty}\frac{\alpha x^{\alpha-1}}{\mathrm{e}^x}=\cdots=\lim_{x\to+\infty}\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)x^{\alpha-n}}{\mathrm{e}^x}=0.\]
       <span class="qed">∎</span></div>
@@ -332,8 +307,7 @@
       求 \(\displaystyle \lim_{x\to 0^+}x^x\)。</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       \[\lim_{x\to 0^+}x^x=\exp\lim_{x\to 0^+}x\ln x=\exp\lim_{x\to 0^+}\frac{\ln x}{1/x}=\exp\lim_{x\to 0^+}\frac{1/x}{-1/x^2}=\mathrm{e}^0=1.\]
       <span class="qed">∎</span></div>
 
@@ -341,8 +315,7 @@
       设当 \(x\ne 0\) 时，\(f(x)=g(x)/x\)；\(x=0\) 时，\(f(x)=0\)。若 \(g(0)=g'(0)=0\)，\(g''(0)=3\)，求 \(f'(0)\)。</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       利用L'Hospital法则与极限定义，
       \[f'(0)=\lim_{x\to 0}\frac{g(x)}{x^2}=\lim_{x\to 0}\frac{g'(x)}{(x^2)'}=\lim_{x\to 0}\frac{g'(x)-g'(0)}{2(x-0)}=\frac{g''(0)}2=\frac{3}{2}.\]
       <span class="qed">∎</span></div>
@@ -359,8 +332,7 @@
       当 \(x_0=0\) 时，也称对应的Taylor展开式为 <em>Maclaurin展开式</em>。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       不停L'Hospital，最后利用导数定义：
       \[\begin{aligned}
       &amp;\phantom{=}\lim_{x\to x_0}\frac{f(x)-\bigl(f(x_0)+f'(x_0)(x-x_0)+\cdots+f^{(n)}(x_0)(x-x_0)^n/n!\bigr)}{(x-x_0)^n}\\
@@ -385,8 +357,7 @@
       求 \(\ln x\) 在 \(x=2\) 的Taylor展开式。</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       直接计算
       \[\begin{aligned}
       \ln x&amp;=\ln 2+\ln\Bigl(1+\frac{x-2}{2}\Bigr)\\
@@ -399,8 +370,7 @@
       \[\lim_{x\to 0}\frac{\cos x-\mathrm{e}^{-x^2/2}}{x^4}.\]</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       利用Maclaurin展开
       \[\begin{aligned}
       &amp;\phantom{=}\lim_{x\to 0}\frac{\cos x-\mathrm{e}^{-x^2/2}}{x^4}\\
@@ -419,8 +389,7 @@
       对应的余项记为 <em>Lagrange余项</em>。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       在区间 \([x_0,x]\) 上对
       \[\begin{aligned}
         F(t)&=f(x)-\Bigl(f(t)+f'(t)(x-t)+\cdots+\frac{1}{n!}f^{(n)}(t)(x-t)^n\Bigr),\quad\\
@@ -442,8 +411,7 @@
       设 \(f\) 在 \(U(x_0)\) 二阶可导，且 \(x_0\) 是极值点。若 \(f''(x_0)>0\)，则 \(x_0\) 是极小值点。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
+      
       Taylor展开
       \[f(x)-f(x_0)=\frac{f''(x_0)(x-x_0)^2}{2}+o((x-x_0)^2)>0\]
       对充分靠近 \(x_0\) 的 \(x\) 成立。
@@ -523,7 +491,6 @@
   <div class="container">
     <p>
       <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
-    </p>
   </div>
 </footer>
 

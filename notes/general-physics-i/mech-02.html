@@ -36,7 +36,7 @@
 <div class="top-bar">
   <div class="container top-bar-inner">
         <a class="back-link" href="../general-physics-i.html">←
-          <span data-lang="zh">返回《大学物理 I》</span>
+          <span data-lang="zh">返回《基础物理 I（H）》</span>
         </a>
         <div class="controls">
           <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
@@ -116,9 +116,7 @@
       是一个守恒量。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      求导
+      <span class="env-name">证明.</span>求导
       \[\frac{\mathrm{d} E}{\mathrm{d} t}=m\dot x\ddot x+\frac{\mathrm{d} V}{\mathrm{d} x}\frac{\mathrm{d} x}{\mathrm{d} t}=\dot x(m\ddot x-F)=0,\]
       所以 \(E\) 是守恒量。
       <span class="qed">∎</span></div>
@@ -127,9 +125,7 @@
       若粒子只受一个一维保守力，我们有算法解出 \(x(t)\)。</div>
 
     <div class="proof">
-      <span class="env-name">物理学家的解.</span>
-      <p>
-      根据能量守恒，
+      <span class="env-name">物理学家的解.</span>根据能量守恒，
       \[\frac{\mathrm{d} x}{\mathrm{d} t}=\pm\sqrt{\frac{2}{m}\bigl(E-V(x)\bigr)}.\]
       那么就有
       \[\mathrm{d} t=\pm \frac{\mathrm{d} x}{\sqrt{2(E-V(x))/m}},\]
@@ -140,11 +136,11 @@
 
     <div class="env rem" id="e8"><span class="env-name">注记1.8.</span>
       这里存在数学严格性的问题：直接拆开 \(\mathrm{d} x/\!\mathrm{d} t\)；求反函数需要条件 \(t'(x)\ne 0\)。
-      <p>对问题一，考虑微分方程 \(\mathrm{d} x/\!\mathrm{d} t=f(x)g(t)\)，\(f(x)\ne 0\)。下面给出严格的<em>分离变量法</em>。</p>
+      <p>对问题一，考虑微分方程 \(\mathrm{d} x/\!\mathrm{d} t=f(x)g(t)\)，\(f(x)\ne 0\)。下面给出严格的<em>分离变量法</em>。
       <p>设 \(G(x)\) 是 \(1/f(x)\) 的原函数，则
       \[g(t)=\frac1{f(x)}\cdot\frac{\mathrm{d} x}{\mathrm{d} t}=\frac{\mathrm{d} G(x(t))}{\mathrm{d} t},\]
       两边从 \(t_0\) 到 \(t\) 积分，得到
-      \[\int_{t_0}^tg(\tau)\,\mathrm{d} \tau=G(x(t))-G(x(t_0))=\int_{x_0}^x\frac{\mathrm{d} \chi}{f(\chi)}.\]</p>
+      \[\int_{t_0}^tg(\tau)\,\mathrm{d} \tau=G(x(t))-G(x(t_0))=\int_{x_0}^x\frac{\mathrm{d} \chi}{f(\chi)}.\]
       <p>对问题二，不难验证在速度非零的区间有 \(E>V(x)\)，此时条件能被满足。</p></div>
 
     <div class="env thm" id="e9"><span class="env-name">例1.9.</span>
@@ -172,9 +168,7 @@
       稳定平衡点 \(x_0\) 附近的运动都是简谐振子。</div>
 
     <div class="proof">
-      <span class="env-name">物理学家的证明.</span>
-      <p>
-      不妨设 \(x_0=0\)。条件给出 \(V(0)=0\)，\(V'(0)=0\)，Taylor 展开给出
+      <span class="env-name">物理学家的证明.</span>不妨设 \(x_0=0\)。条件给出 \(V(0)=0\)，\(V'(0)=0\)，Taylor 展开给出
       \[V(x)=\frac{1}{2}V''(0)x^2+O(x^3),\]
       其中 \(V''(0)>0\)。忽略小量后与简谐振子的势能项 \(V=kx^2/2\) 相同。
       <span class="qed">∎</span></div>
@@ -183,7 +177,7 @@
       这里存在数学严格性的问题：为什么可以忽略小量？需要一些误差估计。
       <p>设真实解 \(y=y(t)\)，近似解 \(z=z(t)=A\cos(\omega t+\varphi)\)，<code>Deepseek</code> 通过一些复杂的估计，给出对任意 \(T>0\)，存在 \(A_0>0\)，使得当 \(A\le A_0\)，\(0\le t\le T\) 时，误差项
       \[|y(t)-z(t)|\le C(T)\cdot A^2.\]
-      因此当时间足够短，振幅足够小时，确实可以忽略小量。</p></div>
+      因此当时间足够短，振幅足够小时，确实可以忽略小量。</div>
 
     <div class="env rem" id="e12"><span class="env-name">注记1.12.</span>
       当 \(V''(0)&lt;0\) 时，近似解为 \(z(t)=A\,\mathrm{e}^{\alpha t}+B\,\mathrm{e}^{-\alpha t}\)，不是简谐振子。</div>
@@ -231,15 +225,14 @@
       是一个守恒量的充要条件是 \(\vec F\) 为保守力。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>\((\Leftarrow)\) 求导
+      <span class="env-name">证明.</span>\((\Leftarrow)\) 求导
       \[\begin{aligned}
       \frac{\mathrm{d} E}{\mathrm{d} t}&=m(\dot x_1\ddot x_1 +\dot x_2 \ddot x_2 +\dot x_3 \ddot x_3 )\\
       &+\frac{\partial V}{\partial x_1}\dot x_1+\frac{\partial V}{\partial x_2}\dot x_2 +\frac{\partial V}{\partial x_3}\dot x_3 \\
       &=m\dot {\vec x}\ddot {\vec x}+\nabla V\cdot \dot{\vec x}\\
       &=\dot {\vec x}\cdot(m\ddot {\vec x}-\vec F)=0,
       \end{aligned}\]
-      所以 \(E\) 是守恒量。</p>
+      所以 \(E\) 是守恒量。
       <p>\((\Rightarrow)\) 考虑粒子从点 \(\vec x(t_1)\) 到点 \(\vec x(t_2)\) 沿曲线 \(C\) 运动，做的<em>功</em>为
       \[W=\int_C\vec{F}(\vec x)\cdot\mathrm{d}\vec x=\int_{t_1}^{t_2}\vec F\bigl(\vec x(t)\bigr)\cdot\frac{\mathrm{d} \vec x}{\mathrm{d} t}\mathrm{d} t=\int_{t_1}^{t_2}m\ddot{\vec x}\cdot\dot{\vec x}\mathrm{d} t=T\bigl(\vec x(t_2)\bigr)-T\bigl(\vec x(t_1)\bigr),\]
       即终点与起点的动能之差。根据能量守恒，有
@@ -260,13 +253,12 @@
       \end{vmatrix}=\Bigl(\frac{\partial F_3}{\partial x_2}-\frac{\partial F_2}{\partial x_3},\ \frac{\partial F_1}{\partial x_3}-\frac{\partial F_3}{\partial x_1},\ \frac{\partial F_2}{\partial x_1}-\frac{\partial F_1}{\partial x_2}\Bigr).\]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>\((\Rightarrow)\) 直接计算
+      <span class="env-name">证明.</span>\((\Rightarrow)\) 直接计算
       \[\nabla\times (\nabla V)=\begin{vmatrix}
         \hat e_1&\hat e_2&\hat e_3\\
         {\partial}/{\partial x_1}&{\partial}/{\partial x_2}&{\partial}/{\partial x_3}\\
         {\partial V}/{\partial x_1}&{\partial V}/{\partial x_2}&{\partial V}/{\partial x_3}
-      \end{vmatrix}=0.\]</p>
+      \end{vmatrix}=0.\]
       <p>\((\Leftarrow)\) 对 \(x\in\mathbb{R}^3\)，记 \(C_{\vec x}\) 是一条从原点到点 \(\vec x\) 的路径，定义
       \[V(\vec x)=-\int_{C_{\vec x}}\vec F\cdot\mathrm{d}\vec x.\]
       只需证明 \(V\) 的定义不依赖于路径选取，即对任意闭合曲线 \(C\)，有
@@ -279,9 +271,7 @@
       \[\int_{\partial\Sigma}\vec F\cdot\mathrm{d}\vec x=\int_{\Sigma}(\nabla\times \vec F)\cdot\vec n\mathrm{d} s.\]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      严格的证明很复杂，请参考叶东老师在数学分析III课程中的讲解。
+      <span class="env-name">证明.</span>严格的证明很复杂，请参考叶东老师在数学分析III课程中的讲解。
       <span class="qed">∎</span></div>
 
     <h3 id="s3">3. 重力与引力</h3>
@@ -293,8 +283,7 @@
       万有引力和 Coulomb 力是中心力、保守力，且势能只与和中心点的距离有关。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>这两个力根据定义都是中心力，不妨下面只考虑万有引力。</p>
+      <span class="env-name">证明.</span>这两个力根据定义都是中心力，不妨下面只考虑万有引力。
       <p>设质量为 \(M\) 的固定点为原点，质量为 \(m\) 的粒子到其的距离为 \(r\)，记 \(\hat r\) 为原点指向粒子方向的单位向量，\(G\) 为万有引力常数，则
       \[\vec F=-\frac{GMm}{r^2}\hat r.\]
       考虑势能
@@ -304,7 +293,7 @@
       其中第二个等号是因为注意 \(r=(x_1^2+x_2^2+x_3^2)^{1/2}\)，因此对 \(i=1,2,3\)，
       \[\frac{\partial r}{\partial x_i}=\frac{2x_i}{2(x_1^2+x_2^2+x_3^2)^{1/2}}=\frac{x_i}{r}.\]
       这就证明了万有引力是保守力，且势能只与 \(r\) 有关。
-      <span class="qed">∎</span></p></div>
+      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e20"><span class="env-name">注记3.3.</span>
       我们一般称 \(\phi(r)=-GM/r\) 为<em>引力势</em>。</div>
@@ -317,9 +306,7 @@
       质量为 \(M\) 的球对称物体对外的引力等于球心质量为 \(M\) 的粒子产生的引力。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      设球的半径为 \(R\)、密度为 \(\rho(\vec x)\)。记 \(\vec x\) 的球坐标表示为 \((x,\theta,\phi)\)，那么由对称性，\(\rho(\vec x)=\rho(x)\)。所以
+      <span class="env-name">证明.</span>设球的半径为 \(R\)、密度为 \(\rho(\vec x)\)。记 \(\vec x\) 的球坐标表示为 \((x,\theta,\phi)\)，那么由对称性，\(\rho(\vec x)=\rho(x)\)。所以
       \[\begin{aligned}
       M&=\int_{|\vec x|\le R}\rho(\vec x)\mathrm{d} x_1\mathrm{d} x_2\mathrm{d} x_3\\
       &=\int_{0}^R\int_0^\pi\int_0^{2\pi}\rho(x)x^2\sin\theta\mathrm{d} \phi\mathrm{d} \theta\mathrm{d} x=4\pi\int_0^R\rho(x)x^2\mathrm{d} x.
@@ -354,7 +341,7 @@
       \[E=\frac{1}{2}mv_0^2-\frac{GMm}{R};\]
       在静止点处 \(v=0\)，有
       \[E=-\frac{GMm}{R+h_0}.\]
-      注意当 \(h_0\to+\infty\) 时，\(E\to 0^-\)。</p>
+      注意当 \(h_0\to+\infty\) 时，\(E\to 0^-\)。
       <ul>
         <li>当 \(E&lt;0\) 时，粒子无法逃逸，最高点 \(h_0=-GMm/E-R>0\)；</li>
         <li>当 \(E\ge 0\) 时，粒子无法返回，速度 \(v_0\ge \sqrt{2GM/R}=\sqrt{2gR}\)。临界速度称为<em>逃逸速度</em>。</li>
@@ -384,9 +371,7 @@
       守恒，其中<em>电势能</em> \(\phi(\vec x)\) 满足 \(\mathbf E=-\nabla\phi\)。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span>
-      <p>
-      Maxwell 方程给出 \(\nabla\times \mathbf E=0\)，因此电势能的定义合理。求导
+      <span class="env-name">证明.</span>Maxwell 方程给出 \(\nabla\times \mathbf E=0\)，因此电势能的定义合理。求导
       \[\frac{\mathrm{d} E}{\mathrm{d} t}=m\dot{\vec x}\ddot{\vec x}+q\nabla\phi\cdot \dot{\vec x}=\dot{\vec x}\cdot (\vec F-q\mathbf E)=\dot{\vec x}\cdot( q\dot{\vec x}\times \mathbf B)=q(\dot{\vec x} \times \dot{\vec x})\cdot \mathbf B=0,\]
       最后一步用到了混合积的性质。
       <span class="qed">∎</span></div>
@@ -395,8 +380,7 @@
       若粒子在均匀静电场 \(\mathbf E\) 中运动，我们有算法可以解出 \(\vec x\)。</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       不妨设 \(\mathbf E=(E,0,0)\)，那么 Newton 第二定律给出 \(m\ddot{\vec x}=\vec F=q\mathbf E\)，即
       \[\begin{cases}
       m\ddot x_1=qE,\\
@@ -412,8 +396,7 @@
       若粒子在均匀静磁场 \(\mathbf B\) 中运动，我们有算法可以解出 \(\vec x\)。</div>
 
     <div class="proof">
-      <span class="env-name">解.</span>
-      <p>
+      
       不妨设 \(\mathbf B=(0,0,B)\)，那么 Newton 第二定律给出 \(m\ddot{\vec x}=\vec F=q\dot {\vec x}\times \mathbf B\)，即
       \[\begin{cases}
       m\ddot x_1=qB\dot x_2,\\
@@ -447,7 +430,6 @@
   <div class="container">
     <p>
       <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
-    </p>
   </div>
 </footer>
 
