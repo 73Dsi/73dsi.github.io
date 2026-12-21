@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复分析 · 第五章 复级数理论（下）</title>
+<meta name="description" content="复分析第五章笔记：双边幂级数、孤立奇点、Schwarz 引理及其应用、整函数与亚纯函数">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../complex-analysis.html">←
+          <span data-lang="zh">返回《复分析》</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">复分析 · 第五章 复级数理论（下）</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1. 双边幂级数</a></li>
+    <li><a href="#s2">2. 孤立奇点</a></li>
+    <li><a href="#s3">3. Schwarz引理及其应用</a></li>
+    <li><a href="#s4">4. *整函数与亚纯函数</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="ca-05">
+
+    <!-- ============================================================
+         改这里：章正文。环境头部『名字 编号.』，编号按节内共享计数器。
+         源文宏：\dy=定义 \dl=定理 \tl=推论 \mt=命题 \lz=例 \zj=注记；
+         \ee→\mathrm{e} \ii→\mathrm{i}\mkern1mu \dd→\mathrm{d}；
+         \tgq/\thl 为证明方向标记，渲染为 ⟹/⟸；
+         星号环境（\dy* \dl* \dl[*X]）不编号，星号照留。
+         ============================================================ -->
+
+    <h3 id="s1">1. 双边幂级数</h3>
+
+    <div class="env def" id="e1"><span class="env-name">定义1.1.</span> 形如
+      \[\sum_{n=-\infty}^{+\infty}c_n(z-a)^n=\cdots+c_{-n}(z-a)^{-n}+\cdots+c_0+c_1(z-a)+\cdots+z_n(z-a)^n+\cdots\]
+      的函数项级数称为<em>双边幂级数</em>，或 <em>Laurent级数</em>。规定双边幂级数收敛当且仅当
+      \[\sum_{n=0}^{+\infty}c_n(z-a)^n,\quad \sum_{n=-1}^{-\infty}c_n(z-a)^n\]
+      都收敛。</div>
+
+    <div class="env thm" id="e2"><span class="env-name">命题1.2.</span> 令 \(r\) 为 \(\sum_{n=-1}^{\infty}c_{-n}\omega^n\) 的收敛半径，则 \(\sum_{n=-1}^{-\infty}c_n(z-a)^n\) 在 \(|z-a|>1/r\) 上内闭一致收敛。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 作换元 \(\omega=1/(z-a)\) 即可。<span class="qed">∎</span></div>
+
+    <div class="env tl" id="e3"><span class="env-name">推论1.3.</span> 双边幂级数的收敛区域是一个圆盘 \(r<|z-a|&lt;R\)。称上述圆盘域为双边幂级数的<em>收敛域</em>。</div>
+
+    <div class="env rem" id="e4"><span class="env-name">注记1.4.</span> 自然的问题是：圆环域上的解析函数能否展开成双边幂级数？</div>
+
+    <div class="env thm" id="e5"><span class="env-name">定理1.5（Laurent(1843), Weierstraß(1841)）.</span> 在圆环域 \(H\colon r<|z-a|&lt;R\)（\(r\ge 0\)，\(R\le +\infty\)）上解析的函数 \(f(z)\) 可以展开成双边幂级数
+      \[f(z)=\sum_{n=-\infty}^{+\infty}c_n(z-a)^n,\quad r<|z-a|&lt;R,\]
+      这里
+      \[c_n=\frac{1}{2\pi\mathrm{i}\mkern1mu}\int_{\Gamma_\rho}\frac{f(\xi)}{(\xi-a)^{n+1}}\mathrm{d}\xi,\quad \Gamma_\rho\colon |z-a|=\rho,r<\rho&lt;R,\]
+      且上述展式唯一。上述双边幂级数称为 \(f(z)\) 在 \(z=a\) 处的 <em>Laurent展式</em>。</div>
+
+    <div class="env rem" id="e6"><span class="env-name">注记1.6.</span> 这个定理与幂级数的Taylor级数的区别是：\(c_n\) 的表达式不能用Cauchy导数公式把积分变成导数。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 设 \(z\in H\)，则存在 \(r<\rho_1<\rho_2&lt;R\) 使得 \(\rho_1<|z-a|<\rho_2\)。那么
+      \[f(z)=\frac{1}{2\pi\mathrm{i}\mkern1mu}\int_{\Gamma_{\rho_2}}\frac{f(\xi)}{\xi-z}\mathrm{d}\xi-\frac{1}{2\pi\mathrm{i}\mkern1mu}\int_{\Gamma_{\rho_1}}\frac{f(\xi)}{\xi-z}\mathrm{d}\xi.\]
+      用Taylor定理的证明方法，分别处理
+      \[\frac{1}{2\pi \mathrm{i}\mkern1mu}\int_{\Gamma_{\rho_2}}\frac{f(\xi)}{\xi-z}\mathrm{d}\xi=\frac{1}{2\pi\mathrm{i}\mkern1mu}\int_{\Gamma_{\rho_2}}\frac{f(\xi)}{(\xi-a)-(z-a)}\mathrm{d}\xi=\sum_{n=0}^\infty\frac{1}{2\pi\mathrm{i}\mkern1mu}\int_{\Gamma_{\rho_1}}\frac{f(\xi)}{(\xi-a)^{n+1}}\mathrm{d} \xi\cdot (z-a)^n,\]
+      \[-\frac{1}{2\pi \mathrm{i}\mkern1mu}\int_{\Gamma_{\rho_1}}\frac{f(\xi)}{\xi-z}\mathrm{d}\xi=\frac{1}{2\pi\mathrm{i}\mkern1mu}\int_{\Gamma_{\rho_1}}\frac{f(\xi)}{(z-a)-(\xi-a)}\mathrm{d}\xi=\sum_{n=-1}^{-\infty}\frac{1}{2\pi\mathrm{i}\mkern1mu}\int_{\Gamma_{\rho_1}}\frac{f(\xi)}{(\xi-a)^{n+1}}\mathrm{d} \xi\cdot (z-a)^n.\]
+      其中第二个式子做等比级数展开的时候要换一下做，因为要在收敛域内。
+
+      <p>下面证明唯一性。若还有展开式 \(c_n'\)，那么对任意 \(m\in\mathbb{Z}\)，
+      \[c_m=\frac{1}{2\pi\mathrm{i}\mkern1mu}\int_{\Gamma_\rho}\frac{f(\xi)}{(\xi-a)^{m+1}}\mathrm{d} \xi=\sum_{n=-\infty}^{+\infty}\frac{1}{2\pi\mathrm{i}\mkern1mu}\int_{\Gamma_\rho}\frac{c_n'}{(\xi-a)^{m-n+1}}\mathrm{d}\xi=c_m',\]
+      最后一步用了最重要的积分例子。</p><span class="qed">∎</span></div>
+
+    <div class="env thm" id="e7"><span class="env-name">例1.7.</span> 把 \(f(z)=\mathrm{e}^{1/z}\) 在 \(0<|z|<+\infty\) 上展成Laurent级数。</div>
+
+    <div class="proof"><span class="env-name">解.</span> 直接注意Taylor展开
+      \[\mathrm{e}^{1/z}=\sum_{n=0}^\infty\frac{1}{n!}\Bigl(\frac{1}{z}\Bigr)^n,\quad 0<|z|<+\infty,\]
+      这就是双边幂级数。<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e8"><span class="env-name">例1.8.</span> 把 \(f(z)=1/z(z-1)\) 在 \(0<|z|<1\) 上展成Laurent级数。</div>
+
+    <div class="proof"><span class="env-name">解.</span> 注意Taylor展开
+      \[f(z)=-\frac{1}{z}-\frac{1}{1-z}=-\frac{1}{z}-\sum_{n=0}^\infty z^n,\quad 0<|z|<1.\]<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e9"><span class="env-name">例1.9.</span> 把 \(f(z)=1/z(z-1)\) 在 \(0<|z-1|<1\) 上展成Laurent级数。</div>
+
+    <div class="proof"><span class="env-name">解.</span> 注意Taylor展开
+      \[f(z)=\frac{1}{z-1}-\frac{1}{1+(z-1)}=\frac{1}{z-1}-\sum_{n=0}^\infty (-1)^n(z-1)^n,\quad 0<|z-1|<1.\]<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e10"><span class="env-name">例1.10.</span> 把 \(f(z)=1/z(z-1)\) 在 \(|z|>1\) 上展成Laurent级数。</div>
+
+    <div class="proof"><span class="env-name">解.</span> 注意Taylor展开
+      \[f(z)=\frac{1}{z}\cdot \frac{1}{1-1/z}-\frac{1}{z}=\sum_{n=0}^\infty\frac{1}{z^{n+1}}-\frac{1}{z}=\sum_{n=2}^\infty\frac{1}{z^{n}},\quad |z|>1.\]<span class="qed">∎</span></div>
+
+    <div class="env rem" id="e11"><span class="env-name">注记1.11.</span> 关键是利用唯一性！</div>
+
+    <h3 id="s2">2. 孤立奇点</h3>
+
+    <div class="env def" id="e12"><span class="env-name">定义2.1.</span> 若 \(f(z)\) 在 \(z_0\) 处不解析，但在 \(z_0\) 点处的任何一个去心邻域都存在 \(f(z)\) 的解析点，则称 \(z_0\) 为 \(f(z)\) 的<em>奇点</em>。</div>
+
+    <div class="env def" id="e13"><span class="env-name">定义2.2.</span> 设 \(z=a\) 是 \(f(z)\) 的奇点，且存在一个去心邻域 \(0<|z-a|&lt;R\)，使得 \(f(z)\) 在该邻域上解析，则称 \(z=a\) 为 \(f(z)\) 的<em>孤立奇点</em>。设其Laurent展开为
+      \[f(z)=\sum_{n=0}^{+\infty}c_n(z-a)^n+\sum_{n=-1}^{-\infty}c_n(z-a)^n,\quad 0<|z-a|&lt;R,\]
+      第一项称为<em>正则部分</em>，第二项称为<em>主要部分</em>。</div>
+
+    <div class="env thm" id="e14"><span class="env-name">例2.3.</span> \(z=0\) 是 \(f(z)=1/z\)，\(f(z)=\mathrm{e}^{1/z}\) 和 \(f(z)=\sin z/z\) 的孤立奇点。</div>
+
+    <div class="env thm" id="e15"><span class="env-name">例2.4.</span> \(z=0\) 是 \(f(z)=1/(\sin1/z)\) 的奇点，但不孤立。</div>
+
+    <div class="env def" id="e16"><span class="env-name">定义2.5.</span> 设 \(z=a\) 为 \(f(z)\) 的孤立奇点。
+      <ul>
+        <li>若 \(f(z)\) 在 \(z=a\) 处的主要部分为0，则称点 \(a\) 为 \(f(z)\) 的<em>可去奇点</em>。</li>
+        <li>若 \(f(z)\) 在 \(z=a\) 处的主要部分只有有限项
+          \[\frac{c_{-m}}{(z-a)^m}+\frac{c_{-m+1}}{(z-a)^{m-1}}+\cdots+c_{-1},\]
+          且 \(c_{-m}\ne 0\)，则称点 \(a\) 为 \(f(z)\) 的 <em>\(m\) 阶极点</em>。</li>
+        <li>若 \(f(z)\) 在 \(z=a\) 处的主要部分有无穷多项，则称点 \(a\) 为 \(f(z)\) 的<em>本性奇点</em>。</li>
+      </ul></div>
+
+    <div class="env thm" id="e17"><span class="env-name">例2.6.</span> \(z=0\) 分别是 \(f(z)=1/z^m\)，\(f(z)=\mathrm{e}^{1/z}\) 和 \(f(z)=\sin z/z\) 的 \(m\) 阶极点、本性奇点和可去奇点。</div>
+
+    <div class="env thm" id="e18"><span class="env-name">定理2.7.</span> 设 \(z=a\) 为 \(f(z)\) 的孤立奇点，The Following Are Equivalent：
+      <ul>
+        <li>点 \(z=a\) 为可去奇点；</li>
+        <li>\(\lim_{z\to a}f(z)\) 存在且不为无穷；</li>
+        <li>\(f(z)\) 在 \(z=a\) 的某去心邻域内有界。</li>
+      </ul></div>
+
+    <div class="proof"><span class="env-name">证明.</span> (\(1\Rightarrow 2\)) 由定义直接看出极限是 \(c_0\)。(\(2\Rightarrow 3\)) 是数学分析。(\(3\Rightarrow 1\)) 设 \(|f(z)|&lt;M\)，那么
+      \[|c_{-n}|=\Biggl|\frac{1}{2\pi\mathrm{i}\mkern1mu}\int_{\Gamma_\rho}\frac{f(\xi)}{(\xi-a)^{-n+1}}\mathrm{d}\xi\Biggr|=\frac{1}{2\pi}2\pi\rho\cdot\rho^{n-1}M=\rho^nM\to0,\quad \rho\to 0^+.\]<span class="qed">∎</span></div>
+
+    <div class="env tl" id="e19"><span class="env-name">推论2.8（Riemann延拓）.</span> 设 \(f(z)\) 在点 \(a\) 某去心邻域 \(D\setminus\{a\}\) 上解析，则 \(f(z)\) 可以延拓成为 \(D\) 上的解析函数当且仅当 \(f(z)\) 在 \(a\) 附近有界。</div>
+
+    <div class="env thm" id="e20"><span class="env-name">定理2.9.</span> 设 \(z=a\) 为 \(f(z)\) 的孤立奇点，TFAE：
+      <ul>
+        <li>点 \(z=a\) 为 \(m\) 阶极点；</li>
+        <li>\(f(z)\) 在 \(z=a\) 的某去心邻域可表为
+          \[f(z)=\frac{\varphi(z)}{(z-a)^m},\]
+          使得 \(\varphi(z)\) 在 \(z=a\) 处解析，且 \(\varphi(a)\ne 0\)；</li>
+        <li>\(a\) 为 \(1/f(z)\) 的 \(m\) 阶零点，这里 \(1/f(z)\) 在 \(a\) 处取值是延拓的结果。</li>
+      </ul></div>
+
+    <div class="proof"><span class="env-name">证明.</span> (\(1\Rightarrow 2\)) 直接验证 \(\varphi(z)=(z-a)^m f(z)\) 在 \(z=a\) 解析。(\(2\Rightarrow 3\)) 由假设
+      \[\frac{1}{f(z)}=\frac{(z-a)^m}{\varphi(z)},\quad 0<|z-a|&lt;R',\]
+      由Riemann延拓定理，上式在 \(z=a\) 处也能定义，那么 \(z=a\) 确实是 \(1/f(z)\) 的 \(m\) 阶零点。
+
+      <p>(\(3\Rightarrow 1\)) 设 \(1/f(z)=(z-a)^m\psi(z)\)。因为 \(\psi(z)\) 在 \(z=a\) 附近解析，且 \(\psi(a)\ne 0\) 知 \(1/\psi(z)\) 在 \(z=a\) 附近解析。直接展开 \(1/\psi(z)\) 即可。</p><span class="qed">∎</span></div>
+
+    <div class="env thm" id="e21"><span class="env-name">定理2.10.</span> 设 \(z=a\) 是 \(f(z)\) 的孤立奇点。则 \(a\) 为极点的充要条件是 \(\lim_{z\to a}f(z)=\infty\)。</div>
+
+    <div class="env thm" id="e22"><span class="env-name">定理2.11.</span> 设 \(z=a\) 是 \(f(z)\) 的孤立奇点。则 \(a\) 为本性奇点的充要条件是 \(\lim_{z\to a}f(z)\) 不存在，也不等于无穷。</div>
+
+    <div class="env thm" id="e23"><span class="env-name">例2.12.</span> 考虑 \(f(z)=\mathrm{e}^{1/z}\)。对任意 \(a\in\mathbb{C}\setminus\{0\}\)，则 \(\mathrm{e}^{1/z}=a\) 的解为
+      \[z=\frac{1}{\operatorname{Ln}a}=\frac{1}{\ln |a|+\mathrm{i}\mkern1mu(\arg a+2k\pi)}\]
+      可以充分靠近0。这说明本性奇点附近的性质很差。</div>
+
+    <div class="env rem" id="e24"><span class="env-name">注记2.13.</span> 如何谈论无穷远 \(\infty\)？无穷远永远是奇点！做一个变量代换 \(z=1/w\) 就能看到无穷远的性质。</div>
+
+    <div class="env thm" id="e25"><span class="env-name">例2.14.</span> 考虑 \(f(z)=\sin z/z\)，\(z=\infty\)。令 \(g(w)=f(1/w)=w\sin(1/w)\) 在0处是本性奇点，因此 \(f(z)\) 在 \(z=\infty\) 是本性奇点。</div>
+
+    <div class="env thm" id="e26"><span class="env-name">例2.15.</span> 考虑 \(f(z)=1/z^n\)，\(z=\infty\)。令 \(g(w)=f(1/w)=w^n\) 在0处是可去奇点，因此 \(f(z)\) 在 \(z=\infty\) 是可去奇点。</div>
+
+    <div class="env thm" id="e27"><span class="env-name">例2.16.</span> 考虑 \(f(z)=1/\sin z\)，\(z=\infty\)。令 \(g(w)=f(1/w)=1/\sin(1/w)\) 在0处甚至不是孤立奇点，因此 \(f(z)\) 在 \(z=\infty\) 不是孤立奇点。</div>
+
+    <div class="env thm" id="e28"><span class="env-name">例2.17.</span> 设 \(f(z) = 1/\sin z - 1/z\)。\(f(z)\) 的奇点为 \(z=\infty\)，\(z=0\)，\(z=k\pi\)（\(k\in\mathbb{Z}\))。孤立奇点为 \(z=\infty\)，\(z=0\)。但 \(z=\infty\) 不是，因为奇点 \(z=k\pi\to\infty\)。下面分类孤立奇点。
+
+      <p>\(z=0\) 时，
+      \[f(z) = \frac{z-\sin z}{z\sin z} \to 0, \quad z\to 0 ,\]
+      因此 \(z=0\) 为可去奇点。当 \(z=k\pi\)，\(k\ne 0\) 时，\(\lim\limits_{z\to k\pi} f(z) = \infty\)，是极点。计算
+      \[\dfrac{1}{f(z)} = \dfrac{z\sin z}{z-\sin z},\]
+      \(z=k\pi\) 是分子的 \(1\) 阶零点，那么就是 \(f(z)\) 的 \(1\) 阶极点。</p></div>
+
+    <div class="env thm" id="e29"><span class="env-name">定理2.18*（Casorati-Weierstraß）.</span> 设 \(f(z)\) 在 \(0<|z-a|&lt;R\) 上解析，\(z = a\) 是 \(f(z)\) 的本性奇点，则对任意 \(r < R\)，\(f(z)\) 在 \(0< |z-a| < r\) 上的取值在复平面上稠密。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 只需证明对任意 \(A\in\mathbb{C}\cup\{\infty\}\)，存在一列 \(\{z_n\}\) 使得 \(z_n\to a\)，\(f(z_n) \to A\)。
+
+      <p>\(A = \infty\) 的情况是明显的，下设 \(A\in \mathbb{C}\)，反设存在 \(r_0 > 0\)，使得对任意 \(0<|z-a|&lt;r_0\)，都有 \(|f(z)-A|\ge\delta>0\)。考虑函数
+      \[g(z) =\frac{1}{f(z)-A},\]
+      则由假设知 \(|g(z)| < 1/\delta\) 对任意 \(0<|z-a|&lt;r_0\)，于是 \(z = a\) 为 \(g(z)\) 的可去奇点，由Riemann 延拓定理可让 \(g(z)\) 在 \(z = a\) 处解析，进而 \(f(z) = 1/g(z) + A\) 在 \(z = a\) 处有极限，矛盾。</p><span class="qed">∎</span></div>
+
+    <div class="env thm" id="e30"><span class="env-name">定理2.19（Picard's Great Theorem）.</span> 如果 \(z=a\) 为 \(f(z)\) 的本性奇点，则对任意 \(A \in \mathbb{C}\)，除去一个可能的值 \(A_0\) 外，都存在一个序列 \(\{z_n\} \to a\)，使对任意 \(n \in \mathbb{N}\) 有 \(f(z_n) = A\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> Just enjoy it! 这个证明非常深刻。<span class="qed">∎</span></div>
+
+    <h3 id="s3">3. Schwarz引理及其应用</h3>
+
+    <div class="env thm" id="e31"><span class="env-name">定理3.1（Schwarz, 1869）.</span> 设 \(f(z)\) 是单位圆盘 \(D: |z|<1\) 上的解析函数，满足 \(f(0)=0\)，\(|f(z)|<1\)，则对任意 \(z\in D\) 有 \(|f(z)| \le |z|\)，且 \(|f'(0)| \le 1\)。若 \(|f'(0)|=1\) 或存在 \( z_0\) 使 \(|f(z_0)|=|z_0|\)，则 \(f(z) = \mathrm{e}^{\mathrm{i}\mkern1mu\theta} z\)，其中 \(\theta \in \mathbb{R}\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 由于 \(z=0\) 是 \(f(z)\) 的零点，可设 \(f(z) = z \cdot \varphi(z),\; z\in D\)。其中 \(\varphi\) 在 \(D\) 上解析，
+      \[\varphi(z) = \begin{cases} \dfrac{f(z)}{z}, & z \neq 0, \\[6pt] f'(0), & z = 0. \end{cases}\]
+      只需证明 \(|\varphi(z)| \le 1\)。由最大模原理，对任意 \(z \in D\)，
+      \[|\varphi(z)| < \max_{|\xi|=r} |\varphi(\xi)| \le \max_{|\xi|=r} \frac{|f(\xi)|}{|\xi|} < \frac{1}{r}.\]
+      令 \(r \to 1\)，就得到 \(|\varphi(z)| \le 1\)。
+
+      <p>若等号成立，则 \(|\varphi|\) 在区域内部取到最大值，从而 \(\varphi(z) = C\)，其中 \(|C|=1\)。由最大模原理，那么 \(f(z) = e^{i\theta} z\)。</p><span class="qed">∎</span></div>
+
+    <div class="env rem" id="e32"><span class="env-name">注记3.2.</span> \(|f(z)-f(0)| \le |z-0|\)，从几何上看是一个“塌缩映射”。这里的单位圆盘是特殊的，在其他区域上未必有这种好性质。事实上单位圆盘的Gauß曲率是负的。</div>
+
+    <div class="env rem" id="e33"><span class="env-name">注记3.3.</span> Schwarz引理说单位圆盘间保持原点的解析函数是塌缩映射，但保持原点这个条件很人工。如果去掉这个条件，能不能得到类似的结果？可以找一个双射把 \(f(0)\) 打到0。</div>
+
+    <div class="env thm" id="e34"><span class="env-name">定理3.4.</span> 设 \(f\colon D\to D\) 是单位圆盘 \(D: |z|<1\) 上的解析函数，则对任意 \(z\in D\) 有
+      \[\Bigl|\frac{f(z)-f(0)}{1-\overline{f(0)}f(z)}\Bigr|\le |z|.\]</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 设 \(f(0)=a\)。考虑
+      \[g(z)=\frac{f(z)-a}{1-\bar a f(z)},\]
+      则 \(g(0)=0\)。根据第一次小测的第一题，\(|g(z)|\le 1\) 恒成立。利用Schwarz引理，\(|g(z)|\le |z|\)，即
+      \[\Bigl|\frac{f(z)-f(0)}{1-\overline{f(0)}f(z)}\Bigr|\le |z|.\]<span class="qed">∎</span></div>
+
+    <div class="env rem" id="e35"><span class="env-name">注记3.5.</span> 进一步把初始点从0变成其他值，就得到一般的Schwarz-Pick引理，即
+      \[\Bigl|\frac{f(z_1)-f(z_2)}{1-\overline{f(z_2)}f(z_1)}\Bigr|\le \Bigl|\frac{z_1-z_2}{1-\bar z_2z_1}\Bigr|,\quad |f'(z)|\le \frac{1-|f(z)|^2}{1-|z|^2}.\]</div>
+
+    <div class="env rem" id="e36"><span class="env-name">注记3.6.</span> 可以进一步抽象：Schwarz - Pick 引理刻画的其实是两个度量空间间的解析映射一定“塌缩”的条件。Ahlfors将Schwarz - Pick推广为刻画某种带曲率度量的流形间的塌缩性质。1978，丘成桐进一步将其推广，发现Schwarz - Pick本质上刻画了不同曲率间如何比较。这是人类数学家发展数学理论的一段很美丽的故事。</div>
+
+    <div class="env def" id="e37"><span class="env-name">定义3.7*.</span> 设 \(D\) 为单位圆盘，定义<em>双全纯自同构群</em>
+      \[\operatorname{Aut}(D)=\{f\colon D\to D\ \text{解析}\mid\text{存在 }g\colon D\to D\ \text{解析是 }f\text{ 的逆映射}\}.\]</div>
+
+    <div class="env thm" id="e38"><span class="env-name">定理3.8*.</span> \(\operatorname{Aut}(D)\simeq \operatorname{PSU}(1, 1)=\operatorname{SU}(1,1)/\{\pm\boldsymbol{I}_2\}\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 定义群同态
+      \[\Phi:\operatorname{SU}(1,1)\to\operatorname{Aut}(D),\quad \begin{pmatrix}\alpha&\beta\\ \overline\beta&\overline\alpha\end{pmatrix}\mapsto\Biggl[z\mapsto\frac{\alpha z+\beta}{\overline\beta z+\overline\alpha}\Biggr].\]
+      不难证明 \(\Phi\) 良好定义。先证明 \(\Phi\) 是满同态。任取 \(f\in\operatorname{Aut}(D)\)。由 Schwarz-Pick 引理，存在 \(a\in D\)、\(\theta\in\mathbb R\)，使
+      \[f(z)=\mathrm{e}^{\mathrm{i}\mkern1mu\theta}\frac{z-a}{1-\overline a z}.\]
+      取
+      \[\alpha=\frac{\mathrm{e}^{\mathrm{i}\mkern1mu\theta/2}}{\sqrt{1-|a|^2}},\quad \beta=-\frac{a \mathrm{e}^{\mathrm{i}\mkern1mu\theta/2}}{\sqrt{1-|a|^2}}.\]
+      则
+      \[M=\begin{pmatrix}\alpha&\beta\\ \overline\beta&\overline\alpha\end{pmatrix}\in\operatorname{SU}(1,1),\]
+      并且
+      \[\Phi(M)(z) =\frac{\alpha z+\beta}{\overline\beta z+\overline\alpha} =\frac{\mathrm{e}^{\mathrm{i}\mkern1mu\theta/2}(z-a)}{\mathrm{e}^{-\mathrm{i}\mkern1mu\theta/2}(1-\overline a z)} =\mathrm{e}^{\mathrm{i}\mkern1mu\theta}\frac{z-a}{1-\overline a z} =f(z).\]
+
+      <p>最后计算核。若 \(\Phi(M)(z)=z\) 恒成立，则对应的矩阵与 \(\boldsymbol I_2\) 成比例，结合 \(\det M=1\) 得 \(\ker\Phi=\{\pm \boldsymbol{I}_2\}\)。</p>
+
+      <p>综上所述，由同构基本定理，
+      \[\operatorname{Aut}(D)\simeq \operatorname{SU}(1,1)/\{\pm \operatorname{I}_2\}=\operatorname{PSU}(1,1).\]</p><span class="qed">∎</span></div>
+
+    <h3 id="s4">4. *整函数与亚纯函数</h3>
+
+    <div class="env thm" id="e39"><span class="env-name">定理4.1.</span> 设 \(f(z)\) 为整函数。
+      <ol>
+        <li>\(z=\infty\) 为 \(f(z)\) 的可去奇点 \(\Longleftrightarrow\) \(f(z)\) 为常值函数。</li>
+        <li>\(z=\infty\) 为 \(f(z)\) 的 \(m\) 阶极点 \(\Longleftrightarrow\) \(f(z)\) 为 \(m\) 次多项式函数（称<em>代数整函数</em>）。</li>
+        <li>\(z=\infty\) 为 \(f(z)\) 的本性奇点 \(\Longleftrightarrow\) 存在无穷多 \(c_n\ne0\)（称<em>超越整函数</em>）。</li>
+      </ol></div>
+
+    <div class="env thm" id="e40"><span class="env-name">例4.2.</span> \(f(z)=\sin z\)，\(f(z)=\mathrm{e}^z\) 均为超越整函数。</div>
+
+    <div class="env def" id="e41"><span class="env-name">定义4.3.</span> 在复平面上除极点外无其他类型奇点的解析函数称为<em>亚纯函数</em>。</div>
+
+    <div class="env thm" id="e42"><span class="env-name">例4.4.</span> 有理函数是亚纯函数。</div>
+
+    <div class="env thm" id="e43"><span class="env-name">定理4.5.</span> 亚纯函数 \(f(z)\) 为有理函数 \(\Longleftrightarrow\) \(f(z)\) 在扩充复平面上除极点外无其他奇点。</div>
+
+    <!-- 源文 \tgq / \thl 为证明方向标记，渲染为 ⟹/⟸ -->
+    <div class="proof"><span class="env-name">证明.</span> \((\Rightarrow)\) 可由定义得出。\((\Leftarrow)\) 假设 \(f(z)\) 在扩充复平面上除极点外无其他奇点，则 \(z=\infty\) 为 \(f(z)\) 的孤立奇点，那么根据紧性 \(f(z)\) 在复平面上仅有有限多极点。不妨设为 \(a_1,\dots,a_m\)，阶数分别为 \(\ell_1,\dots,\ell_m\)。考虑
+      \[g(z)=f(z)(z-a_1)^{\ell_1}\cdots(z-a_m)^{\ell_m},\]
+      其为整函数，且 \(\lim\limits_{z\to\infty}g(z)\) 存在，故 \(g(z)\) 为多项式函数，从而 \(f(z)\) 为有理函数。<span class="qed">∎</span></div>
+
+    <div class="env rem" id="e44"><span class="env-name">注记4.6.</span> 有理函数 \(\Longleftrightarrow\) 扩充复平面上的亚纯函数。</div>
+
+    <div class="env def" id="e45"><span class="env-name">定义4.7.</span> 定义扩充复平面 \(\mathbb{C}_\infty\) 上的自同构群：
+      \[\operatorname{Aut}(\mathbb{C}_\infty)=\{f\ \text{亚纯}\mid\text{存在 }g\ \text{亚纯是 }f\text{ 的逆映射}\}.\]</div>
+
+    <div class="env thm" id="e46"><span class="env-name">定理4.8.</span> \(\operatorname{Aut}(\mathbb{C}_\infty)\simeq \operatorname{PGL}_2(\mathbb{C})\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 根据定义，\(\operatorname{Aut}(\mathbb{C}_\infty)\) 中的函数都是有理函数，写成既约形式 \(f(z)=P(z)/Q(z)\)。
+
+      <p>由于 \(f\) 是双射，0 和 \(\infty\) 都恰有一个原像，即 \(f\) 在 \(\mathbb{C}_\infty\) 上只有一个零点和一个极点。这就要求 \(\operatorname{Aut}(\mathbb{C}_\infty)\) 中的元素具有形式
+      \[f(z)=\frac{Az+B}{Cz+D},\qquad AD-BC\ne0.\]
+      显然这种形式的函数也在 \(\operatorname{Aut}(\mathbb{C}_\infty)\) 中。考虑群同态
+      \[\operatorname{GL}_2(\mathbb{C})\longrightarrow\operatorname{Aut}(\mathbb{C}_\infty),\quad \begin{pmatrix}A&B\\ C&D\end{pmatrix}\mapsto\Biggl[z\mapsto\frac{Az+B}{Cz+D}\Biggr],\]
+      不难验证这是良好定义的满同态。注意到同态的核为 \(\{\alpha\boldsymbol{I}_2\mid \alpha\ne 0\}\)，因此由同态基本定理，
+      \[\operatorname{Aut}(\mathbb{C}_\infty)\simeq\operatorname{PGL}_2(\mathbb{C}).\]</p><span class="qed">∎</span></div>
+
+    <div class="env rem" id="e47"><span class="env-name">注记4.9.</span> 记 \(\mathbb{C}_\infty\) 上的亚纯函数全体为 \(K\)。给定点 \(P\in\mathbb{C}_\infty\)，定义 \(v_P\colon K\to\mathbb{Z}\cup\{+\infty\}\) 为其在 \(P\) 点的零点阶数或负极点阶数，特别定义 \(v_P(0)=+\infty\)。可以验证这是一个<em>离散赋值</em>。</div>
+
+    <div class="env thm" id="e48"><span class="env-name">定理4.10.</span> \(\mathbb{C}\) 上的全纯自同构 \(\operatorname{Aut}(\mathbb{C})=\{f\mid f(z)=az+b,\ a\ne0\}\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 设 \(f\in\operatorname{Aut}(\mathbb{C})\)。根据Picard大定理，\(z=\infty\) 不是 \(f(z)\) 的本性奇点，那么 \(f(z)\) 为多项式函数。由于 \(f(z)\) 是自同构，那么 \(\deg f=1\)。<span class="qed">∎</span></div>
+
+    <div class="env rem" id="e49"><span class="env-name">注记4.11.</span> 我们一共讨论了三种类型的自同构群：
+      <ul>
+        <li>\(\operatorname{Aut}(\mathbb{D})\simeq\operatorname{PSU}(1,1)\)，即单位圆盘上的双全纯自同构群；</li>
+        <li>\(\operatorname{Aut}(\mathbb{C}_\infty)\simeq\operatorname{PGL}_2(\mathbb{C})\)，即 Möbius 变换群；</li>
+        <li>\(\operatorname{Aut}(\mathbb{C})=\{f:\mathbb{C}\to\mathbb{C}\mid f(z)=az+b,\ a\ne0\}\)，即仿射变换群。</li>
+      </ul>
+      从几何的观点来说，\(\mathbb{C}_\infty,\mathbb{C},\mathbb{D}\) 分别代表了高斯曲率的正、零、负三种情况。</div>
+
+
+    <div class="env thm" id="e50"><span class="env-name">定理4.12（Weierstraß product theorem）.</span> 假设 \(S\subset\mathbb{C}\) 为离散点集，对任意 \(s\in S\)，固定正整数 \(m_s\)，则存在整函数 \(f(z)\)，使得
+      <ol>
+        <li>\(S\) 是 \(f(z)\) 的零点集合；</li>
+        <li>对任意 \(s\in S\)，\(f(z)\) 在 \(s\) 处的零点阶数为 \(m_s\)。</li>
+      </ol></div>
+
+    <div class="proof"><span class="env-name">证明.</span> 不妨设 \(S=\{s_1,s_2,\dots\}\)，其中 \(0\notin S\) 且 \(|s_i|\le|s_{i+1}|\)，相应阶数为 \(m_1,m_2,\dots\)。构造
+      \[f(z)=\prod_{n=1}^{\infty}\Bigl(1-\frac{z}{s_n}\Bigr)^{m_n}\mathrm{e}^{P_n(z)},\]
+      其中 \(P_n(z)\) 为待定多项式。只需取合适的 \(P_n(z)\)，使得 \(f(z)\) 是整函数。
+
+      <p>注意到之前证明过的结论给出 \(|z|<|s_n|\) 上的解析函数 \(f_n(z)\)，满足 \(f_n(0)=0\) 与
+      \[\Bigl(1-\frac{z}{s_n}\Bigr)^{m_n}=\mathrm{e}^{-f_n(z)} \iff \Bigl(1-\frac{z}{s_n}\Bigr)^{m_n}\mathrm{e}^{f_n(z)}=1, \quad |z|<|s_n|.\]
+      取 \(j_n>0\)，使得
+      \[\Biggl|\sum_{k=1}^{j_n}c_{n,k}z^k-f_n(z)\Biggr| \le\ln\frac{n^2+1}{n^2},\quad |z|\le \frac{|s_n|}{2},\]
+      其中 \(\sum_{k=1}^{\infty}c_{n,k}z^k\) 为 \(f_n(z)\) 在 \(|z|\le |s_n|/2\) 的 Taylor 展开。令 \(P_n(z)=\sum_{k=1}^{j_n}c_{n,k}z^k\)，则
+      \[\Biggl|\Bigl(1-\frac{z}{s_n}\Bigr)^{m_n}\mathrm{e}^{P_n(z)}-1\Biggr| =\Biggl|\Bigl(1-\frac{z}{s_n}\Bigr)^{m_n}\mathrm{e}^{f_n(z)} \Bigl(1-\mathrm{e}^{P_n(z)-f_n(z)}\Bigr)\Biggr|\le 1\cdot\frac1{n^2}.\]
+      数学分析知识告诉我们无穷乘积 \(f(z)\) 一致收敛。由于求积项都解析，所以 \(f(z)\) 是整函数。</p><span class="qed">∎</span></div>
+
+    <div class="env thm" id="e51"><span class="env-name">定理4.13（Mittag-Leffler）.</span> 假设 \(S\subset\mathbb{C}\) 为离散点集，对任意 \(s\in S\)，固定一个以 \((z-s)^{-1}\) 为变元且常数项为零的非零多项式 \(h_s\bigl((z-s)^{-1}\bigr)\)，则存在亚纯函数 \(f\colon \mathbb{C}\setminus S\to\mathbb{C}\)，使得
+      <ol>
+        <li>\(S\) 是 \(f(z)\) 的极点集合；</li>
+        <li>在每个极点处，\(f(z)\) 的主部恰为 \(h_s\bigl((z-s)^{-1}\bigr)\)。</li>
+      </ol></div>
+
+    <div class="proof"><span class="env-name">证明.</span> 不妨设 \(S=\{s_1,s_2,\dots\}\)，其中 \(0\notin S\) 且 \(|s_i|\le|s_{i+1}|\)。待定 \(P_n(z)\)，想构造亚纯函数
+      \[f(z)=\sum_{n=1}^{\infty}\Bigl[h_{s_n}\Bigl(\frac1{z-s_n}\Bigr)-P_n(z)\Bigr].\]
+      取 \(j_n>0\)，使得
+      \[\Biggl|\sum_{k=0}^{j_n}c_{n,k}z^k -h_{s_n}\Bigl(\frac1{z-s_n}\Bigr)\Biggr|\le\frac1{n^2},\quad |z|\le \frac{|s_n|}{2},\]
+      其中 \(\sum_{k=0}^{\infty}c_{n,k}z^k\) 为 \(h_{s_n}\bigl((z-s)^{-1}\bigr)\) 在 \(|z|\le |s_n|/2\) 的 Taylor 展开。取 \(P_n(z)=\sum_{k=0}^{j_n}c_{n,k}z^k\) 即可。<span class="qed">∎</span></div>
+
+  </article>
+</main>
+
+<nav class="chap-nav">
+  <a class="prev" href="ca-04.html">← 上一章：第四章 复级数理论（上）</a>
+</nav>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+
+</body>
+</html>
