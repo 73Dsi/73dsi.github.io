@@ -225,9 +225,9 @@
       <li><span class="lab">I7.</span>证明，若还存在一个度量空间 \((\tilde X,d')\) 是Cauchy完备的，包含 \(X\) 作为稠密子集，且存在一个等距嵌入 \(\tilde\varphi\colon X\to\tilde X\)，则 \(\hat X\simeq\tilde X\) 是等距同构。<span class="hint">（提示：和H3的思路完全一样。证明同构只需要I6的泛性质，与具体构造无关。）</span></li>
     </ol>
 
-    <p>在 \(\mathbb{Q}\) 上选取显然的绝对值度量 \(d(x,y)=|x-y|\)，完备化得到的就是实数域 \(\mathbb{R}\)。如果我们在 \(\mathbb{Q}\) 上选取其他度量，就能得到不同的完备化。例如可取<strong>\(p\)进度量</strong>：给定素数 \(p\)，对于任意的有理数 \(x\in\mathbb{Q}\)，我们都可以将它唯一的写成 \(x=p^vn\) 的形式，其中 \(\gcd(n,p)=1\)。记 \(v_p(x)\) 为前述的 \(v\)，额外定义 \(v_p(0):=+\infty\)。定义
+    <p>在 \(\mathbb{Q}\) 上选取显然的绝对值度量 \(d(x,y)=|x-y|\)，完备化得到的就是实数域 \(\mathbb{R}\)。如果我们在 \(\mathbb{Q}\) 上选取其他度量，就能得到不同的完备化。例如可取<strong>\(p\) 进度量</strong>：给定素数 \(p\)，对于任意的有理数 \(x\in\mathbb{Q}\)，我们都可以将它唯一的写成 \(x=p^vn\) 的形式，其中 \(\gcd(n,p)=1\)。记 \(v_p(x)\) 为前述的 \(v\)，额外定义 \(v_p(0):=+\infty\)。定义
     \[d_p(x,y):=p^{-v_p(x-y)},\]
-    并补充定义 \(d_p(x,x)=0\)。不难验证这是一个度量。度量空间 \((\mathbb{Q},d_p)\) 并不Cauchy完备，它的完备化是<strong>\(p\)进数域</strong> \(\mathbb{Q}_p\)。利用<strong>\(p\)进展开</strong>，我们可以具体写出 \(\mathbb{Q}_p\) 中的元素：
+    并补充定义 \(d_p(x,x)=0\)。不难验证这是一个度量。度量空间 \((\mathbb{Q},d_p)\) 并不Cauchy完备，它的完备化是<strong>\(p\) 进数域</strong> \(\mathbb{Q}_p\)。利用<strong>\(p\) 进展开</strong>，我们可以具体写出 \(\mathbb{Q}_p\) 中的元素：
     \[\mathbb{Q}_p=\Biggl\{\sum_{k=-n}^\infty a_{k}p^k\Biggm|n\geqslant 0,a_i\in\mathbb{Z},0\leqslant a_k&lt;p,k\geqslant -n\Biggr\},\]
     其中这里的级数只是形式地求和，并不是实数意义下收敛级数。</p>
 
@@ -237,16 +237,16 @@
       进而证明 \(d_p\) 是度量函数，从而 \((\mathbb{Q},d_p)\) 是度量空间。</li>
       <li><span class="lab">J2.</span>验证在 \(\mathbb{Q}_5\) 中有
       \[1+5+5^2+\cdots=-\frac{1}{4}.\]</li>
-      <li><span class="lab">J3.</span>证明 \((\mathbb{Q},d_p)\)<em>不是</em>Cauchy完备的度量空间。<span class="hint">（提示：和A4大同小异。类似于有理数的10进小数表示，有理数的 \(p\)进展开总是无限循环的。）</span></li>
-      <li><span class="lab">J4.</span>验证用 \(p\)进展开构造的 \(\mathbb{Q}_p\) 满足完备化的泛性质，从而就是 \((\mathbb{Q},d_p)\) 的完备化。</li>
+      <li><span class="lab">J3.</span>证明 \((\mathbb{Q},d_p)\)<em>不是</em>Cauchy完备的度量空间。<span class="hint">（提示：和A4大同小异。类似于有理数的10进小数表示，有理数的 \(p\) 进展开总是无限循环的。）</span></li>
+      <li><span class="lab">J4.</span>验证用 \(p\) 进展开构造的 \(\mathbb{Q}_p\) 满足完备化的泛性质，从而就是 \((\mathbb{Q},d_p)\) 的完备化。</li>
     </ol>
 
-    <p>\(\mathbb{Q}_p\) 是数论的重要研究对象。它与 \(\mathbb{R}\) 类似，但是又有很多不同的拓扑性质，导致 \(p\)进数域上的分析学与实数域上的分析学有很大的不同。</p>
+    <p>\(\mathbb{Q}_p\) 是数论的重要研究对象。它与 \(\mathbb{R}\) 类似，但是又有很多不同的拓扑性质，导致 \(p\) 进数域上的分析学与实数域上的分析学有很大的不同。</p>
 
     <p>如果你熟悉一些基本的点集拓扑概念（这也是数学分析III的内容），可以思考下面的问题。</p>
 
     <ol class="prob" id="gK">
-      <li><span class="lab">K1.</span>考虑<strong>\(p\)进整数环</strong> \(\mathbb{Z}_p:=\{x\in\mathbb{Q}_p\mid v_p(x)\geqslant 0\}\)，证明所有的 \(p^n\mathbb{Z}_p\) 既开又闭。</li>
+      <li><span class="lab">K1.</span>考虑<strong>\(p\) 进整数环</strong> \(\mathbb{Z}_p:=\{x\in\mathbb{Q}_p\mid v_p(x)\geqslant 0\}\)，证明所有的 \(p^n\mathbb{Z}_p\) 既开又闭。</li>
       <li><span class="lab">K2.</span>证明 \(\mathbb{Q}_p\) 是<strong>完全不连通</strong>的，即 \(\mathbb{Q}_p\) 的每个连通分支都是单点集。</li>
     </ol>
 

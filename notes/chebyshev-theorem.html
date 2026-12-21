@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chebyshev定理 · 文章</title>
+<meta name="description" content="Chebyshev定理与素数分布：从同阶与等价的定义出发，经 Chebyshev 函数与组合恒等式估计 π(n)，引出素数定理、Riemann ζ 函数与 Riemann 猜想">
+<script data-base="../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]}); if (location.hash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回链接与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../notes.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">Chebyshev定理</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#gA">A 组</a></li>
+    <li><a href="#gB">B 组</a></li>
+    <li><a href="#gC">C 组</a></li>
+    <li><a href="#gD">D 组</a></li>
+    <li><a href="#gE">E 组</a></li>
+    <li><a href="#gF">F 组</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="chebyshev-notes">
+
+    <!-- ============================================================
+         改这里：正文（照录讲义源文）。$…$ 转 \(…\)；\vspace、\newpage
+         为纯排版，略；\textcolor{gray}{提示} 用 .hint。
+         ============================================================ -->
+
+    <p class="centered"><em>本题的目标是证明素数分布的Chebyshev定理，并引出素数定理乃至Riemann假设。</em></p>
+
+    <p>古希腊人就已经知道素数有无穷多个，人们想进一步了解素数在正整数中是如何分布的。记 \(\pi(n)\) 为不超过 \(n\) 的素数的个数，只需估计 \(\pi(n)\) 在 \(n\to\infty\) 时的行为。</p>
+
+    <p>下面我们用一个相对初等的分析手法给出一个粗糙的结果。首先需要一些定义：</p>
+
+    <div class="env def" id="e1"><span class="env-name">定义1.</span> 设 \(f\) 和 \(g\) 是定义在某个 \((a,+\infty)\) 上的正函数。称 \(f,g\) 是<strong>同阶</strong>的（记作 \(f\asymp g\)），若存在 \(c,C>0\) 与 \(x_0>0\)，使得
+      \[cf(x)\le g(x)\le Cf(x),\qquad x>x_0.\]
+      称 \(f,g\) 是<strong>等价</strong>的（记作 \(f\sim g\)），若
+      \[\lim_{x\to\infty}\frac{f(x)}{g(x)}=1.\]</div>
+
+    <ol class="prob" id="gA">
+      <li><span class="lab">A1.</span>证明素数有无穷多个。</li>
+      <li><span class="lab">A2.</span>证明 \(\asymp\) 和 \(\sim\) 都是正函数集合上的等价关系。</li>
+      <li><span class="lab">A3.</span>证明若 \(f\sim g\)，则 \(f\asymp g\)。</li>
+      <li><span class="lab">A4.</span>举例说明，由 \(f\asymp g\) 一般不能推出 \(f\sim g\)。</li>
+    </ol>
+    <!-- 源文 \vspace{10pt} 为纯间距，略 -->
+
+    <p>下面我们给出Chebyshev定理的叙述，我们的目标是证明这个定理。</p>
+
+    <div class="env thm" id="e2"><span class="env-name">定理2.（Chebyshev）</span> \(\pi(n)\asymp n/\ln n\)。</div>
+
+    <p>直接处理 \(\pi(n)\) 或许有一些复杂，事实证明引入一个新的<strong>Chebyshev函数</strong>
+      \[\vartheta(n)=\sum_{p\le n}\ln p.\]
+      可以简化问题，其中这里我们总是记 \(p\) 是素数。实际上，\(\pi(n)\) 和 \(\vartheta(n)\) 关系密切。</p>
+    <!-- 源文 \vspace{10pt} 为纯间距，略 -->
+
+    <ol class="prob" id="gB">
+      <li><span class="lab">B1.</span>验证素数有无穷多个是Chebyshev定理的推论。</li>
+      <li><span class="lab">B2.</span>证明 \(\vartheta(n)\le \pi(n)\ln n\)。</li>
+      <li><span class="lab">B3.</span>设 \(n\ge2\)，证明对任意 \(\varepsilon\in(0,1)\)，成立
+        \[\vartheta(n)-\vartheta(n^\varepsilon)=\sum_{n^\varepsilon&lt;p\le n}\ln p\ge\varepsilon\ln n\bigl(\pi(n)-\pi(n^\varepsilon)\bigr).\]</li>
+      <li><span class="lab">B4.</span>证明 \(\vartheta(n)\asymp n\iff \pi(n)\asymp n/\ln n\)。</li>
+      <li><span class="lab">B5.</span>进一步证明 \(\vartheta(n)\sim n\iff \pi(n)\sim n/\ln n\)。</li>
+    </ol>
+
+    <p>因此我们只需证明 \(\vartheta(n)\asymp n\) 即可。接下来我们对 \(\vartheta(n)\) 分别进行上下界估计，这里需要一些技巧。先考虑上界。</p>
+    <!-- 源文 \vspace{10pt} 为纯间距，略 -->
+
+    <ol class="prob" id="gC">
+      <li><span class="lab">C1.</span>证明 \(\vartheta(n+1)\le \vartheta(n)+\ln(n+1)\)，\(n\in\mathbb{N}\)。</li>
+      <li><span class="lab">C2.</span>验证恒等式与不等式
+        \[\exp\bigl(\vartheta(2n)-\vartheta(n)\bigr)=\prod_{n&lt;p\le 2n}p,\quad 2^{2n}=\sum_{k=0}^{2n}\binom{2n}k\ge \binom{2n}n,\quad n\in\mathbb{N},\]
+        并说明左端的乘积整除 \(\binom{2n}n\)，进而证明
+        \[\vartheta(2n)-\vartheta(n)\le 2n\ln 2.\]
+        这里 \(\binom nm\) 是组合数。<span class="hint">提示：考虑 \(p\) 在组合数分子分母中是否出现。</span></li>
+      <li><span class="lab">C3.</span>证明
+        \[\vartheta(2n+1)-\vartheta\Bigl(\frac{2n+1}{2}\Bigr)\le 2n\ln 2+\ln(2n+1),\quad n\in\mathbb{N}.\]</li>
+      <li><span class="lab">C4.</span>证明存在 \(C>0\) 与 \(x_0>0\)，使得
+        \[\vartheta(x)-\vartheta\Bigl(\frac{x}{2}\Bigr)\le Cx,\qquad x\ge x_0.\]</li>
+      <li><span class="lab">C5.</span>最终证明 \(\vartheta(x)=O(x)\)。</li>
+    </ol>
+    <!-- 源文 \vspace{10pt} 为纯间距，略 -->
+
+    <p>再考虑下界。我们仍然利用 \(\binom{2n}n\) 作为桥梁做估计。这部分需要的数论比较多。</p>
+    <!-- 源文 \vspace{10pt} 为纯间距，略 -->
+
+    <ol class="prob" id="gD">
+      <li><span class="lab">D1.</span>验证不等式
+        \[\binom{2n}n=\prod_{k=1}^n\frac{n+k}{k}\ge 2^n,\quad n\in\mathbb{N}.\]</li>
+      <li><span class="lab">D2.</span>记 \(v_p(m)\) 为 \(m\) 的素因子分解中 \(p\) 的指数，\(\lfloor x\rfloor\) 是取整函数，即不超过 \(x\) 的最大整数。证明 <strong>Legendre 公式</strong>
+        \[v_p(m!)=\sum_{k=1}^{\infty}\Bigl\lfloor\frac{m}{p^k}\Bigr\rfloor.\]</li>
+      <li><span class="lab">D3.</span>证明不等式
+        \[v_p\Biggl(\binom{2n}n\Biggr)=\sum_{k=1}^{\infty}\Biggl(\Bigl\lfloor\frac{2n}{p^k}\Bigr\rfloor-2\Bigl\lfloor\frac{n}{p^k}\Bigr\rfloor\Biggr)\le \bigl\lfloor\log_p(2n)\bigr\rfloor,\]
+        进而证明
+        \[\binom{2n}{n}\le (2n)^{\pi(2n)}.\]
+        <span class="hint">提示：可以利用 \(\lfloor 2x\rfloor-2\lfloor x\rfloor=\lfloor 2\{x\}\rfloor\in\{0,1\}\)，其中 \(\{x\}\) 是取小数函数。</span></li>
+      <li><span class="lab">D4.</span>最终证明存在 \(c>0\) 与 \(x_0>0\)，使得对 \(x>x_0\) 成立 \(\pi(x)\ge cx\)。</li>
+    </ol>
+    <!-- 源文 \newpage 与 \vspace{10pt} 为纯排版，略 -->
+
+    <p>至此我们证明了Chebyshev定理。我们的估计相当粗糙，实际上只证明了
+      \[\frac{\ln 2}{4}\cdot\frac{n}{\ln n}\le\pi(n)\le (2\ln 2+O(1))\cdot \frac{n}{\ln n}.\]
+      这些常数有很大的改进空间，但是改进它需要更高的技术。</p>
+
+    <p>我们自然会提问：最优常数是什么？素数定理给出</p>
+
+    <div class="env thm" id="e3"><span class="env-name">定理3.（素数定理）</span> \(\pi (n)\sim n/\ln n\)。</div>
+
+    <p>这相当于断言两侧的最优常数都是1。Hadamard和de la Vallée Poussin于1896年利用复分析各自独立完成了素数定理的第一个证明。1949年，Selberg和Erdös给出了一个初等证明，Selberg因此获得了1950年的Fields奖。不过这个初等证明比较繁琐迂回，且不如复分析的证明能揭示问题的本质。</p>
+
+    <p>素数定理的证明需要利用<strong>Riemann \(\zeta\)</strong>函数
+      \[\zeta(s)=\sum_{n=1}^\infty\frac{1}{n^s},\]
+      这里 \(s\) 的取值是复数。但我们先考虑实数的特殊情况，假设 \(s>1\)。</p>
+    <!-- 源文 \vspace{10pt} 为纯间距，略 -->
+
+    <ol class="prob" id="gE">
+      <li><span class="lab">E1.</span>证明 \(\zeta(s)\) 在 \(s>1\) 时绝对收敛，且当 \(s\to 1^+\) 时，\(\zeta(s)=O\bigl(1/(s-1)\bigr)\)。</li>
+      <li><span class="lab">E2.</span>证明当 \(s>1\) 时
+        \[\zeta(s)=\frac{s}{s-1}-s\int_1^\infty\frac{\{x\}}{x^{s+1}}\mathrm d x,\]
+        证明右边的积分式在 \(0&lt;s<1\) 时也有意义。</li>
+      <li><span class="lab">E3.</span>对 \(N\ge2\)，考虑集合 \(S_N=\{n\colon p\mid n\Longrightarrow p\le N\}\)。证明恒等式
+        \[\sum_{n\in S_N}\frac{1}{n^s}=\prod_{p\le N}\frac{1}{1-p^{-s}}.\]
+        <span class="hint">提示：把右侧每个因子展开成等比数列，再用算术基本定理。</span></li>
+      <li><span class="lab">E4.</span>证明 <strong>Euler 乘积公式</strong>
+        \[\zeta(s)=\prod_p\frac{1}{1-p^{-s}},\qquad s>1,\]</li>
+      <li><span class="lab">E5.</span>证明素数的倒数和发散：
+        \[\sum_p\frac1p=+\infty.\]
+        进而说明素数有无穷多个。<span class="hint">提示：利用Euler乘积的对数。</span></li>
+    </ol>
+    <!-- 源文 \vspace{10pt} 为纯间距，略 -->
+
+    <p>现在把 \(s\) 重新看成复变量。可以把上面的论证原样照搬到 \(\operatorname{Re}s>1\) 的情况。特别地，由 Euler 乘积可以看出：\(\zeta(s)\) 在 \(\operatorname{Re}s>1\) 时没有零点。真正困难的是边界 \(\operatorname{Re}s=1\)。</p>
+
+    <p>其实不难证明 \(\zeta(s)\) 可以被解析延拓为 \(\mathbb{C}\) 上的亚纯函数，以 \(s=1\) 为唯一的单极点，并且有函数方程
+      \[\zeta(s)=2^s\pi^{s-1}\sin\frac{\pi s}{2}\Gamma(1-s)\zeta(1-s).\]
+      其中 \(\Gamma(s)\) 是<strong>Euler \(\Gamma\) 函数</strong>。通过一些复分析技术，我们可以证明 \(\zeta(s)\) 在 \(\operatorname{Re}s\ge 1\) 时没有零点，进一步可以得到 \(\vartheta(n)\sim n\)。我们之前已经证明了，这就等价于素数定理。</p>
+
+    <p>根据函数方程带来的对称性，我们容易发现负偶数都是 \(\zeta(s)\) 的零点（称为平凡零点），且 \(\zeta(s)\) 在 \(\operatorname{Re}s\le 0\) 时也没有非平凡零点。Riemann的猜测是</p>
+
+    <div class="env thm" id="e4"><span class="env-name">猜想4.（Riemann猜想）</span> Riemann \(\zeta\) 函数 \(\zeta(s)\) 的非平凡零点都在 \(\operatorname{Re}s=1/2\) 上。</div>
+
+    <p>这实际上等价于素数定理的余项估计
+      \[\pi(x)=\int_2^x\frac{\mathrm{d} t}{\ln t}+O(x^{1/2}\ln x).\]</p>
+
+    <p>2026年11月20日，Anthropic 数学家Levent Alpöge宣称，他与 Claude合作解决了广义Riemann猜想。</p>
+
+    <p>最后我们引用Iwaniec 在2006 年国际数学家大会做一小时报告时说的话。</p>
+
+    <blockquote class="mumford">
+      <p>“Analytic number theory is fortunate to have one of the most famous unsolved problems, the Riemann hypothesis. Not so fortunately, this puts us in a defensive position, because outsiders who are unfamiliar with the depth of the problem, in their pursuit for the ultimate truth, tend to judge our abilities rather harshly. In concluding this Prime numbers and L-functions talk I wish to emphasize my advocacy for analytic number theory by saying again that the theory flourishes with or without the Riemann hypothesis. Actually, many brilliant ideas have evolved while one was trying to avoid the Riemann hypothesis, and results were found which cannot be derived from the Riemann hypothesis. So, do not cry, there is a healthy life without the Riemann hypothesis. I can imagine a clever person who proves the Riemann hypothesis, only to be disappointed not to find new important applications. Well, an award of one million dollars should dry the tears; no applications are required!”</p>
+      <p class="src">——Henryk Iwaniec, on 2006 ICM.</p>
+    </blockquote>
+    <!-- 源文 \vspace{10pt} 为纯间距，略 -->
+
+    <ol class="prob" id="gF">
+      <li><span class="lab">F1.</span>把上面这段话翻译成汉语，并谈谈你的感受。</li>
+    </ol>
+
+    <!-- ========== 改这里结束 ========== -->
+  </article>
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+
+</body>
+</html>
