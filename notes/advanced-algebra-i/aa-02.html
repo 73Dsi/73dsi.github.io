@@ -160,7 +160,7 @@
     对 \(f(x)=2x^5+2x^4+3x^3+2x^2+x+3\)、\(g(x)=x^2+x+1\) 作带余除法。
     </div>
     <div class="proof">
-      <span class="env-name">解.</span> 列长除法（只写系数，不写 \(x\)）：<table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+      <span class="env-name">解.</span> 列长除法（只写系数，不写 \(x\)）：<table class="fig" style="border-collapse:collapse;margin:0.8em auto;text-align:center">
 <tbody>
 <tr>
 <td style="padding:2px 7px;"></td>
@@ -665,11 +665,7 @@ p\mid b_0,&amp;p\mid b_1,&amp;\ldots,&amp;p\mid b_{t-1},&amp;p\nmid b_t.
     在 \(\mathbb{C}[x]\) 中给出 \(f(x)\) 的分解：
       \[f(x)=(x-\sqrt{2}-\sqrt{3})(x-\sqrt{2}+\sqrt{3})(x+\sqrt{2}-\sqrt{3})(x+\sqrt{2}+\sqrt{3}),\]
       因此 \(f(x)\) 在 \(\mathbb{Q}[x]\) 没有一次因式，简单讨论发现也没有二次因式，从而 \(f(x)\) 在 \(\mathbb{Q}[x]\) 不可约。<p>若存在整数 \(m\) 和素数 \(p\)，使得 \(f(x+m)\) 可以用Eisenstein法判别，则由
-      \[\begin{aligned}
-f(x+m)&amp;=(x+m)^4-10(x+m)^2+1\\
-&amp;=x^4+
-4 m x^3 + 2(3 m^2-5) x^2 + 4m(m^2-5) x+ m^4-10 m^2+1
-\end{aligned}\]
+      \[f(x+m)=(x+m)^4-10(x+m)^2+1 =x^4+ 4 m x^3 + 2(3 m^2-5) x^2 + 4m(m^2-5) x+ m^4-10 m^2+1\]
       得 \(p\mid 4m\)。若 \(p\mid m\)，则 \(p\nmid m^4-10m^2+1\)，矛盾；因此 \(p=2\)。而Eisenstein判别法对 \(p=2\) 还要求 \(4\nmid m^4-10m^2+1\)，即
       \[m^4-10m^2+1\equiv 2\pmod 4,\]
       但由于 \(m\) 是奇数，有
@@ -719,12 +715,7 @@ f(x)&amp;=(x^2-2\sqrt{2}x-1)(x^2+2\sqrt{2}x-1)\\
         <h4 id="s7-2">7.2 Bezout定理系数别解</h4>
     <div class="env thm" id="e82"><span class="env-name">定理7.3.</span>
     利用辗转相除法求 \(f,g\in\mathbb{F}[x]\) 的最大公因式时，得到
-      \[\begin{aligned}
-f&amp;=q_1g+r_1,\\
-g&amp;=q_2r_1+r_2,\\
-&amp;\cdots,\\
-r_{k-1}&amp;=q_kr_{k},
-\end{aligned}\]
+      \[f=q_1g+r_1, g=q_2r_1+r_2, \cdots, r_{k-1}=q_kr_{k},\]
       则 \(r_k\) 与 \((f,g)\) 相伴。由连分式
       \[q_1+\frac{1}{q_2+\dfrac{1}{q_3+\cdots+\dfrac{1}{q_{k-1}}}}\]
       确定的既约分式 \(A/B\) 满足：\(-Bf+Ag\) 与 \((f,g)\) 相伴。
@@ -1009,12 +1000,7 @@ x^2y^2z^2:&amp;3&amp;=&amp;15A&amp;+&amp;6B&amp;+&amp;6C&amp;+&amp;3D&amp;+&amp;
     </div>
     <div class="proof">
       <span class="env-name">解.</span> 先处理轮换积中的一项：
-      \[\begin{aligned}
-x^2+xy+y^2&amp;=(x+y)^2-xy\\
-&amp;=(\sigma_1-z)^2-\bigl(\sigma_2-(\sigma_1-z)z\bigr)\\
-&amp;=-\sigma_1 z+\sigma_1^2-\sigma_2\\
-&amp;=\sigma_1\Bigl(\frac{\sigma_1^2-\sigma_2}{\sigma_1}-z\Bigr).
-\end{aligned}\]<p>形式地考虑 \((t-x)(t-y)(t-z)=t^3-\sigma_1 t^2+\sigma_2 t-\sigma_3\)，代入 \(t=(\sigma_1^2-\sigma_2)/\sigma_1\)，得到
+      \[x^2+xy+y^2=(x+y)^2-xy =(\sigma_1-z)^2-\bigl(\sigma_2-(\sigma_1-z)z\bigr) =-\sigma_1 z+\sigma_1^2-\sigma_2 =\sigma_1\Bigl(\frac{\sigma_1^2-\sigma_2}{\sigma_1}-z\Bigr).\]<p>形式地考虑 \((t-x)(t-y)(t-z)=t^3-\sigma_1 t^2+\sigma_2 t-\sigma_3\)，代入 \(t=(\sigma_1^2-\sigma_2)/\sigma_1\)，得到
       \[\frac f{\sigma_1^3}=\Bigl(\frac{\sigma_1^2-\sigma_2}{\sigma_1}\Bigr)^3-\sigma_1 \cdot \Bigl(\frac{\sigma_1^2-\sigma_2}{\sigma_1}\Bigr)^2+\sigma_2\cdot \Bigl(\frac{\sigma_1^2-\sigma_2}{\sigma_1}\Bigr)-\sigma_3.\]
       利用所谓秦九韶算法化简，容易得到 \(f=\sigma_1^2\sigma_2^2-\sigma_1^3\sigma_3-\sigma_2^3\)。
           <span class="qed">∎</span></div>

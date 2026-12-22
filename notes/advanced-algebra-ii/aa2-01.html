@@ -169,10 +169,7 @@
     <div class="proof">
       
       设 \(\boldsymbol{A}=(a_{ij})_{m\times n}\)，\(\boldsymbol{B}=(b_{ij})_{n\times m}\)，直接计算
-      \[\begin{aligned}
-        \operatorname{tr}\boldsymbol{AB}&=\operatorname{tr}\left(\sum_{k=1}^na_{ik}b_{kj}\right)_{m\times m}=\sum_{i=1}^{m}\sum_{k=1}^na_{ik}b_{ki}\\
-        &=\sum_{i=1}^n\sum_{k=1}^m a_{ki}b_{ik}=\operatorname{tr}\left(\sum_{k=1}^mb_{ik}a_{kj}\right)_{n\times n}=\operatorname{tr}\boldsymbol{BA}.
-      \end{aligned}\]
+      \[\operatorname{tr}\boldsymbol{AB}=\operatorname{tr}\left(\sum_{k=1}^na_{ik}b_{kj}\right)_{m\times m}=\sum_{i=1}^{m}\sum_{k=1}^na_{ik}b_{ki} =\sum_{i=1}^n\sum_{k=1}^m a_{ki}b_{ik}=\operatorname{tr}\left(\sum_{k=1}^mb_{ik}a_{kj}\right)_{n\times n}=\operatorname{tr}\boldsymbol{BA}.\]
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e12"><span class="env-name">命题2.5.</span>
@@ -223,16 +220,7 @@
           &&&\lambda_n
       \end{pmatrix}.\]
       记 \(\boldsymbol{P}=(\alpha_1,\ldots,\alpha_n)\)，则由 \(\boldsymbol{P}\) 满秩知 \(\alpha_1,\ldots,\alpha_n\) 是 \(\mathbb{F}^n\) 的一组基。代入得
-      \[\begin{aligned}
-        (\boldsymbol{A}\alpha_1,\ldots,\boldsymbol{A}\alpha_n)&=\boldsymbol{A}(\alpha_1,\ldots,\alpha_n)\\
-        &=(\alpha_1,\ldots,\alpha_n)\begin{pmatrix}
-          \lambda_1&&&\\
-          &\lambda_2&&\\
-          &&\ddots&\\
-          &&&\lambda_n
-        \end{pmatrix}\\
-        &=(\lambda_1\alpha_1,\ldots,\lambda_n\alpha_n).
-      \end{aligned}\]
+      \[(\boldsymbol{A}\alpha_1,\ldots,\boldsymbol{A}\alpha_n)=\boldsymbol{A}(\alpha_1,\ldots,\alpha_n) =(\alpha_1,\ldots,\alpha_n)\begin{pmatrix} \lambda_1&&&\\ &\lambda_2&&\\ &&\ddots&\\ &&&\lambda_n \end{pmatrix} =(\lambda_1\alpha_1,\ldots,\lambda_n\alpha_n).\]
       \((\Leftarrow)\) 取 \(\boldsymbol{P}=(\alpha_1,\ldots,\alpha_n)\)，根据上述过程就知满足条件。
       <span class="qed">∎</span></div>
 
@@ -343,23 +331,7 @@
           -1-2\mathrm{i}\\1+\mathrm{i}\\2
       \end{pmatrix}.\]
       那么
-      \[\begin{aligned}
-        \boldsymbol{D}&=\begin{pmatrix}
-          2&0&0\\
-          0&1+\mathrm{i}&0\\
-          0&0&1-\mathrm{i}
-        \end{pmatrix},\quad
-        \boldsymbol{P}=\begin{pmatrix}
-          -2&-1+2\mathrm{i}&-1-2\mathrm{i}\\
-          1&1-\mathrm{i}&1+\mathrm{i}\\
-          1&2&2
-        \end{pmatrix}^{-1}\\
-        &=\frac{1}{2}\begin{pmatrix}
-          -4&-8&2\\
-          1+\mathrm{i}&2+3\mathrm{i}&-\mathrm{i}\\
-          1-\mathrm{i}&2-3\mathrm{i}&\mathrm{i}
-        \end{pmatrix}.
-      \end{aligned}\]
+      \[\boldsymbol{D}=\begin{pmatrix} 2&0&0\\ 0&1+\mathrm{i}&0\\ 0&0&1-\mathrm{i} \end{pmatrix},\quad \boldsymbol{P}=\begin{pmatrix} -2&-1+2\mathrm{i}&-1-2\mathrm{i}\\ 1&1-\mathrm{i}&1+\mathrm{i}\\ 1&2&2 \end{pmatrix}^{-1} =\frac{1}{2}\begin{pmatrix} -4&-8&2\\ 1+\mathrm{i}&2+3\mathrm{i}&-\mathrm{i}\\ 1-\mathrm{i}&2-3\mathrm{i}&\mathrm{i} \end{pmatrix}.\]
       即 \(\boldsymbol A\) 在 \(\mathbb C\) 上可对角化，且 \(\boldsymbol A=\boldsymbol P^{-1}\boldsymbol D\boldsymbol P\)。
       <span class="qed">∎</span></div>
 

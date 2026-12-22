@@ -234,10 +234,7 @@
 
     <div class="env thm" id="e23"><span class="env-name">定理2.6（四则运算法则）.</span>
       设 \(\displaystyle \lim_{x\to x_0}f(x)\)、\(\displaystyle \lim_{x\to x_0}g(x)\) 均存在，则
-      \[\begin{aligned}
-        \lim_{x\to x_0}(f(x)\pm g(x))&=\lim_{x\to x_0}f(x)\pm \lim_{x\to x_0}g(x),\quad\\
-        \lim_{x\to x_0}(f(x)g(x))&=\lim_{x\to x_0}f(x)\cdot\lim_{x\to x_0}g(x),
-      \end{aligned}\]
+      \[\lim_{x\to x_0}(f(x)\pm g(x))=\lim_{x\to x_0}f(x)\pm \lim_{x\to x_0}g(x),\quad \lim_{x\to x_0}(f(x)g(x))=\lim_{x\to x_0}f(x)\cdot\lim_{x\to x_0}g(x),\]
       进一步地，若 \(g(x)\ne 0\) 对 \(x_0\) 的某空心邻域成立，且 \(\displaystyle \lim_{x\to x_0}g(x)=:B\ne 0\)，则
       \[\lim_{x\to x_0}\frac{f(x)}{g(x)}=\frac{\displaystyle\lim_{x\to x_0}f(x)}{\displaystyle\lim_{x\to x_0}g(x)}.\]</div>
 
@@ -330,10 +327,7 @@
       \end{cases}\]
       下面证明 \(f(x)\) 是一个反例。\(\displaystyle \lim_{x\to+\infty}f(x)\) 显然不存在。
       当 \(\alpha\) 为有理数时，将 \(\alpha\) 表示为既约分数 \(p/q\)。将 \(n\) 表示为带余除法 \(n=sq+r\)，则
-      \[\begin{aligned}
-        \phantom{\text{（这步不对，可能 \(q=1\)）}}\quad \lim_{n\to\infty}f(n\alpha)&=\lim_{n\to\infty}f\Bigl(sp+\frac{rp}{q}\Bigr)=0;\quad\\
-        &{\color{gray}\text{（这步不对，可能 \(q=1\)）}}
-      \end{aligned}\]
+      \[\phantom{\text{（这步不对，可能 \(q=1\)）}}\quad \lim_{n\to\infty}f(n\alpha)=\lim_{n\to\infty}f\Bigl(sp+\frac{rp}{q}\Bigr)=0;\quad {\color{gray}\text{（这步不对，可能 \(q=1\)）}}\]
       当 \(\alpha\) 为无理数时，明显 \(\displaystyle \lim_{n\to\infty}f(n\alpha)=0\)。</div>
 
     <div class="env thm" id="e34"><span class="env-name">例题2.17.</span>
@@ -453,10 +447,7 @@
       一方面，
       \[\Bigl(1+\frac{1}{n}-\frac{1}{n^2}\Bigr)^n\le \Bigl(1+\frac{1}{n}\Bigr)^n\to\mathrm{e};\]
       另一方面，
-      \[\begin{aligned}
-        \Bigl(1+\frac{1}{n}-\frac{1}{n^2}\Bigr)^n&=\Biggl(1+\frac{1}{n^2/(n-1)}\Biggr)^{n^2/(n-1)-n/(n-1)}\\
-        &\ge \Biggl(1+\frac{1}{n^2/(n-1)}\Biggr)^{n^2/(n-1)-2}\to \mathrm{e},
-      \end{aligned}\]
+      \[\Bigl(1+\frac{1}{n}-\frac{1}{n^2}\Bigr)^n=\Biggl(1+\frac{1}{n^2/(n-1)}\Biggr)^{n^2/(n-1)-n/(n-1)} \ge \Biggl(1+\frac{1}{n^2/(n-1)}\Biggr)^{n^2/(n-1)-2}\to \mathrm{e},\]
       因此根据迫敛性，原极限为 \(\mathrm{e}\)。
       <span class="qed">∎</span></div>
 
@@ -523,11 +514,7 @@
 
     <div class="proof">
       <span class="env-name">证明.</span> 直接计算
-      \[\begin{aligned}
-          \lim_{x\to0}\frac{\tan x-\sin x}{\sin x^3}&=\lim_{x\to0}\Bigl(\sin x\cdot\frac{1-\cos x}{\cos x}\cdot\frac{1}{\sin x^3}\Bigr)\\
-          &=\lim_{x\to0}\Bigl(\frac{\sin x}x\cdot\frac{1-\cos x}{x^2/2}\cdot\frac{1}{2\cos x}\cdot\frac{x^3}{\sin x^3}\Bigr)\\
-          &=\frac{1}{2}.
-      \end{aligned}\]
+      \[\lim_{x\to0}\frac{\tan x-\sin x}{\sin x^3}=\lim_{x\to0}\Bigl(\sin x\cdot\frac{1-\cos x}{\cos x}\cdot\frac{1}{\sin x^3}\Bigr) =\lim_{x\to0}\Bigl(\frac{\sin x}x\cdot\frac{1-\cos x}{x^2/2}\cdot\frac{1}{2\cos x}\cdot\frac{x^3}{\sin x^3}\Bigr) =\frac{1}{2}.\]
       <span class="qed">∎</span></div>
 
     <div class="env rem" id="e58"><span class="env-name">注记4.13.</span>

@@ -156,11 +156,7 @@
         <li>当 \(x_0=2\) 时，粒子向左运动，可以无限靠近 \(x=-1\)，但永远无法抵达。</li>
       </ul>
       我们计算最后一个情形。代入公式 <a class="eqref" href="#eq-t">\((*)\)</a> 得
-      \[\begin{aligned}
-      t-0&=-\int_2^{-1}\frac{\mathrm{d} x}{\sqrt{2(V(2)-V(x))/m}}\\
-      &=\int_{-1}^2\frac{\mathrm{d} x}{\sqrt{2(-x^3+3x+2)}}\\
-      &=\int_0^3\frac{\mathrm{d} x}{\sqrt{2x^2(3-x)}},
-      \end{aligned}\]
+      \[t-0=-\int_2^{-1}\frac{\mathrm{d} x}{\sqrt{2(V(2)-V(x))/m}} =\int_{-1}^2\frac{\mathrm{d} x}{\sqrt{2(-x^3+3x+2)}} =\int_0^3\frac{\mathrm{d} x}{\sqrt{2x^2(3-x)}},\]
       只需证明最后的积分发散。这是因为当 \(\epsilon\to 0^+\) 时，截断积分
       \[\int_\epsilon^3\frac{\mathrm{d} x}{\sqrt{2x^2(3-x)}}\sim \int_\epsilon^3\frac{\mathrm{d} x}{\sqrt{6}x}\sim-\frac{\ln \epsilon}{\sqrt{6}}\to\infty.\]</div>
 
@@ -226,21 +222,14 @@
 
     <div class="proof">
       <span class="env-name">证明.</span> \((\Leftarrow)\) 求导
-      \[\begin{aligned}
-      \frac{\mathrm{d} E}{\mathrm{d} t}&=m(\dot x_1\ddot x_1 +\dot x_2 \ddot x_2 +\dot x_3 \ddot x_3 )\\
-      &+\frac{\partial V}{\partial x_1}\dot x_1+\frac{\partial V}{\partial x_2}\dot x_2 +\frac{\partial V}{\partial x_3}\dot x_3 \\
-      &=m\dot {\vec x}\ddot {\vec x}+\nabla V\cdot \dot{\vec x}\\
-      &=\dot {\vec x}\cdot(m\ddot {\vec x}-\vec F)=0,
-      \end{aligned}\]
+      \[\frac{\mathrm{d} E}{\mathrm{d} t}=m(\dot x_1\ddot x_1 +\dot x_2 \ddot x_2 +\dot x_3 \ddot x_3 ) +\frac{\partial V}{\partial x_1}\dot x_1+\frac{\partial V}{\partial x_2}\dot x_2 +\frac{\partial V}{\partial x_3}\dot x_3 =m\dot {\vec x}\ddot {\vec x}+\nabla V\cdot \dot{\vec x} =\dot {\vec x}\cdot(m\ddot {\vec x}-\vec F)=0,\]
       所以 \(E\) 是守恒量。
       <p>\((\Rightarrow)\) 考虑粒子从点 \(\vec x(t_1)\) 到点 \(\vec x(t_2)\) 沿曲线 \(C\) 运动，做的<em>功</em>为
       \[W=\int_C\vec{F}(\vec x)\cdot\mathrm{d}\vec x=\int_{t_1}^{t_2}\vec F\bigl(\vec x(t)\bigr)\cdot\frac{\mathrm{d} \vec x}{\mathrm{d} t}\mathrm{d} t=\int_{t_1}^{t_2}m\ddot{\vec x}\cdot\dot{\vec x}\mathrm{d} t=T\bigl(\vec x(t_2)\bigr)-T\bigl(\vec x(t_1)\bigr),\]
       即终点与起点的动能之差。根据能量守恒，有
       \[\int_C\vec{F}(\vec x)\mathrm{d}\vec x=W=V\bigl(x(t_1)\bigr)-V\bigl(x(t_2)\bigr),\]
       即 \(W\) 为起点与终点的势能之差，与路径 \(C\) 无关。那么对 \(i=1,2,3\)，有
-      \[\begin{aligned}
-      \frac{\partial V}{\partial x_i}&=\lim_{t\to 0}\frac{1}{t}\bigl(V(\vec x+t\hat e_i)-V(\vec x)\bigr)\\&=-\lim_{t\to 0}\frac{1}{t}\int_0^t \vec F(\vec x+\tau\hat e_i)\cdot\hat e_i\mathrm{d} \tau=-\lim_{t\to 0}\frac{1}{t}\int_0^t F_i(\vec x+\tau \hat e_i)\mathrm{d} \tau =-F_i(x),
-      \end{aligned}\]
+      \[\frac{\partial V}{\partial x_i}=\lim_{t\to 0}\frac{1}{t}\bigl(V(\vec x+t\hat e_i)-V(\vec x)\bigr) =-\lim_{t\to 0}\frac{1}{t}\int_0^t \vec F(\vec x+\tau\hat e_i)\cdot\hat e_i\mathrm{d} \tau=-\lim_{t\to 0}\frac{1}{t}\int_0^t F_i(\vec x+\tau \hat e_i)\mathrm{d} \tau =-F_i(x),\]
       因此 \(\nabla V=-\vec F\)。
       <span class="qed">∎</span></p></div>
 
@@ -307,10 +296,7 @@
 
     <div class="proof">
       <span class="env-name">证明.</span> 设球的半径为 \(R\)、密度为 \(\rho(\vec x)\)。记 \(\vec x\) 的球坐标表示为 \((x,\theta,\phi)\)，那么由对称性，\(\rho(\vec x)=\rho(x)\)。所以
-      \[\begin{aligned}
-      M&=\int_{|\vec x|\le R}\rho(\vec x)\mathrm{d} x_1\mathrm{d} x_2\mathrm{d} x_3\\
-      &=\int_{0}^R\int_0^\pi\int_0^{2\pi}\rho(x)x^2\sin\theta\mathrm{d} \phi\mathrm{d} \theta\mathrm{d} x=4\pi\int_0^R\rho(x)x^2\mathrm{d} x.
-      \end{aligned}\]
+      \[M=\int_{|\vec x|\le R}\rho(\vec x)\mathrm{d} x_1\mathrm{d} x_2\mathrm{d} x_3 =\int_{0}^R\int_0^\pi\int_0^{2\pi}\rho(x)x^2\sin\theta\mathrm{d} \phi\mathrm{d} \theta\mathrm{d} x=4\pi\int_0^R\rho(x)x^2\mathrm{d} x.\]
       考虑到球距离为 \(r\ge R\)、质量为 \(m\) 的粒子，球对其产生的势能为
       \[V(r)=\int_{|\vec x|\le R}-\frac{Gm\rho(\vec x)}{|\vec r-\vec x|}\mathrm{d} x_1\mathrm{d} x_2\mathrm{d} x_3.\]
       不妨设 \(\vec r=(0,0,r)\)。用极坐标换元，原积分化为
@@ -329,9 +315,7 @@
 
     <div class="env thm" id="e23"><span class="env-name">例3.6（重力加速度的定义与逃逸速度）.</span>
       设行星质量为 \(M\)、半径为 \(R\)。万有引力给质量为 \(m\)、到行星表面距离为 \(h\ll R\) 的粒子的势能为
-      \[\begin{aligned}
-      V(R+h)=-\frac{GmM}{R+h}&=-\frac{GmM}{R}\Bigl(1+\frac{h}{R}\Bigr)^{-1}\\&=-\frac{GmM}{R}+\frac{GmMh}{R^2}+o\Bigl(\frac{h}{R}\Bigr).
-      \end{aligned}\]
+      \[V(R+h)=-\frac{GmM}{R+h}=-\frac{GmM}{R}\Bigl(1+\frac{h}{R}\Bigr)^{-1} =-\frac{GmM}{R}+\frac{GmMh}{R^2}+o\Bigl(\frac{h}{R}\Bigr).\]
       那么重力势能定义为
       \[V(R+h)-V(R)=\frac{GM}{R^2}mh,\]
       从而重力加速度 \(g=GM/R^2\)。
@@ -406,11 +390,7 @@
       取 \(\xi(t)=x_1(t)+\mathrm{i} x_2(t)\)，其中 \(\mathrm{i}\) 是虚数单位。那么前两个方程化为 \(m\ddot\xi=-qB\,\mathrm{i}\,\dot\xi\)。容易解出
       \[\xi(t)=\xi(0)+\dot\xi(0)\frac{m\,\mathrm{i}}{qB}\Bigl(\mathrm{e}^{-qB\,\mathrm{i} t/m}-1\Bigr).\]
       不妨设粒子从原点出发，记 \(\omega=qB/m\)。展开实部与虚部，得到
-      \[\begin{aligned}
-      \vec x(t)&=\Bigl(\frac{\dot x_1(0)\sin\omega t+\dot x_2(0)(1-\cos\omega t)}{\omega},\\
-      &\frac{\dot x_2(0)\sin\omega t-\dot x_1(0)(1-\cos\omega t)}{\omega},\\
-      &\dot x_3(0)t\Bigr).
-      \end{aligned}\]
+      \[\vec x(t)=\Bigl(\frac{\dot x_1(0)\sin\omega t+\dot x_2(0)(1-\cos\omega t)}{\omega}, \frac{\dot x_2(0)\sin\omega t-\dot x_1(0)(1-\cos\omega t)}{\omega}, \dot x_3(0)t\Bigr).\]
       粒子在 \(e_1Oe_2\) 平面做匀速圆周运动，整体螺旋运动。
       <span class="qed">∎</span></div>
 

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复分析 · 第六章 留数理论</title>
+<meta name="description" content="复分析第六章笔记：留数定理、极点与本性的留数计算、无穷积分与混合形积分">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../complex-analysis.html">←
+          <span data-lang="zh">返回《复分析》</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">复分析 · 第六章 留数理论</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1. 留数定理</a></li>
+    <li><a href="#s2">2. *利用留数定理计算实积分</a></li>
+      <ol class="toc-sub"><li><a href="#s2-1">2.1 三角函数积分</a></li><li><a href="#s2-2">2.2 无穷积分</a></li><li><a href="#s2-3">2.3 混合形积分</a></li></ol>
+  </ol>
+</nav>
+
+<main class="container note-body">
+<article class="note-entry">
+
+<h3 id="s1">1. 留数定理</h3>
+
+<div class="env def" id="e1"><span class="env-name">定义1.1.</span> 如果 \(z=a\) 为 \(f(z)\) 的孤立奇点，而 \(f(z)\) 在 \(0&lt;|z-a|&lt;R\) 内解析，则称
+\[\frac{1}{2\pi \mathrm{i}} \int_\Gamma f(z)\mathrm{d} z\]
+为 \(f(z)\) 在 \(z=a\) 处的<em>留数</em>，其中 \(\Gamma \colon |z-a|=\rho\)，\(\rho&lt;R\)。良定性由Cauchy积分定理得到。</div>
+
+<div class="env tl" id="e2"><span class="env-name">推论1.2.</span> 考虑 \(f(z)\) 在 \(z=a\) 处的 Laurent 展开：
+\[f(z) = \sum_{n=-\infty}^\infty c_n (z-a)^n,\]
+那么 \(\operatorname{Res}\limits_{z=a} f(z) = c_{-1}\)，这里 \(\operatorname{Res}\) 就是指留数。</div>
+
+<div class="env thm" id="e3"><span class="env-name">定理1.3.</span> 设 \(D\) 是由复周线 \(C\) 围成的区域，且 \(a_1, \dots, a_n \in D\)。设 \(f(z)\) 在 \(\bar D=D+C\) 上除 \(a_1, \dots, a_n\) 外的点都解析，那么
+\[\int_C f(z)\mathrm{d} z = 2\pi \mathrm{i} \sum_{k=1}^n \operatorname{Res}_{z=a_k} f(z).\]</div>
+
+<div class="env thm" id="e4"><span class="env-name">例1.4.</span> 计算积分
+\[\int_{|z|=1} \mathrm{e}^{1/z} \mathrm{d} z = 2\pi \mathrm{i} \operatorname{Res}_{z=0} \mathrm{e}^{1/z}=2\pi \mathrm{i} ,\]
+其中留数为1是因为显然的展开
+\[e^{1/z} = 1 + \frac{1}{z} + \frac{1}{2!}\frac{1}{z^2} + \cdots.\]</div>
+
+<div class="env rem" id="e5"><span class="env-name">注记1.5.</span> 留数怎么算？对不同类型孤立奇点分而治之：可去奇点的留数为0；本性奇点的留数利用Laurent 展开；极点的留数有时不用展开！</div>
+
+<div class="env thm" id="e6"><span class="env-name">定理1.6.</span> 若 \(z=a\) 为 \(f(z)\) 的 \(n\) 阶极点，即 \(f(z) = \varphi(z)/{(z-a)^n}\)，\(\varphi(a) \ne 0\)。那么
+\[\operatorname{Res}_{z=a} f(z) = \frac{\varphi^{(n-1)}(a)}{(n-1)!}.\]</div>
+
+<div class="env thm" id="e7"><span class="env-name">定理1.7.</span> 设 \(f(z) = \varphi(z)/{\psi(z)}\)，其中 \(\varphi(a) \neq 0\)，\(\psi(a)=0\)，\(\psi'(a) \neq 0\)，则
+\[\operatorname{Res}_{z=a} f(z) = \frac{\varphi(a)}{\psi'(a)}.\]</div>
+
+<div class="env thm" id="e8"><span class="env-name">例1.8.</span> 考虑 \(f(z) = \cos z/{\sin z} = \cot z\)，则 \(\operatorname{Res}\limits_{z=0} f(z) = 1/1 = 1\)。</div>
+
+<div class="env rem" id="e9"><span class="env-name">注记1.9.</span> 复积分计算分三步：找出周线内所有孤立奇点；计算每个孤立奇点的留数；用留数定理。</div>
+
+<div class="env thm" id="e10"><span class="env-name">例1.10.</span> 计算\[\int_{|z|=4} \frac{1}{\sin z} \mathrm{d} z.\]区域内所有孤立奇点为 \(z=0\)，\(z=\pi\)，\(z=-\pi\)。计算
+\[\operatorname{Res}_{z=0} \frac{1}{\sin z} = \Bigl(\frac{1}{\cos z}\Bigr)\Bigr|_{z=0} = 1,\ \operatorname{Res}_{z=\pi} \frac{1}{\sin z} = -1,\ \operatorname{Res}_{z=-\pi} \frac{1}{\sin z} = -1.\]
+因此原积分为 \(2\pi \mathrm{i}  \cdot (1 - 1 - 1)= -2\pi \mathrm{i} \)。</div>
+
+<div class="env thm" id="e11"><span class="env-name">例1.11.</span> 计算 \[\int_{|z|=2} \frac{1}{z^{2026}+1} \mathrm{d} z.\]令 \(w=1/z\)，则 \(\mathrm{d} z=-1/w^2\mathrm{d} w\)。原积分为
+\[-\int_{|w|=1/2} \frac{1}{1/{w^{2026}}+1} \cdot -\frac{1}{w^2}\mathrm{d} w=\int_{|w|=1/2} \frac{w^{2024}}{1+w^{2026}} \mathrm{d} w=0,\]
+其中负号是因为换元反转了曲线的定向。</div>
+
+<div class="env def" id="e12"><span class="env-name">定义1.12*.</span> 设点 \(\infty\) 为 \(f ( z )\) 的孤立奇点，即 \(f\) 在 \(| z | &gt; R\) 上解析，记\[\operatorname{Res}_{z = \infty} f ( z ) = \frac{1}{2 \pi \mathrm{i} } \int_{\Gamma^{-}} f ( z ) \mathrm{d} z\] 为 \(f ( z )\) 在 \(\infty\) 处的<em>留数</em>，记为 \(\operatorname{Res}\limits_{z = \infty} f ( z )\)，其中 \(\Gamma^-\colon | z | = \rho &gt; R\) 为逆时针方向.</div>
+
+<div class="env rem" id="e13"><span class="env-name">注记1.13*.</span> \(z=a\ne\infty\) 为可去奇点可以推出留数为0，但 \(z=\infty\) 为可去奇点不能推出留数为0。</div>
+
+<div class="env thm" id="e14"><span class="env-name">定理1.14*.</span> 若函数 \(f ( z )\) 在扩充复平面上除有限点 \(\{ a_{1} , \ldots , a_{n} , \infty \}\) 外解析，则\[\sum_{k = 1}^{n} \operatorname{Res}_{z = a_{k}} f ( z ) + \operatorname{Res}_{z = \infty} f ( z ) = 0.\]即留数总和为0。</div>
+
+<div class="env thm" id="e15"><span class="env-name">例1.15*.</span> 计算\[\int_{| z | = 2} \frac{\mathrm{d} z}{( z^{2026} + 1 ) ( z^{2} - 5 )}.\]由上述定理，只需计算 \(z = \pm \sqrt{5} , \infty\) 处的留数. 首先\[\operatorname{Res}_{z = \sqrt{5}} f ( z ) = \frac{1}{( \sqrt{5}^{2026} + 1 ) \cdot ( 2 \sqrt{5} )} ,\quad \operatorname{Res}_{z = - \sqrt{5}} f ( z ) = \frac{1}{( ( - \sqrt{5} )^{2026} + 1 ) \cdot ( - 2 \sqrt{5} )},\]其次\[\frac{1}{( z^{2026} + 1 ) ( z^{2} - 5 )} = \frac{1}{z^{2028}} \frac{1}{( 1 + z^{- 2026} )} \frac{1}{1 - 5 z^{- 2}} \Longrightarrow \operatorname{Res}_{z = \infty} f ( z ) = 0.\] 综上\[I = - 2 \pi \mathrm{i} \Biggl( \frac{1}{( \sqrt{5}^{2026} + 1 ) \cdot ( 2 \sqrt{5} )} + \frac{1}{( ( - \sqrt{5} )^{2026} + 1 ) \cdot ( - 2 \sqrt{5} )} + 0 \Biggr) = 0.\]</div>
+
+<h3 id="s2">2. *利用留数定理计算实积分</h3>
+
+<div class="env rem" id="e16"><span class="env-name">注记2.1.</span> 核心思路是把实积分变成复平面上的积分，再用留数定理计算。</div>
+
+<h4 id="s2-1">2.1 三角函数积分</h4>
+
+<div class="env rem" id="e17"><span class="env-name">注记2.2.</span> 计算形如
+\[\int_0^{2\pi}R(\cos\theta,\sin\theta)\mathrm{d} \theta\]
+的积分，其中 \(R(u,v)\) 为有理函数。求解套路是令 \(z=\mathrm{e}^{\mathrm{i} \theta}\)，则
+\[\cos\theta=\frac{z+z^{-1}}2,\quad \sin\theta=\frac{z-z^{-1}}{2\mathrm{i} },\quad \mathrm{d} \theta=\frac1{\mathrm{i} z}\mathrm{d} z.\]
+原积分变为
+\[\int_{|z|=1} R\Bigl(\frac{z+z^{-1}}2,\frac{z-z^{-1}}{2\mathrm{i} }\Bigr) \frac1{\mathrm{i} z}\mathrm{d} z.\]</div>
+
+<div class="env thm" id="e18"><span class="env-name">例2.3.</span> 令 \(|\rho|&gt;1\)，计算积分
+\[\int_0^{2\pi}\frac{\mathrm{d} \theta}{1+2\rho\cos\theta+\rho^2}.\]
+做换元 \(z=\mathrm{e}^{\mathrm{i}\theta}\)，原积分化为
+\[\int_{|z|=1} \frac1{1+\rho(z+z^{-1})+\rho^2}\frac1{\mathrm{i} z}\mathrm{d} z=\frac1{\mathrm{i} }\int_{|z|=1} \frac{\mathrm{d} z}{\rho z^2+(\rho^2+1)z+\rho}=\frac1{\mathrm{i} }\int_{|z|=1} \frac{\mathrm{d} z}{(\rho z+1)(z+\rho)}.\]
+单位圆内只有一个孤立奇点 \(z=-1/\rho\)。由留数定理，
+\[I=\frac{2\pi\mathrm{i} }{\mathrm{i} } \operatorname{Res}_{z=-1/\rho} \frac1{(z+1/\rho)\rho(z+\rho)} =2\pi\frac1{\rho^2-1}.\]</div>
+
+<h4 id="s2-2">2.2 无穷积分</h4>
+
+<div class="env thm" id="e19"><span class="env-name">引理2.4.</span> 设 \(f(z)\) 在 \(D=\{z\mid |z|\ge R_0,\theta_1\le\arg z\le\theta_2\}\) 上连续，且 \(\lim\limits_{z\to\infty}zf(z)=\lambda\)，则
+\[\lim_{R\to\infty}\int_{\Gamma_R}f(z)\mathrm{d} z =\mathrm{i} (\theta_2-\theta_1)\lambda,\]
+其中 \(\Gamma_R\colon z=R \mathrm{e}^{\mathrm{i} \theta}\)，\(R&gt;R_0\)，\(\theta_1\le\theta\le\theta_2\)。</div>
+
+<div class="proof"><span class="env-name">证明.</span> 依旧是把数变成积分。当 \(R\gg0\) 时，
+\[\Biggl|\int_{\Gamma_R}f(z)\mathrm{d} z -\mathrm{i} (\theta_2-\theta_1)\lambda\Biggr| =\Biggl|\int_{\Gamma_R}\Bigl(f(z)-\frac{\lambda}{z}\Bigr)\mathrm{d} z\Biggr|\le(\theta_2-\theta_1)\max_{z\in\Gamma_R}|zf(z)-\lambda| \to0.\] <span class="qed">∎</span></div>
+
+<div class="env tl" id="e20"><span class="env-name">推论2.5.</span> 设 \(P\)，\(Q\) 为互素多项式，满足 \(\deg Q\ge\deg P+2\)，且 \(Q\) 没有实根，那么
+\[\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}\mathrm{d} x =2\pi\mathrm{i} \sum_{\Im a_kgt;0} \operatorname{Res}_{z=a_k}\frac{P(z)}{Q(z)},\]
+其中 \(\{a_k\}\) 为 \(Q(z)\) 的全部复根。</div>
+
+<div class="proof"><span class="env-name">证明.</span> 考虑积分路径是从 \(-R\) 到 \(R\)，再是一个上半圆弧。当 \(R\) 充分大时路径区域包含了函数在上半平面所有极点。让 \(R\to\infty\)，圆弧积分趋于0，实轴上积分趋于待求无穷积分。 <span class="qed">∎</span></div>
+
+<div class="env thm" id="e21"><span class="env-name">例2.6.</span> 令 \(a&gt;0\)，计算积分
+\[\int_{-\infty}^{+\infty}\frac{\mathrm{d} x}{x^4+a^4}.\]
+由上述定理，
+\[I=2\pi\mathrm{i} \Bigl( \operatorname{Res}_{z=a\mathrm{e}^{\mathrm{i} \pi/4}}f(z) +\operatorname{Res}_{z=a\mathrm{e}^{\mathrm{i} 3\pi/4}}f(z) \Bigr).\]
+直接计算
+\[\operatorname{Res}_{z=a\mathrm{e}^{\mathrm{i} \pi/4}}f(z) =\frac1{4a^3\mathrm{e}^{3\mathrm{i} \pi/4}} =\frac1{4a^3}\mathrm{e}^{-3\mathrm{i} \pi/4},\quad \operatorname{Res}_{z=a\mathrm{e}^{\mathrm{i} 3\pi/4}}f(z) =\frac1{4a^3\mathrm{e}^{9\mathrm{i} \pi/4}} =\frac1{4a^3}\mathrm{e}^{-\mathrm{i} \pi/4}.\]
+综上，
+\[I=2\pi\mathrm{i} \Bigl( \frac1{4a^3}\mathrm{e}^{-3\mathrm{i} \pi/4} +\frac1{4a^3}\mathrm{e}^{-\mathrm{i} \pi/4} \Bigr) =\frac{\sqrt2\pi}{2a^3}.\]</div>
+
+<h4 id="s2-3">2.3 混合形积分</h4>
+
+<div class="env thm" id="e22"><span class="env-name">引理2.7.</span> 设 \(f(z)\) 在区域 \(D=\{z\mid |z|\ge R_0,0\le\arg z\le\pi\}\) 上连续，且 \(\lim\limits_{z\to\infty}f(z)=0\)，则对 \(m&gt;0\) 有
+\[\lim_{R\to\infty}\int_{\Gamma_R}f(z)\mathrm{e}^{\mathrm{i} mz}\mathrm{d} z=0,\]
+其中 \(\Gamma_R\colon z=R \mathrm{e}^{\mathrm{i} \theta}\)，\(R&gt;R_0\)，\(0\le\theta\le\pi\)。</div>
+
+<div class="proof"><span class="env-name">证明.</span> 令 \(z=R \mathrm{e}^{\mathrm{i} \theta}\)，\(\theta\in[0,\pi]\)，则
+\[\Biggl|\int_{\Gamma_R}f(z)\mathrm{e}^{\mathrm{i} mz}\mathrm{d} z\Biggr| =\Biggl|\int_0^\pi f(R\mathrm{e}^{\mathrm{i} \theta})\mathrm{e}^{\mathrm{i} mR(\cos\theta+\mathrm{i} \sin\theta)} \mathrm{i} R\mathrm{e}^{\mathrm{i} \theta}\mathrm{d} \theta\Biggr| \le\int_0^\pi R\bigl|f(R\mathrm{e}^{\mathrm{i} \theta})\bigr|\mathrm{e}^{-mR\sin\theta}\mathrm{d} \theta.\]
+不妨令 \(R\gg0\)，使得 \(|f(R\mathrm{e}^{\mathrm{i} \theta})|&lt;\varepsilon\)。利用 \(\sin\theta&gt;2\theta/\pi\)，\(\theta\in(0,\pi/2)\)，继续估计：
+\[\Biggl|\int_{\Gamma_R}f(z)\mathrm{e}^{\mathrm{i} mz}\mathrm{d} z\Biggr|\le\varepsilon R\int_0^\pi \mathrm{e}^{-mR\sin\theta}\mathrm{d} \theta\le2\varepsilon R\int_0^{\pi/2} \mathrm{e}^{-mR2\theta/\pi}\mathrm{d} \theta=\frac{\pi\varepsilon}{m}\Bigl(1-\mathrm{e}^{-mR}\Bigr) lt;\frac{\pi}{m}\varepsilon.\] <span class="qed">∎</span></div>
+
+<div class="env tl" id="e23"><span class="env-name">推论2.8.</span> 设 \(P\)，\(Q\) 为互素多项式，满足 \(\deg Q\ge\deg P+1\)，且 \(Q\) 没有实根，那么对 \(m&gt;0\)，有
+\[\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}\mathrm{e}^{\mathrm{i} mx}\mathrm{d} x =2\pi\mathrm{i} \sum_{\Im a_kgt;0} \operatorname{Res}_{z=a_k} \Bigl(\frac{P(z)}{Q(z)}\mathrm{e}^{\mathrm{i} mz}\Bigr),\]
+其中 \(\{a_k\}\) 为 \(Q(z)\) 的全部复根。</div>
+
+<div class="env thm" id="e24"><span class="env-name">例2.9.</span> 计算积分
+\[\int_0^{+\infty}\frac{x\sin3x}{x^2+1}\mathrm{d} x.\]
+由偶函数性质，原积分可化为
+\[\frac12\Im \left(\int_{-\infty}^{+\infty}\frac{x}{x^2+1}\mathrm{e}^{\mathrm{i} 3x}\mathrm{d} x\right).\]
+由上述定理，
+\[\int_{-\infty}^{+\infty}\frac{x}{x^2+1}\mathrm{e}^{\mathrm{i} 3x}\mathrm{d} x=2\pi\mathrm{i} \operatorname{Res}_{z=\mathrm{i} } \Bigl(\frac{z}{z^2+1}\mathrm{e}^{\mathrm{i} 3z}\Bigr)=2\pi\mathrm{i} \cdot\frac{\mathrm{i} }{2\mathrm{i} }\mathrm{e}^{-3} =\pi\mathrm{i} \mathrm{e}^{-3},\]
+因此原积分为 \({\pi}/{2e^3}\)。</div>
+
+<div class="env thm" id="e25"><span class="env-name">例2.10.</span> 计算积分
+\[\int_{0}^{+\infty}\frac{\sin x}{x}\mathrm{d} x.\]
+取上半圆挖去原点的积分路径，其中 \(\Gamma_R\) 取逆时针，\(\Gamma_\varepsilon\) 取顺时针。由引理知 \(R\to+\infty\) 时
+\[\int_{\Gamma_R}\frac{\mathrm{e}^{\mathrm{i} z}}z\mathrm{d} z\to0,\]
+在 \(\Gamma_\varepsilon\) 上令 \(z=\varepsilon \mathrm{e}^{\mathrm{i} \theta}\)，则 \(\varepsilon\to0^+\) 时
+\[\int_{\Gamma_\varepsilon}\frac{\mathrm{e}^{\mathrm{i} z}}z\mathrm{d} z =\mathrm{i} \int_\pi^0 \mathrm{e}^{\mathrm{i} \varepsilon(\cos\theta+\mathrm{i}\sin\theta)}\mathrm{d} \theta \to-\pi\mathrm{i}.\]
+由 Cauchy 积分定理，沿上述围道的积分为零，故
+\[\Biggl(\int_{-R}^{-\varepsilon}+\int_\varepsilon^R\Biggr) \frac{\sin x}{x}\mathrm{d} x =\Im \Biggl[ \Biggl(\int_{-R}^{-\varepsilon}+\int_\varepsilon^R\Biggr) \frac{\mathrm{e}^{\mathrm{i} x}}x\mathrm{d} x\Biggr] amp;=-\Im \Biggl[ \Biggl(\int_{\Gamma_\varepsilon}+\int_{\Gamma_R}\Biggr) \frac{\mathrm{e}^{\mathrm{i} z}}z\mathrm{d} z\Biggr]\to-\Im (-\pi\mathrm{i} )=\pi.\]
+由于 \(\sin x/{x}\) 为偶函数，令 \(\varepsilon\to0^+\)，\(R\to+\infty\)，即得
+\[\int_{0}^{+\infty}\frac{\sin x}{x}\mathrm{d} x =\frac{1}{2}\int_{-\infty}^{+\infty}\frac{\sin x}{x}\mathrm{d} x =\frac{\pi}{2}.\]</div>
+
+</article>
+</main>
+</div>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+
+</body>
+</html></body>
+</html>

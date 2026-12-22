@@ -261,10 +261,7 @@
     <div class="proof">
       
       考虑粒子的柱坐标 \(\vec{x}_i=(d_i,\theta_i,x_{3i})\)。由于刚体绕轴旋转，因此 \(d_i\) 与 \(x_{3i}\) 不变。那么
-      \[\begin{aligned}
-      0&=\frac{\mathrm{d}}{\mathrm{d} t}|\vec x_i(t)-\vec x_j(t)|^2\\
-      &=\frac{\mathrm{d}}{\mathrm{d} t}(d_i^2+d_j^2-2d_id_j\cos(\theta_i-\theta_j)+(x_{3i}-x_{3j})^2)=2d_id_j\sin(\theta_i-\theta_j)(\dot{\theta}_i-\dot{\theta}_j),
-      \end{aligned}\]
+      \[0=\frac{\mathrm{d}}{\mathrm{d} t}|\vec x_i(t)-\vec x_j(t)|^2 =\frac{\mathrm{d}}{\mathrm{d} t}(d_i^2+d_j^2-2d_id_j\cos(\theta_i-\theta_j)+(x_{3i}-x_{3j})^2)=2d_id_j\sin(\theta_i-\theta_j)(\dot{\theta}_i-\dot{\theta}_j),\]
       无论如何总有 \(\dot{\theta}_i=\dot{\theta}_j\)。
       <span class="qed">∎</span></div>
 
@@ -330,10 +327,7 @@
 
     <div class="proof">
       <span class="env-name">证明.</span> 不妨新轴是坐标系的 \(e_3\) 轴，设质心位置为 \(\vec R\)，记 \(\vec y_i=\vec x_i-\vec R\)，那么
-      \[\begin{aligned}
-      I=\sum_{i=1}^Nm_i(\hat e_3\times \vec x_i)^2&=\sum_{i=1}^Nm_i|\hat e_3\times (\vec R+\vec y_i)|^2\\
-      &=\sum_{i=1}^Nm_i\Bigl(|\hat e_3\times \vec R|^2+2(\hat e_3\times \vec R)\cdot(\hat e_3\times \vec y_i)+|\hat e_3\times \vec y_i|^2\Bigr).
-      \end{aligned}\]
+      \[I=\sum_{i=1}^Nm_i(\hat e_3\times \vec x_i)^2=\sum_{i=1}^Nm_i|\hat e_3\times (\vec R+\vec y_i)|^2 =\sum_{i=1}^Nm_i\Bigl(|\hat e_3\times \vec R|^2+2(\hat e_3\times \vec R)\cdot(\hat e_3\times \vec y_i)+|\hat e_3\times \vec y_i|^2\Bigr).\]
       第一项
       \[\sum_{i=1}^Nm_i|\hat e_3\times \vec R|^2=\sum_{i=1}^Nm_ih^2=Mh^2,\]
       第二项

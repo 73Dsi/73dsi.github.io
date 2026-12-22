@@ -324,11 +324,7 @@
 
     <div class="env def" id="e27"><span class="env-name">3.3. Definition.</span>
       Let \(S\subseteq R\) be a subset. The <strong>zero locus</strong> of \(S\) is defined as
-      \[\begin{aligned}
-        V(S)&amp;=\{ \mathfrak p\in\operatorname{Spec} R\mid \text{“}f(\mathfrak p)=0\text{”},\ \forall f\in S\}\\
-        &amp;=\{ \mathfrak p\in\operatorname{Spec} R\mid f\in \mathfrak p,\ \forall f\in S\}
-          =\{ \mathfrak p\in\operatorname{Spec} R\mid S\subseteq \mathfrak p\}.
-      \end{aligned}\]
+      \[V(S)=\{ \mathfrak p\in\operatorname{Spec} R\mid \text{“}f(\mathfrak p)=0\text{”},\ \forall f\in S\} =\{ \mathfrak p\in\operatorname{Spec} R\mid f\in \mathfrak p,\ \forall f\in S\} =\{ \mathfrak p\in\operatorname{Spec} R\mid S\subseteq \mathfrak p\}.\]
     </div>
 
     <div class="env def" id="e28"><span class="env-name">3.4. Definition.</span>
@@ -513,10 +509,7 @@
       Let \(X\) be a prevariety, \(U\subseteq X\) an open subset. Then we can naturally view \(U\) as an
       open <strong>subvariety</strong>. Let \(Y\subseteq X\) be a closed set. For every \(U\subseteq Y\)
       open, we define
-      \[\begin{aligned}
-      \mathcal O_Y(U)&=\bigl\{\phi\colon U\to k\bigm|\forall a\in U,\ \exists V\subseteq X\ \text{with}\ V\ni a,\\
-      &\psi\in\mathcal O_X(V)\ \text{s.t.}\ \phi=\psi\ \text{on}\ U\cap V\bigr\}.
-      \end{aligned}\]
+      \[\mathcal O_Y(U)=\bigl\{\phi\colon U\to k\bigm|\forall a\in U,\ \exists V\subseteq X\ \text{with}\ V\ni a, \psi\in\mathcal O_X(V)\ \text{s.t.}\ \phi=\psi\ \text{on}\ U\cap V\bigr\}.\]
       Then \(i\colon Y\to X\) is a morphism between ringed spaces, so \(Y\) can be viewed as a subvariety.
       <p>Now let \(X\) be a scheme. A closed <strong>subscheme</strong> \(Y\) of \(X\) is a morphism
       \(i\colon Y\to X\) such that there is an affine open cover \(\{X_i\}_{i\in I}\) of \(X\) with
@@ -738,11 +731,7 @@
     <div class="env def" id="e74"><span class="env-name">6.9. Definition.</span>
       Let \(R\) be a ring, \(M\) an \(R\)-module, and \(X=\operatorname{Spec} R\). For every
       \(U\subseteq X\), define \(\widetilde{M}(U)\) to be
-      \[\begin{aligned}
-      \bigl\{\phi=(\phi_{\mathfrak p})_{\mathfrak p\in U}\bigm|\;&\phi_{\mathfrak p}\in M_{\mathfrak p},\ \forall \mathfrak p\in U,\\
-      &\exists U_{\mathfrak p}\subseteq U,\ g\in M,\ f\in R,\ f\notin \mathfrak q,\\
-      &\text{s.t.}\ \phi_{\mathfrak q}=g/f,\ \forall \mathfrak q\in U_{\mathfrak p}\bigr\}.
-      \end{aligned}\]
+      \[\bigl\{\phi=(\phi_{\mathfrak p})_{\mathfrak p\in U}\bigm|\;\phi_{\mathfrak p}\in M_{\mathfrak p},\ \forall \mathfrak p\in U, \exists U_{\mathfrak p}\subseteq U,\ g\in M,\ f\in R,\ f\notin \mathfrak q, \text{s.t.}\ \phi_{\mathfrak q}=g/f,\ \forall \mathfrak q\in U_{\mathfrak p}\bigr\}.\]
       It is clear that \(\widetilde{M}\) is a sheaf of \(\mathcal O_X\)-modules.
     </div>
 
@@ -805,11 +794,7 @@
     <div class="env def" id="e83"><span class="env-name">6.18. Definition.</span>
       Denote by \((\operatorname{im}'f)_{\mathfrak p}\) the corresponding stalk. For \(U\subseteq X\) open,
       define the <strong>image</strong>
-      \[\begin{aligned}
-      (\operatorname{im} f)(U)&=\bigl\{\phi=(\phi_{\mathfrak p})\bigm|\phi_{\mathfrak p}\in(\operatorname{im}' f)_{\mathfrak p},\\
-      &\forall \mathfrak p,\ \exists U_{\mathfrak p}\subseteq U,\ \psi\in(\operatorname{im}' f)(U_{\mathfrak p}),\\
-      &\text{s.t.}\ \phi_{\mathfrak q}=\psi_{\mathfrak q},\ \forall \mathfrak q\in U_{\mathfrak p}\bigr\}.
-      \end{aligned}\]
+      \[(\operatorname{im} f)(U)=\bigl\{\phi=(\phi_{\mathfrak p})\bigm|\phi_{\mathfrak p}\in(\operatorname{im}' f)_{\mathfrak p}, \forall \mathfrak p,\ \exists U_{\mathfrak p}\subseteq U,\ \psi\in(\operatorname{im}' f)(U_{\mathfrak p}), \text{s.t.}\ \phi_{\mathfrak q}=\psi_{\mathfrak q},\ \forall \mathfrak q\in U_{\mathfrak p}\bigr\}.\]
       In fact, \(\operatorname{im} f\) is a sheaf.
       <p>Now we can talk about \(f\) being injective or surjective.
     </div>
@@ -826,11 +811,7 @@
       \(T_{\mathfrak p}^{-1}R\) is a graded ring, where \(R=k[X_0,\ldots,X_n]\).
       Fix \(d\in\mathbb{Z}\). For every \(U\subseteq \mathbb{P}^n\) open subset, let
       \(\bigl(\mathcal O_{\mathbb{P}^n}(d)\bigr)(U)\) be the set
-      \[\begin{aligned}
-      \bigl\{\phi=(\phi_{\mathfrak p})\bigm|\;&\phi_{\mathfrak p}\in (T_{\mathfrak p}^{-1}R)_d,\ \forall \mathfrak p\in U,\\
-      &\exists U_{\mathfrak p}\subseteq U,\ g\in R_{d+m},\ f\in R_m,\\
-      &\text{s.t.}\ \phi_{\mathfrak q}=g/f,\ \forall \mathfrak q\in U_{\mathfrak p}\bigr\}.
-      \end{aligned}\]
+      \[\bigl\{\phi=(\phi_{\mathfrak p})\bigm|\;\phi_{\mathfrak p}\in (T_{\mathfrak p}^{-1}R)_d,\ \forall \mathfrak p\in U, \exists U_{\mathfrak p}\subseteq U,\ g\in R_{d+m},\ f\in R_m, \text{s.t.}\ \phi_{\mathfrak q}=g/f,\ \forall \mathfrak q\in U_{\mathfrak p}\bigr\}.\]
       \(\mathcal O_{\mathbb{P}^n}(d)\) is a sheaf of \(\mathcal O_{\mathbb{P}^n}\)-modules.</p>
     </div>
 

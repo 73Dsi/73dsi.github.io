@@ -293,16 +293,7 @@
 
     <div class="proof">
       <span class="env-name">证明.</span> 用同一个置换 \(\rho\) 分别右乘 \(\sigma\) 与 \((i,j)\sigma\)，两者的逆序数同时增加 \(\ell(\rho)\)，奇偶性之差不变，故不妨设 \(i&gt;j\)，且 \(\sigma^{-1}(i)=1\)、\(\sigma^{-1}(j)=n\)，则
-      \[\begin{aligned}
-      \sigma&amp;=\left(\begin{array}{ccccccc}
-         1  &amp; 2&amp;\cdots&amp;n-1&amp;n \\
-         i&amp;\sigma(2)&amp;\cdots&amp;\sigma(n-1)&amp;j
-      \end{array}\right),\quad\\
-      (i,j)\sigma&amp;=\left(\begin{array}{ccccccc}
-         1  &amp; 2&amp;\cdots&amp;n-1&amp;n \\
-         j&amp;\sigma(2)&amp;\cdots&amp;\sigma(n-1)&amp;i
-      \end{array}\right).
-      \end{aligned}\]
+      \[\sigma=\left(\begin{array}{ccccccc} 1 &amp; 2&amp;\cdots&amp;n-1&amp;n \\ i&amp;\sigma(2)&amp;\cdots&amp;\sigma(n-1)&amp;j \end{array}\right),\quad (i,j)\sigma=\left(\begin{array}{ccccccc} 1 &amp; 2&amp;\cdots&amp;n-1&amp;n \\ j&amp;\sigma(2)&amp;\cdots&amp;\sigma(n-1)&amp;i \end{array}\right).\]
       注意到对 \(\sigma\) 来说，\(i\) 和 \(j\) 贡献的逆序对数之和为 \((i-1)+(n-j)-1\)（\((i,j)\) 本身就是 \(\sigma\) 的一个逆序对，被重复计算了一次）；对 \((i,j)\sigma\) 来说，相应之和为 \((j-1)+(n-i)\)（此时 \((i,j)\) 不是逆序对，无需修正），立刻得到奇偶性不同。
       <span class="qed">∎</span></div>
 
@@ -404,11 +395,7 @@
 
     <div class="proof">
       <span class="env-name">证明.</span> 变换后的行列式等于
-      \[\begin{aligned}
-          &amp;\phantom{=}\ \sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma)}a_{1\sigma(1)}\cdots ka_{i\sigma(i)}\cdots a_{n\sigma(n)}\\
-          &amp;=k\sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma)}a_{1\sigma(1)}\cdots a_{i\sigma(i)}\cdots a_{n\sigma(n)}\\
-          &amp;=k|a_{ij}|_{n\times n},
-      \end{aligned}\]
+      \[\phantom{=}\ \sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma)}a_{1\sigma(1)}\cdots ka_{i\sigma(i)}\cdots a_{n\sigma(n)} =k\sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma)}a_{1\sigma(1)}\cdots a_{i\sigma(i)}\cdots a_{n\sigma(n)} =k|a_{ij}|_{n\times n},\]
       得证。
       <span class="qed">∎</span></div>
 
@@ -419,28 +406,7 @@
       某两行成比例的行列式值为零。</div>
 
     <div class="env thm" id="e27"><span class="env-name">命题3.6.</span>
-      \[\begin{aligned}
-      \begin{vmatrix}
-          a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n} \\
-          \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
-      b_{i1}+c_{i1}&amp;b_{i2}+c_{i2}&amp;\cdots&amp;b_{in}+c_{in} \\
-      \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
-      a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}
-      \end{vmatrix}&amp;=\begin{vmatrix}
-          a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n} \\
-          \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
-      b_{i1}&amp;b_{i2}&amp;\cdots&amp;b_{in} \\
-      \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
-      a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}
-      \end{vmatrix}+\\
-      &amp;\begin{vmatrix}
-          a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n} \\
-          \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
-      c_{i1}&amp;c_{i2}&amp;\cdots&amp;c_{in} \\
-      \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
-      a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn}
-      \end{vmatrix}.
-      \end{aligned}\]</div>
+      \[\begin{vmatrix} a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n} \\ \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\ b_{i1}+c_{i1}&amp;b_{i2}+c_{i2}&amp;\cdots&amp;b_{in}+c_{in} \\ \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\ a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn} \end{vmatrix}=\begin{vmatrix} a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n} \\ \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\ b_{i1}&amp;b_{i2}&amp;\cdots&amp;b_{in} \\ \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\ a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn} \end{vmatrix}+ \begin{vmatrix} a_{11}&amp;a_{12}&amp;\cdots&amp;a_{1n} \\ \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\ c_{i1}&amp;c_{i2}&amp;\cdots&amp;c_{in} \\ \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\ a_{n1}&amp;a_{n2}&amp;\cdots&amp;a_{nn} \end{vmatrix}.\]</div>
 
     <div class="proof">
       
@@ -478,11 +444,7 @@
     <div class="proof">
       
       直接用定义展开，
-      \[\begin{aligned}
-      |\boldsymbol{A}|&amp;=\sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma)}a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)}\\
-      &amp;=\sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma^{-1})}a_{\sigma^{-1}(1)1}a_{\sigma^{-1}(2)2}\cdots a_{\sigma^{-1}(n)n}\\
-      &amp;=|\boldsymbol{A}^{\mathrm T}|,
-      \end{aligned}\]
+      \[|\boldsymbol{A}|=\sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma)}a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)} =\sum_{\sigma\in\mathfrak S_n}(-1)^{\ell(\sigma^{-1})}a_{\sigma^{-1}(1)1}a_{\sigma^{-1}(2)2}\cdots a_{\sigma^{-1}(n)n} =|\boldsymbol{A}^{\mathrm T}|,\]
       其中最后一步是因为 \(\sigma\) 和 \(\sigma^{-1}\) 奇偶性相同，且 \(\sigma\mapsto \sigma^{-1}\) 是 \(\mathfrak S_n\) 到自身的双射。
       <span class="qed">∎</span></div>
 
@@ -629,10 +591,7 @@
 
     <div class="env thm" id="e35"><span class="env-name">定理4.3.</span>
       设 \(\boldsymbol{A}=(a_{ij})_{n\times n}\in\mathrm{M}_{n}(\mathbb{F})\)，则
-      \[\begin{aligned}
-          |\boldsymbol A|&amp;=\sum_{k=1}^na_{ik}A_{ik},\quad \forall i=1,2,\ldots,n\\
-          &amp;=\sum_{k=1}^na_{kj}A_{kj},\quad \forall j=1,2,\ldots,n.
-      \end{aligned}\]</div>
+      \[|\boldsymbol A|=\sum_{k=1}^na_{ik}A_{ik},\quad \forall i=1,2,\ldots,n =\sum_{k=1}^na_{kj}A_{kj},\quad \forall j=1,2,\ldots,n.\]</div>
 
     <div class="proof">
       
@@ -721,18 +680,7 @@
 
     <div class="env thm" id="e39"><span class="env-name">定理4.7（Laplace）.</span>
       设 \(\boldsymbol{A}=(a_{ij})_{n\times n}\in\mathrm{M}_{n}(\mathbb{F})\)，取定 \(k\) 行 \(i_1&lt;i_2&lt;\cdots&lt;i_k\)。有
-      \[\begin{aligned}
-      |\boldsymbol A|=&amp;\sum_{1\leqslant j_1&lt;\cdots&lt;j_k\leqslant n}(-1)^{i_1+\cdots+i_k+j_1+\cdots+j_k}\cdot \boldsymbol A
-      \left(\begin{array}{cccc}
-     i_1  &amp; i_2&amp;\cdots&amp;i_k \\
-     j_1&amp;j_2&amp;\cdots&amp;j_k
-      \end{array}\right)\\
-      &amp;\boldsymbol A
-      \left(\begin{array}{ccccccc}
-     i_1'  &amp; i_2'&amp;\cdots&amp;i_{n-k}' \\
-     j_1'&amp;j_2'&amp;\cdots&amp;j_{n-k}'
-      \end{array}\right),
-      \end{aligned}\]
+      \[|\boldsymbol A|=\sum_{1\leqslant j_1&lt;\cdots&lt;j_k\leqslant n}(-1)^{i_1+\cdots+i_k+j_1+\cdots+j_k}\cdot \boldsymbol A \left(\begin{array}{cccc} i_1 &amp; i_2&amp;\cdots&amp;i_k \\ j_1&amp;j_2&amp;\cdots&amp;j_k \end{array}\right) \boldsymbol A \left(\begin{array}{ccccccc} i_1' &amp; i_2'&amp;\cdots&amp;i_{n-k}' \\ j_1'&amp;j_2'&amp;\cdots&amp;j_{n-k}' \end{array}\right),\]
       其中：\(i_1'&lt;i_2'&lt;\cdots&lt;i_{n-k}'\) 是 \(i_1&lt;i_2&lt;\cdots&lt;i_k\) 在 \(\{1,2,\ldots,n\}\) 中的补；
       \[\boldsymbol A
       \left(\begin{array}{cccc}

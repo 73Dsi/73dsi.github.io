@@ -109,11 +109,7 @@
       \[\frac{\mathrm{d}\hat r}{\mathrm{d} t}=-\sin\theta\frac{\mathrm{d}\theta}{\mathrm{d} t}\hat e_1+\cos\theta\frac{\mathrm{d}\theta}{\mathrm{d} t}\hat e_2=\dot\theta\hat\theta,\quad \frac{\mathrm{d}\hat\theta}{\mathrm{d} t}=-\cos\theta\frac{\mathrm{d}\theta}{\mathrm{d} t}\hat e_1-\sin\theta\frac{\mathrm{d}\theta}{\mathrm{d} t}\hat e_2=-\dot\theta\hat r.\]
       再计算速度和加速度
       \[\dot{\vec x}=\dot r\hat r+r\frac{\mathrm{d}\hat r}{\mathrm{d} t}=\dot r\hat r+r\dot\theta\hat\theta.\]
-      \[\begin{aligned}
-      \ddot{\vec x}&=\ddot r\hat r+\dot r\dot\theta\hat\theta+(\dot r\dot\theta+r\ddot\theta)\hat\theta+r\dot\theta\frac{\mathrm{d}\hat\theta}{\mathrm{d} t}\\
-      &=\ddot r\hat r+\dot r\dot\theta\hat\theta+(\dot r\dot\theta+r\ddot\theta)\hat\theta-r\dot\theta^2\hat r\\
-      &=(\ddot r-r\dot\theta^2)\hat r+(r\ddot\theta+2\dot r\dot\theta)\hat\theta.
-      \end{aligned}\]
+      \[\ddot{\vec x}=\ddot r\hat r+\dot r\dot\theta\hat\theta+(\dot r\dot\theta+r\ddot\theta)\hat\theta+r\dot\theta\frac{\mathrm{d}\hat\theta}{\mathrm{d} t} =\ddot r\hat r+\dot r\dot\theta\hat\theta+(\dot r\dot\theta+r\ddot\theta)\hat\theta-r\dot\theta^2\hat r =(\ddot r-r\dot\theta^2)\hat r+(r\ddot\theta+2\dot r\dot\theta)\hat\theta.\]
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e6"><span class="env-name">命题1.6.</span>
@@ -122,12 +118,7 @@
     <div class="proof">
       
       设 \(\vec F(\vec x)=f(\vec x)\hat r\)，则由 \(\vec F\) 保守知
-      \[\begin{aligned}
-      0&=\nabla \times \vec F=\nabla\times (f\hat r)\\
-      &=\nabla f\times\hat r+f(\nabla\times\hat r)\\
-      &=\nabla f\times\hat r+f(\nabla\times(\nabla r))\\
-      &=\nabla f\times\hat r.
-      \end{aligned}\]
+      \[0=\nabla \times \vec F=\nabla\times (f\hat r) =\nabla f\times\hat r+f(\nabla\times\hat r) =\nabla f\times\hat r+f(\nabla\times(\nabla r)) =\nabla f\times\hat r.\]
       那么 \(\nabla f\) 与 \(\hat r\) 平行，即 \(f\) 的变化方向只能是径向的，也即 \(f\) 只与 \(r\) 有关。取势能 \(V\) 为 \(-f(r)\) 的原函数即可。
       <span class="qed">∎</span></div>
 
@@ -148,11 +139,7 @@
       记<em>有效势能</em> \(V_{\text{eff}}(r)=V(r)+m\ell^2/2r^2\)，那么
       \[m\ddot{r}=-\frac{\mathrm{d}}{\mathrm{d} r}V_{\text{eff}}(r).\]
       如法炮制地考虑能量
-      \[\begin{aligned}
-      E&=\frac{1}{2}m|\dot{\vec x}|^2+V(r)=\frac{1}{2}m(\dot r\hat r+r\dot\theta\hat\theta)^2+V(r)\\
-      &=\frac{1}{2}m\dot r^2+\frac{1}{2}mr^2\dot\theta^2+V(r)\\
-      &=\frac{1}{2}m\dot r^2+V_{\text{eff}}(r).
-      \end{aligned}\]
+      \[E=\frac{1}{2}m|\dot{\vec x}|^2+V(r)=\frac{1}{2}m(\dot r\hat r+r\dot\theta\hat\theta)^2+V(r) =\frac{1}{2}m\dot r^2+\frac{1}{2}mr^2\dot\theta^2+V(r) =\frac{1}{2}m\dot r^2+V_{\text{eff}}(r).\]
       利用 <a class="eqref" href="mech-02.html#eq-t">\((*)\)</a> 得到
       \[t-t_0=\pm\int_{r_0}^r\frac{\mathrm{d} \rho}{\sqrt{2(E-V_{\text{eff}}(\rho))/m}},\]
       这就得到了 \(t\) 关于 \(r\) 的表达式 \(t=t(r)\)，求反函数就得到 \(r=r(t)\)。根据 \(\dot\theta=\ell/r^2\) 解出 \(\theta=\theta(t)\)，最终就得到 \(\vec x=\vec x(t)=(r(t),\theta(t))\)。
@@ -199,11 +186,7 @@
       \[V_{\text{eff}}(r)=V(r)+\frac{m\ell^2}{2r^2}.\]
       一些物理事实告诉我们，在 \(d\) 维空间中，球面 \(S^{d-1}\) 的各个方向上受到的万有引力应该相同。那么 \(|\vec {F}(r)|\sim r^{1-d}\)，从而在 \(d\ge 3\) 时，\(V(r)\sim -r^{2-d}\)。
       <p>做稳定的圆周运动需要 \(V'_{\text{eff}}(r_*)=0\)，\(V''_{\text{eff}}(r_*)>0\)。前一个条件给出 \(V'(r_*)=m\ell^2/r_*^3\)，后一个条件给出
-      \[\begin{aligned}
-      V''_{\text{eff}}(r_*)&=V''(r_*)+\frac{3m\ell^2}{r_*^4}\\
-      &=V''(r_*)+\frac{3}{r_*}V'(r_*)\\
-      &=-r_*^{-d}\Bigl((2-d)(1-d)+3(2-d)\Bigr)>0,
-      \end{aligned}\]
+      \[V''_{\text{eff}}(r_*)=V''(r_*)+\frac{3m\ell^2}{r_*^4} =V''(r_*)+\frac{3}{r_*}V'(r_*) =-r_*^{-d}\Bigl((2-d)(1-d)+3(2-d)\Bigr)>0,\]
       解得 \(d=3\)。考虑临界情形 \(d=4\)，此时 \(V'(r_*)=0\) 要求 \(V_{\text{eff}}(f)\equiv 0\)，这是退化情况，显然不稳定。因此在 \(d\ge 3\) 维空间中，只有三维空间稳定。在 \(d=2\) 时，\(V(r)\sim\ln r\)，那么
       \[V''_{\text{eff}}(r_*)=V''(r_*)+\frac{3}{r_*}V'(r_*)=2r_*^{-2}>0,\]
       圆周运动也稳定。

@@ -442,10 +442,7 @@
 
     <div class="proof">
       <span class="env-name">证明.</span> 直接计算
-      \[\begin{aligned}
-        \partial _h(\partial_k f)(a)=\partial_h\Biggl[\sum_{i=1}^nk_i\frac{\partial f}{\partial x_i}\Biggr](a)&amp;=\sum_{j=1}^nh_j\frac{\partial}{\partial x_j}\Biggl[\sum_{i=1}^nk_i\frac{\partial f}{\partial x_i}\Biggr](a)\\
-        &amp;=\sum_{i,j=1}^nk_ih_j\frac{\partial^2f}{\partial x_j\partial x_i}(a)=h^{\mathrm{T}}\operatorname{Hess}_f(a)k,
-      \end{aligned}\]
+      \[\partial _h(\partial_k f)(a)=\partial_h\Biggl[\sum_{i=1}^nk_i\frac{\partial f}{\partial x_i}\Biggr](a)=\sum_{j=1}^nh_j\frac{\partial}{\partial x_j}\Biggl[\sum_{i=1}^nk_i\frac{\partial f}{\partial x_i}\Biggr](a) =\sum_{i,j=1}^nk_ih_j\frac{\partial^2f}{\partial x_j\partial x_i}(a)=h^{\mathrm{T}}\operatorname{Hess}_f(a)k,\]
       其中最后一步需要下面的 Schwarz 引理．<span class="qed">∎</span></div>
 
     <div class="env thm" id="e36"><span class="env-name">定理7.7（Schwarz 引理）.</span> 若 \(f\) 在 \(a\) 处是二阶可微的，则 \(\mathrm{d}^2 f(a)\) 是一个对称的双线性映射．换言之，对任意 \(i,j\)，

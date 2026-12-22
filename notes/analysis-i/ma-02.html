@@ -180,11 +180,7 @@
     <div class="proof">
       
       设 \(m=\lfloor c\rfloor+1\)，\(h=\sqrt[m] c-1\)，对任意 \(\varepsilon>0\)，取 \(N=2/(h^2\varepsilon^{1/m})+1\)，当 \(n>N\) 时，
-      \[\begin{aligned}
-        \frac{n^m}{c^n}=\Biggl(\frac{n}{\bigl(\sqrt[m]c\bigr)^n}\Biggr)^m=\biggl(\frac{n}{(1+h)^n}\biggr)^m
-        &=\biggl(n\biggl/{\sum_{k=0}^n\mathrm C_n^kh^k}\biggr)^m\\
-        &\le \biggl(\frac{n}{{n(n-1)}h^2/2}\biggr)^m=\biggl(\frac{2}{(n-1)h^2}\biggr)^m&lt;\varepsilon,
-      \end{aligned}\]
+      \[\frac{n^m}{c^n}=\Biggl(\frac{n}{\bigl(\sqrt[m]c\bigr)^n}\Biggr)^m=\biggl(\frac{n}{(1+h)^n}\biggr)^m =\biggl(n\biggl/{\sum_{k=0}^n\mathrm C_n^kh^k}\biggr)^m \le \biggl(\frac{n}{{n(n-1)}h^2/2}\biggr)^m=\biggl(\frac{2}{(n-1)h^2}\biggr)^m&lt;\varepsilon,\]
       结合 \(n^c\le n^m\)，就有 \(|n^c/c^n|&lt;\varepsilon\)，得证。
       <span class="qed">∎</span></div>
 
@@ -341,10 +337,7 @@
     <div class="proof">
       
       若 \(m=k\)，则原式即为
-      \[\begin{aligned}
-        &\phantom{=}\ \ \lim_{n\to\infty}\frac{a_m+a_{m-1}n^{-1}+\cdots+a_1n^{1-m}+a_0n^{-m}}{b_k+b_{k-1}n^{-1}+\cdots+b_1n^{1-m}+b_0n^{-m}}\\
-        &=\frac{\displaystyle\lim_{n\to\infty}(a_m+a_{m-1}n^{-1}+\cdots+a_1n^{1-m}+a_0n^{-m})}{\displaystyle\lim_{n\to\infty}(b_k+b_{k-1}n^{-1}+\cdots+b_1n^{1-m}+b_0n^{-m})}=\frac{a_m}{b_k};
-      \end{aligned}\]
+      \[\phantom{=}\ \ \lim_{n\to\infty}\frac{a_m+a_{m-1}n^{-1}+\cdots+a_1n^{1-m}+a_0n^{-m}}{b_k+b_{k-1}n^{-1}+\cdots+b_1n^{1-m}+b_0n^{-m}} =\frac{\displaystyle\lim_{n\to\infty}(a_m+a_{m-1}n^{-1}+\cdots+a_1n^{1-m}+a_0n^{-m})}{\displaystyle\lim_{n\to\infty}(b_k+b_{k-1}n^{-1}+\cdots+b_1n^{1-m}+b_0n^{-m})}=\frac{a_m}{b_k};\]
       同理可得：若 \(m>k\)，则极限为 \(\infty\)；若 \(m&lt;k\)，则极限为0。
       <span class="qed">∎</span></div>
 
@@ -398,11 +391,7 @@
       <span class="env-name">解.</span> 我们断言：
       \[a_n=2\sin \biggl(\frac{\pi }{4}\sum _{i=0}^n\frac{\varepsilon _0\varepsilon _1\cdots \varepsilon _i}{2^i}\biggr).\]
       用归纳法证明。\(n=0\) 时显然成立。假设结论对 \(n-1\) 成立，下面证明对 \(n\) 也成立。这是因为
-      \[\begin{aligned}
-        a_n&=\varepsilon_0\sqrt{2+2\sin \biggl(\frac{\pi }{4}\sum _{i=1}^n\frac{\varepsilon _1\cdots \varepsilon _i}{2^{i-1}}\biggr)}\\
-        &=\varepsilon_0\Biggl|2\sin\frac12\biggl(\frac{\pi }{4}\sum _{i=1}^n\frac{\varepsilon _1\cdots \varepsilon _i}{2^{i-1}}+\frac{\pi}{2}\biggr)\Biggr|\\
-        &=2\sin \biggl(\frac{\pi }{4}\sum _{i=0}^n\frac{\varepsilon _0\varepsilon _1\cdots \varepsilon _i}{2^i}\biggr).
-      \end{aligned}\]
+      \[a_n=\varepsilon_0\sqrt{2+2\sin \biggl(\frac{\pi }{4}\sum _{i=1}^n\frac{\varepsilon _1\cdots \varepsilon _i}{2^{i-1}}\biggr)} =\varepsilon_0\Biggl|2\sin\frac12\biggl(\frac{\pi }{4}\sum _{i=1}^n\frac{\varepsilon _1\cdots \varepsilon _i}{2^{i-1}}+\frac{\pi}{2}\biggr)\Biggr| =2\sin \biggl(\frac{\pi }{4}\sum _{i=0}^n\frac{\varepsilon _0\varepsilon _1\cdots \varepsilon _i}{2^i}\biggr).\]
       <p>回到原题，问题归结为讨论
       \[S_n:=\sum _{i=0}^n\frac{\varepsilon _0\varepsilon _1\cdots \varepsilon _i}{2^i}\]
       的敛散性。由于

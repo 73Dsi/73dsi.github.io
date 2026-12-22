@@ -663,6 +663,8 @@ html[data-theme="dark"] .qr-dark { display: block; }
 /* 笔记内的简单表格（如 例5.12 的对照表） */
 .note-body table { border-collapse: collapse; margin: 0.8em 0; font-size: 0.95em; }
 .note-body th, .note-body td { border: 1px solid var(--line); padding: 0.3em 0.8em; text-align: center; }
+/* 用表格摹版的“图”（长除法、矩阵示意等）：只保留单元格自带的局部边框 */
+.note-body table.fig th, .note-body table.fig td { border: none; }
 
 /* 环境内的居中段落（对应 LaTeX 的 center 块） */
 .note-body p.center { text-align: center; margin: 0.7em 0; }

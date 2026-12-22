@@ -311,24 +311,14 @@
           0&amp;\boldsymbol{A}_3
       \end{pmatrix},\]
       其中
-      \[\begin{aligned}
-      \mathcal A|_W(\eta_1,\ldots,\eta_s)&amp;=(\eta_1,\ldots,\eta_s)\boldsymbol{A}_1,\\
-      \tilde{\mathcal A}(\eta_{s+1}+W,\ldots,\eta_n+W)&amp;=(\eta_{s+1}+W,\ldots,\eta_n+W)\boldsymbol{A}_3.
-      \end{aligned}\]</div>
+      \[\mathcal A|_W(\eta_1,\ldots,\eta_s)=(\eta_1,\ldots,\eta_s)\boldsymbol{A}_1, \tilde{\mathcal A}(\eta_{s+1}+W,\ldots,\eta_n+W)=(\eta_{s+1}+W,\ldots,\eta_n+W)\boldsymbol{A}_3.\]</div>
 
     <div class="env thm" id="e47"><span class="env-name">推论5.9.</span>
       \(\det\mathcal A=\det\mathcal A|_W\cdot\det\tilde{\mathcal A}\)；\(\chi_{\mathcal A}=\chi_{\mathcal A|_W}\cdot\chi_{\tilde{\mathcal A}}\)。</div>
 
     <div class="env thm" id="e48"><span class="env-name">命题5.10.</span>
       \(V\) 能写成 \(\mathcal A\)-不变子空间的直和 \(V=W_1\oplus\cdots\oplus W_s\) 当且仅当（取 \(\eta_{k_{i-1}+1},\ldots,\eta_{k_i}\) 为 \(W_i\) 的一组基，其中 \(k_0=0&lt;k_1&lt;\cdots&lt;k_s=n\)）
-      \[\begin{aligned}
-      \mathcal{A}(&amp;\underbrace{\eta_1,\ldots,\eta_{k_1}}_{\text{\(W_1\) 的基}},\cdots,\underbrace{\eta_{k_{s-1}+1},\ldots,\eta_{k_s}}_{\text{\(W_s\) 的基}})\\
-      &amp;=(\eta_1,\ldots,\eta_n)\begin{pmatrix}
-          \boldsymbol{A}_1\\
-          &amp;\ddots\\
-          &amp;&amp;\boldsymbol{A}_s
-      \end{pmatrix}.
-      \end{aligned}\]</div>
+      \[\mathcal{A}(\underbrace{\eta_1,\ldots,\eta_{k_1}}_{\text{\(W_1\) 的基}},\cdots,\underbrace{\eta_{k_{s-1}+1},\ldots,\eta_{k_s}}_{\text{\(W_s\) 的基}}) =(\eta_1,\ldots,\eta_n)\begin{pmatrix} \boldsymbol{A}_1\\ &amp;\ddots\\ &amp;&amp;\boldsymbol{A}_s \end{pmatrix}.\]</div>
 
     <div class="env thm" id="e49"><span class="env-name">引理5.11.</span>
       设 \(f(x)=f_1(x)f_2(x)\in\mathbb{F}[x]\)，且 \((f_1,f_2)=1\)，则对任意 \(\mathcal A\in\operatorname{End}(V)\) 有不变子空间的分解
@@ -363,10 +353,7 @@
     <div class="proof">
       
       不失一般性，可将基域 \(\mathbb{F}\) 扩张到某个代数闭域，此时 \(\mathcal A\) 有特征值 \(\lambda_1\)，对应一个特征向量 \(\eta_1\)。对维数 \(n\) 用数学归纳法，奠基显然。假设结论在小于 \(n\) 时都成立，那么注意 \(W=\operatorname{span}\{\eta_1\}\) 是 \(\mathcal A\)-不变子空间，结合归纳假设，\(\chi_{\mathcal A|_W}\) 与 \(\chi_{\tilde{\mathcal A}}\) 就分别是 \(\mathcal A|_W\) 与 \(\tilde{\mathcal A}\) 的零化多项式。因此对任意 \(\alpha\in V\)，\(\chi_{\tilde{\mathcal A}}(\mathcal A)(\alpha)\in W\)，从而
-      \[\begin{aligned}
-      \chi_{\mathcal A}(\mathcal A)(\alpha)&amp;=\Bigl(\chi_{\mathcal A|_W}(\mathcal A)\cdot \chi_{\tilde{\mathcal A}}(\mathcal A)\Bigr)(\alpha)\\
-      &amp;=\chi_{\mathcal A|_W}(\mathcal A|_W)\Bigl(\chi_{\tilde{\mathcal A}}(\mathcal A)(\alpha)\Bigr)=0,
-      \end{aligned}\]
+      \[\chi_{\mathcal A}(\mathcal A)(\alpha)=\Bigl(\chi_{\mathcal A|_W}(\mathcal A)\cdot \chi_{\tilde{\mathcal A}}(\mathcal A)\Bigr)(\alpha) =\chi_{\mathcal A|_W}(\mathcal A|_W)\Bigl(\chi_{\tilde{\mathcal A}}(\mathcal A)(\alpha)\Bigr)=0,\]
       于是 \(\chi_{\mathcal A}(\mathcal A)=0\)，得证。
       <span class="qed">∎</span></div>
 
@@ -417,19 +404,13 @@
 
     <div class="env thm" id="e64"><span class="env-name">命题6.6.</span>
       根子空间
-      \[\begin{aligned}
-      \ker(\lambda\operatorname{id}-\mathcal A)^k&amp;=\ker(\lambda\operatorname{id}-\mathcal A)^\ell\\
-      &amp;=\ker(\lambda\operatorname{id}-\mathcal A)^t=\bigcup_{i\geqslant 0}\ker(\lambda\operatorname{id}-\mathcal A)^i,
-      \end{aligned}\]
+      \[\ker(\lambda\operatorname{id}-\mathcal A)^k=\ker(\lambda\operatorname{id}-\mathcal A)^\ell =\ker(\lambda\operatorname{id}-\mathcal A)^t=\bigcup_{i\geqslant 0}\ker(\lambda\operatorname{id}-\mathcal A)^i,\]
       其中 \(k\) 是 \(\lambda\) 的代数重数，\(\ell\) 是 \(\lambda\) 在 \(\mathcal A\) 的极小多项式中的重数，\(t\) 是充分大的整数。</div>
 
     <div class="proof">
       
       先证明第一个等号。注意
-      \[\begin{aligned}
-      \bigoplus_{i}\ker(\lambda_i\operatorname{id}-\mathcal A)^{\ell_i}&amp;=\ker m_{\mathcal A}(\mathcal A)=V\\
-      &amp;=\ker \chi_{\mathcal A}(\mathcal A)=\bigoplus_{i}\ker(\lambda_i\operatorname{id}-\mathcal A)^{k_i}
-      \end{aligned}\]
+      \[\bigoplus_{i}\ker(\lambda_i\operatorname{id}-\mathcal A)^{\ell_i}=\ker m_{\mathcal A}(\mathcal A)=V =\ker \chi_{\mathcal A}(\mathcal A)=\bigoplus_{i}\ker(\lambda_i\operatorname{id}-\mathcal A)^{k_i}\]
       结合 \(\ker(\lambda_i\operatorname{id}-\mathcal A)^{\ell_i}\subseteq \ker(\lambda_i\operatorname{id}-\mathcal A)^{k_i}\) 总成立，因此包含关系的等号总是取到，第一个等号得证。同理可以证明其余两个等式。
       <span class="qed">∎</span></div>
 
@@ -484,10 +465,7 @@
           &amp;&amp;\lambda_s\boldsymbol{I}_{k_s}
       \end{pmatrix},\]
       其中 \(\lambda_1,\ldots,\lambda_s\) 两两不同。因此无重根的多项式 \((\lambda-\lambda_1)\cdots(\lambda-\lambda_s)\) 零化 \(\mathcal A\)。<p>\((\Leftarrow)\) 设 \(m_{\boldsymbol{A}}=(\lambda-\lambda_1)\cdots(\lambda-\lambda_s)\)，其中 \(\lambda_1,\ldots,\lambda_s\) 是 \(\mathcal A\) 的所有两两不同的特征值。则
-      \[\begin{aligned}
-      V&amp;=\ker m_{\mathcal A}(\mathcal A)\\
-      &amp;=\ker(\mathcal A-\lambda_1\operatorname{id})\oplus\cdots\oplus\ker(\mathcal A-\lambda_s\operatorname{id})
-      \end{aligned}\]
+      \[V=\ker m_{\mathcal A}(\mathcal A) =\ker(\mathcal A-\lambda_1\operatorname{id})\oplus\cdots\oplus\ker(\mathcal A-\lambda_s\operatorname{id})\]
       是特征子空间的直和，因此 \(\mathcal A\) 可对角化。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e69"><span class="env-name">推论6.11.</span>
@@ -557,10 +535,7 @@
       \[\mathcal A\left(\sum_{i=1}^sc_i\mathcal A^{k_i-1}(\alpha_i)\right)=0,\]
       即 \(\sum_{i=1}^sc_i\mathcal A^{k_i-1}(\alpha_i)\in\ker\mathcal A=W\)，于是在商空间 \(V/W\) 中 \(\sum_{i=1}^sc_i(\mathcal A^{k_i-1}(\alpha_i)+W)=0\)；
       但诸 \(\tilde{\mathcal A}^{k_i-1}(\alpha_i+W)\) 线性无关，因此诸 \(c_i=0\)，这也证明了诸 \(\beta_i\ne 0\)。把 \(\beta_1,\ldots,\beta_s\) 扩充为 \(W\) 的一组基 \(\beta_1,\ldots,\beta_t\)，则 \(t\) 是特征子空间的维数。断言 \(V\) 是 \(\mathcal A\)-循环子空间的直和
-      \[\begin{aligned}
-      V=\bigoplus_{i=1}^s\operatorname{span}\{\mathcal A^{k_i}(\alpha_i),\mathcal A^{k_i-1}(\alpha_i),\ldots,\alpha_i\}\\
-      \oplus\bigoplus_{i=s+1}^t\operatorname{span}\{\beta_{i}\}.
-      \end{aligned}\]
+      \[V=\bigoplus_{i=1}^s\operatorname{span}\{\mathcal A^{k_i}(\alpha_i),\mathcal A^{k_i-1}(\alpha_i),\ldots,\alpha_i\} \oplus\bigoplus_{i=s+1}^t\operatorname{span}\{\beta_{i}\}.\]
       显然所有子空间都是 \(\mathcal A\)-循环子空间。首先，归纳假设给出线性无关的向量组
       \[\mathcal A^{k_1-1}(\alpha_1),\ldots,\alpha_1,\quad \ldots,\quad \mathcal A^{k_s-1}(\alpha_s),\ldots,\alpha_s,\]
       因此出现的一系列向量确实无关。生成是明显的。我们完成了证明。<span class="qed">∎</span></div>
@@ -715,10 +690,7 @@
       
       \((\Rightarrow)\) 明显，下面考虑 \((\Leftarrow)\) 的部分。设 \(\lambda\boldsymbol{I}-\boldsymbol{B}=\boldsymbol{P}(\lambda)(\lambda\boldsymbol{I}-\boldsymbol{A})\boldsymbol{Q}(\lambda)\)，即
       \[\boldsymbol{P}^{-1}(\lambda)(\lambda\boldsymbol{I}-\boldsymbol{B})=(\lambda\boldsymbol{I}-\boldsymbol{A})\boldsymbol{Q}(\lambda),\] 其中 \(\boldsymbol{P}(\lambda),\boldsymbol{Q}(\lambda)\in\operatorname{GL}_n(\mathbb{F}[x])\)。利用带余除法可设
-      \[\begin{aligned}
-      \boldsymbol{Q}(\lambda)&amp;=\boldsymbol{H}_1(\lambda)(\lambda\boldsymbol{I}-\boldsymbol{B})+\boldsymbol{T}_1,\\
-      \boldsymbol{P}(\lambda)&amp;=(\lambda\boldsymbol{I}-\boldsymbol{B})\boldsymbol{H}_2(\lambda)+\boldsymbol{T}_2,
-      \end{aligned}\]
+      \[\boldsymbol{Q}(\lambda)=\boldsymbol{H}_1(\lambda)(\lambda\boldsymbol{I}-\boldsymbol{B})+\boldsymbol{T}_1, \boldsymbol{P}(\lambda)=(\lambda\boldsymbol{I}-\boldsymbol{B})\boldsymbol{H}_2(\lambda)+\boldsymbol{T}_2,\]
       其中 \(\boldsymbol{H}_1(\lambda),\boldsymbol{H}_2(\lambda)\in\mathrm{M}_n(\mathbb{F}[x])\)，\(\boldsymbol{T}_1,\boldsymbol{T}_2\in\mathrm{M}_n(\mathbb{F})\)。因此
       \[\underbrace{\bigl[\boldsymbol{P}(\lambda)^{-1}-(\lambda\boldsymbol{I}-\boldsymbol{A})\boldsymbol{H}_1(\lambda)\bigr]}_{:=\boldsymbol{S}(\lambda)}(\lambda\boldsymbol{I}-\boldsymbol{B})=(\lambda\boldsymbol{I}-\boldsymbol{A})\boldsymbol{T}_1,\]
       比较两边次数就知 \(\deg\boldsymbol{S}(\lambda)=0\)，以后记为 \(\boldsymbol{S}\)。于是
@@ -729,10 +701,7 @@
       &amp;=\boldsymbol{T}_2\boldsymbol{S}+(\lambda\boldsymbol{I}-\boldsymbol{B})\bigl[\boldsymbol{H}_2(\lambda)\boldsymbol{S}+\boldsymbol{Q}(\lambda)^{-1}\boldsymbol{H}_1(\lambda)\bigr].
       \end{aligned}\]
       比较两边次数就知右边第二项必须为零，从而 \(\boldsymbol{I}=\boldsymbol{T}_2\boldsymbol{S}\)，进而 \(\boldsymbol{S}\) 可逆。所以
-      \[\begin{aligned}
-      \lambda\boldsymbol{I}-\boldsymbol{B}&amp;=\boldsymbol{S}^{-1}(\lambda\boldsymbol{I}-\boldsymbol{A})\boldsymbol{T}_1\\
-      &amp;=\lambda\boldsymbol{S}^{-1}\boldsymbol{T}_1-\boldsymbol{S}^{-1}\boldsymbol{A}\boldsymbol{T}_1,
-      \end{aligned}\]
+      \[\lambda\boldsymbol{I}-\boldsymbol{B}=\boldsymbol{S}^{-1}(\lambda\boldsymbol{I}-\boldsymbol{A})\boldsymbol{T}_1 =\lambda\boldsymbol{S}^{-1}\boldsymbol{T}_1-\boldsymbol{S}^{-1}\boldsymbol{A}\boldsymbol{T}_1,\]
       比较系数就有 \(\boldsymbol{I}=\boldsymbol{S}^{-1}\boldsymbol{T}_1\)，\(\boldsymbol{B}=\boldsymbol{S}^{-1}\boldsymbol{AT}_1\)，从而 \(\boldsymbol{B}=\boldsymbol{S}^{-1}\boldsymbol{AS}\)。
       <span class="qed">∎</span></div>
 

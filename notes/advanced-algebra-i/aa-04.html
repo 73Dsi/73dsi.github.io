@@ -692,7 +692,7 @@
       \[\mathcal A(\eta_1,\ldots,\eta_n)=(\xi_1,\ldots,\xi_m) \boldsymbol{A},\quad\mathcal B(\eta_1,\ldots,\eta_n)=(\xi_1,\ldots,\xi_m) \boldsymbol{B},
       \]
       则线性变换的运算与矩阵的运算间有关系
-      \[\begin{aligned}(\mathcal A+\mathcal B)(\eta_1,\ldots,\eta_n)&=(\xi_1,\ldots,\xi_m) (\boldsymbol A+\boldsymbol B),\\ (k\mathcal A)(\eta_1,\ldots,\eta_n)&=(\xi_1,\ldots,\xi_m) (k\boldsymbol A).\end{aligned}\]</div>
+      \[(\mathcal A+\mathcal B)(\eta_1,\ldots,\eta_n)=(\xi_1,\ldots,\xi_m) (\boldsymbol A+\boldsymbol B), (k\mathcal A)(\eta_1,\ldots,\eta_n)=(\xi_1,\ldots,\xi_m) (k\boldsymbol A).\]</div>
 
     <div class="env thm" id="e61"><span class="env-name">推论7.15.</span>
       \(\mathrm{M}_{m\times n}(\mathbb{F})\) 在加法和数乘下构成一个 \(\mathbb{F}\)-线性空间，称为<em>全矩阵空间</em>。</div>
@@ -728,7 +728,7 @@
     <div class="proof">
       
       考虑
-      \[\begin{aligned}(\mathcal A\circ\mathcal B)(\eta_j)&=\mathcal A\left(\sum_{k=1}^m b_{kj}\xi_k\right)=\sum_{k=1}^m b_{kj}\mathcal{A}(\xi_k)\\&=\sum_{k=1}^m b_{kj}\left(\sum_{i=1}^l a_{ik}\zeta_i\right)=\sum_{i=1}^l\sum_{k=1}^m a_{ik}b_{kj}\zeta_i,\end{aligned}\]
+      \[(\mathcal A\circ\mathcal B)(\eta_j)=\mathcal A\left(\sum_{k=1}^m b_{kj}\xi_k\right)=\sum_{k=1}^m b_{kj}\mathcal{A}(\xi_k) =\sum_{k=1}^m b_{kj}\left(\sum_{i=1}^l a_{ik}\zeta_i\right)=\sum_{i=1}^l\sum_{k=1}^m a_{ik}b_{kj}\zeta_i,\]
       那么 \(\boldsymbol A\boldsymbol B\) 的 \((i,j)\) 号元素为 \(a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{im}b_{mj}\)，得证。
       <span class="qed">∎</span></div>
 
@@ -797,7 +797,7 @@
       \end{array}\right),
       \]
       因此乘法一般不交换；加法零元为 \(\operatorname{diag}(0,\ldots,0)\)，记为 \(\boldsymbol{O}_n\)；最后验证分配律
-      \[\begin{aligned}(\boldsymbol{A}+\boldsymbol{B})\boldsymbol{C}&=(a_{ij}+b_{ij})(c_{ij})=\left(\sum_k(a_{ik}+b_{ik})c_{kj}\right)\\&=\left(\sum_ka_{ik}c_{kj}\right)+\left(\sum_kb_{ik}c_{kj}\right)=\boldsymbol{AC}+\boldsymbol{BC},\end{aligned}\]
+      \[(\boldsymbol{A}+\boldsymbol{B})\boldsymbol{C}=(a_{ij}+b_{ij})(c_{ij})=\left(\sum_k(a_{ik}+b_{ik})c_{kj}\right) =\left(\sum_ka_{ik}c_{kj}\right)+\left(\sum_kb_{ik}c_{kj}\right)=\boldsymbol{AC}+\boldsymbol{BC},\]
       另一边同理。
       <span class="qed">∎</span></div>
 
@@ -847,16 +847,16 @@
       设 \(\boldsymbol{A}=(a_{ij})_{m\times n}\)、\(\boldsymbol{B}=(b_{ij})_{n\times m}\)，则
       \[\begin{aligned}|\boldsymbol{AB}|&=\begin{cases}
       0,&amp;m&gt;n,\\
-      \begin{aligned}\sum_{1\leqslant j_1&lt;\cdots&lt;j_m\leqslant n}&amp;\boldsymbol A
+      \sum_{1\leqslant j_1&lt;\cdots&lt;j_m\leqslant n}\boldsymbol A
       \left(\begin{array}{cccc}
       1&amp;2&amp;\cdots&amp;m \\
       j_1&amp;j_2&amp;\cdots&amp;j_m
-      \end{array}\right)\\
-      &amp;\boldsymbol B
+      \end{array}\right)
+      \boldsymbol B
       \left(\begin{array}{cccc}
       j_1&amp;j_2&amp;\cdots&amp;j_m\\
       1&amp;2&amp;\cdots&amp;m
-      \end{array}\right),\end{aligned}&amp;m\leqslant n.
+      \end{array}\right),&amp;m\leqslant n.
       \end{cases}\end{aligned}\]
       </div>
 
@@ -920,7 +920,7 @@
          &amp;&amp;&amp;&amp;1\\
          &amp;&amp;&amp;&amp;&amp;\ddots\\
          &amp;&amp;&amp;&amp;&amp;&amp;1
-      \end{array}\right)\\ \left(\begin{array}{ccccccc}
+      \end{array}\right)\left(\begin{array}{ccccccc}
         1&amp;  \\
          &amp;\ddots\\
          &amp;&amp;1&amp;\cdots&amp;k\\
@@ -1104,10 +1104,7 @@
     <div class="proof">
       
       先找到 \(E\) 的一组基 \(\alpha_1,\ldots,\alpha_n\)。不难验证以下操作递归地将它们正交化：
-      \[\begin{aligned}
-      \beta_1=\alpha_1,\quad &amp;\beta_2=\alpha_2-\cos\langle\alpha_1,\alpha_2\rangle\frac{|\alpha_2|}{|\alpha_1|}\alpha_1=\alpha_2-\frac{(\beta_1,\alpha_2)}{(\beta_1,\beta_1)}\beta_1,\\
-      &amp;\beta_k=\alpha_k-\sum_{i=1}^{k-1}\frac{(\beta_i,\alpha_k)}{(\beta_i,\beta_i)}\beta_i.
-      \end{aligned}\]
+      \[\beta_1=\alpha_1,\quad \beta_2=\alpha_2-\cos\langle\alpha_1,\alpha_2\rangle\frac{|\alpha_2|}{|\alpha_1|}\alpha_1=\alpha_2-\frac{(\beta_1,\alpha_2)}{(\beta_1,\beta_1)}\beta_1, \beta_k=\alpha_k-\sum_{i=1}^{k-1}\frac{(\beta_i,\alpha_k)}{(\beta_i,\beta_i)}\beta_i.\]
       最后将其标准化：\(\eta_i=\beta_i/|\beta_i|\)，就得到了一组标准正交基 \(\eta_1,\ldots,\eta_n\)。
       <span class="qed">∎</span></div>
 

@@ -208,7 +208,7 @@
 
   <p>Taking \(R = \operatorname{End}(V)\) with \(V\) a finite-dimensional \(F\)-vector space, this says:</p>
 
-  <table style="margin:0.8em auto;text-align:center">
+  <table class="fig" style="margin:0.8em auto;text-align:center">
     <tbody>
       <tr><td style="padding:2px 14px;text-align:left">representations of \(G\)</td><td style="padding:2px 8px">\(\longleftrightarrow\)</td><td style="padding:2px 14px;text-align:left">left \(F[G]\)-modules</td></tr>
       <tr><td style="padding:2px 14px;text-align:left">morphisms</td><td style="padding:2px 8px">\(\longleftrightarrow\)</td><td style="padding:2px 14px;text-align:left">module homomorphisms</td></tr>
@@ -484,7 +484,7 @@
   <div class="env ex" id="e29"><span class="env-name">2.9. Example (Character table of \(S_3\)).</span>
     Let \(G = S_3\) and \(V = V_1 \oplus V_{\mathrm{std}}\). The conjugacy classes are
     \(\{1\}\), the three transpositions, and the two \(3\)-cycles.
-    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+    <table class="fig" style="border-collapse:collapse;margin:0.8em auto;text-align:center">
       <tbody>
         <tr>
           <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
@@ -668,12 +668,7 @@
       <span class="env-name">Proof.</span> Write \(|G| = \sum_i n_i^{2}\) with \(n_i = \dim V_i\) over \(\mathrm{Irr}(G)\) and let \(r\) be
     the number of conjugacy classes. Then
     \[
-      \begin{aligned}
-        n_i = 1\ \ \forall i
-        &\iff r = \sum_{i=1}^{s} n_i^{2} = |G| \\
-        &\iff \text{every conjugacy class is a single element} \\
-        &\iff G \text{ abelian},
-      \end{aligned}
+      n_i = 1\ \ \forall i \iff r = \sum_{i=1}^{s} n_i^{2} = |G| \iff \text{every conjugacy class is a single element} \iff G \text{ abelian},
     \]
     where the first equivalence uses \(r = s = \sum_i n_i^{2}\) (both sides equal the
     number \(\#\mathrm{Irr}(G)\)) and the second that \(r = |G|\) forces every conjugacy class
@@ -734,7 +729,7 @@
     \]
     The conjugacy classes are \(\{1\}\), \(\{-1\}\), \(\{\pm i\}\), \(\{\pm j\}\),
     \(\{\pm k\}\).
-    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+    <table class="fig" style="border-collapse:collapse;margin:0.8em auto;text-align:center">
       <tbody>
         <tr>
           <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
@@ -809,13 +804,7 @@
       composition factors \(W_i\).
     <p><strong>Step II (matrix algebra decomposition).</strong>
       \[
-        \begin{aligned}
-          \operatorname{End}_{G}\bigl(\mathbb{C}[G]\bigr)
-          &\simeq \operatorname{End}_{G}\Bigl(\bigoplus_{i=1}^{s} W_i^{n_i}\Bigr)
-          \overset{\text{(Schur)}}{\simeq} \prod_{i=1}^{s} \operatorname{End}_{G}\bigl(W_i^{n_i}\bigr) \\
-          &\simeq \prod_{i=1}^{s} \mathrm{M}_{n_i}\bigl(\operatorname{End}_{G}(W_i)\bigr)
-          \overset{\text{(Schur)}}{\simeq} \prod_{i=1}^{s} \mathrm{M}_{n_i}(\mathbb{C}).
-        \end{aligned}
+        \operatorname{End}_{G}\bigl(\mathbb{C}[G]\bigr) \simeq \operatorname{End}_{G}\Bigl(\bigoplus_{i=1}^{s} W_i^{n_i}\Bigr) \overset{\text{(Schur)}}{\simeq} \prod_{i=1}^{s} \operatorname{End}_{G}\bigl(W_i^{n_i}\bigr) \simeq \prod_{i=1}^{s} \mathrm{M}_{n_i}\bigl(\operatorname{End}_{G}(W_i)\bigr) \overset{\text{(Schur)}}{\simeq} \prod_{i=1}^{s} \mathrm{M}_{n_i}(\mathbb{C}).
       \]
       Since \(\operatorname{End}_G(\mathbb{C}[G]) \simeq \mathbb{C}[G]^{\mathrm{op}}\) and
       \(\mathbb{C}[G]^{\mathrm{op}} \simeq \mathbb{C}[G]\) via \(g \mapsto g^{-1}\), one obtains
@@ -837,11 +826,7 @@
       \]
       hence
       \[
-        \begin{aligned}
-          Z(\mathbb{C}[G]) &= \Bigl\{ \sum_g a_g g : a_{g} = a_{hgh^{-1}} \ \forall h\Bigr\} \\
-          &= \operatorname{span}_{\mathbb{C}}\Bigl\{ e_C = \sum_{g\in C} g : C
-          \text{ a conjugacy class}\Bigr\},
-        \end{aligned}
+        Z(\mathbb{C}[G]) = \Bigl\{ \sum_g a_g g : a_{g} = a_{hgh^{-1}} \ \forall h\Bigr\} = \operatorname{span}_{\mathbb{C}}\Bigl\{ e_C = \sum_{g\in C} g : C \text{ a conjugacy class}\Bigr\},
       \]
       and the \(e_C\) are linearly independent (their supports are disjoint). Taking
       dimensions,
@@ -998,14 +983,7 @@
     \]
     Then \(H\) acts trivially on \(V^{\otimes m}\), so \(V^{\otimes m}\) becomes an
     irreducible representation of \(G^{m}/H\). Since \(|H| = |Z(G)|^{m-1}\), <a href="#e45">Theorem 4.1</a> applied to \(G^{m}/H\) gives
-    \[
-      \begin{gathered}
-        \dim V^{\otimes m} \ \Big|\ \frac{|G|^{m}}{|H|}
-        = \frac{|G|^{m}}{|Z(G)|^{m-1}}, \\
-        (\dim V)^{m} \ \Big|\ \frac{|G|^{m}}{|Z(G)|^{m-1}}
-        \quad \text{for all } m \in \mathbb{Z}_{+} .
-      \end{gathered}
-    \]
+    \[\dim V^{\otimes m} \ \Big|\ \frac{|G|^{m}}{|H|} = \frac{|G|^{m}}{|Z(G)|^{m-1}}, (\dim V)^{m} \ \Big|\ \frac{|G|^{m}}{|Z(G)|^{m-1}} \quad \text{for all } m \in \mathbb{Z}_{+} .\]
     Hence, writing \(z = |Z(G)|\) and \(a = |G|/\dim V\),
     \[
       \Bigl(\frac{a}{z}\Bigr)^{m} \in \frac{1}{z}\,\mathbb{Z}
@@ -1218,15 +1196,7 @@
     \(\operatorname{Ind}_{A_3}^{S_3}\zeta_1 = \mathbb{C} e \oplus \mathbb{C}\,(12)\otimes e\), where
     \(\zeta_i \colon \mathbb{Z}/3\mathbb{Z} \to \mathbb{C}^{\times}\), \(1 \mapsto \zeta_3^{i}\). With respect to
     the basis \((e, (12)\otimes e)\) the generators act by
-    \[
-      \begin{aligned}
-        (12) \longmapsto
-        \begin{pmatrix} 0 & 1\\ 1 & 0\end{pmatrix}, \\
-        (123) \longmapsto
-        \begin{pmatrix} \zeta_3 & 0\\ 0 & \zeta_3^{2}\end{pmatrix}
-        \qquad\bigl((12)^{2} = 1,\ (123)(12) = (12)(132)\bigr),
-      \end{aligned}
-    \]
+    \[(12) \longmapsto \begin{pmatrix} 0 & 1\\ 1 & 0\end{pmatrix}, (123) \longmapsto \begin{pmatrix} \zeta_3 & 0\\ 0 & \zeta_3^{2}\end{pmatrix} \qquad\bigl((12)^{2} = 1,\ (123)(12) = (12)(132)\bigr),\]
     so that
     \[
       \chi(1) = 2,\qquad \chi(12) = 0,\qquad \chi(123) = -1,
@@ -1263,15 +1233,7 @@
   <div class="proof">
       <span class="env-name">Proof.</span> Both statements are special cases of the adjunction between extension and
     restriction of scalars “from module theory”.<p>(1)
-      \[
-        \begin{gathered}
-          \operatorname{Hom}_G\bigl(\mathbb{C}[G]\otimes_{\mathbb{C}[H]} W,\, V\bigr)
-          \;\simeq\; \operatorname{Hom}_H\bigl(W,\, V\bigr),\\
-          f \longmapsto \bigl[w \mapsto f(1\otimes w)\bigr],
-          \qquad
-          \bigl[g \otimes w \mapsto g\,\varphi(w)\bigr] \;\longleftarrow\; \varphi .
-        \end{gathered}
-      \]
+      \[\operatorname{Hom}_G\bigl(\mathbb{C}[G]\otimes_{\mathbb{C}[H]} W,\, V\bigr) \;\simeq\; \operatorname{Hom}_H\bigl(W,\, V\bigr), f \longmapsto \bigl[w \mapsto f(1\otimes w)\bigr], \qquad \bigl[g \otimes w \mapsto g\,\varphi(w)\bigr] \;\longleftarrow\; \varphi .\]
     <p>(2)
       \[
         \begin{gathered}
@@ -1457,7 +1419,7 @@
       \]
       Hence the number of \(2\)-dimensional irreducibles is
       \(m + 3 - 4 = m - 1\).</p>
-    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+    <table class="fig" style="border-collapse:collapse;margin:0.8em auto;text-align:center">
       <tbody>
         <tr>
           <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
@@ -1547,7 +1509,7 @@
         \psi_i(s) = 0 .
       \]</p>
     <p>The character table of the \(2\)-dimensional irreducibles is therefore</p>
-    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+    <table class="fig" style="border-collapse:collapse;margin:0.8em auto;text-align:center">
       <tbody>
         <tr>
           <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
@@ -1617,14 +1579,7 @@
       <span class="env-name">Proof.</span> Let \(V \in \mathrm{Irr}(G)\). Induct on \(|G|\) and assume \(\ker \rho_V = 1\).<p>If \(G\) is abelian, \(\checkmark\). If \(G\) is nonabelian, by <a href="#e77">Lemma 6.8</a> there is an abelian normal subgroup
       \(A \trianglelefteq G\) with \(A > Z(G)\) (if \(G = D_n\) one may take \(A = C_n\)).
     <p>Write
-      \[
-        \begin{gathered}
-          V|_A = \bigoplus_{i=1}^{s} V_{\varphi_i},
-          \qquad
-          \varphi_i \text{ a $1$-dimensional rep.\ of } A, \\
-          V_{\varphi_i} = \{v \in V \;:\; a(v) = \varphi_i(a)v\ \ \forall a \in A\}.
-        \end{gathered}
-      \]
+      \[V|_A = \bigoplus_{i=1}^{s} V_{\varphi_i}, \qquad \varphi_i \text{ a $1$-dimensional rep.\ of } A, V_{\varphi_i} = \{v \in V \;:\; a(v) = \varphi_i(a)v\ \ \forall a \in A\}.\]
     <p><strong>Claim 1: \(s \ge 2\).</strong> If \(s = 1\), then
       \(V|_A \simeq \varphi_1^{\oplus n}\), so \(\rho(a)\) is a scalar for every \(a\in A\),
       i.e. \(\rho(A) \subseteq Z(\rho(G))\); since \(\rho\) is injective, \(A \subseteq Z(G)\)
@@ -1810,16 +1765,7 @@
       V_{\mathrm{std}} = \{a e_1 + b e_2 + c e_3 \;:\; a+b+c = 0\}.
     \]
     Then \(V_1 \subseteq V_{\mathrm{std}}\) and
-    \[
-      \begin{gathered}
-        V_{\mathrm{std}} / V_1 \simeq \mathrm{sgn},
-        \qquad
-        V_{\mathrm{std}} = (\mathbf{1} - \mathrm{sgn}), \\
-        V_{\mathrm{perm}}/V_{\mathrm{std}} \simeq \mathbf{1},
-        \qquad
-        V_{\mathrm{perm}} = (\mathbf{1} - \mathrm{sgn} - \mathbf{1}),
-      \end{gathered}
-    \]
+    \[V_{\mathrm{std}} / V_1 \simeq \mathrm{sgn}, \qquad V_{\mathrm{std}} = (\mathbf{1} - \mathrm{sgn}), V_{\mathrm{perm}}/V_{\mathrm{std}} \simeq \mathbf{1}, \qquad V_{\mathrm{perm}} = (\mathbf{1} - \mathrm{sgn} - \mathbf{1}),\]
     where “\((-)\)” denotes a composition series. Moreover
     \[
       F[S_3] = \operatorname{Ind}_1^{S_3}\mathbf{1}
@@ -1938,13 +1884,7 @@
     \]
     then apply \(\operatorname{Hom}_G(F[G], -)\) and compare dimensions:
     \[
-      \begin{aligned}
-        \operatorname{Hom}_G\bigl(F[G], W\bigr)
-        &\simeq \bigoplus_{V} \operatorname{Hom}_G\bigl(P(V), W\bigr)^{\oplus m_V} \\
-        &\ \overset{\text{(Fact 8.9)}}{\simeq}\
-          \bigoplus_{V} \operatorname{Hom}_G(V,W)^{\oplus m_V} \\
-        &\ \overset{\text{(Schur)}}{\simeq}\ F^{\oplus m_W}.
-      \end{aligned}
+      \operatorname{Hom}_G\bigl(F[G], W\bigr) \simeq \bigoplus_{V} \operatorname{Hom}_G\bigl(P(V), W\bigr)^{\oplus m_V} \ \overset{\text{(Fact 8.9)}}{\simeq}\ \bigoplus_{V} \operatorname{Hom}_G(V,W)^{\oplus m_V} \ \overset{\text{(Schur)}}{\simeq}\ F^{\oplus m_W}.
     \]
     But \(\operatorname{Hom}_G(F[G],W) \simeq W\), whose dimension is \(\dim W\); hence \(m_W = \dim W\).
    <span class="qed">∎</span></div>
@@ -2178,21 +2118,12 @@
     (1) Let \(V \in \mathrm{Irr}_K(G)\) and \(W \in \mathrm{Irr}_k(G)\). The entry \(E_{VW}\) is the
     multiplicity of \(V\) in \(e(P(W)) = [K\otimes_A\widetilde{P}(W)]\), so
     \[
-      \begin{aligned}
-        E_{VW} = [V : e(P(W))]
-        &= \dim_K\operatorname{Hom}_K\bigl(V,\, K\otimes_A\widetilde{P}(W)\bigr) \\
-        &= \dim_A\operatorname{Hom}_A\bigl(V^{\circ},\,\widetilde{P}(W)\bigr) .
-      \end{aligned}
+      E_{VW} = [V : e(P(W))] = \dim_K\operatorname{Hom}_K\bigl(V,\, K\otimes_A\widetilde{P}(W)\bigr) = \dim_A\operatorname{Hom}_A\bigl(V^{\circ},\,\widetilde{P}(W)\bigr) .
     \]
     Both \(V^{\circ}\) and \(\widetilde{P}(W)\) are \(A\)-free, so reducing modulo
     \(\mathfrak{m}\) is exact on these Hom-spaces:
     \[
-      \begin{aligned}
-        E_{VW}
-        &= \dim_k\operatorname{Hom}_k\bigl(V^{\circ}/\mathfrak{m}V^{\circ},\,
-          \widetilde{P}(W)/\mathfrak{m}\widetilde{P}(W)\bigr) \\
-        &= \dim_k\operatorname{Hom}_k\bigl(d(V),\, P(W)\bigr) = D_{WV} ,
-      \end{aligned}
+      E_{VW} = \dim_k\operatorname{Hom}_k\bigl(V^{\circ}/\mathfrak{m}V^{\circ},\, \widetilde{P}(W)/\mathfrak{m}\widetilde{P}(W)\bigr) = \dim_k\operatorname{Hom}_k\bigl(d(V),\, P(W)\bigr) = D_{WV} ,
     \]
     the last equality holding because \(P(W)\) is the projective cover of \(W\), so
     \(\dim_k\operatorname{Hom}_k(X,P(W))\) is the multiplicity of \(W\) in \(X\). Hence \(E = D^{T}\),
@@ -2218,7 +2149,7 @@
       \qquad
       P(\mathrm{sgn}) = V_{\mathrm{perm}}^{K}\otimes V_{\mathrm{sgn}}^{K} \xrightarrow{\ e\ } V_{\mathrm{perm}}^{K} \otimes V_{\mathrm{sgn}}^{K} .
     \]
-    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+    <table class="fig" style="border-collapse:collapse;margin:0.8em auto;text-align:center">
       <tbody>
         <tr>
           <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
@@ -2241,7 +2172,7 @@
       </tbody>
     </table>
     <p>\(G = C_p\), \(k = \mathbb{F}_p\): \(P(\mathbf{1}) = k[G] \xrightarrow{\ e\ } K[G]\),
-    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+    <table class="fig" style="border-collapse:collapse;margin:0.8em auto;text-align:center">
       <tbody>
         <tr>
           <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
@@ -2264,14 +2195,7 @@
   </div>
 
   <div class="env def" id="e117"><span class="env-name">9.4. Definition.</span>
-    \[
-      \begin{gathered}
-        G_{\mathrm{reg}} = \{x \in G : p \nmid \operatorname{ord}(x)\}
-        \qquad\text{“regular elements”},\\
-        G_{\mathrm{sing}} = \{x \in G : p \mid \operatorname{ord}(x)\}
-        \qquad\text{“singular elements”}.
-      \end{gathered}
-    \]
+    \[G_{\mathrm{reg}} = \{x \in G : p \nmid \operatorname{ord}(x)\} \qquad\text{“regular elements”}, G_{\mathrm{sing}} = \{x \in G : p \mid \operatorname{ord}(x)\} \qquad\text{“singular elements”}.\]
   </div>
 
   <div class="env thm" id="e118"><span class="env-name">9.5. Proposition.</span>
@@ -2414,7 +2338,7 @@
 
   <div class="env ex" id="e126"><span class="env-name">9.13. Example (\(S_3\), \(\operatorname{char} k = 3\)).</span>
     The Brauer character table is
-    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+    <table class="fig" style="border-collapse:collapse;margin:0.8em auto;text-align:center">
       <tbody>
         <tr>
           <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
@@ -2438,7 +2362,7 @@
   <div class="env ex" id="e127"><span class="env-name">9.14. Example (\(C_p\), \(\operatorname{char} k = p\)).</span>
     The only \(p\)-regular element is \(1\) (every \(g \ne 1\) is singular), so the Brauer
     character table has a single column:
-    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+    <table class="fig" style="border-collapse:collapse;margin:0.8em auto;text-align:center">
       <tbody>
         <tr>
           <td style="padding:2px 7px;border-top:1px solid currentColor"></td>
@@ -2462,7 +2386,7 @@
       V_{\mathrm{std}}^{k} = \operatorname{Ind}_{V_4}^{A_4}\alpha \ (\dim 3,\ \alpha \text{ a nontrivial
       character of } V_4).
     \]
-    <table style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+    <table class="fig" style="border-collapse:collapse;margin:0.8em auto;text-align:center">
       <tbody>
         <tr>
           <td style="padding:2px 7px;border-top:1px solid currentColor"></td>

@@ -110,10 +110,7 @@
 
     <div class="env def" id="e8"><span class="env-name">定义1.8.</span>
       分别称
-      \[\begin{aligned}
-        \operatorname{rad}_Lf&:=\{\alpha\in V\mid f(\alpha,\beta)=0,\forall\beta\in V\},\\
-        \operatorname{rad}_Rf&:=\{\alpha\in V\mid f(\beta,\alpha)=0,\forall\beta\in V\}
-      \end{aligned}\]
+      \[\operatorname{rad}_Lf:=\{\alpha\in V\mid f(\alpha,\beta)=0,\forall\beta\in V\}, \operatorname{rad}_Rf:=\{\alpha\in V\mid f(\beta,\alpha)=0,\forall\beta\in V\}\]
       为 \(f\) 的<em>左根(left-radical)</em> 和<em>右根(right-radical)</em>。</div>
 
     <div class="env rem" id="e9"><span class="env-name">注记1.9.</span>
@@ -301,11 +298,7 @@ f(\alpha_n,\alpha_1)&amp;\cdots&amp;f(\alpha_n,\alpha_n)
 
     <div class="proof">
       <span class="env-name">证明.</span> 保持长度不变是显然的。先验证 \(\mathcal A(\alpha+\beta)=\mathcal A(\alpha)+\mathcal A(\beta)\)。这是因为
-      \[\begin{aligned}
-        |\mathcal A(\alpha+\beta)-\mathcal A(\alpha)-\mathcal A(\beta)|^2&=\bigl(\mathcal A(\alpha+\beta)-\mathcal A(\alpha)-\mathcal A(\beta),\\
-        &\mathcal A(\alpha+\beta)-\mathcal A(\alpha)-\mathcal A(\beta)\bigr)\\
-        &=0,
-      \end{aligned}\]
+      \[|\mathcal A(\alpha+\beta)-\mathcal A(\alpha)-\mathcal A(\beta)|^2=\bigl(\mathcal A(\alpha+\beta)-\mathcal A(\alpha)-\mathcal A(\beta), \mathcal A(\alpha+\beta)-\mathcal A(\alpha)-\mathcal A(\beta)\bigr) =0,\]
       其中最后一步展开立刻得到。类似地可以验证 \(\mathcal A(k\alpha)=k\mathcal A(\alpha)\)。<p>若 \(\alpha\in\ker\mathcal A\)，则 \(0=|\mathcal A(\alpha)|^2=(\alpha,\alpha)\)，从而 \(\ker\mathcal A=0\)，即 \(\mathcal A\) 是单射。<span class="qed">∎</span></div>
 
     <div class="env def" id="e36"><span class="env-name">定义4.7.</span>

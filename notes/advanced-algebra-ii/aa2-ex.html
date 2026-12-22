@@ -206,10 +206,7 @@
 
     <div class="proof">
       <span class="env-name">证明.</span> 取定 \(W\) 的一组基 \(\alpha_1, \ldots, \alpha_r\)。令矩阵 \(\boldsymbol{A}_{n\times r} := (\alpha_1, \ldots, \alpha_r)\)，由列满知 \(\operatorname{ker}\boldsymbol{A} = 0\)。<p>考虑左诱导映射
-      \[\begin{aligned}
-        L_{{\boldsymbol{A}}^{\intercal}}\colon k^n&\to k^r\\
-        v&\mapsto {({\alpha_1}^{\intercal}\cdot v,\ldots {\alpha_r}^{\intercal}\cdot v)}^{\intercal} .
-      \end{aligned}\]
+      \[L_{{\boldsymbol{A}}^{\intercal}}\colon k^n\to k^r v\mapsto {({\alpha_1}^{\intercal}\cdot v,\ldots {\alpha_r}^{\intercal}\cdot v)}^{\intercal} .\]
       容易验证 \(\operatorname{ker}{\boldsymbol{A}}^{\intercal} = W^\perp\), \(\operatorname{im}\boldsymbol{A} = W\)。由维数公式我们有
       \[n = \dim V = \dim \operatorname{ker}{\boldsymbol{A}}^{\intercal} + \dim \operatorname{im}{\boldsymbol{A}}^{\intercal}\leqslant \dim W^\perp+\dim W,\]
       其中后一个不等式是由于 \(\operatorname{im}{\boldsymbol{A}}^{\intercal}\subseteq k^r\) 且按照设定 \(\dim W = r\)。等号成立当且仅当 \(\operatorname{im} {\boldsymbol{A}}^{\intercal}=k^r\)。
@@ -1147,11 +1144,7 @@
       收敛，且得到 \(\boldsymbol{A}\) 模长最大的特征值对应的单位特征向量。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span> 设谱半径为 \(\rho\)，对应的单位特征向量为 \(u\)。由于 \(\rho\) 的代数重数为1，因此对几乎所有 \(v\ne 0\)，Jordan标准型定理给出唯一的分解 \(v=c_1u+v'\)，其中 \(c_1\ne 0\)。那么结合定理，有<p>\[\begin{aligned}
-        \lim_{k\to\infty}\frac{\boldsymbol{A}^kv}{|\boldsymbol{A}^k v|}&amp;=\lim_{k\to\infty}\frac{\boldsymbol{A}^kv/\rho^k}{|\boldsymbol{A}^k v/\rho^k|}\\
-        &amp;=\lim_{k\to\infty}\frac{c_1u+\boldsymbol{A}^kv'/\rho^k}{|c_1u+\boldsymbol{A}^kv'/\rho^k|}\\
-        &amp;=\frac{c_1u}{|c_1|}=\text{\(u\) 或 \(-u\)}.
-      \end{aligned}\]
+      <span class="env-name">证明.</span> 设谱半径为 \(\rho\)，对应的单位特征向量为 \(u\)。由于 \(\rho\) 的代数重数为1，因此对几乎所有 \(v\ne 0\)，Jordan标准型定理给出唯一的分解 \(v=c_1u+v'\)，其中 \(c_1\ne 0\)。那么结合定理，有<p>\[\lim_{k\to\infty}\frac{\boldsymbol{A}^kv}{|\boldsymbol{A}^k v|}=\lim_{k\to\infty}\frac{\boldsymbol{A}^kv/\rho^k}{|\boldsymbol{A}^k v/\rho^k|} =\lim_{k\to\infty}\frac{c_1u+\boldsymbol{A}^kv'/\rho^k}{|c_1u+\boldsymbol{A}^kv'/\rho^k|} =\frac{c_1u}{|c_1|}=\text{\(u\) 或 \(-u\)}.\]
       <span class="qed">∎</span></div>
 
     <div class="env thm" id="e119"><span class="env-name">定理14.7（Brouwer不动点）.</span>
