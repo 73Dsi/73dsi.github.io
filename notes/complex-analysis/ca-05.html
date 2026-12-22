@@ -282,23 +282,21 @@
 
     <div class="env thm" id="e40"><span class="env-name">例4.2.</span> \(f(z)=\sin z\)，\(f(z)=\mathrm{e}^z\) 均为超越整函数。</div>
 
-    <div class="env def" id="e41"><span class="env-name">定义4.3.</span> 在复平面上除极点外无其他类型奇点的解析函数称为<em>亚纯函数</em>。</div>
+    <div class="env def" id="e41"><span class="env-name">定义4.3.</span> 设 \(D\) 为区域，在 \(D\) 内最坏只有极点（没有本性奇点和非孤立奇点）的函数称为 \(D\) 上的<em>亚纯函数</em>。</div>
 
-    <div class="env thm" id="e42"><span class="env-name">例4.4.</span> 有理函数是亚纯函数。</div>
+    <div class="env thm" id="e42"><span class="env-name">例4.4.</span> 有理函数是 \(\mathbb{C}\) 上的亚纯函数。</div>
 
-    <div class="env thm" id="e43"><span class="env-name">定理4.5.</span> 亚纯函数 \(f(z)\) 为有理函数 \(\Longleftrightarrow\) \(f(z)\) 在扩充复平面上除极点外无其他奇点。</div>
+    <div class="env thm" id="e43"><span class="env-name">定理4.5.</span> 有理函数等价于扩充复平面 \(\mathbb{C}_\infty\) 上的亚纯函数。</div>
 
     <!-- 源文 \tgq / \thl 为证明方向标记，渲染为 ⟹/⟸ -->
     <div class="proof"><span class="env-name">证明.</span> \((\Rightarrow)\) 可由定义得出。\((\Leftarrow)\) 假设 \(f(z)\) 在扩充复平面上除极点外无其他奇点，则 \(z=\infty\) 为 \(f(z)\) 的孤立奇点，那么根据紧性 \(f(z)\) 在复平面上仅有有限多极点。不妨设为 \(a_1,\dots,a_m\)，阶数分别为 \(\ell_1,\dots,\ell_m\)。考虑
       \[g(z)=f(z)(z-a_1)^{\ell_1}\cdots(z-a_m)^{\ell_m},\]
       其为整函数，且 \(\lim\limits_{z\to\infty}g(z)\) 存在，故 \(g(z)\) 为多项式函数，从而 \(f(z)\) 为有理函数。<span class="qed">∎</span></div>
 
-    <div class="env rem" id="e44"><span class="env-name">注记4.6.</span> 有理函数 \(\Longleftrightarrow\) 扩充复平面上的亚纯函数。</div>
-
-    <div class="env def" id="e45"><span class="env-name">定义4.7.</span> 定义扩充复平面 \(\mathbb{C}_\infty\) 上的自同构群：
+    <div class="env def" id="e44"><span class="env-name">定义4.6.</span> 定义 \(\mathbb{C}_\infty\) 上的自同构群：
       \[\operatorname{Aut}(\mathbb{C}_\infty)=\{f\ \text{亚纯}\mid\text{存在 }g\ \text{亚纯是 }f\text{ 的逆映射}\}.\]</div>
 
-    <div class="env thm" id="e46"><span class="env-name">定理4.8.</span> \(\operatorname{Aut}(\mathbb{C}_\infty)\simeq \operatorname{PGL}_2(\mathbb{C})\)。</div>
+    <div class="env thm" id="e45"><span class="env-name">定理4.7.</span> \(\operatorname{Aut}(\mathbb{C}_\infty)\simeq \operatorname{PGL}_2(\mathbb{C})\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span> 根据定义，\(\operatorname{Aut}(\mathbb{C}_\infty)\) 中的函数都是有理函数，写成既约形式 \(f(z)=P(z)/Q(z)\)。
 
@@ -309,13 +307,13 @@
       不难验证这是良好定义的满同态。注意到同态的核为 \(\{\alpha\boldsymbol{I}_2\mid \alpha\ne 0\}\)，因此由同态基本定理，
       \[\operatorname{Aut}(\mathbb{C}_\infty)\simeq\operatorname{PGL}_2(\mathbb{C}).\]</p><span class="qed">∎</span></div>
 
-    <div class="env rem" id="e47"><span class="env-name">注记4.9.</span> 记 \(\mathbb{C}_\infty\) 上的亚纯函数全体为 \(K\)。给定点 \(P\in\mathbb{C}_\infty\)，定义 \(v_P\colon K\to\mathbb{Z}\cup\{+\infty\}\) 为其在 \(P\) 点的零点阶数或负极点阶数，特别定义 \(v_P(0)=+\infty\)。可以验证这是一个<em>离散赋值</em>。</div>
+    <div class="env rem" id="e46"><span class="env-name">注记4.8.</span> 记 \(\mathbb{C}_\infty\) 上的亚纯函数全体为 \(K\)。给定点 \(P\in\mathbb{C}_\infty\)，定义 \(v_P\colon K\to\mathbb{Z}\cup\{+\infty\}\) 为其在 \(P\) 点的零点阶数或负极点阶数，特别定义 \(v_P(0)=+\infty\)。可以验证这是一个<em>离散赋值</em>。</div>
 
-    <div class="env thm" id="e48"><span class="env-name">定理4.10.</span> \(\mathbb{C}\) 上的全纯自同构 \(\operatorname{Aut}(\mathbb{C})=\{f\mid f(z)=az+b,\ a\ne0\}\)。</div>
+    <div class="env thm" id="e47"><span class="env-name">定理4.9.</span> \(\mathbb{C}\) 上的全纯自同构 \(\operatorname{Aut}(\mathbb{C})=\{f\mid f(z)=az+b,\ a\ne0\}\)。</div>
 
     <div class="proof"><span class="env-name">证明.</span> 设 \(f\in\operatorname{Aut}(\mathbb{C})\)。根据Picard大定理，\(z=\infty\) 不是 \(f(z)\) 的本性奇点，那么 \(f(z)\) 为多项式函数。由于 \(f(z)\) 是自同构，那么 \(\deg f=1\)。<span class="qed">∎</span></div>
 
-    <div class="env rem" id="e49"><span class="env-name">注记4.11.</span> 我们一共讨论了三种类型的自同构群：
+    <div class="env rem" id="e48"><span class="env-name">注记4.10.</span> 我们一共讨论了三种类型的自同构群：
       <ul>
         <li>\(\operatorname{Aut}(\mathbb{D})\simeq\operatorname{PSU}(1,1)\)，即单位圆盘上的双全纯自同构群；</li>
         <li>\(\operatorname{Aut}(\mathbb{C}_\infty)\simeq\operatorname{PGL}_2(\mathbb{C})\)，即 Möbius 变换群；</li>
@@ -324,7 +322,7 @@
       从几何的观点来说，\(\mathbb{C}_\infty,\mathbb{C},\mathbb{D}\) 分别代表了 Gauß 曲率的正、零、负三种情况。</div>
 
 
-    <div class="env thm" id="e50"><span class="env-name">定理4.12（Weierstraß product theorem）.</span> 假设 \(S\subset\mathbb{C}\) 为离散点集，对任意 \(s\in S\)，固定正整数 \(m_s\)，则存在整函数 \(f(z)\)，使得
+    <div class="env thm" id="e49"><span class="env-name">定理4.12（Weierstraß product theorem）.</span> 假设 \(S\subset\mathbb{C}\) 为离散点集，对任意 \(s\in S\)，固定正整数 \(m_s\)，则存在整函数 \(f(z)\)，使得
       <ol>
         <li>\(S\) 是 \(f(z)\) 的零点集合；</li>
         <li>对任意 \(s\in S\)，\(f(z)\) 在 \(s\) 处的零点阶数为 \(m_s\)。</li>
@@ -342,7 +340,7 @@
       \[\Biggl|\Bigl(1-\frac{z}{s_n}\Bigr)^{m_n}\mathrm{e}^{P_n(z)}-1\Biggr| =\Biggl|\Bigl(1-\frac{z}{s_n}\Bigr)^{m_n}\mathrm{e}^{f_n(z)} \Bigl(1-\mathrm{e}^{P_n(z)-f_n(z)}\Bigr)\Biggr|\le 1\cdot\frac1{n^2}.\]
       数学分析知识告诉我们无穷乘积 \(f(z)\) 一致收敛。由于求积项都解析，所以 \(f(z)\) 是整函数。</p><span class="qed">∎</span></div>
 
-    <div class="env thm" id="e51"><span class="env-name">定理4.13（Mittag-Leffler）.</span> 假设 \(S\subset\mathbb{C}\) 为离散点集，对任意 \(s\in S\)，固定一个以 \((z-s)^{-1}\) 为变元且常数项为零的非零多项式 \(h_s\bigl((z-s)^{-1}\bigr)\)，则存在亚纯函数 \(f\colon \mathbb{C}\setminus S\to\mathbb{C}\)，使得
+    <div class="env thm" id="e50"><span class="env-name">定理4.13（Mittag-Leffler）.</span> 假设 \(S\subset\mathbb{C}\) 为离散点集，对任意 \(s\in S\)，固定一个以 \((z-s)^{-1}\) 为变元且常数项为零的非零多项式 \(h_s\bigl((z-s)^{-1}\bigr)\)，则存在亚纯函数 \(f\colon \mathbb{C}\setminus S\to\mathbb{C}\)，使得
       <ol>
         <li>\(S\) 是 \(f(z)\) 的极点集合；</li>
         <li>在每个极点处，\(f(z)\) 的主部恰为 \(h_s\bigl((z-s)^{-1}\bigr)\)。</li>
@@ -355,11 +353,14 @@
       其中 \(\sum_{k=0}^{\infty}c_{n,k}z^k\) 为 \(h_{s_n}\bigl((z-s)^{-1}\bigr)\) 在 \(|z|\le |s_n|/2\) 的 Taylor 展开。取 \(P_n(z)=\sum_{k=0}^{j_n}c_{n,k}z^k\) 即可。<span class="qed">∎</span></div>
 
   </article>
-</main>
 
-<nav class="chap-nav">
-  <a class="prev" href="ca-04.html">← 上一章：第四章 复级数理论（上）</a>
-</nav>
+  <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
+  <nav class="chap-nav">
+    <a class="prev" href="ca-04.html">← 上一章：第四章 复级数理论（上）</a>
+    <a class="next" href="ca-06.html">下一章：第六章 留数理论 →</a>
+  </nav>
+  <!-- ========== 改这里结束 ========== -->
+</main>
 
 </div>
 
