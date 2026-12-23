@@ -675,3 +675,24 @@ html[data-theme="dark"] .qr-dark { display: block; }
 /* 窄屏兜底：行内公式比行宽还宽时，在段落/环境块内部横滑，
    不把整页撑出横向滚动条（行间公式已有 .katex-display 自己的滑动兜底） */
 .note-body p, .note-body .env, .note-body .proof { overflow-x: auto; overflow-y: hidden; }
+
+/* 课程搜索框（notes.html） */
+.course-search { margin: 1.4em 0 0; }
+/* 搜索框与第一个学期块之间的间距收紧（其余 section 的 36px 上边距不变） */
+main > section.semester:first-of-type { padding-top: 16px; }
+.course-search input {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: .55em .8em;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  outline: none;
+}
+.course-search input:focus { border-color: var(--accent); }
+.course-search .search-count { margin: .5em 0 0; font-size: .85em; color: var(--muted); }
+.course-search .search-empty { margin: .5em 0 0; font-size: .9em; color: var(--muted); }
