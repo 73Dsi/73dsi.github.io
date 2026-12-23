@@ -257,6 +257,9 @@ li { margin-bottom: 6px; }
 
 .back-link:hover { color: var(--accent); }
 
+/* \textsc 对应的小大写（small caps），用于标题中的拉丁人名 */
+.sc { font-variant: small-caps; }
+
 .page-title {
   margin: 0;
   font-family: var(--serif);
