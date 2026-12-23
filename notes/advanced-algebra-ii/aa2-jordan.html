@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>高等代数 II · 大作业：Jordan典范型定理的证明</title>
+<title>高等代数 II（H） · 大作业 · Jordan典范型定理的证明</title>
 <meta name="description" content="高等代数 II 大作业：零化多项式、广义特征子空间、幂零变换、三角图分解、Cayley–Hamilton 定理">
 <script data-base="../../">
   (function () {
@@ -35,8 +35,8 @@
 <!-- 顶部固定栏：返回目录与主题切换 -->
 <div class="top-bar">
   <div class="container top-bar-inner">
-        <a class="back-link" href="../advanced-algebra-ii.html">←
-          <span data-lang="zh">返回《高等代数 II》</span>
+        <a class="back-link" href="../../notes.html">←
+          <span data-lang="zh">返回笔记目录</span>
         </a>
         <div class="controls">
           <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
@@ -49,7 +49,7 @@
 
 <header class="site-header">
   <div class="container">
-    <h1 class="page-title"><span class="sc">Jordan</span>典范型定理的证明</h1>
+    <h1 class="page-title">高等代数 II（H） · 大作业 · <span class="sc">Jordan</span>典范型定理的证明</h1>
     <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
   </div>
 </header>
@@ -164,7 +164,7 @@ v=u_1(\mathcal{A})p_1(\mathcal{A})v+\cdots+u_r(\mathcal{A})p_r(\mathcal{A})v.
         &=u_i(\mathcal{A})\bigl((\lambda_i\operatorname{id}-\mathcal{A})^{a_i}p_i(\mathcal{A})\bigr)v
         =u_i(\mathcal{A})f(\mathcal{A})v=0.
 \end{aligned}\]
-因此 \(v=v_1+\cdots+v_r\) 就给出了任意 \(v\in V\) 的分解，我们完成了证明。 <span class="qed">∎</span></div>
+</p>因此 \(v=v_1+\cdots+v_r\) 就给出了任意 \(v\in V\) 的分解，我们完成了证明。 <span class="qed">∎</span></div>
 
 <p>为得到 \(\mathcal A\) 在上述直和分解是分块对角的，我们需要以下的引理：</p>
 
@@ -234,7 +234,7 @@ v=u_1(\mathcal{A})p_1(\mathcal{A})v+\cdots+u_r(\mathcal{A})p_r(\mathcal{A})v.
 \]
 根据归纳假设的直和分解 \((*)\)，必须有每个分量为零，即
 \[\mathcal{A}^{i-1}(x_s)=\cdots=x_{s-i+1}=0,\quad \Delta_i=0.\]
-对每一项作用 \(\mathcal A\)，就有 \(\mathcal{A}^{i}(x_s)=\cdots=\mathcal{A}(x_{s-i+1})=0\)。代回零分解的式子 \((\dagger)\)，导出最后一项 \(y_{s-i-1}\) 也为零，证毕。 <span class="qed">∎</span></div>
+</p>对每一项作用 \(\mathcal A\)，就有 \(\mathcal{A}^{i}(x_s)=\cdots=\mathcal{A}(x_{s-i+1})=0\)。代回零分解的式子 \((\dagger)\)，导出最后一项 \(y_{s-i-1}\) 也为零，证毕。 <span class="qed">∎</span></div>
 
 <p>值得指出的是，上述对 \(W_i\) 递归的定义实际上可以不依赖先前 \(W_i\) 的选取。我们用一则引理来刻画这一点。</p>
 
@@ -258,7 +258,7 @@ v=u_1(\mathcal{A})p_1(\mathcal{A})v+\cdots+u_r(\mathcal{A})p_r(\mathcal{A})v.
 \[
 \operatorname{im}\mathcal A\cap\ker\mathcal A^i\subseteq\mathcal A(\ker\mathcal A^{i+1})=\mathcal A(S_{i+1})+\mathcal A(\ker\mathcal A^i)+\mathcal A( W_{i+1})\subseteq S_{i}+\ker\mathcal A^{i-1}.
 \]
-其中最后一步是因为 \(S_i=\mathcal A(S_{i+1})+\mathcal A(W_{i+1})\)。我们完成了证明。 <span class="qed">∎</span></div>
+</p>其中最后一步是因为 \(S_i=\mathcal A(S_{i+1})+\mathcal A(W_{i+1})\)。我们完成了证明。 <span class="qed">∎</span></div>
 
 <p>定义 <a class="ref" href="#e7">2.2</a> 的直接推论是所谓<strong>三角图分解</strong>：</p>
 
@@ -293,7 +293,7 @@ V=\bigoplus_{i=1}^{s}\bigoplus_{j=0}^{i-1}\mathcal A^{j}(W_i).
     &&&&&&&\mathcal A^{s-1}(w_{s1}), & \ldots,&\mathcal A^{s-1}(w_{sm_s}).
 \end{array}
 \]
-观察上述基的每一列 \(w_{ij},\mathcal A(w_{ij}),\ldots,\mathcal A^{i-1}(w_{ij})\)，不难发现 \(\mathcal A\) 在这组基下的表示矩阵就是 \(\boldsymbol{J}_{i}(0)\)。因此 \(\mathcal A\) 在这组基按列排序后得到的表示矩阵就是 \(m_i\) 个 \(\boldsymbol{J}_i(0)\) 的分块，其中 \(i=1,\ldots,s\)。不难验证这些 \(\boldsymbol{J}_i(0)\) 的特征值都是0。 <span class="qed">∎</span></div>
+</p>观察上述基的每一列 \(w_{ij},\mathcal A(w_{ij}),\ldots,\mathcal A^{i-1}(w_{ij})\)，不难发现 \(\mathcal A\) 在这组基下的表示矩阵就是 \(\boldsymbol{J}_{i}(0)\)。因此 \(\mathcal A\) 在这组基按列排序后得到的表示矩阵就是 \(m_i\) 个 \(\boldsymbol{J}_i(0)\) 的分块，其中 \(i=1,\ldots,s\)。不难验证这些 \(\boldsymbol{J}_i(0)\) 的特征值都是0。 <span class="qed">∎</span></div>
 
 <p>我们终于回到定理 <a class="ref" href="#e1">1</a> 的证明，分存在性和唯一性两部分。</p>
 
@@ -311,7 +311,7 @@ V=\bigoplus_{i=1}^{r}\overline{V}_{\lambda_i},
         &&\boldsymbol{J}_{k_s}(\lambda_s)
     \end{pmatrix},
     \]
-其中 \(\lambda_1,\ldots,\lambda_s\) 是 \(\boldsymbol{J}\) 的所有特征值。由于特征值是相似的不变量，因此这些 \(\lambda_1,\ldots,\lambda_s\) 也是 \(\mathcal A\) 的所有特征值。 <span class="qed">∎</span></div>
+</p>其中 \(\lambda_1,\ldots,\lambda_s\) 是 \(\boldsymbol{J}\) 的所有特征值。由于特征值是相似的不变量，因此这些 \(\lambda_1,\ldots,\lambda_s\) 也是 \(\mathcal A\) 的所有特征值。 <span class="qed">∎</span></div>
 
 <div class="proof"><span class="env-name">定理 <a class="ref" href="#e1">1</a> 唯一性的证明.</span> 只需要在幂零矩阵上考虑。用定理 <a class="ref" href="#e10">3.1</a> 证明中的记号，即证
 \[
@@ -327,7 +327,7 @@ V=\bigoplus_{i=1}^{r}\overline{V}_{\lambda_i},
     &=2\dim\ker\mathcal A^d-\dim\ker\mathcal A^{d+1}-\dim\ker\mathcal A^{d-1}\\
     &=\operatorname{rank}\mathcal A^{d+1}+\operatorname{rank}\mathcal A^{d-1}-2\operatorname{rank}\mathcal A^{d},
 \end{aligned}\]
-其中倒数第二步用到了 \((\ddagger)\)。我们完成了证明。 <span class="qed">∎</span></div>
+</p>其中倒数第二步用到了 \((\ddagger)\)。我们完成了证明。 <span class="qed">∎</span></div>
 
 <h3 id="s4">4. 应用</h3>
 
@@ -350,9 +350,6 @@ V=\bigoplus_{i=1}^{r}\overline{V}_{\lambda_i},
 </article>
 
 <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
-<nav class="chap-nav">
-  <a class="prev" href="aa2-ex.html">← 上一篇：习题课中文笔记</a>
-</nav>
 <!-- ========== 改这里结束 ========== -->
 </main>
 

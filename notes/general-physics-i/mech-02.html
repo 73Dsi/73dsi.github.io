@@ -137,11 +137,11 @@
     <div class="env rem" id="e8"><span class="env-name">注记1.8.</span>
       这里存在数学严格性的问题：直接拆开 \(\mathrm{d} x/\!\mathrm{d} t\)；求反函数需要条件 \(t'(x)\ne 0\)。
       <p>对问题一，考虑微分方程 \(\mathrm{d} x/\!\mathrm{d} t=f(x)g(t)\)，\(f(x)\ne 0\)。下面给出严格的<em>分离变量法</em>。
-      <p>设 \(G(x)\) 是 \(1/f(x)\) 的原函数，则
+</p>      <p>设 \(G(x)\) 是 \(1/f(x)\) 的原函数，则
       \[g(t)=\frac1{f(x)}\cdot\frac{\mathrm{d} x}{\mathrm{d} t}=\frac{\mathrm{d} G(x(t))}{\mathrm{d} t},\]
       两边从 \(t_0\) 到 \(t\) 积分，得到
       \[\int_{t_0}^tg(\tau)\,\mathrm{d} \tau=G(x(t))-G(x(t_0))=\int_{x_0}^x\frac{\mathrm{d} \chi}{f(\chi)}.\]
-      <p>对问题二，不难验证在速度非零的区间有 \(E>V(x)\)，此时条件能被满足。</p></div>
+</p>      <p>对问题二，不难验证在速度非零的区间有 \(E>V(x)\)，此时条件能被满足。</p></div>
 
     <div class="env thm" id="e9"><span class="env-name">例1.9.</span>
       考虑 \(V(x)=m(x^3-3x)\)。将一个粒子静置于 \(x=x_0\) 处。
@@ -173,7 +173,7 @@
       这里存在数学严格性的问题：为什么可以忽略小量？需要一些误差估计。
       <p>设真实解 \(y=y(t)\)，近似解 \(z=z(t)=A\cos(\omega t+\varphi)\)，<code>Deepseek</code> 通过一些复杂的估计，给出对任意 \(T>0\)，存在 \(A_0>0\)，使得当 \(A\le A_0\)，\(0\le t\le T\) 时，误差项
       \[|y(t)-z(t)|\le C(T)\cdot A^2.\]
-      因此当时间足够短，振幅足够小时，确实可以忽略小量。</div>
+</p>      因此当时间足够短，振幅足够小时，确实可以忽略小量。</div>
 
     <div class="env rem" id="e12"><span class="env-name">注记1.12.</span>
       当 \(V''(0)&lt;0\) 时，近似解为 \(z(t)=A\,\mathrm{e}^{\alpha t}+B\,\mathrm{e}^{-\alpha t}\)，不是简谐振子。</div>
@@ -282,7 +282,7 @@
       其中第二个等号是因为注意 \(r=(x_1^2+x_2^2+x_3^2)^{1/2}\)，因此对 \(i=1,2,3\)，
       \[\frac{\partial r}{\partial x_i}=\frac{2x_i}{2(x_1^2+x_2^2+x_3^2)^{1/2}}=\frac{x_i}{r}.\]
       这就证明了万有引力是保守力，且势能只与 \(r\) 有关。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e20"><span class="env-name">注记3.3.</span>
       我们一般称 \(\phi(r)=-GM/r\) 为<em>引力势</em>。</div>
@@ -326,7 +326,7 @@
       在静止点处 \(v=0\)，有
       \[E=-\frac{GMm}{R+h_0}.\]
       注意当 \(h_0\to+\infty\) 时，\(E\to 0^-\)。
-      <ul>
+</p>      <ul>
         <li>当 \(E&lt;0\) 时，粒子无法逃逸，最高点 \(h_0=-GMm/E-R>0\)；</li>
         <li>当 \(E\ge 0\) 时，粒子无法返回，速度 \(v_0\ge \sqrt{2GM/R}=\sqrt{2gR}\)。临界速度称为<em>逃逸速度</em>。</li>
       </ul></div>
@@ -410,7 +410,7 @@
   <div class="container">
     <p>
       <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
-  </div>
+</p>  </div>
 </footer>
 
 <script data-base="../../">

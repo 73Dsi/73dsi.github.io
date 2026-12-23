@@ -180,7 +180,7 @@
       \right)
       \]
       分别称为线性方程组<a class="eqref" href="#eq-gl1">\((*)\)</a>的<em>系数矩阵</em>与<em>增广矩阵</em>。可以定义矩阵的<em>行(row)</em>与<em>列(column)</em>。
-      <p>上述过程中的两个方程组分别对应<em>阶梯形矩阵</em>和<em>简化的阶梯形矩阵</em>。</div>
+      <p>上述过程中的两个方程组分别对应<em>阶梯形矩阵</em>和<em>简化的阶梯形矩阵</em>。</p></div>
 
     <div class="env rem" id="e5"><span class="env-name">注记1.5.</span>
       <em>矩阵</em>在英语中对应 <em>matrix</em>，其复数形式为 <em>matrices</em>；在日语中对应<em>行列</em>。</div>
@@ -316,11 +316,11 @@
       设 \(s\) 是相邻对换，从前述命题的证明中不难得到 \(\ell(s\sigma)-\ell(\sigma)=\pm1\)。<p>先证明最小性。设 \(\sigma\) 可被表为一系列相邻对换 \(s_1s_2\cdots s_{k}\) 的乘积，则
       \[\ell(\sigma)=\ell(s_1s_2\cdots s_{k})\le 1+\ell(s_2\cdots s_{k})\le\cdots\le k.
       \]
-      <p>为证明存在性，对 \(\sigma\) 进行冒泡排序：若 \(\sigma\) 中存在相邻逆序对，就右乘一个相邻对换将其消去。由于每步操作恰好使逆序数减少1，因此恰存在 \(k:=\ell(\sigma)\) 个相邻对换 \(s_1,s_2,\ldots,s_{k}\)，使
+</p>      <p>为证明存在性，对 \(\sigma\) 进行冒泡排序：若 \(\sigma\) 中存在相邻逆序对，就右乘一个相邻对换将其消去。由于每步操作恰好使逆序数减少1，因此恰存在 \(k:=\ell(\sigma)\) 个相邻对换 \(s_1,s_2,\ldots,s_{k}\)，使
       \[\sigma=(s_1s_2\cdots s_{k})^{-1}=s_ks_{k-1}\cdots s_1.
       \]
       其中最后一步是因为对相邻对换 \(s\) 有 \(s^{-1}=s\)。证毕。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env def" id="e17"><span class="env-name">定义2.10.</span>
       引入 <em>\(n\) 阶行列式</em>：
@@ -599,8 +599,8 @@
       \[a_{nn}A_{nn}=a_{nn}\sum_{\sigma\in\mathfrak S_{n-1}}(-1)^{\ell(\sigma)}a_{1\sigma(1)}\cdots a_{n-1\sigma(n-1)}=\sum_{\substack{\sigma\in\mathfrak S_n\\\sigma(n)=n}}a_{1\sigma(1)}\cdots a_{n-1\sigma(n-1)}a_{nn},
       \]
       因此 \(a_{nn}A_{nn}\) 确与 \(|\boldsymbol A|\) 中对应相同。
-      <p>考虑一般情形 \(a_{ik}A_{ik}\) 中的项。经过一系列交换相邻两行（列）的操作，可以化归为上种情形。注意到符号变为 \((-1)^{(n-i)+(n-j)}=(-1)^{i+j}\)，因此一般情形也成立，证毕。
-      <span class="qed">∎</span></div>
+</p>      <p>考虑一般情形 \(a_{ik}A_{ik}\) 中的项。经过一系列交换相邻两行（列）的操作，可以化归为上种情形。注意到符号变为 \((-1)^{(n-i)+(n-j)}=(-1)^{i+j}\)，因此一般情形也成立，证毕。
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e36"><span class="env-name">推论4.4.</span>
       设 \(\boldsymbol{A}=(a_{ij})_{n\times n}\in\mathrm{M}_{n}(\mathbb{F})\)，则
@@ -740,7 +740,7 @@
   <div class="container">
     <p>
       <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
-  </div>
+</p>  </div>
 </footer>
 
 <script data-base="../../">

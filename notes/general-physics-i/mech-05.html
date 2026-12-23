@@ -160,7 +160,7 @@
       \[\phi_{\max}=\arctan\frac{\omega^2 R}{2g}\approx 1\times 10^{-3}\ \mathrm{rad}.\]
       这表明角度的偏差 \(\phi\ll 1\) 非常小，那么可以认为
       \[|\vec T|=|\vec T|\cos\phi=m(g-\omega^2 R\cos^2\theta)=mg_{\text{eff}},\]
-      其中 \(g_{\text{eff}}\) 称为<em>有效重力加速度</em>，与标准的重力加速度有 \(10^{-2}\) 级别的偏差。</div>
+</p>      其中 \(g_{\text{eff}}\) 称为<em>有效重力加速度</em>，与标准的重力加速度有 \(10^{-2}\) 级别的偏差。</div>
 
     <div class="env rem" id="e10"><span class="env-name">注记2.4.</span>
       上面的例子中我们假设地球是一个均匀球体，但实际上地球是椭球，导致 \(R\) 不是常数。在实际测量中，离心力和 \(R\) 分别贡献了 \(2/3\) 和 \(1/3\) 的重力加速度的偏差。</div>
@@ -180,7 +180,7 @@
     <div class="env thm" id="e13"><span class="env-name">例3.2（台风）.</span>
       在热带的海面，由于温度高，大量海水被蒸发到空中，形成低气压中心。空气向低气压中心运动，受 Coriolis 力影响，形成热带气旋，这就是台风的成因。
       <p>在北半球，受 Coriolis 力影响，运动向右偏，台风逆时针向中心运动，如图所示。
-      <figure id="fig2"><img class="dia-color" src="dia/mech-05-f2.svg" alt="台风成因：纬度 \(\theta\) 处的局部坐标架、\(\vec\omega\)、\(\vec v\)、\(\vec F_{\text{cor}}\) 的分解，与北半球俯视图"></figure>
+</p>      <figure id="fig2"><img class="dia-color" src="dia/mech-05-f2.svg" alt="台风成因：纬度 \(\theta\) 处的局部坐标架、\(\vec\omega\)、\(\vec v\)、\(\vec F_{\text{cor}}\) 的分解，与北半球俯视图"></figure>
       以北、西、上为三个坐标轴正方向 \(\hat e_1\)、\(\hat e_2\)、\(\hat e_3\)，进一步计算得
       \[\vec F_{\text{cor}}=-2m\vec \omega\times \vec v=-2m\omega\sin\theta(\hat e_3\times\vec v)-2m\omega\cos\theta(\hat e_1\times\vec v).\]
       第一项是水平方向，第二项是竖直方向，但只有第一项对台风的形成有影响，那么
@@ -191,13 +191,13 @@
       设地球半径为 \(R\)。在塔上静止释放质量为 \(m\) 的小球。由于地球自西向东自转，直觉上小球可能落在塔西面。但接下来的计算表明，小球实际上落在塔东面。
       <p>设小球的位置为 \(\vec r(t)\)，初值 \(\vec r(0)=\vec R\)，\(\dot{\vec r}(0)=0\)。旋转参考系中的 Newton 第二定律
       \[\ddot{\vec r}=\vec g-2\vec\omega\times \dot{\vec r}-\vec\omega\times(\vec\omega\times \vec r).\]
-      <p>记线性变换 \(\boldsymbol{W}\colon \vec v\mapsto \vec \omega\times \vec v\)，那么
+</p>      <p>记线性变换 \(\boldsymbol{W}\colon \vec v\mapsto \vec \omega\times \vec v\)，那么
       \[\vec g=\ddot{\vec r}+2\boldsymbol{W}\dot{\vec r}+\boldsymbol{W}^2\vec r=\Bigl(\frac{\mathrm{d}}{\mathrm{d} t}+\boldsymbol{W}\Bigr)^2\vec r.\]
       记 \(\vec y=(\mathrm{d}/\!\mathrm{d} t+\boldsymbol{W})\vec r\)，那么 \(\vec y(0)=\boldsymbol{W}\vec R\)。原方程变为
       \[\vec g=\frac{\mathrm{d}\vec y}{\mathrm{d} t}+\boldsymbol{W}\vec y,\quad \vec y=\frac{\mathrm{d}\vec r}{\mathrm{d} t}+\boldsymbol{W}\vec r.\]
       这两个都是一阶线性常微分方程，解第一个得
       \[\vec y(t)=\mathrm{e}^{-\boldsymbol{W}t}\Biggl(\vec y(0)+\int_0^t\mathrm{e}^{\boldsymbol{W}\tau}\cdot\vec g\mathrm{d} \tau\Biggr)=\mathrm{e}^{-\boldsymbol{W}t}\boldsymbol{W}\vec R+\int_0^t\mathrm{e}^{-\boldsymbol{W}(t-\tau)}\cdot\vec g\mathrm{d} \tau.\]
-      <p>进一步如法炮制地解第二个得
+</p>      <p>进一步如法炮制地解第二个得
       \[\begin{aligned}
       \vec r(t)&=\mathrm{e}^{-\boldsymbol{W}t}\Biggl(\vec r(0)+\int_0^t\mathrm{e}^{\boldsymbol{W}\iota}\cdot\vec y(\iota)\mathrm{d} \iota\Biggr)\\
       &=\mathrm{e}^{-\boldsymbol{W}t}\vec R+\int_0^t\mathrm{e}^{-\boldsymbol{W}(t-\iota)}\cdot\Biggl(\mathrm{e}^{-\boldsymbol{W}\iota}\boldsymbol{W}\vec R+\int_0^\iota\mathrm{e}^{-\boldsymbol{W}(\iota-\tau)}\cdot\vec g\mathrm{d} \tau\Biggr)\mathrm{d} \iota\\
@@ -207,7 +207,7 @@
       &=\mathrm{e}^{-\boldsymbol{W}t}(\boldsymbol{I}+\boldsymbol{W}t)\vec R+\int_0^t\tau\mathrm{e}^{-\boldsymbol{W}\tau}\cdot\vec g\mathrm{d} \tau.
       \end{aligned}\]
       这里所有矩阵都彼此交换，所以所有操作都可以正常处理。
-      <p>下面将 \(\vec r(t)\) 展开。
+</p>      <p>下面将 \(\vec r(t)\) 展开。
       \[\begin{aligned}
       \vec r(t)&=\Bigl(\boldsymbol{I}-\boldsymbol{W}t+\frac{1}{2}\boldsymbol{W}^2t^2+O\bigl(\|\boldsymbol{W}^3t^3\|\bigr)\Bigr)(\boldsymbol{I}+\boldsymbol{W}t)\vec R\\
       &+\int_0^t\tau\Bigl(\boldsymbol{I}-\boldsymbol{W}\tau+O\bigl(\|\boldsymbol{W}^2\tau^2\|\bigr)\Bigr)\cdot\vec g\mathrm{d} \tau\\
@@ -218,7 +218,7 @@
       其中
       \[|\boldsymbol{W}^2\vec R|\approx 3.4\times 10^{-2}\ \mathrm{m},\quad |\boldsymbol{W}^3\vec R|\approx 2.5\times 10^{-6}\ \mathrm{m},\quad |\boldsymbol{W}^2\vec g|\approx 5.2\times 10^{-8}\ \mathrm{m},\]
       所以 \(O\bigl(|\boldsymbol{W}^3\vec R|\bigr)+O\bigl(|\boldsymbol{W}^2\vec g|\bigr)\) 项中 \(t\) 的系数特别小（这里与通常的大 \(O\) 记号含义不同）。
-      <p>以北、西、上为三个坐标轴正方向，则 \(\vec R=R\hat e_3\)，\(\vec g=-g\hat e_3\)。设塔的纬度为 \(\theta\)，则有
+</p>      <p>以北、西、上为三个坐标轴正方向，则 \(\vec R=R\hat e_3\)，\(\vec g=-g\hat e_3\)。设塔的纬度为 \(\theta\)，则有
       \[\boldsymbol{W}\vec g=\vec\omega\times \vec g=\omega g\cos\theta\hat e_2,\quad \boldsymbol{W}^2\vec R=\vec\omega\times (\vec\omega\times \vec R)=-\omega^2R\cos^2\theta\vec e_3+\omega^2R\sin\theta\cos\theta\vec e_1,\]
       那么整理得
       \[\begin{aligned}

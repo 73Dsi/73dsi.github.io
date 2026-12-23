@@ -257,7 +257,7 @@
         a_{r1}\beta_1+a_{r2}\beta_2+\cdots+a_{rs}\beta_s&amp;=\alpha_r,
       \end{aligned}\]
       代入得到 \((a_{11}k_1+a_{21}k_2+\cdots+a_{r1}k_r)\beta_1+\cdots+(a_{1s}k_1+a_{2s}k_2+\cdots+a_{rs}k_r)\beta_s=0\)。<p>考虑系数对应的关于 \(k_i\) 的齐次线性方程组，它有 \(s\) 个方程、\(r\) 个变元。由于 \(s&lt;r\)，因此化为简化阶梯形矩阵后，主元个数不超过方程数。故方程组有无穷解。特别地，方程组有非零解，导致 \(\alpha_1,\ldots,\alpha_r\) 线性相关。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env def" id="e23"><span class="env-name">定义定理3.8.</span>
       向量组的任一极大线性无关组所含元素个数唯一确定，不依赖于极大线性无关组的选取。称这个不变量为向量组的<em>秩(rank)</em>。</div>
@@ -307,12 +307,12 @@
 
     <div class="proof">
       <span class="env-name">证明.</span> 不妨设线性空间 \(V\) 非零，任取 \(0\ne \alpha_1\in V\)。若 \(V\) 中任意元素都可由 \(\alpha_1\) 线性表出，则 \(\alpha_1\) 是 \(V\) 一组基。否则存在 \(0\ne \alpha_2\in V\)，使得 \(\alpha_1,\alpha_2\) 线性无关。<p>若 \(V\) 中任意元素都可由 \(\alpha_1,\alpha_2\) 线性表出，则 \(\alpha_1,\alpha_2\) 是 \(V\) 一组基。否则存在 \(0\ne \alpha_3\in V\)，使得 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关。
-      <p>重复上述过程，如果在有限步内结束，就得到了一组基；对有限步内无法结束的过程，根据<em>选择公理</em>，也可以找出一组基。
-      <span class="qed">∎</span></div>
+</p>      <p>重复上述过程，如果在有限步内结束，就得到了一组基；对有限步内无法结束的过程，根据<em>选择公理</em>，也可以找出一组基。
+</p>      <span class="qed">∎</span></div>
 
     <p>若无特殊说明，我们总默认线性空间基元素个数有限，称为<em>有限维线性空间</em>。
 
-    <div class="env def" id="e29"><span class="env-name">定义定理4.5.</span>
+</p>    <div class="env def" id="e29"><span class="env-name">定义定理4.5.</span>
       基中元素的个数是唯一的，不依赖于基的选取。称这个不变量为线性空间 \(V\) 的<em>维数(dimension)</em>，记为 <em>\(\dim V\)</em>。</div>
 
     <div class="proof">
@@ -367,19 +367,19 @@
       \]
       记向量组 \(\alpha_1,\ldots,\alpha_n\) 的秩为矩阵 \(\boldsymbol{A}\) 的<em>列秩</em>，
       向量组 \(\beta_1,\ldots,\beta_m\) 的秩为矩阵 \(\boldsymbol{A}\) 的<em>行秩</em>。
-      <p>矩阵的行秩总等于列秩，统记为矩阵的<em>秩</em>，记为 \(\operatorname{rank}\boldsymbol{A}\)。</div>
+      <p>矩阵的行秩总等于列秩，统记为矩阵的<em>秩</em>，记为 \(\operatorname{rank}\boldsymbol{A}\)。</p></div>
 
     <div class="proof">
       <span class="env-name">证明.</span> 对简化的阶梯形矩阵，结论一眼看穿：行秩和列秩都等于主元的个数。<p>下面证明：初等行变换不改变矩阵的行秩与列秩。行秩的情形是明显的。注意到初等行变换不改变矩阵列向量之间的线性关系，因此列秩的情形也正确。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e36"><span class="env-name">定理5.2.</span>
       矩阵 \(\boldsymbol{A}\in\mathrm{M}_{m\times n}(\mathbb{F})\) 的秩为 \(r\) 的充要条件是存在一个 \(r\) 阶子式不为零，且所有 \((r+1)\) 阶子式全为零。</div>
 
     <div class="proof">
       <span class="env-name">证明.</span> \((\Rightarrow)\) 如果 \(\boldsymbol{A}\) 的秩为 \(r\)，那么 \(\boldsymbol{A}\) 有 \(r\) 行线性无关，组成一个新的矩阵，该矩阵的秩也为 \(r\)。那么该矩阵有 \(r\) 列线性无关，组成一个新的矩阵，这是 \(\boldsymbol{A}\) 的一个非零 \(r\) 阶子式。<p>若 \(\boldsymbol{A}\) 有一个 \((r+1)\) 阶子式不为零，那么该子式的列向量线性无关，从而该子式所在列线性无关，矛盾。
-      <p>\((\Leftarrow)\) 由于存在一个 \(r\) 阶子式不为零，所以 \(\operatorname{rank}(\boldsymbol{A})\geqslant r\)。若 \(\operatorname{rank} A&gt;r\)，那么有一个更高阶的子式不为零，矛盾。
-      <span class="qed">∎</span></div>
+</p>      <p>\((\Leftarrow)\) 由于存在一个 \(r\) 阶子式不为零，所以 \(\operatorname{rank}(\boldsymbol{A})\geqslant r\)。若 \(\operatorname{rank} A&gt;r\)，那么有一个更高阶的子式不为零，矛盾。
+</p>      <span class="qed">∎</span></div>
 
     <div class="env def" id="e37"><span class="env-name">定义5.3.</span>
       若 \(\operatorname{rank}\boldsymbol{A}\) 等于 \(\boldsymbol{A}\) 的行（列）数，就称 \(\boldsymbol{A}\) 是行（列）<em>满秩</em>的，简称为满秩的。</div>
@@ -552,7 +552,7 @@
       <p>如果<a class="eqref" href="#eq-tri">\((\triangle)\)</a>有解，则通解为
       \[X=\eta+k_1\xi_1+k_2\xi_2+\cdots+k_d\xi_d,
       \]
-      其中 \(\eta\) 是<a class="eqref" href="#eq-tri">\((\triangle)\)</a>的一个特解，\(\xi_1,\ldots,\xi_d\) 是对应齐次线性方程组（称为<em>导出组</em>）的一个基础解系。</div>
+</p>      其中 \(\eta\) 是<a class="eqref" href="#eq-tri">\((\triangle)\)</a>的一个特解，\(\xi_1,\ldots,\xi_d\) 是对应齐次线性方程组（称为<em>导出组</em>）的一个基础解系。</div>
 
     <div class="env thm"><span class="env-name">例.</span>
       解方程
@@ -597,11 +597,11 @@
       <span class="qed">∎</span></div>
 
     <p class="centered"><em>天地有正氣，雜然賦流形。</em>
-    <p class="centered" style="text-align:right"><em>——文天祥《正氣歌》</em>
-    <p class="centered"><em>大哉乾元，萬物資始，乃統天。雲行雨施，品物流形。</em>
-    <p class="centered" style="text-align:right"><em>——《易經》</em>
+</p>    <p class="centered" style="text-align:right"><em>——文天祥《正氣歌》</em>
+</p>    <p class="centered"><em>大哉乾元，萬物資始，乃統天。雲行雨施，品物流形。</em>
+</p>    <p class="centered" style="text-align:right"><em>——《易經》</em>
 
-    <div class="env def" id="e45"><span class="env-name">定义6.5.</span>
+</p>    <div class="env def" id="e45"><span class="env-name">定义6.5.</span>
       给定线性空间 \(W\)。我们将集合 \(\{\eta+x\mid x\in W\}\) 称为 \(W\) 型的<em>线性流形</em>。</div>
 
     <div class="env rem" id="e46"><span class="env-name">注记6.6.</span>
@@ -977,7 +977,7 @@
       \[\boldsymbol{AA}^*=\left(\sum_{k=1}^na_{ik}A_{jk}\right)=\operatorname{diag}\{|\boldsymbol{A}|,\ldots,|\boldsymbol{A}|\}=|\boldsymbol{A}|\boldsymbol{I},
       \]
       那么 \(\boldsymbol{A}(\boldsymbol{A}^*/|\boldsymbol{A}|)=\boldsymbol{I}\)。同理可验证 \((\boldsymbol{A}^*/|\boldsymbol{A}|)\boldsymbol{A}=\boldsymbol{I}\)，得证。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e88"><span class="env-name">注记9.4.</span>
       由上述定理可知，在实际操作中，只需要验证 \(\boldsymbol{AB}=\boldsymbol{I}\) 即可说明 \(\boldsymbol{A}\) 可逆。</div>
@@ -1163,7 +1163,7 @@
   <div class="container">
     <p>
       <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
-  </div>
+</p>  </div>
 </footer>
 
 <script data-base="../../">

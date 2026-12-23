@@ -139,7 +139,7 @@
       <p>对任意 \(\varepsilon>0\)，取 \(N=1/(\varepsilon h)\)，当 \(n>N\) 时，
       \[|q^n|=\frac{1}{(1+h)^n}\le \frac{1}{1+nh}&lt;\frac{1}{nh}&lt;\varepsilon.\]
       综合二者知 \(\displaystyle \lim_{n\to\infty}q^n=0\)。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e10"><span class="env-name">例题1.10.</span>
       证明：\(\displaystyle \lim_{n\to\infty}\sqrt[n]{n}=1\)。</div>
@@ -150,7 +150,7 @@
       <p>由于
       \[n=(1+y_n)^n=\sum_{k=0}^n\mathrm C_n^k1^{n-k}y_n^k\ge 1+\frac{n(n-1)}{2}y_n^2,\]
       因此 \(|y_n|\le \sqrt{2/n}&lt;\varepsilon\)，得证。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e11"><span class="env-name">例题1.11.</span>
       证明：\(\displaystyle \lim_{n\to\infty}{a^n}/{n!}=0\)，其中 \(a>1\)。</div>
@@ -172,7 +172,7 @@
       
       设 \(\alpha=\sup S\)，则存在 \(a_n\in S\)，使得 \(\alpha-1/n&lt;a_n\le \alpha\)，得到一个数列 \(\{a_n\}\subset S\)。下证 \(\displaystyle \lim_{n\to\infty}a_n\) 存在且等于 \(\alpha\)。
       <p>对任意 \(\varepsilon>0\)，设 \(N=1/\varepsilon\)，则 \(|a_n-\alpha|&lt;1/n&lt;\varepsilon\)。因此 \(\displaystyle \lim_{n\to\infty}a_n=\alpha=\sup S\)。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e14"><span class="env-name">例题1.14.</span>
       证明：\(\displaystyle \lim_{n\to\infty}{n^c}/{c^n}=0\)，其中 \(c>1\)。</div>
@@ -219,7 +219,7 @@
 
     <div class="env thm" id="e18"><span class="env-name">例题2.4.</span>
       对数列 \(\{a_n\}\) 改变其中有限项得到 \(\{b_n\}\)。若 \(a_n\to a\)，则 \(b_n\to a\)。
-      <p>在这里改变指增加、减少、调换位置、改变数值。</div>
+      <p>在这里改变指增加、减少、调换位置、改变数值。</p></div>
 
     <div class="proof">
       <span class="env-name">证明.</span> 由于 \(a_n\to a\)，则对任意 \(\delta>0\)，在 \(U(a,\delta)\) 外只有 \(\{a_n\}\) 的有限项，从而也只有 \(\{b_n\}\) 的有限项，因此 \(b_n\to a\)。
@@ -230,12 +230,12 @@
 
     <div class="env thm" id="e20"><span class="env-name">例题2.6.</span>
       设 \(\{a_n\}\) 收敛到 \(a\)、\(\{b_n\}\) 收敛到 \(b\)。记 \(\{c_n\}\colon a_1,b_1,a_2,b_2,\ldots\)。
-      <p>证明：\(\{c_n\}\) 收敛的充要条件是 \(a=b\)。</div>
+      <p>证明：\(\{c_n\}\) 收敛的充要条件是 \(a=b\)。</p></div>
 
     <div class="proof">
       <span class="env-name">证明.</span> \((\Rightarrow)\) 若 \(c_n\to c\)，则对任意 \(\varepsilon>0\)，在 \(U(c,\varepsilon)\) 外只有 \(\{c_n\}\) 的有限项，从而也只有 \(\{a_n\}\) 和 \(\{b_n\}\) 的有限项。因此 \(a_n\to c\)、\(b_n\to c\)，从而 \(a=b=c\)。
       <p>\((\Leftarrow)\) 若 \(a_n\to a=b\leftarrow b_n\)，则对任意 \(\varepsilon>0\)，存在正整数 \(N_1\)，使 \(|a_n-a|&lt;\varepsilon\) 对 \(n>N_1\) 成立；存在正整数 \(N_2\)，使 \(|b_n-a|&lt;\varepsilon\) 对 \(n>N_2\) 成立。因此存在正整数 \(N=N_1+N_2\)，使得当 \(n>N\) 时，\(|a_n-a|&lt;\varepsilon\) 与 \(|b_n-a|&lt;\varepsilon\) 同时成立，即 \(|c_n-a|&lt;\varepsilon\)。因此 \(c_n\to a\)。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e21"><span class="env-name">注记2.7.</span>
       上例说明了数列 \(\{x_n\}\) 的奇偶子列 \(\{x_{2n}\}\)、\(\{x_{2n-1}\}\) 分别收敛不足以推出原数列收敛，但加上 \(\{x_{3n}\}\) 收敛的条件就够了（不需要给出三个子列收敛到同一个值的条件）。</div>
@@ -255,11 +255,11 @@
 
     <div class="env def" id="e23"><span class="env-name">定义2.9.</span>
       若存在 \(M>0\)，使得 \(|a_n|\le M\) 恒成立，则称 \(\{a_n\}\) <em>有界</em>。
-      <p>若对任意 \(M>0\)，都存在 \(N_0\) 与 \(n_0>N_0\)，使得 \(|a_{n_0}|\ge M\)，则称 \(\{a_n\}\) <em>无界</em>。</div>
+      <p>若对任意 \(M>0\)，都存在 \(N_0\) 与 \(n_0>N_0\)，使得 \(|a_{n_0}|\ge M\)，则称 \(\{a_n\}\) <em>无界</em>。</p></div>
 
     <div class="env def" id="e24"><span class="env-name">定义2.10.</span>
       若 \(a_n\to 0\)，则称 \(\{a_n\}\) 为<em>无穷小数列</em>。
-      <p>若对任意 \(M>0\)，都存在 \(N>0\)，使得 \(|a_n|\ge M\) 对 \(n>N\) 成立，则称 \(\{a_n\}\) 为<em>无穷大数列</em>，记作 \(a_n\to\infty\)。若进一步有 \(a_n\ge M\) 恒成立，则称为<em>正无穷大数列</em>，记作 \(a_n\to+\infty\)；若有 \(a_n\le -M\) 恒成立，则称为<em>负无穷大数列</em>，记作 \(a_n\to-\infty\)。</div>
+      <p>若对任意 \(M>0\)，都存在 \(N>0\)，使得 \(|a_n|\ge M\) 对 \(n>N\) 成立，则称 \(\{a_n\}\) 为<em>无穷大数列</em>，记作 \(a_n\to\infty\)。若进一步有 \(a_n\ge M\) 恒成立，则称为<em>正无穷大数列</em>，记作 \(a_n\to+\infty\)；若有 \(a_n\le -M\) 恒成立，则称为<em>负无穷大数列</em>，记作 \(a_n\to-\infty\)。</p></div>
 
     <div class="env thm" id="e25"><span class="env-name">命题2.11.</span>
       无穷小数列一定是有界数列，无穷大数列一定是无界数列，反之均不然。</div>
@@ -294,7 +294,7 @@
       <p>若 \(a>0\)，则对任意 \(\varepsilon>0\)，存在 \(N>0\)，使得 \(|a_n-a|&lt;\sqrt{a}\varepsilon\)，那么
       \[|\sqrt{a_n}-\sqrt{a}|=\frac{|a_n-a|}{\sqrt{a_n}+\sqrt{a}}\le \frac{|a_n-a|}{\sqrt{a}}&lt;\varepsilon.\]
       综合二者，可知 \(\displaystyle \lim_{n\to\infty}\sqrt{a_n}=\sqrt a\)。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env def" id="e31"><span class="env-name">定义2.17.</span>
       若 \(a_n\le a_{n+1}\) 恒成立，则称 \(\{a_n\}\) 为<em>递增数列</em>，类似地可定义<em>递减数列</em>。递增数列与递减数列统称为<em>单调数列</em>。</div>
@@ -376,8 +376,8 @@
     <div class="proof">
       
       设题设数列为 \(\{a_n\}\)，显然其单调递增，下面用数学归纳法证明 \(a_n&lt;2\)。<p>首先 \(a_1=\sqrt{2}&lt;2\)。假设 \(a_n&lt;2\)，则 \(a_{n+1}=\sqrt{2+a_n}&lt;2\)，得证。
-      <p>因此 \(\{a_n\}\) 单调有界，从而收敛，设极限为 \(a\)。对 \(a_{n+1}^2=2+a_n\) 两边求极限，得 \(a^2=2+a\)，解得 \(a=2\) 或 \(a=-1\)。由于 \(a_n>0\)，因此 \(\displaystyle \lim_{n\to\infty}a_n=2\)。
-      <span class="qed">∎</span></div>
+</p>      <p>因此 \(\{a_n\}\) 单调有界，从而收敛，设极限为 \(a\)。对 \(a_{n+1}^2=2+a_n\) 两边求极限，得 \(a^2=2+a\)，解得 \(a=2\) 或 \(a=-1\)。由于 \(a_n>0\)，因此 \(\displaystyle \lim_{n\to\infty}a_n=2\)。
+</p>      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e43"><span class="env-name">注记3.3.</span>
       推而广之，对一般的 \(a_1 = \sqrt{c}\)（\(c>0\)），\(a_{n+1} = \sqrt{c + a_n}\)，\(\{a_n\}\) 都收敛，极限为 \((1+\sqrt{4c+1})/2\)。</div>
@@ -397,7 +397,7 @@
       的敛散性。由于
       \[\sum _{i=0}^n\Bigl|\frac{\varepsilon _0\varepsilon _1\cdots \varepsilon _i}{2^i}\Bigr|\le \sum_{i=0}^n\frac{1}{2^i}=2&lt;+\infty,\]
       因此 \(S_n\) 绝对收敛，即对一切 \(\{\varepsilon_n\}\)，数列 \(\{a_n\}\) 都收敛。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e45"><span class="env-name">例题3.5.</span>
       设数列 \(\{a_n\}\) 满足 \((2-a_n)a_{n+1}=1\)，问 \(\{a_n\}\) 是否收敛？若收敛，求其极限。</div>
@@ -405,10 +405,10 @@
     <div class="proof">
       <span class="env-name">解.</span> 由条件知
       \[a_{n+1}-a_n=\frac{1}{2-a_n}-a_n=\frac{(1-a_n)^2}{2-a_n}.\]<p>若 \(a_n>1\) 恒成立，则 \(a_n=2-1/a_{n+1}&lt;2\) 也恒成立，则 \(a_{n+1}-a_n>0\)，\(\{a_n\}\) 单调递增且有界，故收敛，设极限为 \(a\)。对 \((2-a_n)a_{n+1}=1\) 两边取极限，解得 \(a=1\)。但由保不等式性，\(\displaystyle \lim_{n\to\infty}a_n\ge a_1>1\)，矛盾。
-      <p>因此数列 \(\{a_n\}\) 存在某项 \(a_k\le 1\)，从而当 \(n\ge k\) 时，有
+</p>      <p>因此数列 \(\{a_n\}\) 存在某项 \(a_k\le 1\)，从而当 \(n\ge k\) 时，有
       \[a_{n+1}-a_n>0,\quad a_{n+1}=\frac{1}{2-a_n}\le 1,\]
       所以 \(\{a_n\}_{n>k}\) 单调有界，故收敛，设极限为 \(a\)。对 \((2-a_n)a_{n+1}=1\) 两边取极限，解得 \(a=1\)。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e46"><span class="env-name">例题3.6.</span>
       设数列 \(\{a_n\}\) 满足
@@ -470,13 +470,13 @@
       \end{aligned}\]
       其中诸 \(x_i\) 可以递归地得到。特殊地，
       \[x_n=b_1^{2^{n-1}}b_2^{2^{n-2}}\cdots b_{n-1}^{2}a_n.\]<p>我们来看转化后的情形。由于 \(\{c_n\}\) 显然递增，因此其收敛等价于其有界。
-      <p>\((\Rightarrow)\) 设 \(\{c_n\}\) 有上界 \(M\)，则 \(M\ge c_n\ge x_n^{1/2^n}\)，即
+</p>      <p>\((\Rightarrow)\) 设 \(\{c_n\}\) 有上界 \(M\)，则 \(M\ge c_n\ge x_n^{1/2^n}\)，即
       \[\frac{\ln x_n}{2^n}=2^{-n}\ln a_n+\sum_{k=1}^{n-1}2^{-k}\ln b_k=\delta_n\]
       有界。
-      <p>\((\Leftarrow)\) 设 \(\delta_n=\ln x_n/2^n\) 有上界 \(M\)，则 \(x_n\le M^{2^n}\)，从而
+</p>      <p>\((\Leftarrow)\) 设 \(\delta_n=\ln x_n/2^n\) 有上界 \(M\)，则 \(x_n\le M^{2^n}\)，从而
       \[c_n\le\sqrt{M^2+\sqrt{M^{2^2}+\cdots+\sqrt{M^{2^n}}}}\le M\sqrt{1+\sqrt{1+\cdots}}\le \frac{\sqrt{5}+1}{2}M\]
       有界，其中最后一步是因为注记3.3。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e51"><span class="env-name">例题3.11.</span>
       设 \(x_n\) 是方程 \(x+x^2+\cdots+x^n=1\) 在 \([0,1]\) 中的根。证明：\(\{x_n\}\) 收敛，并求其极限。</div>
@@ -488,7 +488,7 @@
       <p>对递推式两边取极限，得
       \[1=\lim_{n\to\infty}(x_n+x_n^2+\cdots+x_n^n)=\lim_{n\to\infty}\frac{x_n(1-x_n^n)}{1-x_n}=\frac{a(1-0)}{1-a}\ \implies \ a=\frac{1}{2},\]
       其中 \(x_n^n\to 0\) 是因为 \(0&lt;x_n^n&lt;x_2^n\to0\) 与迫敛性。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e52"><span class="env-name">注记3.12.</span>
       上述证明中 \(x_n^n\to0\) 的论证是必要的。换句话说，虽然 \(0&lt;a&lt;1\) 能推出 \(a^n\to 0\)，但 \(0&lt;a_n&lt;1\) 并不能推出 \(a_n^n\to 0\)。比如令 \(a_n=1-1/n\)，但熟知 \(a_n^n\to\mathrm{e}^{-1}\)。</div>
@@ -510,7 +510,7 @@
       
       若存在某个正整数 \(k\)，使得 \(\{a_{n+k}\}\) 无最大项，则取 \(n_1=k+1\)，总存在 \(n_2>n_1\)，使得 \(a_{n_2}>a_{n_1}\)，同理可以取出整个子列 \(\{a_{n_k}\}\)，它单调递增。
       <p>若对任意正整数 \(k\)，\(\{a_{n+k}\}\) 都有最大项，则取 \(a_{n_1}\) 为 \(\{a_{n+1}\}\) 的最大项，\(a_{n_2}\) 为 \(\{a_{n+n_1}\}\) 中的最大项，以此类推取出整个子列 \(\{a_{n_k}\}\)，它单调递减。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e55"><span class="env-name">定理3.15（致密性定理）.</span>
       有界数列必存在收敛子列。</div>
@@ -535,7 +535,7 @@
       则 \(|a_n|\le M\) 恒成立，从而 \(\{a_n\}\) 有界，有一个收敛子列 \(\{a_{n_k}\}\)，设 \(a_{n_k}\to a\)。由条件知对 \(n>N\)，
       \[a_{n_k}-\varepsilon&lt;a_n&lt;a_{n_k}+\varepsilon,\]
       其中 \(n_k>N\)。两边对 \(k\) 取极限，得到 \(|a_n-a|&lt;\varepsilon\)，因此 \(\{a_n\}\to a\)，得证。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e58"><span class="env-name">推论3.18.</span>
       \(\{a_n\}\) 不收敛的充要条件是存在 \(\varepsilon_0>0\)，使得对任意 \(N>0\)，存在 \(m,n>N\)，使得 \(|a_n-a_m|\ge \varepsilon_0\)。</div>
@@ -565,7 +565,7 @@
       因此
       \[\frac{b_n}{a_n}>\frac{b_N-(m-\varepsilon)a_N}{a_n}+(m-\varepsilon),\]
       两边取下极限即可。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e60"><span class="env-name">例题4.2.</span>
       对数列 \(\{a_n\}\)、\(\{b_n\}\)，若 \(\displaystyle \lim_{n\to\infty}a_n=a\)、\(\displaystyle \lim_{n\to\infty}b_n=b\)，证明：
@@ -613,10 +613,10 @@
       由于 \(|x_{k+1}-x_k|\le \gamma^k|x_1-x_0|\)，因此
       \[|x_n-x_k|\le \frac{\gamma^k-\gamma^{n}}{1-\gamma}|x_{1}-x_0|\le \frac{\gamma^k}{1-\gamma}|x_{1}-x_0|,\quad n>k\ge 0.\]
       根据Cauchy收敛准则，\(\{x_n\}\) 收敛，不难发现其极限 \(\xi\) 就是 \(f(x)\) 的不动点。
-      <p>对上面两个不等式两端取极限 \(n\to\infty\)，得到
+</p>      <p>对上面两个不等式两端取极限 \(n\to\infty\)，得到
       \[|x_k-\xi|\le \frac{\gamma^k}{1-\gamma}|x_1-x_0|;\quad |x_k-\xi|\le \frac{1}{1-\gamma}|x_{k+1}-x_k|\le \frac{\gamma}{1-\gamma}|x_k-x_{k-1}|,\]
       所有结论证毕。
-      <span class="qed">∎</span></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e63"><span class="env-name">定理4.5.</span>
       如果将压缩映射定义中的 \(\le \) 改为 \(&lt;\)，则压缩常数 \(\gamma=1\) 时，命题也正确。</div>
@@ -677,7 +677,7 @@
   <div class="container">
     <p>
       <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
-  </div>
+</p>  </div>
 </footer>
 
 <script data-base="../../">

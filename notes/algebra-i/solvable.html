@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>代数学 I（H） · 大作业 1 · 可解群</title>
+<meta name="description" content="代数学 I（H）大作业：正规群列与可解群、导出列与导出长度、S_n 与 A_n 的导群、Burnside 可解性定理">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../../notes.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">代数学 I（H） · 大作业 1 · 可解群</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#e2">问题1</a></li>
+    <li><a href="#e4">问题2</a></li>
+    <li><a href="#e5">问题3</a></li>
+    <li><a href="#e6">问题4</a></li>
+    <li><a href="#e7">问题5</a></li>
+    <li><a href="#e8">问题6</a></li>
+    <li><a href="#e9">问题7</a></li>
+    <li><a href="#e11">问题8</a></li>
+    <li><a href="#e13">问题9</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <!-- ========== 改这里开始 ========== -->
+  <article class="note-entry hw">
+
+    <p>可解群在 Galois 理论中与方程的根式可解性密切相关。本次作业从正规群列与导出列出发，引入可解群的概念，研究其基本性质，并讨论一些具体例子。</p>
+
+    <div class="env def" id="e1"><span class="env-name">定义1.</span> 设 \(G\) 是群。
+      <ol>
+        <li>我们称有限子群序列 \[\{e\}=G_0\trianglelefteq G_1\trianglelefteq\cdots\trianglelefteq G_r=G\] 为一个<strong>正规群列</strong> (subnormal series)，称商群 \(G_i/G_{i-1}\) 为其<strong>商因子</strong> (factors)。</li>
+        <li>若 \(G\) 有一个商因子全为 Abel 群的正规群列，则称 \(G\) 为<strong>可解群</strong> (solvable group)。</li>
+      </ol>
+    </div>
+
+    <p>注意：上述定义序列中相邻项可以相等；平凡群允许取长度为 \(0\) 的群列。正规群列只要求相邻项之间正规，不要求每一项都是 \(G\) 的正规子群。可解群的定义不要求群有限，下文中未注明有限性的命题，也对无限群成立。</p>
+
+    <div class="env ex" id="e2"><span class="env-name">问题1.</span>
+      <ol>
+        <li>说明每个 Abel 群均可解，并写出 \(S_3\) 的一个具有 Abel 商因子的正规群列。</li>
+        <li>令 \(V_4=\{e,(12)(34),(13)(24),(14)(23)\}\le S_4\) 为 Klein 四元群。验证 \[\{e\}\trianglelefteq \langle (12)(34)\rangle\trianglelefteq V_4\trianglelefteq A_4\trianglelefteq S_4\] 是正规群列，写出各商因子的同构类型，并据此判断 \(S_4\) 是否可解。（思考：能否删去此正规群列的某个中间项，仍然得到一个具有 Abel 商因子的正规群列？）</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">解.</span> (1) 对 Abel 群 \(G\)，取正规群列 \(\{e\}\trianglelefteq G\)，唯一的商因子 \(G\) Abel，所以 \(G\) 是可解群。
+      <p>考虑 \(\{e\}\trianglelefteq A_3\trianglelefteq S_3\)，商因子 \(A_3\simeq C_3\) Abel，\(S_3/A_3\simeq C_2\) Abel，所以 \(S_3\) 可解。<span class="qed">∎</span></p>
+    </div>
+
+    <div class="proof"><span class="env-name">解.</span> (2) 先验证是正规群列。注意 \(V_4\) Abel，所以 \(\langle (12)(34)\rangle\trianglelefteq V_4\) 平凡；注意 \(V_4\) 是 \(A_4\) 唯一的 Sylow 2-子群，因此 \(V_4\trianglelefteq A_4\)；\(A_4\trianglelefteq S_4\) 平凡。
+      <p>商因子 \(S_4/A_4\simeq C_2\) Abel；\(A_4/V_4\simeq C_3\) Abel；\(V_4/\langle(12)(34)\rangle\simeq C_2\) Abel；\(\langle(12)(34)\rangle/\{e\}\simeq C_2\) Abel。所以 \(S_4\) 是可解群。</p>
+      <p>删去 \(\langle (12)(34)\rangle\) 可以：\(V_4/\{e\}\simeq C_2\times C_2\) Abel；删去 \(V_4\) 不行：\(\langle (12)(34)\rangle\) 在 \(A_4\) 中不正规；删去 \(A_4\) 不行：\(S_4/V_4\simeq S_3\) 不交换。<span class="qed">∎</span></p>
+    </div>
+</div>
+
+    <p>回顾第三讲中<strong>换位子</strong>与<strong>导群</strong>的记号：
+      \[[a,b]=a^{-1}b^{-1}ab,\qquad G'=[G,G]=\langle [a,b]\mid a,b\in G\rangle.\]
+      我们已证明 \(G'\trianglelefteq G\)，且对任意 \(N\trianglelefteq G\)，\(G/N\) 是 Abel 群当且仅当 \(G'\le N\)。因此可解群的判定与导群密切相关。</p>
+
+    <div class="env def" id="e3"><span class="env-name">定义2.</span> 对非负整数 \(i\)，递归定义
+      \[G^{(0)}=G,\qquad G^{(i+1)}=[G^{(i)},G^{(i)}].\]
+      序列 \(G=G^{(0)}\ge G^{(1)}\ge G^{(2)}\ge\cdots\) 称为 \(G\) 的<strong>导出列</strong> (derived series)。其中 \(G^{(1)}=G'\)，\(G^{(2)}\) 也记为 \(G''\)。</div>
+
+    <div class="env ex" id="e4"><span class="env-name">问题2.</span> 设 \(H\le G\)，\(f:G\to K\) 是群同态。
+      <ol>
+        <li>证明 \(f([a,b])=[f(a),f(b)]\)，进而证明 \(f(G')=f(G)'\)。</li>
+        <li>对每个非负整数 \(i\)，证明 \(H^{(i)}\le G^{(i)}\)，并且 \(f(G^{(i)})=f(G)^{(i)}\)。</li>
+        <li>对每个 \(g\in G\)，把 (2) 应用于共轭自同构 \(x\mapsto gxg^{-1}\)，证明 \(G^{(i)}\trianglelefteq G\)。若 \(N\trianglelefteq G\)，进一步证明 \((G/N)^{(i)}=G^{(i)}N/N\)。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> (1) 直接计算 \[f([a,b])=f(a^{-1}b^{-1}ab)=f(a)^{-1}f(b)^{-1}f(a)f(b)=[f(a),f(b)];\]
+      <p>再直接计算 \[f(G')=f(\langle [a,b]\mid a,b\in G\rangle )=\langle [f(a),f(b)]\mid a,b\in G\rangle =f(G)'.\]<span class="qed">∎</span></p>
+    </div>
+
+    <div class="proof"><span class="env-name">证明.</span> (2) 先证第一个，对 \(i\) 归纳。奠基平凡，递推是因为若 \(H^{(i-1)}\le G^{(i-1)}\)，则 \[H^{(i)}=[H^{(i-1)},H^{(i-1)}]\le [G^{(i-1)},G^{(i-1)}]=G^{(i)}.\]
+      <p>再证第二个，对 \(i\) 归纳。奠基平凡，递推是因为若 \(f(G^{(i-1)})=f(G)^{(i-1)}.\)，则 \[f(G^{(i)})=f(G^{(i-1)\prime})=f(G^{(i-1)})'=f(G)^{(i-1)\prime}=f(G)^{(i)}.\]<span class="qed">∎</span></p>
+    </div>
+
+    <div class="proof"><span class="env-name">证明.</span> (3) 设共轭自同构 \(c_g\colon x\mapsto gxg^{-1}\)，那么 \(c_g(G^{(i)})=c_g(G)^{(i)}=G^{(i)}\)，这说明 \(G^{(i)}\trianglelefteq G\)。
+      <p>考虑典范的满射 \(\pi\colon G\to G/N\)，则 \[G^{(i)}N/N=\pi(G^{(i)})=\pi(G)^{(i)}=(G/N)^{(i)}.\]<span class="qed">∎</span></p>
+    </div>
+</div>
+
+    <p>下面给出可解性的导出列判据，它是可解群的主要判定工具。</p>
+
+    <div class="env ex" id="e5"><span class="env-name">问题3.</span>
+      <ol>
+        <li>设 \(\{e\}=G_0\trianglelefteq\cdots\trianglelefteq G_r=G\) 的各商因子均为 Abel 群。证明对于任意 \(0\le i\le r\) 都有 \(G^{(i)}\le G_{r-i}\)。</li>
+        <li>证明 \(G\) 可解当且仅当存在非负整数 \(r\) 使 \(G^{(r)}=\{e\}\)。</li>
+        <li>当 \(G\) 可解时，令 \(\ell(G)\) 为使 \(G^{(r)}=\{e\}\) 成立的最小非负整数 \(r\)，称其为<strong>导出长度</strong> (derived length)。证明 \(\ell(G)\) 等于 \(G\) 的所有具有 Abel 商因子的正规群列的最短长度。特别说明 \(\ell(G)=0\) 和 \(\ell(G)=1\) 分别对应哪些群。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> (1) 对 \(i\) 归纳，奠基显然。若 \(G^{(i-1)}\le G_{r-i+1}\)，则注意 \(G_{r-i+1}/G_{r-i}\) Abel，商映射一定穿过 \([G_{r-i+1},G_{r-i+1}]\)，从而 \[G^{(i)}=[G^{(i-1)},G^{(i-1)}]\le [G_{r-i+1},G_{r-i+1}]\le G_{r-i}.\]<span class="qed">∎</span></p>
+    </div>
+
+    <div class="proof"><span class="env-name">证明.</span> (2) \((\Rightarrow)\) 上一问说 \(G^{(r)}\le G_0=\{e\}\)，所以取等。\((\Leftarrow)\) 直接写出正规群列 \[\{e\}=G^{(r)}\trianglelefteq G^{(r-1)}\trianglelefteq\cdots\trianglelefteq G^{(1)}\trianglelefteq G^{(0)}=G,\]
+      <p>根据定义每一项都正规，且所有商因子都 Abel。立刻得到 \(G\) 可解。<span class="qed">∎</span></p>
+    </div>
+
+    <div class="proof"><span class="env-name">证明.</span> (3) 首先上一问的构造说明确实能取到长为 \(\ell(G)\) 的正规群列。另一方面若存在长为 \(r\) 的正规群列，则第一问给出 \(G^{(r)}=\{e\}\)，从而 \(r\ge \ell(G)\)。\(\ell(G)=0\) 时 \(G\) 是平凡群；\(\ell(G)=1\) 时 \(G\) 是非平凡 Abel 群。<span class="qed">∎</span></p>
+    </div>
+</div>
+
+    <div class="env ex" id="e6"><span class="env-name">问题4.</span>
+      <ol>
+        <li>证明可解群的子群与同态像均可解，并比较它们与原群的导出长度。</li>
+        <li>设 \(N\trianglelefteq G\)，且 \(N\) 与 \(G/N\) 都可解。记 \(\ell(N)=a\)，\(\ell(G/N)=b\)。证明 \(G^{(b)}\le N\) 且 \(G^{(a+b)}=\{e\}\)。</li>
+        <li>设 \(N\trianglelefteq G\)，综合 (1)(2)，证明 \(G\) 可解当且仅当 \(N\) 与 \(G/N\) 都可解，并证明 \(\ell(G)\le \ell(N)+\ell(G/N)\)。最后以 \(G=\mathbb{Z}/4\mathbb{Z}\) 及其二阶子群为例，说明该不等式可以严格成立。</li>
+        <li>对任意群同态 \(f:G\to K\)，证明：若 \(\ker f\) 和 \(f(G)\) 都可解，则 \(G\) 可解。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> (1) 设 \(H\le G\)，设 \(G^{(r)}=\{e\}\)，则 \(H^{(r)}\le G^{(r)}=\{e\}\)，所以 \(H\) 可解，且 \(\ell(H)\le \ell(G)\)。
+      <p>由于 \(f(G)^{(r)}=f(G^{(r)})=f(\{e\})=\{e\}\)，所以 \(f(G)\) 可解，且 \(\ell(f(G))\le \ell(G)\)。<span class="qed">∎</span></p>
+    </div>
+
+    <div class="proof"><span class="env-name">证明.</span> (2) 考虑 \(\pi\colon G\to G/N\)，那么 \(\pi(G^{(b)})=(G/N)^{(b)}=\{e\}\)，从而 \(G^{(b)}\le \ker\pi=N\)。
+      <p>\(G^{(a+b)}=G^{(b)(a)}\le N^{(a)}= \{e\}\)，所以取等。<span class="qed">∎</span></p>
+    </div>
+
+    <div class="proof"><span class="env-name">证明.</span> (3) \((\Rightarrow)\) 是(1)的推论，\((\Leftarrow)\) 和不等式是(2)的推论。在 \(G=\mathbb{Z}/4\mathbb{Z}\) 的例子中，\(N=\{0,2\}\)，\(\ell(G)=\ell(N)=\ell(G/N)=1\)，不等式严格成立。<span class="qed">∎</span></p>
+    </div>
+
+    <div class="proof"><span class="env-name">证明.</span> (4) 注意到 \(G/\ker f\simeq f(G)\)，那么就是上一问的推论。<span class="qed">∎</span></p>
+    </div>
+</div>
+
+    <div class="env ex" id="e7"><span class="env-name">问题5.</span>
+      <ol>
+        <li>证明 \(S_n'=A_n\)，并写出 \(S_3\) 的导出列。</li>
+        <li>证明 \(A_4'=V_4\)，且对于 \(n\ge 5\) 都有 \(A_n'=A_n\)。</li>
+        <li>证明 \(S_n\) 是可解群当且仅当 \(n\le 4\)。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">解.</span> (1) 注意到任何一个 \([\sigma,\tau]\) 都是偶置换，所以 \(S_n'\le A_n\)。为证明 \(A_n\le S_n'\)，注意 \(A_n\) 由 3 循环生成，所以只要把 3 循环用交换子表示即可。直接写出 \((ijk)=(ij)(ik)(ij)(ik)=[(ij),(ik)]\)。最后注意 \(A_3'=\{e\}\)，因此导出列 \(\{e\}\trianglelefteq A_3\trianglelefteq S_3\)。<span class="qed">∎</span></p>
+    </div>
+
+    <div class="proof"><span class="env-name">证明.</span> (2) 只需要证明两个反向的包含。注意 \([(123),(124)]=(12)(34)\) 与类似的两个式子，所以 \(V_4\le A_4'\)。又因为 \(A_4/V_4\simeq C_3\) 为 Abel 群，所以 \(A_4'\le V_4\)，从而 \(A_4'=V_4\)。注意 \([(abc),(ade)]=(ace)\)，所以当 \(n\ge5\) 时所有 3 循环都属于 \(A_n'\)，从而 \(A_n\le A_n'\)；又 \(A_n'\le A_n\) 显然，故 \(A_n'=A_n\)。<span class="qed">∎</span></p>
+    </div>
+
+    <div class="proof"><span class="env-name">证明.</span> (3) 前面几问已经证明了 \(S_3\) 和 \(S_4\) 可解，\(S_1\)，\(S_2\) 平凡地可解。对 \(n\ge 5\)，导出列稳定在 \(A_n\)，无法下降到 0，所以不可解。<span class="qed">∎</span></p>
+    </div>
+</div>
+
+    <div class="env ex" id="e8"><span class="env-name">问题6.</span> 设 \(G\) 是非平凡有限单群。证明 \(G\) 可解当且仅当 \(G\) 是素数阶循环群。</div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> 素数阶循环群导一下就平凡，肯定可解。反过来考虑到 \(G'\trianglelefteq G\)，所以要么 \(G'=G\)，要么 \(G'=\{e\}\)。对于前者导出列稳定在 \(G\) 无法下降到 \(\{e\}\)，不可解；对于后者 \(G\) 交换，作业或者上课例题的结论说它是素数阶循环群。<span class="qed">∎</span></p>
+    </div>
+</div>
+
+    <div class="env ex" id="e9"><span class="env-name">问题7.</span> 设 \(p\) 是素数，\(P\) 是有限 \(p\) 群。设 \(|P|=p^m\)。证明 \(P\) 是可解群，且 \(\ell(P)\le m\)。最后说明这个估计是否总取等号？</div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">解.</span> 对 \(m\) 归纳。\(m=1\) 时平凡。\(m\ge 1\) 时 \(|Z(P)|=p^n\) 非平凡，从而 \(|P/Z(P)|=p^{m-n}&lt;p^m\)，用归纳假设知可解，且 \(\ell(P/Z(P))\le m-n\)。而交换群一定是可解群，且 \(\ell(Z(P))\le n\)，那么 \(P\) 可解，且 \(\ell(P)\le m-n+n=m\)。
+      <p>取 \(m\ge2\)，找一个 \(P=C_{p^m}\)，那么 \(\ell(P)=1\)，所以等号可以取不到。<span class="qed">∎</span></p>
+    </div>
+</div>
+
+    <div class="env thm" id="e10"><span class="env-name">定理1（Burnside 可解性定理）.</span> 设 \(p,q\) 是不同的素数，\(m,n\) 是非负整数。若有限群 \(G\) 的阶为 \(p^m q^n\)，则 \(G\) 可解。</div>
+
+    <p>取 \(n=0\)，就得到上题关于有限 \(p\) 群可解的结论。Burnside 的经典证明用到有限群表示论中的复特征标理论。本课程略去证明细节。</p>
+
+    <div class="env ex" id="e11"><span class="env-name">问题8.</span> 用 Burnside 可解性定理证明 \(A_5\) 是阶数最小的不可解群，所有阶数小于 \(60\) 的群都可解。</div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> 前面证明了 \(A_5\) 不可解。只有阶数为 \(30\) 和 \(42\) 的群不能使用 Burnside 可解性定理。
+      <p>42 阶群的 Sylow 7-子群满足 \(n_7=1\)，那么正规，设它为 \(N\)。注意 \(|N|=7\) 可解，\(|G/N|=6\) 根据 Burnside 可解，所以 \(G\) 可解。</p>
+      <p>类似地，如果 30 阶群的任何一个 Sylow-\(p\) 子群唯一，那么都可解。所以只需假设 \(n_2,n_3,n_5>1\)。那么 \(n_3=10\)，\(n_5=6\)，这就给出了 \(10\times 2=20\) 个 3 阶元，\(6\times 4=24\) 个 5 阶元，爆了。<span class="qed">∎</span></p>
+    </div>
+</div>
+
+    <div class="env rem" id="e12"><span class="env-name">注记1.</span> 设 \(N\trianglelefteq G\)，记自然同态为 \(\pi:G\to G/N\)。由对应定理，逐项取原像 \(H_i=\pi^{-1}(\overline{H_i})\)，给出下列两种子群序列之间的一一对应：
+      \[\begin{aligned}\{N\}&=\overline{H}_0\trianglelefteq\overline{H}_1\trianglelefteq\cdots\overline{H}_r=G/N,\\ N&=H_0\trianglelefteq H_1\trianglelefteq\cdots\trianglelefteq H_r=G.\end{aligned}\]
+      <p>反过来，逐项取商即得 \(\overline{H_i}=H_i/N\)。由第三同构定理，对每个 \(1\le i\le r\) 都有 \[(H_i/N)/(H_{i-1}/N)\cong H_i/H_{i-1}.\]</p>
+      <p>因此，对应的两列有相同的商因子同构类型。特别地，其中一列的商因子全为 Abel 群，当且仅当另一列也如此。</p>
+    </div>
+
+    <div class="env ex" id="e13"><span class="env-name">问题9.</span> 设 \(G\) 是有限群。证明下列两个条件等价：
+      <ol>
+        <li>\(G\) 可解；</li>
+        <li>\(G\) 有一个正规群列，其中每个商因子都是素数阶循环群。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> \((\Rightarrow)\) 取一个极大正规群列，这样每个商群都是单群，而且可以递推地证明它们都可解，从而是素数阶循环群。
+      <p>\((\Leftarrow)\) 每个商因子都可解。递归地发现链上每个子群也可解，所以 \(G\) 可解。<span class="qed">∎</span></p>
+    </div>
+</div>
+
+  </article>
+  <!-- ========== 改这里结束 ========== -->
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+
+</body>
+</html>

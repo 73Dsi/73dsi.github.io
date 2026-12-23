@@ -116,7 +116,7 @@
     <div class="env rem" id="e7"><span class="env-name">注记1.7.</span>
     多项式与多项式函数不一定相同。例如取 \(\mathbb{F}=\mathbb{Z}_2\)，则 \(f(x)=x\)、\(g(x)=x^2\) 作为多项式不同，但作为多项式函数相同。
     <p>不过在无限域上，多项式与多项式函数是等价的。
-    </div>
+</p>    </div>
     <div class="env thm" id="e8"><span class="env-name">定理1.8（多项式环的泛性(universal property)）.</span>
     设 \(\mathbb{F}\) 是一个域，\(R\) 是一个含幺交换环，\(\varphi\colon\mathbb{F}\to R\) 是一个环同态。则对任意 \(r\in R\)，存在<strong>唯一</strong>的环同态 \(\Phi\colon\mathbb{F}[x]\to R\)，使得 \(\Phi|_{\mathbb{F}}=\varphi\) 且 \(\Phi(x)=r\)；具体地
       \[\Phi\Bigl(\sum_{i=0}^{n}a_ix^i\Bigr)=\sum_{i=0}^{n}\varphi(a_i)r^i.\]
@@ -152,10 +152,10 @@
       根据归纳假设，存在 \(Q,R\in\mathbb{F}[x]\)，使得 \(F=gQ+R\)，且 \(\deg R&lt;\deg g\)。从而
       \[f=g\Bigl(Q+\frac{a_{n+1}}{b_m}x^{n+1-m}\Bigr)+R.\]
       记 \(q=Q+(a_{n+1}/b_m)x^{n+1-m}\)、\(r=R\)，则 \(f=gq+r\)，且 \(\deg r&lt;\deg g\)。
-    <p>再证唯一性。设 \(f=gq+r=gp+s\)，其中 \(\deg r,\deg s&lt;\deg g\)。那么
+</p>    <p>再证唯一性。设 \(f=gq+r=gp+s\)，其中 \(\deg r,\deg s&lt;\deg g\)。那么
       \[g(p-q)=r-s,\]
       因此 \(\deg g>\deg(r-s)=\deg g+\deg (p-q)\)，得 \(\deg (p-q)&lt;0\)，只能 \(p=q\)，从而 \(r=s\)。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
     <div class="env thm"><span class="env-name">例.</span>
     对 \(f(x)=2x^5+2x^4+3x^3+2x^2+x+3\)、\(g(x)=x^2+x+1\) 作带余除法。
     </div>
@@ -293,7 +293,7 @@
 </tbody>
 </table>
       <p>则 \(f(x)=g(x)(2x^3+x+1)+(-x+2)\)。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
     <div class="env def" id="e15"><span class="env-name">定义2.7.</span>
     设 \(R\) 是一个整环。若存在映射 \(\varphi\colon R\setminus\{0\}\to\mathbb{N}\) 满足：对任意 \(a,b\in R\)，\(b\ne 0\)，一定存在 \(q,r\in R\)，使得 \(a=bq+r\)，且 \(\varphi(r)&lt;\varphi(b)\) 或 \(r=0\)，就称 \(R\) 是一个<em>欧氏整环(Euclid domain)</em>，简称<em>ED</em>。
     </div>
@@ -321,7 +321,7 @@
       \[h\mid f,h\mid g\ \implies\ h\mid f-qg=r,\quad h\mid r,h\mid g\ \implies\ h\mid qg+r=f.\]<p>回到原题。我们继续做带余除法：
       \[g=r_0q_1+r_1,\quad \deg r_1&lt;\deg r_0,\]
       可以得到次数严格递减的多项式列 \(\{r_n\}\)，必然在有限步后终止。归结为某个 \((r_n,0)\)，就是与 \(r_n\) 相伴的首一多项式，这也是 \((f,g)\)。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
     <div class="env rem" id="e20"><span class="env-name">注记3.5.</span>
     上述过程中的算法称为<em>辗转相除法</em>。
     </div>
@@ -438,9 +438,9 @@ x^2+x-1&amp;=(-3x+4)\Bigl(-\frac13x-\frac79\Bigr)+\frac{19}9,\\
     <div class="proof">
       
     (\(1\Rightarrow 2\))：若 \((p,f)\ne 1\)，则由于 \((p,f)\mid p\)，有 \(p\sim(p,f)\mid f\)。<p>(\(2\Rightarrow 3\))：设 \(p\mid fg\)。若 \(p\nmid f\)，则有 \((p,f)=1\)，从而 \(p\mid g\)。
-    <p>(\(3\Rightarrow 4\))：反设 \(p=fg\)，其中 \(\deg f,\deg g&lt;\deg p\)，进而 \(\deg f,\deg g\geqslant 1\)，由 \(p\) 素可知 \(p\mid f\) 或 \(p\mid g\)，矛盾。
-    <p>(\(4\Rightarrow 1\))：反设 \(p\) 可约，则存在 \(f\)，使得 \(1\leqslant \deg f&lt;\deg p\)，且 \(f\mid p\)，故 \(p=fg\)，\(1\leqslant \deg g&lt;\deg p\)，矛盾。
-          <span class="qed">∎</span></div>
+</p>    <p>(\(3\Rightarrow 4\))：反设 \(p=fg\)，其中 \(\deg f,\deg g&lt;\deg p\)，进而 \(\deg f,\deg g\geqslant 1\)，由 \(p\) 素可知 \(p\mid f\) 或 \(p\mid g\)，矛盾。
+</p>    <p>(\(4\Rightarrow 1\))：反设 \(p\) 可约，则存在 \(f\)，使得 \(1\leqslant \deg f&lt;\deg p\)，且 \(f\mid p\)，故 \(p=fg\)，\(1\leqslant \deg g&lt;\deg p\)，矛盾。
+</p>          <span class="qed">∎</span></div>
     <div class="env rem" id="e41"><span class="env-name">注记4.4.</span>
     在一般的整环中，素性与不可约性未必等价。比如在整环 \(\mathbb{Z}[\sqrt{-3}]\) 中，\(2\) 是不可约元，但不是素元。事实上，对于一般的整环，总有 \(\text{素}\implies\text{不可约}\)。
     </div>
@@ -458,7 +458,7 @@ x^2+x-1&amp;=(-3x+4)\Bigl(-\frac13x-\frac79\Bigr)+\frac{19}9,\\
       因此只能 \(q_1\sim p_{i_1}\)。类似地，有
       \[q_2\Bigm| \frac{p_1\cdots p_m}{p_{i_1}} \implies \text{存在}i_2\text{使得}q_2\mid p_{i_2},\]
       得到 \(q_2\sim p_{i_2}\)。重复上述操作 \(s\) 次，得到 \(q_s\sim p_{i_s}\)，因此只能 \(m=s\)，且得到了一个置换。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
     <div class="env def" id="e43"><span class="env-name">定义4.6.</span>
     称
       \[f=ap_1^{k_1}\cdots p_m^{k_m}\]
@@ -528,7 +528,7 @@ x^2+x-1&amp;=(-3x+4)\Bigl(-\frac13x-\frac79\Bigr)+\frac{19}9,\\
     <div class="env rem" id="e58"><span class="env-name">注记5.11.</span>
     数域 \(\mathbb{F}\) 上的多项式环<em>同构(isomorphism)</em>于 \(\mathbb{F}\) 上的多项式函数环。
     <p>所谓环同构，就是保持环结构的双射。
-    </div>
+</p>    </div>
     <div class="env thm" id="e59"><span class="env-name">定理5.12.</span>
     给定 \((a_1,b_1),\ldots,(a_n,b_n)\in\mathbb{F}^2\)，其中 \(a_1,\ldots,a_n\) 两两不同，则存在唯一的 \(f\in \mathbb{F}[x]\)，满足 \(f(a_i)=b_i\)，\(i=1,\ldots,n\)，且 \(\deg f\leqslant n-1\)。
     </div>
@@ -541,7 +541,7 @@ x^2+x-1&amp;=(-3x+4)\Bigl(-\frac13x-\frac79\Bigr)+\frac{19}9,\\
 0,&amp;j\ne k.
 \end{cases}\]
       取 \(f=b_1\mathcal L_1+\cdots+b_n\mathcal L_n\) 就符合要求。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
     <div class="env rem" id="e60"><span class="env-name">注记5.13.</span>
     上述证明过程中构造的多项式 \(f\) 称为 <em>Lagrange插值多项式</em>。
     </div>
@@ -575,7 +575,7 @@ x^2+x-1&amp;=(-3x+4)\Bigl(-\frac13x-\frac79\Bigr)+\frac{19}9,\\
       回到原题。由条件知 \(x-a\mid f\)、\(x-\bar a\mid f\)。若 \(a\notin\mathbb{R}\)，则 \((x-a)(x-\bar a)\mid f\)，即
       \[f\sim x^2-(a+\bar a)x+a\bar a\in\mathbb{R}[x],\]
       从而 \(\deg f=2\)。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
     <div class="env thm" id="e66"><span class="env-name">推论6.6.</span>
     实系数多项式的复根总是共轭成对出现。
     </div>
@@ -600,7 +600,7 @@ p\mid b_0,&amp;p\mid b_1,&amp;\ldots,&amp;p\mid b_{t-1},&amp;p\nmid b_t.
       则
       \[c_{s+t}=\sum_{i+j=s+t}a_ib_j=a_sb_t+\sum_{i>s}a_ib_{s+t-i}+\sum_{j>t}a_{s+t-j}b_j\]
       注意右侧求和式均能被 \(p\) 整除，只有 \(p\nmid a_sb_t\)，故 \(p\nmid c_{s+t}\)，矛盾。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
     <div class="env thm" id="e70"><span class="env-name">推论6.10.</span>
     \(\text{本原多项式}f\text{可约}\iff f=gh\text{，其中}g\text{，}h\text{是次数小于}\deg f\text{的本原多项式}\)。
     </div>
@@ -631,7 +631,7 @@ p\mid b_0,&amp;p\mid b_1,&amp;\ldots,&amp;p\mid b_{t-1},&amp;p\nmid b_t.
     <li>\(p^2\nmid a_0\)，</li>
     </ul>
     <p>则 \(f(x)\) 在 \(\mathbb{Q}[x]\) 上不可约。
-    </div>
+</p>    </div>
     <div class="proof">
       <span class="env-name">证明.</span> 反设 \(f\) 在 \(\mathbb{Z}[x]\) 中可约，则可设
       \[f(x)=\sum_{i=0}^na_ix^i:=\Biggl(\sum_{i=0}^mb_ix^i\Biggr)\Biggl(\sum_{i=0}^{n-m}c_ix^i\Biggr).\]
@@ -671,8 +671,8 @@ p\mid b_0,&amp;p\mid b_1,&amp;\ldots,&amp;p\mid b_{t-1},&amp;p\nmid b_t.
       但由于 \(m\) 是奇数，有
       \[m^4-10m^2+1\equiv 1-2+1\equiv 0\pmod 4,\]
       矛盾。因此 <em>Eisenstein判别法对 \(f(x)\) 无效</em>。
-    <p>回忆二次剩余理论给出的经典结论：
-      <p><div class="env thm" id="e79"><span class="env-name">引理6.19.</span>
+</p>    <p>回忆二次剩余理论给出的经典结论：
+</p>      <p></p><div class="env thm" id="e79"><span class="env-name">引理6.19.</span>
     若 \(a\)、\(b\) 在 \(\mathbb{F}_p\) 中都不是平方数，则 \(ab\) 在 \(\mathbb{F}_p\) 中是平方数。</div>
     <p>考虑 \(f(x)\) 的三个分解式
       \[\begin{aligned}
@@ -681,18 +681,18 @@ f(x)&amp;=(x^2-2\sqrt{2}x-1)(x^2+2\sqrt{2}x-1)\\
 &amp;=(x^2-5-2\sqrt{6})(x^2-5+2\sqrt{6}),
 \end{aligned}\]
       因此可以分三类讨论，分别给出构造：
-    <ul>
+</p>    <ul>
     <li>\(2=a^2\)：&#8195; \(f(x)=(x^2-2ax-1)(x^2+2ax-1)\)；</li>
     <li>\(3=a^2\)：&#8195; \(f(x)=(x^2-2ax+1)(x^2+2ax+1)\)；</li>
     <li>\(6=a^2\)：&#8195; \(f(x)=(x^2-5-2a)(x^2-5+2a)\)，</li>
     </ul>
     <p>这就说明对任意素数 \(p\)，\(f(x)\) 在 \(\mathbb{F}_p[x]\) 都可约，即 <em>mod\(p\) 判别法对 \(f(x)\) 无效</em>。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
         <h3 id="s7">7. *一元多项式环补遗</h3>
         <h4 id="s7-1">7.1 一元多项式环上的中国剩余定理</h4>
     <p class="centered"><em>三人同行七十稀，五树梅花廿一枝，七子团圆正月半，除百零五便得知。</em>
-    <p class="centered" style="text-align:right"><em>——程大位《孙子歌》</em>
-    <div class="env thm" id="e80"><span class="env-name">定理7.1（中国剩余定理）.</span>
+</p>    <p class="centered" style="text-align:right"><em>——程大位《孙子歌》</em>
+</p>    <div class="env thm" id="e80"><span class="env-name">定理7.1（中国剩余定理）.</span>
     已知 \(a_1,a_2,\ldots,a_m\in\mathbb{F}[x]\) 两两互素，\(b_1,b_2,\ldots,b_m\in\mathbb{F}[x]\)。则一定存在 \(f\in\mathbb{F}[x]\) 满足
       \[f\equiv b_i\pmod{a_i},\quad i=1,2,\ldots,m,\]
       且 \(f\) 在模 \(a_1\cdots a_m\) 意义下唯一。
@@ -703,10 +703,10 @@ f(x)&amp;=(x^2-2\sqrt{2}x-1)(x^2+2\sqrt{2}x-1)\\
       记
       \[A_k(x)=\frac{1}{a_k}\prod_{i=1}^ma_i\in\mathbb{F}[x],\]
       则 \((A_k,a_k)=1\)。由Bezout等式，存在 \(u_k,v_k\in\mathbb{F}[x]\) 使得 \(u_kA_k+v_ka_k=1\)，可取 \(h_k=u_kA_k\)。<p>回到原题。令 \(f=b_1h_1+\cdots+b_mh_m\) 即可。
-    <p>再证唯一性。若 \(f,g\in\mathbb{F}[x]\) 都满足条件，则
+</p>    <p>再证唯一性。若 \(f,g\in\mathbb{F}[x]\) 都满足条件，则
       \[a_i\mid f-g,\quad i=1,2,\ldots,m.\]
       根据诸 \(a_i\) 两两互素，得 \(a_1a_2\cdots a_m\mid f-g\)，即 \(f\equiv g\pmod{a_1a_2\cdots a_m}\)。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
     <div class="env rem" id="e81"><span class="env-name">注记7.2.</span>
     实际上，若令 \(a := a_1 \cdots a_m\)，则映射 \(\varphi\)：
       <figure><img class="dia-img" src="dia/aa-02-f3.svg" alt="环同构示意图：F[x]/(a) 到 乘积 F[x]/(a_i)，下方对应 f+(a) 映到 (f+(a_i))"></figure>
@@ -778,25 +778,25 @@ g(x)&amp;=2(x^3-1)x+2(x^2-x),\\
       注意 \(p\mid \mathrm C_p^i\)，\(i=1,\ldots,p-1\)，故对 \(\Phi_p(x+1)\) 与 \(p\) 施Eisenstein判别法就知 \(\Phi_p\) 不可约。
           <span class="qed">∎</span></div>
     <p>实际上，可以证明如下的一般结论：
-    <div class="env thm" id="e90"><span class="env-name">定理7.11.</span>
+</p>    <div class="env thm" id="e90"><span class="env-name">定理7.11.</span>
     对正整数 \(n\)，\(\Phi_n\) 在 \(\mathbb{Z}[x]\) 上不可约。
     </div>
     <p>下面是分圆多项式的一则应用，即所谓Dirichlet 定理的特例。
-    <div class="env thm" id="e91"><span class="env-name">命题7.12.</span>
+</p>    <div class="env thm" id="e91"><span class="env-name">命题7.12.</span>
     集合 \(1+n\mathbb{Z}\) 中有无穷多个素数。
     </div>
     <div class="proof">
       <span class="env-name">证明.</span> 首先断言：对任意 \(k\in\mathbb{N}_+\)，\(\Phi_n(k)\) 的素因子或者整除 \(n\)，或者模 \(n\) 余1。<p>设 \(p\mid \Phi_n(k)\)，则由 \(\Phi_n(k)\mid k^n-1\) 知 \(k^n\equiv 1\pmod p\)。设 \(d\) 是 \(k\) 关于乘法群 \(\mathbb{F}_p^\times\) 的阶，则 \(d\mid n\)。若 \(d=n\)，则根据Lagrange定理，有 \(n\mid p-1\)；若 \(d&lt;n\)，则考虑整系数多项式 \(f(x)=(x^n-1)/(x^d-1)=1+x^d+\cdots+x^{n-d}\)，则
       \[f(k)\equiv\frac{n}{d}\pmod p.\]
       又因为 \(\Phi_n\mid f\)，因此 \(p\mid f(k)\)，从而 \(p\mid n\)。断言证毕。
-    <p>回到原题，由于 \(\Phi_n(0)=1\)，所以 \(\Phi_n(k!)\) 与 \(k!\) 互素，故 \(\Phi_n(k!)\) 的素因子大于 \(k\)，从而 \(\{\Phi_n(k)\mid k\in\mathbb{N}_+\}\) 的素因子集无限，其中整除 \(n\) 的素因子只有有限个，其余都是 \(1+n\mathbb{Z}\) 中的素数。
-          <span class="qed">∎</span></div>
+</p>    <p>回到原题，由于 \(\Phi_n(0)=1\)，所以 \(\Phi_n(k!)\) 与 \(k!\) 互素，故 \(\Phi_n(k!)\) 的素因子大于 \(k\)，从而 \(\{\Phi_n(k)\mid k\in\mathbb{N}_+\}\) 的素因子集无限，其中整除 \(n\) 的素因子只有有限个，其余都是 \(1+n\mathbb{Z}\) 中的素数。
+</p>          <span class="qed">∎</span></div>
         <h4 id="s7-4">7.4 多项式版本的Fermat大定理</h4>
     <div class="env def" id="e92"><span class="env-name">定义7.13.</span>
     参照扩 \(\mathbb{Z}\) 为域 \(\mathbb{Q}\) 的进路，可以构造一般整环 \(R\) 的<em>分式域</em>；特别地，若 \(R=\mathbb{F}[x]\)，则得到的域称为<em>有理函数域</em>，记作 \(\mathbb{F}(x)\)。
       在 \(\mathbb{F}(x)\) 中也可以定义形式导数。
     <p>对 \(h=f/g\in\mathbb{F}(x)\)，若 \(h\ne 0\)，定义其次数 \(\deg h=\deg f-\deg g\)。
-    </div>
+</p>    </div>
     <div class="env thm" id="e93"><span class="env-name">定理7.14（Mason–Stothers）.</span>
     取 \(a,b,c\in\mathbb{F}[x]\) 为两两互素的多项式，\(a'\)、\(b'\)、\(c'\) 皆非零，并且满足 \(a+b+c=0\)，则
       \[\max\{\deg a,\deg b,\deg c\}\leqslant \deg\operatorname{rad}(abc)-1,\]
@@ -822,7 +822,7 @@ g(x)&amp;=2(x^3-1)x+2(x^2-x),\\
       因此
       \[\max\{\deg a,\deg b,\deg c\}\leqslant \deg\operatorname{rad}(abc)-1,\]
       得证。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
     <div class="env thm" id="e94"><span class="env-name">定理7.15.</span>
     设 \(n\) 为正整数。若存在两两互素的多项式 \(u, v, w \in \mathbb{Z}[x]\) 使得 \(u'\)、\(v'\)、\(w'\) 皆非零，而且满足 \(u^n + v^n = w^n\)，则必有 \(n &lt; 3\)。
     </div>
@@ -850,7 +850,7 @@ g(x)&amp;=&amp;vqa_nx^n&amp;+&amp;upa_{n-1}x^{n-1}&amp;+&amp;\cdots&amp;+&amp;up
 h(x)&amp;=&amp;upa_nx^n&amp;+&amp;vqa_{n-1}x^{n-1}&amp;+&amp;\cdots&amp;+&amp;vqa_1x&amp;+&amp;vqa_0,
 \end{array}\]
       显然 \(f=g+h\)。利用Eisenstein判别法，不难证明 \(g\)、\(h\) 均不可约，证毕。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
     <div class="env rem" id="e97"><span class="env-name">思考7.18（Goldbach）.</span>
     任一大于2的偶数都可写成两个素数之和。
     </div>
@@ -962,7 +962,7 @@ k,&amp;k\ne i,j.
       所以
       \[G(b_1,\ldots,b_n)=G\bigl(\sigma_1(t_1,\ldots,t_n),\ldots,\sigma_n(t_1,\ldots,t_n)\bigr)=0,\]
       矛盾。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
     <div class="env thm"><span class="env-name">例.</span>
     将 \(f=(x^2+xy+y^2)(y^2+yz+z^2)(z^2+zx+x^2)\) 用初等对称多项式表出。
     </div>
@@ -980,7 +980,7 @@ x^3y^2z:&amp;2&amp;=&amp;8A&amp;+&amp;3B&amp;+&amp;3C&amp;+&amp;D,\\
 x^2y^2z^2:&amp;3&amp;=&amp;15A&amp;+&amp;6B&amp;+&amp;6C&amp;+&amp;3D&amp;+&amp;E.
 \end{array}\]
       解上述方程组，得到 \(f=\sigma_1^2\sigma_2^2-\sigma_1^3\sigma_3-\sigma_2^3\)。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
     <div class="env rem" id="e116"><span class="env-name">注记9.11.</span>
     这个方法利用组合计数技术减少计算量，其实与前述定理的证明中给出的算法等价。可以通过统计各列总项数检验。由于线性方程组的下三角性，可以在计算系数时逐步解出待定系数，并检验横向诸式是否成立，判断是否应停止计算。例如这里无需分解 \(\sigma_1\sigma_2\sigma_3\)。
     </div>
@@ -994,7 +994,7 @@ x^2y^2z^2:&amp;3&amp;=&amp;15A&amp;+&amp;6B&amp;+&amp;6C&amp;+&amp;3D&amp;+&amp;
 (1,1,1):&amp;27&amp;=&amp;81&amp;+&amp;27B&amp;+&amp;27C&amp;+&amp;9D&amp;+&amp;E.
 \end{array}\]
       其中 \(\omega\) 为三次单位根。解上述方程组，得到 \(f=\sigma_1^2\sigma_2^2-\sigma_1^3\sigma_3-\sigma_2^3\)。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
     <div class="env rem" id="e117"><span class="env-name">注记9.12.</span>
     使式子简单的秘诀是让 \(\sigma_i\) 的绝对值尽可能小，如解法中展示的几个就很好。但不宜让太多 \(\sigma_i=0\)，否则可能无法解出所有系数。
     </div>
@@ -1003,7 +1003,7 @@ x^2y^2z^2:&amp;3&amp;=&amp;15A&amp;+&amp;6B&amp;+&amp;6C&amp;+&amp;3D&amp;+&amp;
       \[x^2+xy+y^2=(x+y)^2-xy =(\sigma_1-z)^2-\bigl(\sigma_2-(\sigma_1-z)z\bigr) =-\sigma_1 z+\sigma_1^2-\sigma_2 =\sigma_1\Bigl(\frac{\sigma_1^2-\sigma_2}{\sigma_1}-z\Bigr).\]<p>形式地考虑 \((t-x)(t-y)(t-z)=t^3-\sigma_1 t^2+\sigma_2 t-\sigma_3\)，代入 \(t=(\sigma_1^2-\sigma_2)/\sigma_1\)，得到
       \[\frac f{\sigma_1^3}=\Bigl(\frac{\sigma_1^2-\sigma_2}{\sigma_1}\Bigr)^3-\sigma_1 \cdot \Bigl(\frac{\sigma_1^2-\sigma_2}{\sigma_1}\Bigr)^2+\sigma_2\cdot \Bigl(\frac{\sigma_1^2-\sigma_2}{\sigma_1}\Bigr)-\sigma_3.\]
       利用所谓秦九韶算法化简，容易得到 \(f=\sigma_1^2\sigma_2^2-\sigma_1^3\sigma_3-\sigma_2^3\)。
-          <span class="qed">∎</span></div>
+</p>          <span class="qed">∎</span></div>
     <div class="env rem" id="e118"><span class="env-name">注记9.13.</span>
     这个方法不够普适。若得到关于 \(z\) 的式子超过一次，后续化简麻烦不少。
     </div>
@@ -1023,7 +1023,7 @@ x^2y^2z^2:&amp;3&amp;=&amp;15A&amp;+&amp;6B&amp;+&amp;6C&amp;+&amp;3D&amp;+&amp;
   <div class="container">
     <p>
       <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
-  </div>
+</p>  </div>
 </footer>
 
 <script data-base="../../">
