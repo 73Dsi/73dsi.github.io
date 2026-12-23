@@ -426,6 +426,10 @@ a.ref { color: var(--accent); text-decoration: underline; text-underline-offset:
 .proof p { margin: 0.6em 0; }
 /* QED 符号：仿 amsart，落在证明最后一行的右端 */
 .qed { float: right; margin-left: 0.5em; }
+/* 读书报告：右对齐落款与段首缩进 */
+.essay > p { text-indent: 2em; }  /* 中文段首缩进两字 */
+p.sig { text-align: right; margin: 1.4em 0 0.4em; color: var(--muted); }
+p.req { color: var(--muted); font-size: 0.92em; margin: 0 0 1.2em; }
 /* 大作业页：每个问题的解答框 */
 .sol-box { border: 1px solid var(--line); background: var(--panel);
   padding: 0.2em 1em; margin: 1.1em 0; }
