@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>数学分析 III · 习题课问题集</title>
-<meta name="description" content="数学分析 III（H）习题课问题集：九份习题讲义共 79 题按六章知识结构重排（Euclid 空间的拓扑、多元映射的连续性、可微性与微分、逆映射定理及其应用、Riemann 积分、曲线积分），每题保留原题号与出处">
+<title>数学分析 III（H）· 习题课问题集</title>
+<meta name="description" content="数学分析 III（H）习题课问题集：十一份习题讲义共 98 题按七章知识结构重排（Euclid 空间的拓扑、多元映射的连续性、可微性与微分、逆映射定理及其应用、Riemann 积分、曲线积分、曲面积分），每题保留原题号与出处">
 <script data-base="../../">
   (function () {
     var l = document.createElement('link');
@@ -49,7 +49,7 @@
 
 <header class="site-header">
   <div class="container">
-    <h1 class="page-title">数学分析 <span class="sc">III</span> · 习题课问题集</h1>
+    <h1 class="page-title">数学分析 <span class="sc">III</span>（H）· 习题课问题集</h1>
     <p class="disclaimer"><span data-lang="zh">题目抄自习题讲义，如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
   </div>
 </header>
@@ -109,6 +109,13 @@
         <li><a href="#s6-1">6.1 第一型曲线积分：参数化与对称性</a></li>
         <li><a href="#s6-2">6.2 第二型曲线积分与 Green 公式</a></li>
         <li><a href="#s6-3">6.3 调和函数的曲线积分刻画</a></li>
+      </ol>
+    </li>
+    <li><a href="#s7">7 曲面与曲面积分</a>
+      <ol>
+        <li><a href="#s7-1">7.1 曲面面积与球面坐标下的重积分</a></li>
+        <li><a href="#s7-2">7.2 第一型曲面积分</a></li>
+        <li><a href="#s7-3">7.3 第二型曲面积分与 Gauß 公式</a></li>
       </ol>
     </li>
   </ol>
@@ -578,6 +585,48 @@ I=\int_{0}^{1}\frac{x-1}{\ln x}\,\mathrm{d}x.
       \[\int_L\frac{\partial u}{\partial n}\,\mathrm{d}s=0.\]</li>
       <li><span class="lab">87.</span>在上题的条件下，证明 \(u(x,y)\) 在 \(D\) 上是调和函数的充要条件为：\(\forall P_0(x_0,y_0)\in D\)，
       \[u(x_0,y_0)=\frac{1}{2\pi}\int_0^{2\pi}u(x_0+r\cos\theta,\ y_0+r\sin\theta)\,\mathrm{d}\theta,\qquad 0&lt;r&lt;d=\rho(P_0,\partial D).\]</li>
+    </ol>
+
+    <h3 id="s7">7 曲面与曲面积分</h3>
+    <h4 id="s7-1">7.1 曲面面积与球面坐标下的重积分</h4>
+    <ol class="prob">
+      <li><span class="lab">88.</span>求球面 \(x^2+y^2+z^2=a^2\) 被柱面 \(x^2+y^2=ax\) 截下部分的面积.</li>
+      <li><span class="lab">89.</span>求 \(n-1\) 维单位球面 \(S^{n-1}(1)\) 的面积（\(n-1\) 维体积）.</li>
+      <li><span class="lab">90.</span>设 \(f(x)\in C[0,1]\)，证明：
+      (1) \[\int_0^{\pi/2}\!\int_0^{\pi/2}\sin\varphi\, f(\sin\theta\sin\varphi)\,\mathrm{d}\theta\,\mathrm{d}\varphi=\frac{\pi}{2}\int_0^{\pi/2}\sin\varphi\, f(\cos\varphi)\,\mathrm{d}\varphi;\]
+      (2) 计算重积分 \[I=\iint_{0\le\theta,\varphi\le\pi/2}\sin\varphi\, e^{\sin\theta\sin\varphi}\,\mathrm{d}\theta\,\mathrm{d}\varphi.\]</li>
+    </ol>
+
+    <h4 id="s7-2">7.2 第一型曲面积分</h4>
+    <ol class="prob">
+      <li><span class="lab">91.</span>计算第一型曲面积分
+      \[I=\iint_S (x+y+z)\,\mathrm{d}S,\qquad S:x^2+y^2+z^2=a^2,\quad z\ge 0.\]</li>
+      <li><span class="lab">92.</span>(1) 求积分
+      \[I=\iint_{x^2+y^2+z^2=R^2}\frac{\mathrm{d}S}{\sqrt{x^2+y^2+(z-h)^2}}\qquad (h\ne R);\]
+      (2) 求积分
+      \[u(a,b,c)=\iint_{x^2+y^2+z^2=R^2}\frac{\mathrm{d}S}{\sqrt{(x-a)^2+(y-b)^2+(z-c)^2}}\qquad (a^2+b^2+c^2\ne R^2).\]</li>
+    </ol>
+
+    <h4 id="s7-3">7.3 第二型曲面积分与 Gauß 公式</h4>
+    <ol class="prob">
+      <li><span class="lab">93.</span>计算第二型曲面积分
+      \[I=\iint_{x^2+y^2+z^2=R^2}\frac{x\,\mathrm{d}y\,\mathrm{d}z+y\,\mathrm{d}z\,\mathrm{d}x+z\,\mathrm{d}x\,\mathrm{d}y}{\left(x^2+y^2+z^2\right)^{3/2}}.\]</li>
+      <li><span class="lab">94.</span>计算第一型曲面积分
+      \[I=\iint_S\frac{x\,\mathrm{d}y\,\mathrm{d}z+y\,\mathrm{d}z\,\mathrm{d}x+z\,\mathrm{d}x\,\mathrm{d}y}{\left(x^2+y^2+z^2\right)^{3/2}}.\]
+      (1) \(S:x^2+y^2+z^2=\varepsilon^2\)；
+      (2) \(S\) 是不含原点在其内部的光滑闭曲面；
+      (3) \(S\) 是含原点在其内部的光滑闭曲面.
+      <span class="note">（原稿此处标作“第一型曲面积分”，但被积式是 \(\mathrm{d}y\mathrm{d}z\)、\(\mathrm{d}z\mathrm{d}x\)、\(\mathrm{d}x\mathrm{d}y\)，实为第二型（对坐标的）曲面积分；照原稿转录，按第二型理解。）</span></li>
+      <li><span class="lab">95.</span>计算曲面积分
+      \[I=\iint_S x^2\,\mathrm{d}y\,\mathrm{d}z+y^2\,\mathrm{d}z\,\mathrm{d}x+z^2\,\mathrm{d}x\,\mathrm{d}y,\]
+      其中 \(S\) 为锥面 \(x^2+y^2=z^2\)（\(0\le z\le h\)）所示那部分的外侧.</li>
+      <li><span class="lab">96.</span>求
+      \[I=\iint_{\Sigma}4xz\,\mathrm{d}y\,\mathrm{d}z-2yz\,\mathrm{d}z\,\mathrm{d}x+\left(1-z^2\right)\mathrm{d}x\,\mathrm{d}y,\]
+      其中 \(\Sigma\) 是曲线 \(z=e^y\)（\(0\le y\le a\)）绕 \(z\) 轴旋转生成的旋转面，取下侧.</li>
+      <li><span class="lab">97.</span>设 \(\vec{\Sigma}\) 为曲面 \(|x-y+z|+|y-z+x|+|z-x+y|=1\) 的外表面. 计算第二型曲面积分
+      \[\iint_{\vec{\Sigma}}(x+y-z)\,\mathrm{d}y\wedge\mathrm{d}z+\left[2y+\sin(z+x)\right]\mathrm{d}z\wedge\mathrm{d}x+\left(3z+e^{x+y}\right)\mathrm{d}x\wedge\mathrm{d}y.\]</li>
+      <li><span class="lab">98.</span>设 \(\vec{\Sigma}\) 为 \[1-\frac{z}{7}=\frac{(x-2)^2}{25}+\frac{(y-1)^2}{16}\quad (z\ge 0)\] 的上侧. 证明：第二型曲面积分
+      \[\iint_{\vec{\Sigma}}\frac{x\,\mathrm{d}y\wedge\mathrm{d}z+y\,\mathrm{d}z\wedge\mathrm{d}x+z\,\mathrm{d}x\wedge\mathrm{d}y}{\sqrt{\left(x^2+y^2+z^2\right)^3}}=2\pi.\]</li>
     </ol>
 
   </article>
