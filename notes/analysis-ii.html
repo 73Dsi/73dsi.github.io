@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学分析 II（H）· 笔记</title>
+<meta name="description" content="数学分析 II（H）的课程笔记：不定积分、定积分及其应用、反常积分、数项级数、函数列与函数项级数、幂级数与Fourier级数">
+<script data-base="../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回链接与语言/主题切换，滚动时固定在页面最上方 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../notes.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <!-- ========== 改这里：页面标题 ========== -->
+    <h1 class="page-title">数学分析 <span class="sc">II</span>（<span class="sc">H</span>）· 笔记</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#c1">第一章 不定积分</a></li>
+    <li><a href="#c2">第二章 定积分及其应用</a></li>
+    <li><a href="#c3">第三章 反常积分</a></li>
+    <li><a href="#c4">第四章 数项级数</a></li>
+    <li><a href="#c5">第五章 函数列与函数项级数</a></li>
+    <li><a href="#c6">第六章 幂级数与Fourier级数</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="ma2-notes">
+
+    <!-- ============================================================
+         改这里：每章一个 <li>，链接到 chapter 目录下的章节页；
+         章下嵌套 <ul class="secs"> 列该章的节。
+         待录章：全部六章（用户给出章名，具体内容待更新）。
+         新增章页后把 <li class="todo"> 换成章节链接与节列表。
+         ============================================================ -->
+
+    <h3>目录</h3>
+    <ul>
+      <li id="c1">第一章 不定积分
+        <ul>
+          <li class="todo">待更新</li>
+        </ul>
+      </li>
+      <li id="c2">第二章 定积分及其应用
+        <ul>
+          <li class="todo">待更新</li>
+        </ul>
+      </li>
+      <li id="c3">第三章 反常积分
+        <ul>
+          <li class="todo">待更新</li>
+        </ul>
+      </li>
+      <li id="c4">第四章 数项级数
+        <ul>
+          <li class="todo">待更新</li>
+        </ul>
+      </li>
+      <li id="c5">第五章 函数列与函数项级数
+        <ul>
+          <li class="todo">待更新</li>
+        </ul>
+      </li>
+      <li id="c6">第六章 幂级数与Fourier级数
+        <ul>
+          <li class="todo">待更新</li>
+        </ul>
+      </li>
+    </ul>
+    <p>笔记整理自 AI 生成的课程板书记录，其中部分内容参考了 cy 同学整理的笔记，谨此致谢．</p>
+  </article>
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>

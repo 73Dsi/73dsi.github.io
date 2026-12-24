@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Representation Theory I · Tutorial Problem Set (Weeks 1–3)</title>
+<meta name="description" content="Tutorial problem set for Representation Theory I (Weeks 1–3), compiled from the course exercise collection">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+
+<body>
+
+<!-- 顶部固定栏：返回链接与主题切换，滚动时固定在页面最上方 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../../notes.html">←
+          <span>Back to notes index</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title"><span class="sc">Representation Theory I</span> · <span class="sc">Tutorial Problem Set</span> (Weeks 1–3)</h1>
+    <p class="disclaimer"><span>Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout no-toc">
+
+<main class="container note-body">
+  <article class="note-entry" id="rep-ex">
+
+    <!-- ========== 改这里：题目列表，编号全页连续 ==========
+         源：rep-exercises/ 下对应 tex 汇编；宏已展开为 KaTeX 可用命令。
+         convention 段以 <p class="note"><em>…</em></p> 放在其后题目之前。 -->
+
+    <h3 id="exercises">Exercises</h3>
+    <ol class="prob">
+      <li><span class="lab">1.</span>Let \(G\) be an abelian group. Prove that any finite-dimensional irreducible representation of \(G\) over an algebraically closed field is 1-dimensional. Does the statement still hold without the finite-dimensional condition or if the field is not algebraically closed?</li>
+      <li><span class="lab">2.</span>Let \(G\) be a finite group, and let \(F\) be a field with characteristic prime to \(|G|\). Assume all finite-dimensional irreducible representations of \(G\) over \(F\) are 1-dimensional. Prove that \(G\) is an abelian group. Does the statement still hold if the characteristic of \(F\) is not prime to \(|G|\)?</li>
+      <li><span class="lab">3.</span>Let \(G\) be a group, and let \(H\) be an abelian subgroup of \(G\) satisfying \mbox{\([G:H]=d\)}. Prove that any finite-dimensional irreducible representation of \(G\) over an algebraically closed field has dimension at most \(d\).</li>
+      <li><span class="lab">4.</span>Let \(G\) be a group, let \(F\) be a field, and let \(V\) be a finite-dimensional \(G\)-representation over \(F\). Fix an \(F\)-basis \(e_1,\dots,e_n\) of \(V\) with dual basis \(f_1,\dots,f_n\). Write down the matrix representation of the contragredient representation \(V^{*}\) under the basis \(f_1,\dots,f_n\).</li>
+      <li><span class="lab">5.</span>Let \(G\) be a group, let \(F\) be a field, and let \(V_1,V_2\) be two finite-dimensional \(G\)-representations over \(F\). Prove that as \(G\)-representations,
+\[
+  \operatorname{Hom}_F(V_1,V_2)\cong V_1^{*}\otimes_F V_2.
+\]</li>
+      <li><span class="lab">6.</span>Let \(G\) be a group, let \(F\) be a field, and let \(F[G]\) be the regular representation of \(G\).
+<ol class="alpha">
+  <li> Prove that any irreducible representation of \(G\) is equivalent to a quotient representation of \(F[G]\).
+  <li> Assume that \(G\) is finite. Prove that \(F[G]\) is self-dual, i.e.\ \(F[G]\) is equivalent to \(F[G]^{*}\). Conclude that any irreducible representation of \(G\) is also equivalent to a sub-representation of \(F[G]\).
+</ol></li>
+      <li><span class="lab">7.</span>Let \(S_n\) be the permutation group on \(n\) elements, and let \(F\) be a field.
+<ol class="alpha">
+  <li> Classify the 1-dimensional representations of \(S_n\).
+  <li> Let \(V=Fe_1\oplus\cdots\oplus Fe_n\) be the permutation representation of \(S_n\) with the action given by \(\sigma\cdot e_i=e_{\sigma(i)}\) for all \(\sigma\in S_n\) and \(1\le i\le n\). Define two sub-representations
+  \[
+    V_1=F\!\left(\sum_{i=1}^n e_i\right),
+    \qquad
+    V_2=\left\{\sum_{i=1}^n c_i e_i:\ c_1+\cdots+c_n=0\right\}
+  \]
+  of \(V\). Prove that if the characteristic of \(F\) is prime to \(n\), then \(V\) is equivalent to \(V_1\oplus V_2\) and \(V_2\) is irreducible.
+  <li> What will happen if the characteristic of \(F\) is not prime to \(n\)?
+</ol></li>
+      <li><span class="lab">8.</span>Let \(G=C_n\) be a cyclic group of order \(n\) with generator \(a\). For \(0&lt;k&lt;n\), let \(\rho_k:G\to\mathrm{GL}_2(\mathbb{R})\) be the \(\mathbb{R}\)-representation given by
+\[
+  \rho_k(a)=
+  \begin{pmatrix}
+    \cos\frac{2\pi k}{n} & -\sin\frac{2\pi k}{n}\\[2pt]
+    \sin\frac{2\pi k}{n} & \cos\frac{2\pi k}{n}
+  \end{pmatrix}.
+\]
+Prove that:
+<ol class="alpha">
+  <li> \(\rho_k\) is irreducible when \(k\ne n/2\);
+  <li> \(\rho_k\simeq\rho_{k'}\) if and only if \(k=k'\) or \(k+k'=n\);
+  <li> any irreducible real representation of \(G\) of dimension at least \(2\) is equivalent to some \(\rho_k\).
+</ol></li>
+      <li><span class="lab">9.</span>Let \(G_1,G_2\) be two finite groups, and let \((\rho_1,V_1)\), \((\rho_2,V_2)\) be finite-dimensional \(\mathbb{C}\)-representations of \(G_1\) and \(G_2\), respectively. Define the external tensor product representation \((\rho_1\boxtimes\rho_2,V_1\otimes V_2)\) of \(G_1\times G_2\) by
+\[
+  (\rho_1\boxtimes\rho_2)(g_1,g_2)=\rho_1(g_1)\otimes\rho_2(g_2).
+\]
+<ol class="alpha">
+  <li> Assume that \(\rho_1,\rho_2\) are both irreducible \(\mathbb{C}\)-representations. Prove that \(\rho_1\boxtimes\rho_2\) is also irreducible.
+  <li> Prove that any irreducible \(\mathbb{C}\)-representation of \(G_1\times G_2\) is isomorphic to \(\rho_1\boxtimes\rho_2\) for some irreducible \(\rho_i\).
+</ol></li>
+      <li><span class="lab">10.</span>Let \(D\) be a division algebra over a field \(F\). Assume that \(F\) is uncountable and algebraically closed, and that \(\dim_F D\) is countable. Prove that \(D=F\).
+
+(Let \(V\) be an irreducible representation of some group \(G\) over \(F\). By Schur's lemma, \(\operatorname{End}_G(V)\) is a division algebra over \(F\). The exercise says that if \(\dim_F\operatorname{End}_G(V)\) is countable, then \(\operatorname{End}_G(V)=F\).)</li>
+      <li><span class="lab">11.</span>Let \((\rho,V)\) be a representation of some group \(G\) over some field \(F\). Denote by \(Z(G)\) the center of \(G\). Assume that \(\operatorname{End}_G(V)=F\). Then there exists a homomorphism \(w_\rho:Z(G)\to F^{\times}\) such that \(\rho(g)v=w_\rho(g)v\) for all \(g\in Z(G)\) and \(v\in V\). Call \(w_\rho\) the central character of \(\rho\).</li>
+      <li><span class="lab">12.</span>For two finite-dimensional representations \(\rho_1,\rho_2\) of \(G\) over \(F\), prove that
+\[
+  \chi_{\rho_1\otimes\rho_2}=\chi_{\rho_1}\chi_{\rho_2}.
+\]</li>
+      <p class="note"><em>In all subsequent exercises, unless otherwise stated, representations of finite groups are finite-dimensional and over \(\mathbb{C}\).</em></p>
+      <li><span class="lab">13.</span>Let \(V\) be a finite-dimensional representation of \(G\). Prove that the following are equivalent:
+<ol class="alpha">
+  <li> \(V\simeq V^{*}\);
+  <li> \(\chi_V(g)\in\mathbb{R}\) for all \(g\in G\);
+  <li> there exists a \(G\)-invariant non-degenerate bilinear form on \(V\).
+</ol></li>
+      <li><span class="lab">14.</span>Determine the character table of \(A_4\), \(S_4\) and \(A_5\), and construct all their irreducible representations.</li>
+      <li><span class="lab">15.</span>Determine the character table of the quaternion group \(Q_8\) and the dihedral group \(D_4\), and construct all their irreducible representations. What did you find?</li>
+      <li><span class="lab">16.</span>In class we have computed the character table of the quaternion group \(Q_8\). It has four 1-dimensional representations and one 2-dimensional irreducible representation. Can you construct the 2-dimensional irreducible representation concretely?</li>
+      <li><span class="lab">17.</span>Assume \(\operatorname{Irr} G=\{V_1,\dots,V_n\}\). Recall that in class we proved that there is a natural isomorphism
+\[
+  \mathbb{C}[G]\cong\bigoplus_{i=1}^n \operatorname{End}_{\mathbb{C}}(V_i),
+\]
+and the projection onto \(\operatorname{End}_{\mathbb{C}}(V_i)\) is given by
+\[
+  e_i=\frac{\dim_{\mathbb{C}}V_i}{|G|}\sum_{g\in G}\overline{\chi_i(g)}\,g\in\mathbb{C}[G].
+\]
+Write the inverse of the above isomorphism.</li>
+      <li><span class="lab">18.</span>Let \(p,q\) be different primes. Assume that \(p\not\equiv1\pmod q\) and \(q\not\equiv1\pmod p\). Prove that any group \(G\) of order \(pq\) is abelian (thus cyclic).</li>
+      <li><span class="lab">19.</span>Let \(V\) be an irreducible representation of \(G\) and assume that \(\dim_{\mathbb{C}}(V)\ge2\). Prove that there exists some \(g\in G\) such that \(\chi_V(g)=0\).</li>
+      <li><span class="lab">20.</span>Let \(V\) be a finite-dimensional faithful representation of \(G\). Prove that for any irreducible representation \(W\) of \(G\), there exists some \(n\in\mathbb{Z}\) depending on \(W\) such that \(W\) occurs in
+\[
+  V^{\otimes n}=V\otimes V\otimes\cdots\otimes V.
+\]</li>
+      <li><span class="lab">21.</span>Let \(H\) be a subgroup of \(G\) and let \(V\) be a representation of \(H\). Prove that the two definitions of the induced representation \(\operatorname{Ind}_H^G V\) are equivalent:
+\[
+  \mathbb{C}[G]\otimes_{\mathbb{C}[H]}V\cong\operatorname{Hom}_{\mathbb{C}[H]}(\mathbb{C}[G],V).
+\]</li>
+      <li><span class="lab">22.</span>Let \(S_n\) be the permutation group on \(n\) elements, and let \(V_{\mathrm{std}}\) be the standard \((n-1)\)-dimensional representation of \(S_n\). Prove that
+\[
+  \operatorname{Ind}_{S_{n-1}}^{S_n}\mathbb{C}\cong V_{\mathrm{std}}.
+\]</li>
+      <li><span class="lab">23.</span>Recall that
+\[
+  H=\{\mathrm{id},(12)(34),(13)(24),(14)(23)\}
+\]
+is a normal subgroup of \(S_4\). Denote by \(\chi_{1,-1}\) the character of \(H\) sending \((12)(34)\) to \(1\) and \((13)(24)\) to \(-1\). Decompose \(\operatorname{Ind}_H^{S_4}\chi_{1,-1}\) into the direct sum of irreducible representations.</li>
+      <li><span class="lab">24.</span>Let \(H\) be a subgroup of \(G\). Let \(V\) be a representation of \(G\) and \(W\) a representation of \(H\). Prove that:
+<ol class="alpha">
+  <li> \(\operatorname{Ind}_H^G(W\otimes V|_H)\cong(\operatorname{Ind}_H^G W)\otimes V\);
+  <li> \(\operatorname{Ind}_H^G(W^{*})\cong(\operatorname{Ind}_H^G W)^{*}\).
+</ol></li>
+      <li><span class="lab">25.</span>Let \(G\) be a finite group of odd order, and let \(V\) be an irreducible complex representation with \(\dim(V)>1\). Prove that \(V\) cannot be defined over \(\mathbb{R}\).</li>
+      <li><span class="lab">26.</span>Let \(G\) be a finite group, and let \(V\) be a finite-dimensional complex representation of \(G\) with character \(\chi\). Define a linear map
+\[
+  \tau:V\otimes V\longrightarrow V\otimes V,
+  \qquad \tau(u\otimes v)=v\otimes u
+  \quad\text{for all }u,v\in V.
+\]
+<ol class="alpha">
+  <li> Prove that \(\tau\) is a \(G\)-equivariant map and that \(\tau^2=\mathrm{id}_{V\otimes V}\). Define
+  \[
+    S^2V=\{x\in V\otimes V:\tau(x)=x\},
+    \qquad
+    \Lambda^2V=\{x\in V\otimes V:\tau(x)=-x\}.
+  \]
+  <li> Prove that, as representations of \(G\),
+  \[
+    V\otimes V=S^2V\oplus\Lambda^2V.
+  \]
+  <li> For \(g\in G\), compute \(\chi_{S^2V}(g)\) and \(\chi_{\Lambda^2V}(g)\). Deduce that
+  \[
+    \chi(g^2)=\chi_{S^2V}(g)-\chi_{\Lambda^2V}(g).
+  \]
+  Define the Frobenius--Schur indicator
+  \[
+    \nu(V)=\frac{1}{|G|}\sum_{g\in G}\chi(g^2).
+  \]
+  <li> Prove that
+  \[
+    \nu(V)=\dim(S^2V)^G-\dim(\Lambda^2V)^G.
+  \]
+  <li> Assume \(V\) is irreducible. Prove that: if \(\chi\) is not real-valued, then \(\nu(V)=0\); if \(\chi\) is real-valued, then \(\nu(V)\in\{1,-1\}\).
+</ol>
+A complex representation \(V\) is said to be realizable over \(\mathbb{R}\) if there exists a real \(G\)-representation \(V_0\) such that \(V\cong V_0\otimes_{\mathbb{R}}\mathbb{C}\).
+<ol class="alpha">[start=6]
+  <li> Prove that \(V\) admits a nonzero \(G\)-invariant symmetric (respectively, skew-symmetric) bilinear form if and only if \(S^2V\) (respectively, \(\Lambda^2V\)) contains the trivial representation \(\mathbf{1}_G\).
+  <li> Prove that \(V\) is realizable over \(\mathbb{R}\) if and only if \(V\) admits a non-degenerate, \(G\)-invariant symmetric bilinear form.
+  <li> Assume \(V\) is irreducible. Conclude that \(V\) is realizable over \(\mathbb{R}\) if and only if \mbox{\(\nu(V)=1\)}.
+</ol></li>
+      <p class="note"><em>For the next three exercises, let \((K,A,(\pi),k)\) be a \(p\)-modular system.</em></p>
+      <li><span class="lab">27.</span>Use Brauer's theorem to deduce the mod-\(p\) Brauer theorem:
+\[
+  \bigoplus_{\substack{H\le G\\ H\ \text{elementary}}} R_k(H)
+  \xrightarrow{\ \sum_H\operatorname{Ind}_H^G\ }
+  R_k(G)
+  \quad\text{is surjective.}
+\]</li>
+      <li><span class="lab">28.</span>For \(G=H\times K\) (\(H\) a \(p\)-group and \(K\) a \(p'\)-group), verify that
+\[
+  \operatorname{Im}(e)
+  =
+  \bigl\{x\in R_K(G):\ \chi_x(g)=0\ \text{for all }g\in G_{\mathrm{sing}}\bigr\}.
+\]</li>
+      <li><span class="lab">29.</span>For \(G=A_4\) with \(\operatorname{char}k=2\), and \(G=S_4\) with \(\operatorname{char}k=3\):
+<ol>
+  <li> classify \(\operatorname{Irr}_k(G)\) and write down the character table;
+  <li> compute \(C,D,E\);
+  <li> determine the structure of \(P(V)\) for \(V\in\operatorname{Irr}_k(G)\).
+</ol></li>
+    </ol>
+
+  </article>
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span>© 2026 73Dsi · Last updated: December 2026</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>
