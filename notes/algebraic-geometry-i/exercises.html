@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algebraic Geometry I · Exercise Sheets 1–4</title>
+<meta name="description" content="Summer School on Algebra and Number Theory, Summer 2026 — Algebraic Geometry I, Exercise sheets 1–4">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../../notes.html">←
+          <span>Back to notes index</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title"><span class="sc">Algebraic Geometry I</span> · <span class="sc">Exercise Sheets 1–4</span></h1>
+    <p class="disclaimer">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="Contents">
+  <p class="toc-title">Contents</p>
+  <ol>
+    <li><a href="#sheet1">Exercise Sheet 1</a>
+      <ol class="toc-sub"><li><a href="#s1-1">Exercise 1</a></li><li><a href="#s1-2">Exercise 2</a></li><li><a href="#s1-3">Exercise 3</a></li><li><a href="#s1-4">Exercise 4</a></li><li><a href="#s1-5">Exercise 5</a></li><li><a href="#s1-6">Exercise 6</a></li><li><a href="#s1-7">Exercise 7</a></li></ol>
+    </li>
+    <li><a href="#sheet2">Exercise Sheet 2</a>
+      <ol class="toc-sub"><li><a href="#s2-1">Exercise 1</a></li><li><a href="#s2-2">Exercise 2</a></li><li><a href="#s2-3">Exercise 3</a></li><li><a href="#s2-4">Exercise 4</a></li></ol>
+    </li>
+    <li><a href="#sheet3">Exercise Sheet 3</a>
+      <ol class="toc-sub"><li><a href="#s3-1">Exercise 1</a></li><li><a href="#s3-2">Exercise 2</a></li><li><a href="#s3-3">Exercise 3</a></li></ol>
+    </li>
+    <li><a href="#sheet4">Exercise Sheet 4</a>
+      <ol class="toc-sub"><li><a href="#s4-1">Exercise 1</a></li><li><a href="#s4-2">Exercise 2</a></li><li><a href="#s4-3">Exercise 3</a></li><li><a href="#s4-4">Exercise 4</a></li></ol>
+    </li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <!-- ========== 改这里开始 ========== -->
+  <article class="note-entry">
+    <h3 id="sheet1">Exercise Sheet 1</h3>
+    <h4 id="s1-1">Exercise 1 (Affine varieties).</h4>
+    <p>Determine whether the following subsets of \(\mathbb{A}^n\) are affine varieties (as defined in the course).</p>
+    <ol class="cparen half">
+      <li>\(\{(t, t^2, t^3) \in \mathbb{A}^3_k \mid t \in k\}\)</li>
+      <li>\(\{(\cos(t), \sin(t)) \in \mathbb{A}^2_{\mathbb{R}} \mid t \in \mathbb{R}\}\)</li>
+      <li>the set of points in \(\mathbb{A}^2_{\mathbb{R}}\) whose polar coordinates \((r, \theta)\) satisfy the equation \(r = \sin(\theta)\)</li>
+      <li>\(\{(x, y) \in \mathbb{A}^2_{\mathbb{R}} \mid y = \sin(x)\}\)</li>
+      <li>\(\{(x, y) \in \mathbb{A}^2_{\mathbb{C}} \mid \lvert x\rvert^2 + \lvert y\rvert^2 = 1\}\)</li>
+      <li>\(\{(\cos(t), \sin(t), t) \in \mathbb{A}^3_{\mathbb{R}} \mid t \in \mathbb{R}\}\)</li>
+    </ol>
+
+    <h4 id="s1-2">Exercise 2 (Real plane algebraic curves).</h4>
+    <p>Let \(k = \mathbb{R}\).</p>
+    <ol class="cparen half">
+      <li>Prove that every affine variety in \(\mathbb{A}^2\) is of the form \(V(F)\) for some \(F \in k[x, y]\).
+      <li>Find the irreducible components of the following curves: \(y^2 - xy - x^2 y + x^3\), \(y^2 - x(x^2 - 1)\), \(x^3 + x - x^2 y - y\).
+      <li>Prove that the curve \(F = y^2 + x^2(x-1)^2\) is irreducible over \(\mathbb{R}\). Find the zero locus \(V(F)\).
+    </ol>
+
+    <h4 id="s1-3">Exercise 3 (Pythagorean triples).</h4>
+    <p>Let \(k\) be a field with odd characteristic. Let \(F = x^2 + y^2 - 1 \in k[x, y]\) be the equation of a conic in \(\mathbb{A}^2\).</p>
+    <ol class="cparen half">
+      <li>Considering the intersection points of an arbitrary line \(L\) with slope \(t\) through \((-1, 0)\) with \(F\), show that the set of points of \(F\) is
+\[
+V(F) = \{(-1, 0)\} \cup \left\{\left(\frac{1-t^2}{1+t^2}, \frac{2t}{1+t^2}\right) \;\middle|\; t \in k,\ t^2 \neq -1\right\}
+\]
+      <li>Using the previous statement, prove that the integer solutions \((a, b, c)\) of the equation \(a^2 + b^2 = c^2\) (the so-called Pythagorean triples) are, up to exchanging \(a\) and \(b\), exactly the triples of the form
+\[\lambda(u^2 - v^2, 2uv, u^2 + v^2)\]
+with \(\lambda, u, v \in \mathbb{Z}\).
+    </ol>
+
+    <h4 id="s1-4">Exercise 4 (Intersection multiplicities).</h4>
+    <p>Let \(F\) and \(G\) be two curves passing through the origin. Show:</p>
+    <ol class="cparen half">
+      <li>If \(F\) and \(G\) have no common component, then the family \((F^n)_{n \in \mathbb{N}}\) is linearly independent in \(\mathcal{O}_0/\langle G\rangle\).
+      <li>If \(F\) and \(G\) have a common component that passes through the origin, then \(\mu_0(F, G) = \infty\).
+      <li>Let \(H\) be another curve passing through the origin. Assume that \(H\) is regular at the origin. Prove that \(\mu_0(H, F+G) \ge \min\{\mu_0(H, F), \mu_0(H, G)\}\). Give an example to show that this may be false if \(H\) is not regular at the origin.
+    </ol>
+    <p>Now we assume that \(F\) and \(G\) have no common components. Show:</p>
+    <ol class="cparen half" style="counter-reset: cparen 3;">
+      <li>Assume that \(G\) is a line, parametrized by \((a + tb, c + td)\), \(t \in k\). Then we define \(h(t) = F(a + tb, c + td)\). Factor \(h(t) = \lambda \prod (t - \lambda_i)^{e_i}\), \(\lambda_i\) distinct. Show that there is a natural one-to-one correspondence between the \(\lambda_i\) and the points \(P_i \in G \cap F\). Show that under this correspondence, we have \(\mu_{P_i}(G, F) = e_i\). In particular, we obtain
+\[\sum_{P \in G \cap F} \mu_P(G, F) \le \deg(F).
+\]
+      <li>Let \(F = (x^2 + y^2)^2 + 3x^2 y - y^3\) and let \(G = (x^2 + y^2)^3 - 4x^2 y^2\). Calculate \(\mu_0(F, G)\).
+    </ol>
+
+    <h4 id="s1-5">Exercise 5 (Singular points).</h4>
+    <p>Let \(k = \mathbb{C}\). Find the multiple points, and the tangents at the multiple points, for each of the following curves:</p>
+    <ol class="cparen half">
+      <li>\(y^3 - y^2 + x^3 - x^2 + 3xy^2 + 3x^2 y + 2xy\)
+      <li>\(x^4 + y^4 - x^2 y^2\)
+      <li>\(x^3 + y^3 - 3x^2 - 3y^2 + 3xy + 1\)
+      <li>\(y^2 + (x^2 - 5)(4x^4 - 20x^2 + 25)\)
+    </ol>
+
+    <h4 id="s1-6">Exercise 6 (Double points and cusps).</h4>
+    <p>Let \(P \in F\) be a double point, i.e., \(m_P(F) = 2\). Suppose that \(F\) has only one tangent \(L\) at \(P\).</p>
+    <ol class="cparen half">
+      <li>Show that \(\mu_P(F, L) \ge 3\). The curve \(F\) is said to have a cusp at \(P\) if \(\mu_P(F, L) = 3\).
+      <li>Suppose \(P = (0, 0)\), and \(L = y\). Show that \(P\) is a cusp if and only if \(\frac{\partial^3 F}{\partial x^3} \neq 0\).
+      <li>Give an example of a real curve with a cusp, and draw a picture of it.
+      <li>If \(F\) has a cusp at \(P\), prove that \(F\) has only one irreducible component passing through \(P\).
+      <li>If \(F\) and \(G\) have a cusp at \(P\), what is the minimum possible value for the intersection multiplicity \(\mu_P(F, G)\)?
+      <li>A point \(P\) on a curve \(F\) is called a hypercusp if \(m_P(F) > 1\), \(F\) has only one tangent line \(L\) at \(P\), and \(\mu_P(L, F) = m_P(F) + 1\). Generalize the results above to this case.
+    </ol>
+
+    <h4 id="s1-7">Exercise 7 (Flex points).</h4>
+    <p>Let \(P \in F\) be a regular point. Then \(P\) is called flex if \(\mu_P(F, L) \ge 3\), where \(L\) is the tangent to \(F\) at \(P\). The flex is called ordinary if \(\mu_P(F, L) = 3\), a higher flex otherwise.</p>
+    <ol class="cparen half">
+      <li>Let \(F = y - x^n\). For which \(n\) does \(F\) have a flex at \(P = (0, 0)\), and what kind of flex?
+      <li>Suppose \(P = (0, 0)\), \(L = y\) is the tangent to
+\[
+F = y + ax^2 + \text{higher order terms}
+\]
+at \(P\). Show that \(P\) is a flex on \(F\) if and only if \(a = 0\). Determine when \(P\) is a higher flex.
+    </ol>
+
+    <h3 id="sheet2">Exercise Sheet 2</h3>
+    <h4 id="s2-1">Exercise 1 (Homogeneous polynomials).</h4>
+    <p>Denote by \(\mathbb{P}^n\) the projective \(n\)-space over a fixed field \(k\).</p>
+    <ol class="cparen half">
+      <li>Let \(f \in k[x_0, \ldots, x_n]\) be a polynomial such that it defines a well-defined function on \(\mathbb{P}^n\), i.e.
+\[
+f(\lambda x_0, \ldots, \lambda x_n) = f(x_0, \ldots, x_n)
+\]
+for every \(\lambda \in k^\times\). Prove that \(f\) must be a constant if \(k\) is infinite. Give an example showing that this is not true if \(k\) is finite.
+      <li>Prove that an irreducible factor of a homogeneous polynomial is again homogeneous.
+      <li>Prove the Euler identity: for any homogeneous polynomial \(F \in k[x_0, \ldots, x_n]\) of degree \(d\), we have
+\[\sum_{i=0}^{n} x_i \frac{\partial F}{\partial x_i} = dF.
+\]
+      <li>By a projective coordinate transformation, we mean a map \(f: \mathbb{P}^n \to \mathbb{P}^n\) of the form
+\[[x_0 : \cdots : x_n] \mapsto [f_0(x_0, \ldots, x_n) : \cdots : f_n(x_0, \ldots, x_n)],
+\]
+where \(f_0, \ldots, f_n \in k[x_0, \ldots, x_n]\) are linearly independent homogeneous linear polynomials. Let \(P_1, \ldots, P_{n+2} \in \mathbb{P}^n\) be points such that any \(n+1\) representatives of these points in \(k^{n+1}\) are linearly independent. Similarly, let \(Q_1, \ldots, Q_{n+2} \in \mathbb{P}^n\) satisfy the same condition. Show that there exists a projective coordinate transformation \(f\) such that \(f(P_i) = Q_i\) for all \(1 \le i \le n+2\).
+      <li>Assume that \(k\) is algebraically closed. Prove that every homogeneous polynomial in two variables is a product of linear polynomials.
+      <li>Let \(F\) and \(G\) be two smooth real projective conics with non-empty sets of real points. Show that there exists a projective coordinate transformation of \(\mathbb{P}^2\) that sends \(F\) to \(G\).
+    </ol>
+
+    <h4 id="s2-2">Exercise 2 (Intersection multiplicities).</h4>
+    <p>Let \(F, G \subset \mathbb{P}^2\) be two projective curves, and let \(F^i, G^i\) denote their restrictions to a fixed affine chart. Let \(P \in F \cap G\).</p>
+    <ol class="cparen half">
+      <li>Assume that \(P \in F^i \cap G^i\). Prove that \(\mu_P(F, G) = \mu_P(F^i, G^i)\).
+      <li>Prove that the multiplicity \(m_P(F)\) and the tangent cone of \(F\) at \(P\) are independent of the choice of affine coordinates on \(\mathbb{P}^2\).
+      <li>Let \(F\) be an irreducible projective cubic curve such that \(P = [0 : 0 : 1] \in F\) is a cusp and the tangent line at \(P\) is \(x_1 = 0\). Prove that
+\[
+F = ax_1^2 x_2 - bx_0^3 - cx_0^2 x_1 - dx_0 x_1^2 - ex_1^3.
+\]
+Find projective coordinate transformations which make
+<ol class="alpha">
+  <li>\(a = b = 1\);</li>
+  <li>\(c = 0\);</li>
+  <li>\(d = e = 0\).</li>
+</ol>
+Conclude that every irreducible cubic with a cusp is projectively equivalent to \(x_1^2 x_2 = x_0^3\). Show that this curve has no other singularities.
+    </ol>
+
+    <h4 id="s2-3">Exercise 3 (Hessian).</h4>
+    <p>Let \(F(x_0, x_1, x_2)\) be a homogeneous polynomial of degree \(d \ge 3\) defining a projective plane curve in \(\mathbb{P}^2\) with homogeneous coordinates \([x_0 : x_1 : x_2]\). The Hessian matrix of \(F\) is
+\[\mathrm{Hess}(F) = \left( \frac{\partial^2 F}{\partial x_i \, \partial x_j} \right)_{0 \le i, j \le 2},
+\]
+and the Hessian curve of \(F\) is defined by \(H_F = \det(\mathrm{Hess}(F))\).</p>
+    <ol class="cparen half">
+      <li>Show that the Hessian is compatible with projective coordinate transformations. More precisely, if a projective coordinate transformation takes \(F\) to \(F'\), then it takes the Hessian curve of \(F\) to the Hessian curve of \(F'\) up to multiplication by a nonzero scalar.
+      <li>Let \(P \in F\) be a smooth point, and assume that the characteristic of \(k\) is zero. Show that \(H_F(P) = 0\) if and only if \(\mu_P(F, T_P F) \ge 3\). Such a point is called an inflection point of \(F\).
+    </ol>
+
+    <h4 id="s2-4">Exercise 4 (Applications of Bézout's Theorem and Max Noether's Theorem).</h4>
+    <p>Assume that \(k\) is algebraically closed.</p>
+    <ol class="cparen half">
+      <li>Show that every smooth projective curve is irreducible. Is the same statement true for affine curves?
+      <li>(Cayley–Bacharach) Let \(F\) and \(G\) be smooth projective cubics such that \(F \cap G = \{P_1, \ldots, P_9\}\) consists of nine distinct points. Let \(E\) be another cubic containing the first eight points \(P_1, \ldots, P_8\). Prove that \(E\) also contains \(P_9\).
+        <p><em>Hint: Apply Max Noether's Fundamental Theorem to a suitable curve.</em></p>
+      <li>Let \(F\) and \(G\) be projective cubic curves with no common component such that \(F \cap G = \{P_1, \ldots, P_9\}\) consists of nine distinct points. Let \(H\) be a projective conic such that \(H \cap F = \{P_1, \ldots, P_6\}\) consists of six distinct points. Assume that \(F\) is smooth at these six points. Prove that \(P_7, P_8, P_9\) lie on a line.
+      <li>(Pascal's Theorem) Let \(F\) be an irreducible projective conic. Pick six distinct points \(P_1, \ldots, P_6\) on \(F\). Show that the three intersection points
+\[P = P_1P_2 \cap P_4P_5, \quad Q = P_2P_3 \cap P_5P_6, \quad R = P_3P_4 \cap P_6P_1\]
+are collinear.
+      <li>(Pappus) Let \(L_1, L_2\) be two lines. Let \(P_1, P_2, P_3 \in L_1\), \(Q_1, Q_2, Q_3 \in L_2\) be distinct points and assume that none of them is the intersection point \(L_1 \cap L_2\). Let \(L_{ij}\) be the line joining \(P_i\) and \(Q_j\). Define
+\[R_1 = L_{23} \cap L_{32}, \quad R_2 = L_{31} \cap L_{13}, \quad R_3 = L_{12} \cap L_{21}.\]
+Prove that \(R_1, R_2, R_3\) are collinear.
+      <li>(Converse of Pascal's Theorem) Let \(P_1, \ldots, P_6 \in \mathbb{P}^2\) be distinct points such that the six lines \(P_1P_2, P_2P_3, \ldots, P_6P_1\) are distinct. Let \(P, Q, R\) be the intersections of opposite sides as above. Assume that \(P, Q, R\) are collinear. Prove that the six points \(P_1, \ldots, P_6\) lie on a conic.
+    </ol>
+    <h3 id="sheet3">Exercise Sheet 3</h3>
+    <h4 id="s3-1">Exercise 1 (Rational functions and multiplicities).</h4>
+    <p>Let \(F \subset \mathbb{P}^2\) be a smooth irreducible projective curve. Let \(F^i \subset \mathbb{A}^2\) be an affine part of \(F\), and let \(P \in F^i\) be a point. Let \(S(F)\) be the homogeneous coordinate ring of \(F\), and let \(A(F^i)\) be the coordinate ring of \(F^i\).</p>
+    <ol class="cparen half">
+      <li>Prove that \(K(F) \cong K(F^i)\).
+      <li>Prove that \(\mathcal{O}_{F^i,P} \cong \mathcal{O}_{\mathbb{A}^2,P}/(F^i)\). Hence prove that for any nonzero \(\psi \in A(F^i)\),
+\[\mu_P(\psi) = \dim_k \mathcal{O}_{F^i,P}/\langle h\rangle.
+\]
+      <li>Prove that there exists a rational function \(\psi \in K(F^i)\) such that \(\mu_P(\psi) = -1\), and \(\mu_Q(\psi) \ge 0\) for every \(Q \neq P\).
+      <li>Prove that \(S(F) = \bigoplus_{d \ge 0} S_d(F)\).
+      <li>For a nonzero rational function \(\varphi = f/g \in K(F)\), prove that \(\mu_P(\varphi)\) is well-defined. Moreover, if \(P \in F^i\), prove that \(\mu_P(\varphi) = \mu_P(\varphi^i)\), where \(\varphi^i = f^i/g^i\).
+      <li>Assume \(F = y^2 z + x^3 - x z^2\). Let \(P = [0 : 0 : 1] \in F\) and \(\varphi = \frac{x^2}{y^2 + y z}\).
+        <ol class="alpha">
+          <li>Compute \(m = \mu_P(\varphi)\).
+          <li>Find a local coordinate \(t \in \mathcal{O}_{F,P}\).
+          <li>Find an expression \(\varphi = c t^m\), where \(c = f/g \in \mathcal{O}_{F,P}\) is a unit and \(f, g\) are homogeneous polynomials of the same degree with \(f(P) \neq 0\), \(g(P) \neq 0\).
+          <li>Compute \(\operatorname{div}(\varphi)\).
+        </ol>
+    </ol>
+    <h4 id="s3-2">Exercise 2 (Divisors).</h4>
+    <p>Let \(F\) be a smooth irreducible projective curve.</p>
+    <ol class="cparen half">
+      <li>Let \(D\) be a divisor on \(F\). Prove that \(\deg(D) = 0\) and \(l(D) > 0\) if and only if \(D \sim 0\).
+      <li>Let \(f\) be a homogeneous polynomial with \(\operatorname{div}(f) = D + E\) for two divisors \(D\) and \(E\) on \(F\). Prove that if \(D \sim D'\) and \(D' + E\) is effective, then there exists a homogeneous polynomial \(g\) of degree \(d\) such that \(\operatorname{div}(g) = D' + E\).
+      <li>Assume that \(F\) is a smooth plane cubic. Let \(P, Q, R, S\) be four distinct points on \(F\) such that \(P + Q \sim R + S\). Assume that the two lines \(PQ\) and \(RS\) are distinct. Show that
+\[\overline{PQ} \cap \overline{RS} \in F.
+\]
+    </ol>
+    <h4 id="s3-3">Exercise 3 (Riemann–Roch Theorem).</h4>
+    <p>Let \(F\) be a smooth irreducible projective curve of degree \(d\) and genus \(g\). Denote by \(k[x, y, z]_n\) the space of homogeneous polynomials of degree \(n\).</p>
+    <ol class="cparen half">
+      <li>Assume that the line \(z = 0\) is not a component of \(F\). For any \(n \ge d\), let \(D = \operatorname{div}(z^n)\).
+        <ol class="alpha">
+          <li>Prove that there is an exact sequence
+\[0 \to k[x, y, z]_{n-d} \xrightarrow{\times F} k[x, y, z]_n \xrightarrow{/z^n} L(D) \to 0.
+\]
+          <li>Prove that \(l(D) = \deg(D) + 1 - g\).
+        </ol>
+      <li>(Brill–Noether reciprocity) Suppose \(D + D' \sim K_F\). Prove that
+\[l(D) - l(D') = \frac{1}{2}(\deg D - \deg D').
+\]
+      <li>Let \(D\) be a divisor such that \(\deg(D) = 2g - 2\) and \(l(D) = g\). Prove that \(D \sim K_F\).
+      <li>Let \(D, D' \ge 0\) be effective divisors. Assume that there exists \(0 \neq \psi \in L(D)\) such that \(\psi \notin L(D - E)\) for every nonzero effective divisor \(E \le D'\). Prove that multiplication by \(\psi\) induces an isomorphism
+\[L(D')/L(0) \longrightarrow L(D + D')/L(D).
+\]
+      <li>(Clifford's theorem) Let \(D\) be a divisor such that \(l(D) > 0\) and \(l(K_F - D) > 0\). Prove that
+\[l(D) \le \frac{1}{2} \deg(D) + 1.
+\]
+    </ol>
+
+    <h3 id="sheet4">Exercise Sheet 4</h3>
+    <h4 id="s4-1">Exercise 1 (Flex points and Hessian).</h4>
+    <p>Let \(k\) be an algebraically closed field of characteristic \(p \ge 0\), and let \(F\) be a reduced projective plane curve of degree \(d\). Let \(H_F\) be the Hessian curve of \(F\), i.e. the curve defined by the determinant of the Hessian matrix of \(F\).</p>
+    <ol class="cparen half">
+      <li>Prove that we always have
+\[z^2 \cdot H_F = \det \begin{pmatrix} d(d-1)F & (d-1)F_x & (d-1)F_y \\ (d-1)F_x & F_{xx} & F_{xy} \\ (d-1)F_y & F_{xy} & F_{yy} \end{pmatrix}.
+\]
+Here the right-hand side is obtained by eliminating the derivatives with respect to \(z\) using the Euler identity. <em>Hint: Use the Euler identity for homogeneous polynomials.</em>
+      <li>Prove that \(H_F(P) = 0\) if \(P\) is a singular point of \(F\). Moreover, show that if \(p\) divides \(d - 1\), then \(H_F \equiv 0\).
+      <li>From now on assume that \(d \ge 3\) and either \(p = 0\) or \(p > d\).
+        <ol class="alpha">
+          <li>Let \(P \in F\) be a regular point, and let \(G\) be the tangent line to \(F\) at \(P\). Assume that \(G\) is not a component of \(F\). Show that, after a suitable choice of affine coordinates, we may assume that \(P = (0, 0)\) and \(G = y\). Let \(f(x, y) = 0\) be the corresponding affine equation of \(F\). Show that the intersection multiplicity \(\mu_P(F, G)\) is the order of \(y\) in the local ring \(\mathcal{O}_{F,P}\).
+          <li>Assume that the local equation of \(F\) has the form
+\[f(x, y) = y\psi(x, y) + x^\mu \phi(x),
+\]
+where \(\phi(0) \neq 0\) and \(\psi(0, 0) \neq 0\). Show that the image of \(x\) generates the maximal ideal of \(\mathcal{O}_{F,P}\) and that \(v_P(y) = \mu\).
+          <li>Consider the determinant
+\[\Delta = \det \begin{pmatrix} d(d-1)f & (d-1)f_x & (d-1)f_y \\ (d-1)f_x & f_{xx} & f_{xy} \\ (d-1)f_y & f_{xy} & f_{yy} \end{pmatrix}.
+\]
+Show that the image of \(\Delta\) in the local ring \(\mathcal{O}_{F,P}\) has valuation \(v_P(\Delta) = \mu - 2\). Deduce that \(\mu_P(F, H_F) = \mu_P(F, G) - 2\).
+          <li>Prove that for every regular point \(P \in F\) whose tangent line is not a component of \(F\), one has \(\mu_P(F, G) = \mu_P(F, H_F) + 2\).
+          <li>Assume that \(H_F \equiv 0 \pmod F\). Show that for every regular point \(P \in F\), \(P \in F \cap H_F\) if and only if \(P\) is a flex point. Deduce that the intersection of \(F\) with its Hessian curve consists precisely of the singular points of \(F\) and the flex points of \(F\).
+          <li>Assume that \(F = zJ\), where \(J\) is a product of linear homogeneous polynomials. Show that \(H_F \equiv 0 \pmod F\). <em>Hint: You may use the relation</em>
+\[z^2 H_F \equiv \left(\frac{d-1}{d-2}\right)^2 z^5 H_J \pmod F
+\]
+<em>and argue by induction on the degree.</em>
+          <li>Deduce that \(H_F \equiv 0 \pmod F\) if and only if \(F\) is a union of lines.
+        </ol>
+    </ol>
+    <h4 id="s4-2">Exercise 2 (l(D) for elliptic curves).</h4>
+    <p>Let \(E\) be an elliptic curve, and fix a point \(O \in E\) as the origin of the group law on \(E\). Let \(D\) be a divisor on \(E\). Show that \(l(D)\) is given by the following rules:</p>
+    <ol class="cparen half">
+      <li>If \(\deg D < 0\), then \(l(D) = 0\).
+      <li>If \(\deg D > 0\), then \(l(D) = \deg D\).
+      <li>If \(\deg D = 0\), we can write \(D = P_1 + \cdots + P_n - Q_1 - \cdots - Q_n\) for some \(n \ge 0\) and points \(P_1, \ldots, P_n, Q_1, \ldots, Q_n \in E\). Then
+\[l(D) = \begin{cases} 1, & \text{if } P_1 + \cdots + P_n = Q_1 + \cdots + Q_n, \\ 0, & \text{otherwise.} \end{cases}
+\]
+    </ol>
+    <h4 id="s4-3">Exercise 3.</h4>
+    <p>Let \(E\) be the elliptic curve \(y^2 z - x^3 - \lambda x z^2 - \mu z^3\) with \(4\lambda^3 + 27\mu^2 \neq 0\). Fix the point \(O = [0 : 1 : 0]\) as the base point of the group law on \(E\).</p>
+    <ol class="cparen half">
+      <li>Compute the coordinates of \(P \oplus Q\) and \(\ominus P\) for arbitrary points \(P, Q \in E\).
+      <li>Show that the subgroup \(\{D \in \operatorname{Pic}(F) \mid 2D \sim 0\}\) of \(\operatorname{Pic}(F)\) has exactly 4-elements and isomorphic to \(\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}\). <em>Hint: Translate the problem to the group structure on \(E\).</em>
+      <li>Assume now that \(\mu = 0\) and \(E\) is defined over a field of characteristic \(p > 0\) (so that \(\mathbb{Z}/p\mathbb{Z}\) is a subfield of \(k\)) and with \(\lambda \in \mathbb{Z}/p\mathbb{Z}\). Assume moreover that \(\lambda \neq 0\). Show that:
+        <ol class="alpha">
+          <li>If \(p \equiv 3 \pmod 4\), then \(\#(V(E) \cap \mathbb{P}^2(\mathbb{Z}/p\mathbb{Z})) = p + 1\).
+          <li>If \(p \equiv 1 \pmod 4\), then \(\#(V(E) \cap \mathbb{P}^2(\mathbb{Z}/p\mathbb{Z}))\) is even.
+        </ol>
+    </ol>
+    <h4 id="s4-4">Exercise 4.</h4>
+    <p>Let \(E\) be an elliptic curve corresponding to a torus \(\mathbb{C}/\Lambda\). Show that the group structure on \(E\) induced by \(\operatorname{Pic}^0(F)\) using the point \([0 : 0 : 1]\) as the base point is the same as the one induced by the natural group structure of \(\mathbb{C}/\Lambda\).</p>
+
+  </article>
+  <!-- ========== 改这里结束 ========== -->
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 73Dsi · Last updated: December 2026</p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+
+</body>
+</html>

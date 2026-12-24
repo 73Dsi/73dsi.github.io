@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-en="Algebraic Number Theory · Syllabus">代数数论 · 课程大纲</title>
+<meta name="description" content="中国科学院暑期学校 代数数论 课程大纲：概述、预备知识、教材、教师信息、授课方式、学习目标、作业与考核">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<script>
+(function () {
+  /* 语言初始化：沿用顶页的语言选择（默认中文） */
+  var d = document.documentElement;
+  try {
+    if (localStorage.getItem('lang') === 'en') {
+      d.classList.remove('lang-zh');
+      d.classList.add('lang-en');
+    }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../../notes.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="lang-toggle" type="button" aria-label="Switch language / 切换语言">
+            <span data-lang="zh">EN</span><span data-lang="en">中文</span>
+          </button>
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title"><span data-lang="zh">代数数论 · 课程大纲</span><span data-lang="en"><span class="sc">Algebraic Number Theory</span> · <span class="sc">Syllabus</span></span></h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1"><span data-lang="zh">课程概述</span><span data-lang="en">Course overview</span></a></li>
+    <li><a href="#s2"><span data-lang="zh">预备知识要求</span><span data-lang="en">Prerequisites</span></a></li>
+    <li><a href="#s3"><span data-lang="zh">教材</span><span data-lang="en">Textbook</span></a></li>
+    <li><a href="#s4"><span data-lang="zh">任课教师信息</span><span data-lang="en">Instructor</span></a></li>
+    <li><a href="#s5"><span data-lang="zh">授课方式</span><span data-lang="en">Teaching format</span></a></li>
+    <li><a href="#s6"><span data-lang="zh">学习目标</span><span data-lang="en">Learning objectives</span></a></li>
+    <li><a href="#s7"><span data-lang="zh">作业与考核要求</span><span data-lang="en">Homework and assessment</span></a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <!-- ========== 改这里开始 ========== -->
+  <article class="note-entry">
+
+    <p data-lang="en" class="req">This English version was AI-translated from the Chinese original.</p>
+
+    <h3 id="s1"><span data-lang="zh">课程概述</span><span data-lang="en">Course overview</span></h3>
+    <p data-lang="zh">本课程讲授代数数论的基本知识。大致内容包括：数域的基本结构，类群和单位群，分歧现象的初步研究，adele 环和 idele 群，L-函数，群上调和分析的基本方法，以及使用调和分析证明 L-函数的解析性质（Tate 博士论文）。</p>
+    <p data-lang="en">This course covers the fundamentals of algebraic number theory. The topics include, roughly: the basic structure of number fields, class groups and unit groups, a preliminary study of ramification phenomena, adele rings and idele groups, L-functions, basic methods of harmonic analysis on groups, and the use of harmonic analysis to prove the analytic properties of L-functions (Tate's doctoral thesis).</p>
+
+    <h3 id="s2"><span data-lang="zh">预备知识要求</span><span data-lang="en">Prerequisites</span></h3>
+    <p data-lang="zh">微积分，线性代数，抽象代数（群环域模），简单的测度论（测度和积分的定义），复变函数（极点留数解析延拓）。</p>
+    <p data-lang="en">Calculus, linear algebra, abstract algebra (groups, rings, fields and modules), elementary measure theory (definitions of measure and integral), complex analysis (poles, residues and analytic continuation).</p>
+
+    <h3 id="s3"><span data-lang="zh">教材</span><span data-lang="en">Textbook</span></h3>
+    <p data-lang="zh">自编讲义</p>
+    <p data-lang="en">Self-authored lecture notes.</p>
+
+    <h3 id="s4"><span data-lang="zh">任课教师信息</span><span data-lang="en">Instructor</span></h3>
+    <p data-lang="zh">任课教师：薛航<br>
+    邮箱: xuehang@arizona.edu，主页：<a href="https://sites.arizona.edu/xuehang/">https://sites.arizona.edu/xuehang/</a><br>
+    办公室: 晨兴 212<br>
+    答疑时间: 每一个上午有课的下午，或者发邮件约时间。</p>
+    <p data-lang="en">Instructor: Xue Hang<br>
+    Email: xuehang@arizona.edu; homepage: <a href="https://sites.arizona.edu/xuehang/">https://sites.arizona.edu/xuehang/</a><br>
+    Office: MCM 212<br>
+    Office hours: any afternoon following a morning class, or by email appointment.</p>
+
+    <h3 id="s5"><span data-lang="zh">授课方式</span><span data-lang="en">Teaching format</span></h3>
+    <p data-lang="zh">任课教师讲授+助教习题课。</p>
+    <p data-lang="en">Lectures by the instructor plus tutorial sessions by teaching assistants.</p>
+
+    <h3 id="s6"><span data-lang="zh">学习目标</span><span data-lang="en">Learning objectives</span></h3>
+    <ul data-lang="zh">
+      <li>掌握代数数域的基本结构，理解类群有限性的证明。</li>
+      <li>理解分歧现象，能够做一些关于分歧的简单计算。</li>
+      <li>掌握利用 L-函数的解析性质研究素数的初步方法。</li>
+      <li>理解 adele 群上调和分析，能够熟练计算简单函数的 Fourier 变换，理解 Poisson 求和公式的证明。</li>
+      <li>理解 Tate 博士论文的思路，能够使用 Tate 博士论文的框架独立证明 Riemann zeta function的函数方程和解析延拓。</li>
+      <li>理解并掌握解析类数公式的证明和应用。</li>
+      <li>（进阶要求）能够使用 Tate 博士论文的框架独立证明 Dirichlet L-function 的函数方程和解析延拓。</li>
+      <li>学习目标<strong>不</strong>包括：怎么做难题，怎么应试，怎么参加竞赛（因为这些我都不会）。</li>
+    </ul>
+    <ul data-lang="en">
+      <li>Master the basic structure of algebraic number fields and understand the proof of the finiteness of the class group.</li>
+      <li>Understand ramification phenomena and be able to carry out simple computations concerning ramification.</li>
+      <li>Master the preliminary method of studying primes via the analytic properties of L-functions.</li>
+      <li>Understand harmonic analysis on adele groups, be able to compute Fourier transforms of simple functions fluently, and understand the proof of the Poisson summation formula.</li>
+      <li>Understand the ideas of Tate's doctoral thesis and be able to independently prove the functional equation and analytic continuation of the Riemann zeta function within its framework.</li>
+      <li>Understand and master the proof and applications of the analytic class number formula.</li>
+      <li>(Advanced) Be able to independently prove the functional equation and analytic continuation of Dirichlet L-functions within Tate's framework.</li>
+      <li>The learning objectives do <strong>not</strong> include: how to solve hard problems, how to take exams, or how to enter competitions (because I cannot do any of these either).</li>
+    </ul>
+
+    <h3 id="s7"><span data-lang="zh">作业与考核要求</span><span data-lang="en">Homework and assessment</span></h3>
+    <ul data-lang="zh">
+      <li>不强制要求书面作业，但希望大家至少完成讲义中的建议练习题和行文中建议思考的问题。仔细思考后不会的一定要问！另外冯克勤《代数数论》中有大量例子和习题。</li>
+      <li>第三周期中考试，课程结束后期末考试。具体考试时间地点另行安排。</li>
+      <li>最后成绩=（期中+2 期末）/3。</li>
+    </ul>
+    <ul data-lang="en">
+      <li>Written homework is not compulsory, but everyone is encouraged to at least complete the suggested exercises in the notes and the questions suggested for thought in the text. If you think carefully and still cannot do it, you must ask! Also, Feng Keqin's book Algebraic Number Theory contains many examples and exercises.</li>
+      <li>There is a mid-term exam in the third period and a final exam after the course ends. The exact time and place will be arranged separately.</li>
+      <li>Final grade = (midterm + 2 × final) / 3.</li>
+    </ul>
+
+  </article>
+  <!-- ========== 改这里结束 ========== -->
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+
+</body>
+</html>
