@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复分析 · 第八章 *解析延拓</title>
+<meta name="description" content="复分析第八章笔记：解析延拓与解析元素、直接解析延拓、幂级数延拓与不可延拓例子">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../complex-analysis.html">←
+          <span data-lang="zh">返回《复分析》</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">复分析 · 第八章 *解析延拓</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#s1">1. 解析延拓的定义与幂级数方法</a></li>
+    <li><a href="#s2">2. 对称原理与单值性定理</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+<article class="note-entry">
+
+<h3 id="s1">1. 解析延拓的定义与幂级数方法</h3>
+
+<div class="env def" id="e1"><span class="env-name">定义1.1.</span> 设 \(f\) 在区域 \(D\) 内解析，\(G\) 是包含 \(D\) 的更大区域，若 \(F ( z )\) 为 \(G\) 上的解析函数，且对任意 \(z\in D\) 有 \(F ( z ) = f ( z )\)，则称 \(F ( z )\) 为 \(f ( z )\) 在 \(G\) 上的<em>解析延拓</em>。</div>
+
+<div class="env rem" id="e2"><span class="env-name">注记1.2.</span> 延拓若存在则唯一。Riemann延拓定理说明可去奇点可以“补上”。</div>
+
+<div class="env def" id="e3"><span class="env-name">定义1.3.</span> 将区域 \(D\) 上的解析函数 \(f ( z )\) 写为 \(( f ( z ) , D )\)，称为一个<em>解析元素</em>.</div>
+
+<div class="env thm" id="e4"><span class="env-name">命题1.4.</span> 设 \(( f_{1} ( z ) , D_{1} ) , ( f_{2} ( z ) , D_{2} )\) 为两个解析元素，满足 \(D_{1} \cap D_{2} \ne \varnothing\)，且对任意 \(z\in D_1\cap D_2\)，\(f_{1} ( z ) = f_{2} ( z )\)，则 \(( F ( z ) , D_{1} \cup D_{2} )\) 也是一个解析元素，其中 \[F ( z ) = \begin{cases}f_{1} ( z ) , & z \in D_{1} \setminus D_{2} \\ f_{1} ( z ) = f_{2} ( z ) , & z \in D_{1} \cap D_{2} \\ f_{2} ( z ) , & z \in D_{2} \setminus D_{1}\end{cases}\] 此时，称 \(( f_{2} ( z ) , D_{2} )\) 为 \(( f_{1} ( z ) , D_{1} )\) 的<em>直接解析延拓</em>.</div>
+
+<div class="env thm" id="e5"><span class="env-name">例1.5.</span> \(f ( z ) = \operatorname{Ln} z = \ln | z | + \mathrm{i} \arg z , \arg z \in ( - \pi , \pi )\)，从正实轴上开始顺时针和逆时针做直接解析延拓，则得到的函数并不相同.</div>
+
+<div class="env rem" id="e6"><span class="env-name">注记1.6.</span> 设 \(D = \{ z \mid | z - z_{0} | &lt; R \}\)，\(( f ( z ) , D )\) 为解析元素，相应的幂级数展开为 \[f ( z ) = \sum_{n = 0}^{+ \infty} a_{n} ( z - z_{0} )^{n},\] 其中收敛半径 \(R&lt; + \infty\)。在圆周 \(| z - z_{0} | = R\) 上任取一点，在其与圆形的连线段上取一点 \(z_{1}\)，将 \(f (z)\) 在 \(z_{1}\) 处展成幂级数 \[f ( z ) = \sum_{n = 0}^{+ \infty} b_{n} ( z - z_{0} )^{n}.\] 若该幂级数的收敛半径 \(R_{1} &gt; R - | z_{1} - z_{0} |\)，那么就得到了一个解析延拓。</div>
+
+<div class="env thm" id="e7"><span class="env-name">例1.7.</span> \(f ( z ) = \sum_{n = 1}^{\infty} z^{n !}\) 无法从单位圆周上向外延拓。</div>
+
+<div class="proof"><span class="env-name">证明.</span> 只需证明 \(f ( z )\) 在 \(| z | = 1\) 上不解析的点稠密。考虑 \[z = r \exp (2\pi \mathrm{i} p/q) ,\quad 0 &lt; r &lt; 1 ,\ p \in \mathbb{Z} ,\ q \in \mathbb{N},\] 当 \(n \ge q\) 时，\(q \mid n !\)，故 \[f ( z ) = \sum_{n = 1}^{q - 1} z^{n !} + \sum_{n = q}^{+ \infty} r^{n !}\] 当 \(r\to 1^-\) 时，前一项有界，后一项的任一有限部分和趋于其项数，故后一项趋于正无穷。 <span class="qed">∎</span></div>
+
+<div class="env thm" id="e8"><span class="env-name">例1.8.</span> \(f ( z ) = \sum_{n = 1}^{\infty} z^{n} = \frac{z}{1 - z}\) 可从 \(|z|&lt;1\) 延拓到 \(\mathbb{C} \setminus \{ 1 \}\)。</div>
+
+<h3 id="s2">2. 对称原理与单值性定理</h3>
+
+</article>
+
+<!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
+<nav class="chap-nav">
+  <a class="prev" href="ca-06.html">← 上一章：第六章 留数理论</a>
+</nav>
+<!-- ========== 改这里结束 ========== -->
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+
+</body>
+</html>

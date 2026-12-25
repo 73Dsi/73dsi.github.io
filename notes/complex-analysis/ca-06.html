@@ -4,15 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>复分析 · 第六章 留数理论</title>
-<meta name="description" content="复分析第六章笔记：留数定理、极点与本性的留数计算、无穷积分与混合形积分">
-<footer class="site-footer">
-  <div class="container">
-    <p>
-      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
-    </p>
-  </div>
-</footer>
-
+<meta name="description" content="复分析第六章笔记：留数定理、极点与本性的留数计算、无穷积分与混合形积分、辐角原理与Rouché定理等应用">
 <script data-base="../../">
   (function () {
     var l = document.createElement('link');
@@ -70,6 +62,7 @@
     <li><a href="#s1">1. 留数定理</a></li>
     <li><a href="#s2">2. *利用留数定理计算实积分</a></li>
       <ol class="toc-sub"><li><a href="#s2-1">2.1 三角函数积分</a></li><li><a href="#s2-2">2.2 无穷积分</a></li><li><a href="#s2-3">2.3 混合形积分</a></li></ol>
+    <li><a href="#s3">3. 留数定理的应用</a></li>
   </ol>
 </nav>
 
@@ -87,40 +80,45 @@
 那么 \(\operatorname{Res}\limits_{z=a} f(z) = c_{-1}\)，这里 \(\operatorname{Res}\) 就是指留数。</div>
 
 <div class="env thm" id="e3"><span class="env-name">定理1.3.</span> 设 \(D\) 是由复周线 \(C\) 围成的区域，且 \(a_1, \dots, a_n \in D\)。设 \(f(z)\) 在 \(\bar D=D+C\) 上除 \(a_1, \dots, a_n\) 外的点都解析，那么
-\[\int_C f(z)\mathrm{d} z = 2\pi \mathrm{i} \sum_{k=1}^n \operatorname{Res}_{z=a_k} f(z).\]</div>
+\[\int_C f(z)\mathrm{d} z = 2\pi \mathrm{i}  \sum_{k=1}^n \operatorname{Res}_{z=a_k} f(z).\]</div>
 
 <div class="env thm" id="e4"><span class="env-name">例1.4.</span> 计算积分
-\[\int_{|z|=1} \mathrm{e}^{1/z} \mathrm{d} z = 2\pi \mathrm{i} \operatorname{Res}_{z=0} \mathrm{e}^{1/z}=2\pi \mathrm{i} ,\]
+\[\int_{|z|=1} \mathrm{e}^{1/z} \mathrm{d} z = 2\pi \mathrm{i}  \operatorname{Res}_{z=0} \mathrm{e}^{1/z}=2\pi \mathrm{i} ,\]
 其中留数为1是因为显然的展开
-\[e^{1/z} = 1 + \frac{1}{z} + \frac{1}{2!}\frac{1}{z^2} + \cdots.\]</div>
+\[\mathrm{e}^{1/z} = 1 + \frac{1}{z} + \frac{1}{2!}\frac{1}{z^2} + \cdots.\]</div>
 
-<div class="env rem" id="e5"><span class="env-name">注记1.5.</span> 留数怎么算？对不同类型孤立奇点分而治之：可去奇点的留数为0；本性奇点的留数利用Laurent 展开；极点的留数有时不用展开！</div>
+<div class="env rem" id="e5"><span class="env-name">注记1.5.</span> 留数怎么算？对不同类型孤立奇点分而治之：
+可去奇点的留数为0；本性奇点的留数利用Laurent 展开；极点的留数有时不用展开！</div>
 
 <div class="env thm" id="e6"><span class="env-name">定理1.6.</span> 若 \(z=a\) 为 \(f(z)\) 的 \(n\) 阶极点，即 \(f(z) = \varphi(z)/{(z-a)^n}\)，\(\varphi(a) \ne 0\)。那么
-\[\operatorname{Res}_{z=a} f(z) = \frac{\varphi^{(n-1)}(a)}{(n-1)!}.\]</div>
+\[\operatorname{Res}_{z=a} f(z) = \frac{\varphi^{(n-1)}(a)}{(n-1)!}. \]</div>
 
 <div class="env thm" id="e7"><span class="env-name">定理1.7.</span> 设 \(f(z) = \varphi(z)/{\psi(z)}\)，其中 \(\varphi(a) \neq 0\)，\(\psi(a)=0\)，\(\psi'(a) \neq 0\)，则
-\[\operatorname{Res}_{z=a} f(z) = \frac{\varphi(a)}{\psi'(a)}.\]</div>
+\[\operatorname{Res}_{z=a} f(z) = \frac{\varphi(a)}{\psi'(a)}. \]</div>
 
 <div class="env thm" id="e8"><span class="env-name">例1.8.</span> 考虑 \(f(z) = \cos z/{\sin z} = \cot z\)，则 \(\operatorname{Res}\limits_{z=0} f(z) = 1/1 = 1\)。</div>
 
 <div class="env rem" id="e9"><span class="env-name">注记1.9.</span> 复积分计算分三步：找出周线内所有孤立奇点；计算每个孤立奇点的留数；用留数定理。</div>
 
-<div class="env thm" id="e10"><span class="env-name">例1.10.</span> 计算\[\int_{|z|=4} \frac{1}{\sin z} \mathrm{d} z.\]区域内所有孤立奇点为 \(z=0\)，\(z=\pi\)，\(z=-\pi\)。计算
-\[\operatorname{Res}_{z=0} \frac{1}{\sin z} = \Bigl(\frac{1}{\cos z}\Bigr)\Bigr|_{z=0} = 1,\ \operatorname{Res}_{z=\pi} \frac{1}{\sin z} = -1,\ \operatorname{Res}_{z=-\pi} \frac{1}{\sin z} = -1.\]
+<div class="env thm" id="e10"><span class="env-name">例1.10.</span> 计算 \[\int_{|z|=4} \frac{1}{\sin z} \mathrm{d} z.\] 区域内所有孤立奇点为 \(z=0\)，\(z=\pi\)，\(z=-\pi\)。计算
+\[\operatorname{Res}_{z=0} \frac{1}{\sin z} 
+= \Bigl(\frac{1}{\cos z}\Bigr)\Bigr|_{z=0} 
+= 1,\ \operatorname{Res}_{z=\pi} \frac{1}{\sin z} 
+= -1,\ \operatorname{Res}_{z=-\pi} \frac{1}{\sin z} = -1.\]
 因此原积分为 \(2\pi \mathrm{i}  \cdot (1 - 1 - 1)= -2\pi \mathrm{i} \)。</div>
 
-<div class="env thm" id="e11"><span class="env-name">例1.11.</span> 计算 \[\int_{|z|=2} \frac{1}{z^{2026}+1} \mathrm{d} z.\]令 \(w=1/z\)，则 \(\mathrm{d} z=-1/w^2\mathrm{d} w\)。原积分为
+<div class="env thm" id="e11"><span class="env-name">例1.11.</span> 计算 \[\int_{|z|=2} \frac{1}{z^{2026}+1} \mathrm{d} z.\] 令 \(w=1/z\)，则 \(\mathrm{d} z=-1/w^2\mathrm{d} w\)。原积分为
 \[-\int_{|w|=1/2} \frac{1}{1/{w^{2026}}+1} \cdot -\frac{1}{w^2}\mathrm{d} w=\int_{|w|=1/2} \frac{w^{2024}}{1+w^{2026}} \mathrm{d} w=0,\]
 其中负号是因为换元反转了曲线的定向。</div>
 
-<div class="env def" id="e12"><span class="env-name">定义1.12*.</span> 设点 \(\infty\) 为 \(f ( z )\) 的孤立奇点，即 \(f\) 在 \(| z | &gt; R\) 上解析，记\[\operatorname{Res}_{z = \infty} f ( z ) = \frac{1}{2 \pi \mathrm{i} } \int_{\Gamma^{-}} f ( z ) \mathrm{d} z\] 为 \(f ( z )\) 在 \(\infty\) 处的<em>留数</em>，记为 \(\operatorname{Res}\limits_{z = \infty} f ( z )\)，其中 \(\Gamma^-\colon | z | = \rho &gt; R\) 为逆时针方向.</div>
+<div class="env def" id="e12"><span class="env-name">定义1.12*.</span> 设点 \(\infty\) 为 \(f ( z )\) 的孤立奇点，即 \(f\) 在 \(| z | &gt; R\) 上解析，记 \[\operatorname{Res}_{z = \infty} f ( z ) = \frac{1}{2 \pi \mathrm{i} } \int_{\Gamma^{-}} f ( z ) \mathrm{d} z\] 为 \(f ( z )\) 在 \(\infty\) 处的<em>留数</em>，记为 \(\operatorname{Res}\limits_{z = \infty} f ( z )\)，其中 \(\Gamma^-\colon | z | = \rho &gt; R\) 为顺时针方向。</div>
 
 <div class="env rem" id="e13"><span class="env-name">注记1.13*.</span> \(z=a\ne\infty\) 为可去奇点可以推出留数为0，但 \(z=\infty\) 为可去奇点不能推出留数为0。</div>
 
-<div class="env thm" id="e14"><span class="env-name">定理1.14*.</span> 若函数 \(f ( z )\) 在扩充复平面上除有限点 \(\{ a_{1} , \ldots , a_{n} , \infty \}\) 外解析，则\[\sum_{k = 1}^{n} \operatorname{Res}_{z = a_{k}} f ( z ) + \operatorname{Res}_{z = \infty} f ( z ) = 0.\]即留数总和为0。</div>
+<div class="env thm" id="e14"><span class="env-name">定理1.14*.</span> 若函数 \(f ( z )\) 在扩充复平面上除有限点 \(\{ a_{1} , \ldots , a_{n} , \infty \}\) 外解析，则 \[\sum_{k = 1}^{n} \operatorname{Res}_{z = a_{k}} f ( z ) + \operatorname{Res}_{z = \infty} f ( z ) = 0.\] 即留数总和为0。</div>
 
-<div class="env thm" id="e15"><span class="env-name">例1.15*.</span> 计算\[\int_{| z | = 2} \frac{\mathrm{d} z}{( z^{2026} + 1 ) ( z^{2} - 5 )}.\]由上述定理，只需计算 \(z = \pm \sqrt{5} , \infty\) 处的留数. 首先\[\operatorname{Res}_{z = \sqrt{5}} f ( z ) = \frac{1}{( \sqrt{5}^{2026} + 1 ) \cdot ( 2 \sqrt{5} )} ,\quad \operatorname{Res}_{z = - \sqrt{5}} f ( z ) = \frac{1}{( ( - \sqrt{5} )^{2026} + 1 ) \cdot ( - 2 \sqrt{5} )},\]其次\[\frac{1}{( z^{2026} + 1 ) ( z^{2} - 5 )} = \frac{1}{z^{2028}} \frac{1}{( 1 + z^{- 2026} )} \frac{1}{1 - 5 z^{- 2}} \Longrightarrow \operatorname{Res}_{z = \infty} f ( z ) = 0.\] 综上\[I = - 2 \pi \mathrm{i} \Biggl( \frac{1}{( \sqrt{5}^{2026} + 1 ) \cdot ( 2 \sqrt{5} )} + \frac{1}{( ( - \sqrt{5} )^{2026} + 1 ) \cdot ( - 2 \sqrt{5} )} + 0 \Biggr) = 0.\]</div>
+<div class="env thm" id="e15"><span class="env-name">例1.15*.</span> 计算 \[\int_{| z | = 2} \frac{\mathrm{d}  z}{( z^{2026} + 1 ) ( z^{2} - 5 )}.\]
+由上述定理，只需计算 \(z = \pm \sqrt{5} , \infty\) 处的留数. 首先 \[\operatorname{Res}_{z = \sqrt{5}} f ( z ) = \frac{1}{( \sqrt{5}^{2026} + 1 ) \cdot ( 2 \sqrt{5} )},\quad \operatorname{Res}_{z = - \sqrt{5}} f ( z ) = \frac{1}{( ( - \sqrt{5} )^{2026} + 1 ) \cdot ( - 2 \sqrt{5} )},\] 其次 \[\frac{1}{( z^{2026} + 1 ) ( z^{2} - 5 )} = \frac{1}{z^{2028}} \frac{1}{( 1 + z^{- 2026} )} \frac{1}{1 - 5 z^{- 2}} \Longrightarrow \operatorname{Res}_{z = \infty} f ( z ) = 0.\] 综上 \[I = - 2 \pi \mathrm{i}  \Biggl( \frac{1}{( \sqrt{5}^{2026} + 1 ) \cdot ( 2 \sqrt{5} )} + \frac{1}{( ( - \sqrt{5} )^{2026} + 1 ) \cdot ( - 2 \sqrt{5} )} + 0 \Biggr) = 0.\]</div>
 
 <h3 id="s2">2. *利用留数定理计算实积分</h3>
 
@@ -130,7 +128,8 @@
 
 <div class="env rem" id="e17"><span class="env-name">注记2.2.</span> 计算形如
 \[\int_0^{2\pi}R(\cos\theta,\sin\theta)\mathrm{d} \theta\]
-的积分，其中 \(R(u,v)\) 为有理函数。求解套路是令 \(z=\mathrm{e}^{\mathrm{i} \theta}\)，则
+的积分，其中 \(R(u,v)\) 为有理函数。
+求解套路是令 \(z=\mathrm{e}^{\mathrm{i} \theta}\)，则
 \[\cos\theta=\frac{z+z^{-1}}2,\quad \sin\theta=\frac{z-z^{-1}}{2\mathrm{i} },\quad \mathrm{d} \theta=\frac1{\mathrm{i} z}\mathrm{d} z.\]
 原积分变为
 \[\int_{|z|=1} R\Bigl(\frac{z+z^{-1}}2,\frac{z-z^{-1}}{2\mathrm{i} }\Bigr) \frac1{\mathrm{i} z}\mathrm{d} z.\]</div>
@@ -152,7 +151,7 @@
 \[\Biggl|\int_{\Gamma_R}f(z)\mathrm{d} z -\mathrm{i} (\theta_2-\theta_1)\lambda\Biggr| =\Biggl|\int_{\Gamma_R}\Bigl(f(z)-\frac{\lambda}{z}\Bigr)\mathrm{d} z\Biggr|\le(\theta_2-\theta_1)\max_{z\in\Gamma_R}|zf(z)-\lambda| \to0.\] <span class="qed">∎</span></div>
 
 <div class="env tl" id="e20"><span class="env-name">推论2.5.</span> 设 \(P\)，\(Q\) 为互素多项式，满足 \(\deg Q\ge\deg P+2\)，且 \(Q\) 没有实根，那么
-\[\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}\mathrm{d} x =2\pi\mathrm{i} \sum_{\Im a_kgt;0} \operatorname{Res}_{z=a_k}\frac{P(z)}{Q(z)},\]
+\[\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}\mathrm{d} x =2\pi\mathrm{i} \sum_{\Im a_k&gt;0} \operatorname{Res}_{z=a_k}\frac{P(z)}{Q(z)},\]
 其中 \(\{a_k\}\) 为 \(Q(z)\) 的全部复根。</div>
 
 <div class="proof"><span class="env-name">证明.</span> 考虑积分路径是从 \(-R\) 到 \(R\)，再是一个上半圆弧。当 \(R\) 充分大时路径区域包含了函数在上半平面所有极点。让 \(R\to\infty\)，圆弧积分趋于0，实轴上积分趋于待求无穷积分。 <span class="qed">∎</span></div>
@@ -173,12 +172,12 @@
 其中 \(\Gamma_R\colon z=R \mathrm{e}^{\mathrm{i} \theta}\)，\(R&gt;R_0\)，\(0\le\theta\le\pi\)。</div>
 
 <div class="proof"><span class="env-name">证明.</span> 令 \(z=R \mathrm{e}^{\mathrm{i} \theta}\)，\(\theta\in[0,\pi]\)，则
-\[\Biggl|\int_{\Gamma_R}f(z)\mathrm{e}^{\mathrm{i} mz}\mathrm{d} z\Biggr| =\Biggl|\int_0^\pi f(R\mathrm{e}^{\mathrm{i} \theta})\mathrm{e}^{\mathrm{i} mR(\cos\theta+\mathrm{i} \sin\theta)} \mathrm{i} R\mathrm{e}^{\mathrm{i} \theta}\mathrm{d} \theta\Biggr| \le\int_0^\pi R\bigl|f(R\mathrm{e}^{\mathrm{i} \theta})\bigr|\mathrm{e}^{-mR\sin\theta}\mathrm{d} \theta.\]
+\[\begin{aligned}\Biggl|\int_{\Gamma_R}f(z)\mathrm{e}^{\mathrm{i} mz}\mathrm{d} z\Biggr| &=\Biggl|\int_0^\pi f(R\mathrm{e}^{\mathrm{i} \theta})\mathrm{e}^{\mathrm{i} mR(\cos\theta+\mathrm{i} \sin\theta)} \mathrm{i} R\mathrm{e}^{\mathrm{i} \theta}\mathrm{d} \theta\Biggr|\\ &\le\int_0^\pi R\bigl|f(R\mathrm{e}^{\mathrm{i} \theta})\bigr|\mathrm{e}^{-mR\sin\theta}\mathrm{d} \theta.\end{aligned}\]
 不妨令 \(R\gg0\)，使得 \(|f(R\mathrm{e}^{\mathrm{i} \theta})|&lt;\varepsilon\)。利用 \(\sin\theta&gt;2\theta/\pi\)，\(\theta\in(0,\pi/2)\)，继续估计：
-\[\Biggl|\int_{\Gamma_R}f(z)\mathrm{e}^{\mathrm{i} mz}\mathrm{d} z\Biggr|\le\varepsilon R\int_0^\pi \mathrm{e}^{-mR\sin\theta}\mathrm{d} \theta\le2\varepsilon R\int_0^{\pi/2} \mathrm{e}^{-mR2\theta/\pi}\mathrm{d} \theta=\frac{\pi\varepsilon}{m}\Bigl(1-\mathrm{e}^{-mR}\Bigr) lt;\frac{\pi}{m}\varepsilon.\] <span class="qed">∎</span></div>
+\[\begin{aligned}\Biggl|\int_{\Gamma_R}f(z)\mathrm{e}^{\mathrm{i} mz}\mathrm{d} z\Biggr|&\le\varepsilon R\int_0^\pi \mathrm{e}^{-mR\sin\theta}\mathrm{d} \theta\le2\varepsilon R\int_0^{\pi/2} \mathrm{e}^{-mR2\theta/\pi}\mathrm{d} \theta=\frac{\pi\varepsilon}{m}\Bigl(1-\mathrm{e}^{-mR}\Bigr) &lt;\frac{\pi}{m}\varepsilon.\end{aligned}\] <span class="qed">∎</span></div>
 
 <div class="env tl" id="e23"><span class="env-name">推论2.8.</span> 设 \(P\)，\(Q\) 为互素多项式，满足 \(\deg Q\ge\deg P+1\)，且 \(Q\) 没有实根，那么对 \(m&gt;0\)，有
-\[\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}\mathrm{e}^{\mathrm{i} mx}\mathrm{d} x =2\pi\mathrm{i} \sum_{\Im a_kgt;0} \operatorname{Res}_{z=a_k} \Bigl(\frac{P(z)}{Q(z)}\mathrm{e}^{\mathrm{i} mz}\Bigr),\]
+\[\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}\mathrm{e}^{\mathrm{i} mx}\mathrm{d} x =2\pi\mathrm{i} \sum_{\Im a_k&gt;0} \operatorname{Res}_{z=a_k} \Bigl(\frac{P(z)}{Q(z)}\mathrm{e}^{\mathrm{i} mz}\Bigr),\]
 其中 \(\{a_k\}\) 为 \(Q(z)\) 的全部复根。</div>
 
 <div class="env thm" id="e24"><span class="env-name">例2.9.</span> 计算积分
@@ -196,19 +195,84 @@
 在 \(\Gamma_\varepsilon\) 上令 \(z=\varepsilon \mathrm{e}^{\mathrm{i} \theta}\)，则 \(\varepsilon\to0^+\) 时
 \[\int_{\Gamma_\varepsilon}\frac{\mathrm{e}^{\mathrm{i} z}}z\mathrm{d} z =\mathrm{i} \int_\pi^0 \mathrm{e}^{\mathrm{i} \varepsilon(\cos\theta+\mathrm{i}\sin\theta)}\mathrm{d} \theta \to-\pi\mathrm{i}.\]
 由 Cauchy 积分定理，沿上述围道的积分为零，故
-\[\Biggl(\int_{-R}^{-\varepsilon}+\int_\varepsilon^R\Biggr) \frac{\sin x}{x}\mathrm{d} x =\Im \Biggl[ \Biggl(\int_{-R}^{-\varepsilon}+\int_\varepsilon^R\Biggr) \frac{\mathrm{e}^{\mathrm{i} x}}x\mathrm{d} x\Biggr] amp;=-\Im \Biggl[ \Biggl(\int_{\Gamma_\varepsilon}+\int_{\Gamma_R}\Biggr) \frac{\mathrm{e}^{\mathrm{i} z}}z\mathrm{d} z\Biggr]\to-\Im (-\pi\mathrm{i} )=\pi.\]
+\[\begin{aligned}\Biggl(\int_{-R}^{-\varepsilon}+\int_\varepsilon^R\Biggr) \frac{\sin x}{x}\mathrm{d} x &=\Im \Biggl[ \Biggl(\int_{-R}^{-\varepsilon}+\int_\varepsilon^R\Biggr) \frac{\mathrm{e}^{\mathrm{i} x}}x\mathrm{d} x\Biggr]\\ &=-\Im \Biggl[ \Biggl(\int_{\Gamma_\varepsilon}+\int_{\Gamma_R}\Biggr) \frac{\mathrm{e}^{\mathrm{i} z}}z\mathrm{d} z\Biggr]\to-\Im (-\pi\mathrm{i} )=\pi.\end{aligned}\]
 由于 \(\sin x/{x}\) 为偶函数，令 \(\varepsilon\to0^+\)，\(R\to+\infty\)，即得
 \[\int_{0}^{+\infty}\frac{\sin x}{x}\mathrm{d} x =\frac{1}{2}\int_{-\infty}^{+\infty}\frac{\sin x}{x}\mathrm{d} x =\frac{\pi}{2}.\]</div>
+
+<h3 id="s3">3. 留数定理的应用</h3>
+
+<div class="env thm" id="e26"><span class="env-name">定理3.1（辐角原理）.</span> 设 \(C\) 为一周线，\(f(z)\) 在 \(C\) 内部亚纯，且 \(f(z)\) 在 \(C\) 上解析且处处非零，那么
+\[\frac{1}{2\pi\mathrm{i}}\int_{C}\frac{f'(z)}{f(z)}\mathrm{d} z=N(f,C)-P(f,C),\]
+其中 \(N(f,C)\) 和 \(P(f,C)\) 分别是 \(f(z)\) 在 \(C\) 内的零点和极点个数（计重数）。</div>
+
+<div class="proof"><span class="env-name">证明.</span> 设 \(z=a\) 为 \(f(z)\) 的 \(m\) 阶零点，则可记 \(f(z)=\varphi(z)(z-a)^m\)，从而
+\[\operatorname{Res}_{z=a}\frac{f'(z)}{f(z)}=\operatorname{Res}_{z=a}\frac{m\varphi(z)(z-a)^{m-1}+\varphi'(z)(z-a)^m}{\varphi(z)(z-a)^m}=m.\]
+设 \(z=b\) 为 \(f(z)\) 的 \(n\) 阶极点，则可记 \(f(z)=\varphi(z)/(z-b)^n\)，从而
+\[\operatorname{Res}_{z=b}\frac{f'(z)}{f(z)}=\operatorname{Res}_{z=b}\frac{-n\varphi(z)/(z-b)^{n+1}+\varphi'(z)(z-b)^n}{\varphi(z)/(z-b)^n}=-n.\]
+由留数定理，我们得到了证明。 <span class="qed">∎</span></div>
+
+<div class="env rem" id="e27"><span class="env-name">注记3.2.</span> 如果<em>对数导数</em> \(f'(z)/f(z)\) 有原函数，或者性质足够好时，那么
+\[\int_a^b\frac{f'(z)}{f(z)}\mathrm{d} z=\ln f(z)|_a^b=\Bigl(\ln|f(z)|+\mathrm{i}\arg f(z)\Bigr)|_a^b,\]
+变化的只有辐角。因此这个对数导数大致上记录了 \(f(z)\) 绕 \(C\) 变化后辐角的变化。
+
+例如设 \(f(z)=z^2\)，\(C\colon |z|=1\)。那么
+\[\frac{1}{2\pi\mathrm{i}}\int_{C}\frac{2z}{z^2}=2\]
+记录了 \(z\) 绕 \(C\) 走过1圈时 \(z^2\) 绕 \(C\) 走过2圈。</div>
+
+<div class="env thm" id="e28"><span class="env-name">定理3.3（Rouché, 1862）.</span> 设 \(C\) 是一条周线，函数 \(f(z)\) 和 \(\varphi(z)\) 在 \(C\) 及其内部解析，且在 \(C\) 上 \(|f(z)|&gt;|\varphi(z)|\)，则
+\[N(f,C)=N(f\pm\varphi,C).\]</div>
+
+<div class="proof"><span class="env-name">证明.</span> 由假设，只需证明
+\[\frac{1}{2\pi\mathrm{i}}\int_C\frac{f'(z)}{f(z)}\mathrm{d} z=N(f,C)=N(f+\varphi,C)= \frac{1}{2\pi\mathrm{i}}\int_C\frac{f'(z)+\varphi'(z)}{f(z)+\varphi(z)}\mathrm{d} z,\]
+令 \(h_t(z)=f(z)+t\varphi(z)\)，\(t\in[0,1]\)，考虑
+\[g(t)=\frac{1}{2\pi\mathrm{i}}\int_C\frac{h_t'(z)}{h_t(z)}\mathrm{d} z,\]
+发现 \(g(t)\) 连续，且取值为整数，只能为常数。 <span class="qed">∎</span></div>
+
+<div class="env thm" id="e29"><span class="env-name">例3.4.</span> 考虑 \(f(z)=z^2\)，\(\varphi(z)=1/n\)，那么扰动后1个2重零点变成2个1重零点。</div>
+
+<div class="env thm" id="e30"><span class="env-name">例3.5.</span> 考虑 \(f(z)=z^{2026}+2026z+1\) 的零点。令 \(\varphi(z)=z^{2026}+1\)，在 \(C\colon |z|=1\) 上 \(|\varphi(z)|\le 2&lt; |f(z)|\)。由Rouché定理
+\[N(f,C)=N(f-\varphi,C)=N(2026z,C)=1\]
+再考虑 \(C'\colon |z|=2\)，令 \(\varphi_1(z)=2026z+1\)，则在 \(C'\) 上 \(|\varphi_1(z)|\le 4053&lt; |f(z)|\)，由Rouché定理
+\[N(f,C')=N(f-\varphi_1,C')=N(z^{2026},C')=2026.\]
+因此 \(f(z)\) 有2025个零点在 \(1&lt;|z|&lt;2\) 内，有1个零点在 \(|z|&lt;1\) 内。</div>
+
+<div class="env thm" id="e31"><span class="env-name">定理3.6（开映射定理）.</span> 设 \(f(z)\) 是区域 \(D\) 上非常值解析函数，则 \(f(D)\) 也是一个区域。</div>
+
+<div class="proof"><span class="env-name">证明.</span> 设 \(a\in f(D)\)，只需证明存在一个 \(a\) 在 \(f(D)\) 中的邻域 \(E\)。设 \(z=z_0\) 为 \(f(z)-a\) 的零点，则由零点的孤立性，存在 \(\rho&gt;0\)，使得 \(f(z)-a\) 在 \(0&lt;|z-z_0|&lt;\rho\) 中无零点。令 \(M=\min_{|z-z_0|=\rho/2}|f(z)-a|&gt;0\)，取 \(\delta=M/2\)，则对任意 \(|b-a|&lt;\delta\)，有
+\[|f(z)-a|\ge M&gt;|b-a|,\]
+那么由Rouché定理，
+\[N(f(z)-a,C_{\rho/2})=N(f(z)-b,C_{\rho/2}).\]
+这说明 \(b\in f(D)\)。 <span class="qed">∎</span></div>
+
+<div class="env rem" id="e32"><span class="env-name">注记3.7.</span> 对实函数不成立，如考虑 \(f(x)=\sin x\)，则 \(f(\mathbb{R})=[-1,1]\)，不是开映射。</div>
+
+<div class="env thm" id="e33"><span class="env-name">定理3.8*（Hurwitz）.</span> 设 \(\{ f_{n} ( z ) \}\) 为 \(D\) 内一列解析函数，且内闭一致收敛于非常值函数 \(f ( z )\)，若 \(f ( z_0 ) = a\)，则当 \(n\) 充分大时，可取 \(z_{n} \in D\) 使得 \(f_{n} ( z_{n} ) = a\)，且 \(z_{n} \to z_{0}\)。</div>
+
+<div class="proof"><span class="env-name">证明.</span> 设 \(f(z_0)=a\)，则存在 \(\rho&gt;0\)，使得 \(f(z)-a\) 在 \(0&lt;|z-z_0|&lt;\rho\) 中无零点。取一列 \(\rho_k&lt;\rho\)，\(\rho_k\to0\)，令 \(M_k=\min_{|z-z_0|=\rho_k}|f(z)-a|&gt;0\)，则由内闭一致收敛性，存在 \(N_k&gt;0\)，使得
+\[|f_n(z)-f(z)|&lt;M_k\le |f(z)-a|,\quad z\in \Gamma_{\rho_k},\ n&gt;N_k.\]
+那么由Rouché定理，\(f_n-a\) 与 \(f-a\) 在 \(C_{\rho_k}\) 零点个数相同，从而找到一个零点。
+
+令 \(k(n)=\max\{k\mid N_k&lt; n\}\)，则 \(k(n)\to+\infty\)。取 \(z_n\) 为 \(\rho_{k(n)}\) 对应的零点即可。 <span class="qed">∎</span></div>
 
 </article>
 
 <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
 <nav class="chap-nav">
   <a class="prev" href="ca-05.html">← 上一章：第五章 复级数理论（下）</a>
+  <a class="next" href="ca-08.html">下一章：第八章 *解析延拓 →</a>
 </nav>
 <!-- ========== 改这里结束 ========== -->
 </main>
 </div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
 
 <script data-base="../../">
   (function () {
