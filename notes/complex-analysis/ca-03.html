@@ -25,9 +25,9 @@
 })();
 </script>
 <!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 </head>
 <body>
@@ -124,7 +124,7 @@
       \[
       S(T)\to \Biggl(\int_C u\,\mathrm{d}x-v\,\mathrm{d}y\Biggr)+\mathrm{i}\Biggl(\int_{C}v\,\mathrm{d}x+u\,\mathrm{d}y\Biggr).
       \]
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e6"><span class="env-name">例1.6.</span>
       积分路径 \(C\) 是从0到 \(1+\mathrm{i}\) 的线段，考虑1的积分。给定一个分割 \(T\)，部分和
@@ -160,7 +160,7 @@
       &=\phantom{=}+\mathrm{i}\int_\alpha^\beta\Bigl(v(x(t),y(t))x'(t)+u(x(t),y(t))y'(t)\Bigr)\,\mathrm{d}t\\
       &=\int_\alpha^\beta f(z(t))z'(t)\,\mathrm{d}t.
       \end{aligned}\]
-      最后一个等号是中学数学，直接展开就可以了。<span class="qed">∎</span></div></div>
+      最后一个等号是中学数学，直接展开就可以了。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e8"><span class="env-name">例1.8.</span>
       设 \(a\in\mathbb{C}\)，\(n\in\mathbb{Z}\)，路径 \(C\colon |z-a|=r>0\)，计算积分
@@ -178,7 +178,7 @@
       2\pi\mathrm{i},&n=1.
       \end{cases}
       \end{aligned}\]
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e9"><span class="env-name">注记1.9.</span>
       这是<strong>最重要的例子</strong>，或许是后续万物的起源。</div>
@@ -194,7 +194,7 @@
       其中 \(L\) 是曲线的长度。</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span> 对 \(C\) 参数化，前面放到 \(M\)，后面积出来 \(L\)。<span class="qed">∎</span></div></div>
+      <span class="env-name">证明.</span> 对 \(C\) 参数化，前面放到 \(M\)，后面积出来 \(L\)。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e12"><span class="env-name">例1.12.</span>
       考虑积分路径 \(C\colon z=(1+\mathrm{i})t\)，\(0\le t\le 1\)，则积分
@@ -238,7 +238,7 @@
       \xlongequal{\text{Green}}&-\int_E(v_x+u_y)\,\mathrm{d}x\,\mathrm{d}y+\mathrm{i}\int_E(u_x-v_y)\,\mathrm{d}x\,\mathrm{d}y\\
       \xlongequal{\text{Cauchy–Riemann}}&\ 0.
       \end{aligned}\]
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e18"><span class="env-name">注记2.6.</span>
       问题在于Green公式的条件需要连续可微。但在Cauchy的年代，解析函数的定义就要求连续可微。去掉 \(C^1\) 的条件，命题仍然正确，证明由Goursat给出。</div>
@@ -246,7 +246,7 @@
     <div class="proof"><span class="env-name">证明.</span>
       先证明积分曲线是三角形的情况。反证，不停取中点三角形，通过选取得到一个积分不为0的三角形列，通过一些操作得到矛盾（最优美）。
       <p>再证明积分曲线是多边形的情况。拆分成三角形即可（最平凡）。
-</p>      <p>最后用多边形逼近一般的积分曲线（最丑陋）。</p></div></div>
+</p>      <p>最后用多边形逼近一般的积分曲线（最丑陋）。</p></div>
 
     <div class="env def" id="e19"><span class="env-name">定义2.7.</span>
       设 \(C_0,\ldots,C_n\) 为 \((n+1)\) 条闭曲线，满足 \(C_1,\ldots,C_n\) 每条都在其余各条外部，且它们都在 \(C_0\) 内部。那么 \(C_0\) 的内部和 \(C_1,\ldots,C_n\) 的外部组成的区域 \(D\) 称为由<em>复周线</em>
@@ -262,7 +262,7 @@
       \]</div>
 
     <div class="proof">
-      <span class="env-name">证明.</span> 对每个孔洞加两根辅助线，变成一些单连通区域的组合即可。<span class="qed">∎</span></div></div>
+      <span class="env-name">证明.</span> 对每个孔洞加两根辅助线，变成一些单连通区域的组合即可。<span class="qed">∎</span></div>
 
     <div class="env rem" id="e21"><span class="env-name">注记2.9.</span>
       函数 \(f(z)\) 不解析怎么办呢？例如之前的例子 \(\int_C 1/(z-a)\,\mathrm{d}z\) 就不解析。</div>
@@ -286,7 +286,7 @@
       \[
       \Biggl|\frac{1}{2\pi\mathrm{i}}\int_C\frac{f(z)}{z-a}\,\mathrm{d}z-f(a)\Biggr|=\frac{1}{2\pi}\Biggl|\int_{C_\epsilon}\frac{f(z)-f(a)}{z-a}\,\mathrm{d}z\Biggr|\le \frac{1}{2\pi}\cdot 2\pi\epsilon\cdot\frac{M(\epsilon)}{\epsilon}\to 0,
       \]
-      其中 \(M(\epsilon)=\sup_{z\in C_\epsilon}\{|f(z)-f(a)|\}\to 0\)，当 \(\epsilon\to 0\) 时。<span class="qed">∎</span></div></div>
+      其中 \(M(\epsilon)=\sup_{z\in C_\epsilon}\{|f(z)-f(a)|\}\to 0\)，当 \(\epsilon\to 0\) 时。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e24"><span class="env-name">例2.12.</span>
       计算
@@ -336,7 +336,7 @@
       &=\frac{1}{2\pi \mathrm{i}}\lim_{\Delta z\to 0}\int_C\frac{f(z)}{(z-a)(z-(a+\Delta z))}\,\mathrm{d}z\\
       &=\frac{1}{2\pi \mathrm{i}}\int_C\frac{f(z)}{(z-a)^2}\,\mathrm{d}z.
       \end{aligned}\]
-      这里其实需要更严格的分析估计。对 \(n\ge 2\) 直接归纳。<span class="qed">∎</span></div></div>
+      这里其实需要更严格的分析估计。对 \(n\ge 2\) 直接归纳。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e29"><span class="env-name">推论2.17.</span>
       设 \(f(z)\) 在区域 \(D\) 内解析，则 \(f(z)\) 存在任意阶导数。</div>
@@ -376,7 +376,7 @@
       
       根据Cauchy导数公式，
       \[|f^{(n)}(a)|=\Biggl|\frac{n!}{2\pi\mathrm{i}}\int_{|z-a|=R}\frac{f(z)}{(z-a)^{n+1}}\,\mathrm{d}z\Biggr|\le\frac{n!}{2\pi}\cdot\frac{\max\limits_{|z-a|=R}|f(z)|}{R^{n+1}}\cdot2\pi R =\frac{n!}{R^n}\max_{|z-a|=R}|f(z)|.\]
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e35"><span class="env-name">定理3.2（Liouville）.</span>
       有界整函数必为常数。</div>
@@ -387,14 +387,14 @@
       \[
       |f'(a)|\le \frac{M}{R}.
       \]
-      令 \(R\to+\infty\)，得证。<span class="qed">∎</span></div></div>
+      令 \(R\to+\infty\)，得证。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e36"><span class="env-name">定理3.3（代数基本定理）.</span>
       任意 \(n\) 次复多项式 \(f(z)=a_nz^n+\cdots+a_0\) 至少有一个零点。</div>
 
     <div class="proof"><span class="env-name">证明.</span>
       
-      设 \(f(z)\) 处处不为0，考虑处处解析的函数 \(g(z)=1/f(z)\)，用数学分析I的技术知道它有界，那么Liouville定理给出它是常值函数，矛盾。<span class="qed">∎</span></div></div>
+      设 \(f(z)\) 处处不为0，考虑处处解析的函数 \(g(z)=1/f(z)\)，用数学分析I的技术知道它有界，那么Liouville定理给出它是常值函数，矛盾。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e37"><span class="env-name">命题3.4.</span>
       设 \(f(z)\) 是整函数。若存在 \(M\in\mathbb{R}\) 使得 \(\operatorname{Re} f(z)\le M\)，则 \(f(z)\) 为常值。</div>
@@ -405,7 +405,7 @@
       \[
       |g(z)|=\mathrm{e}^{\operatorname{Re} f(z)}\le \mathrm{e}^M,
       \]
-      那么 \(g(z)\) 常值，\(f(z)\) 也常值。<span class="qed">∎</span></div></div>
+      那么 \(g(z)\) 常值，\(f(z)\) 也常值。<span class="qed">∎</span></div>
 
     <div class="env rem" id="e38"><span class="env-name">注记3.5.</span>
       类似地，条件改成 \(\operatorname{Re} f(z)\ge M\) 也对，构造 \(g(z)=\mathrm{e}^{-f(z)}\) 即可。同样道理，\(\operatorname{Re}\) 换成 \(\operatorname{Im}\) 也对。进一步地，\(\operatorname{Re}\) 与 \(\operatorname{Im}\) 的线性组合都对。</div>
@@ -431,7 +431,7 @@
       \[
       f(z)=\frac{1}{\Delta z}\int_z^{z+\Delta z}f(z)\,\mathrm{d}\xi,
       \]
-      剩下的工作只是数学分析II。<span class="qed">∎</span></div></div>
+      剩下的工作只是数学分析II。<span class="qed">∎</span></div>
 
     <div class="env thm" id="e40"><span class="env-name">定理3.7.</span>
       单连通区域上的解析函数存在<em>原函数</em>。</div>
@@ -452,7 +452,7 @@
       \[
       \Biggl(\frac{\mathrm{e}^{h(z)}}{f(z)}\Biggr)'=\frac{h'(z)\mathrm{e}^{h(z)}f(z)-f'(z)\mathrm{e}^{h(z)}}{f^2(z)}=0,
       \]
-      从而适当选取 \(g(x)=h(x)+C\) 即可。<span class="qed">∎</span></div></div>
+      从而适当选取 \(g(x)=h(x)+C\) 即可。<span class="qed">∎</span></div>
 
     <h3 id="s4">4. 调和函数简介</h3>
 
@@ -484,7 +484,7 @@
       \[
       v(x,y)=\int_{(x_0,y_0)}^{(x,y)}-u_y\,\mathrm{d}x+u_x\,\mathrm{d}y+C,
       \]
-      Green公式保证积分与路径无关，上面的函数良好定义。那么 \(v_x=-u_y\)，\(v_y=u_x\)。<span class="qed">∎</span></div></div>
+      Green公式保证积分与路径无关，上面的函数良好定义。那么 \(v_x=-u_y\)，\(v_y=u_x\)。<span class="qed">∎</span></div>
 
     <div class="env rem" id="e47"><span class="env-name">注记4.5.</span>
       考虑 \(u(x,y)=\ln (x^2+y^2)\) 在 \(D=\mathbb{R}^2\setminus\{0\}\) 上调和，但 \(u\) 在 \(D\) 上不存在共轭调和函数。假设 \(u\) 可以作为某个解析函数 \(f(z)\) 的实部，即 \(\operatorname{Re} f(z)=2\ln|z|\)，那么应该有
@@ -509,7 +509,7 @@
       \[
       \mathrm{e}^x\sin y=u_x=v_y=\mathrm{e}^x\sin y+f'(y),
       \]
-      那么 \(f(y)=C\)。<span class="qed">∎</span></div></div>
+      那么 \(f(y)=C\)。<span class="qed">∎</span></div>
 
   </article>
 
@@ -518,9 +518,9 @@
     <a class="next" href="ca-04.html">下一章：第四章 复级数理论（上） →</a>
   </nav>
   <!-- ========== 改这里结束 ========== -->
-</main>
 
-</div>
+
+
 
 <footer class="site-footer">
   <div class="container">

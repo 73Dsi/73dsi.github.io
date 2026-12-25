@@ -25,9 +25,9 @@
 })();
 </script>
 <!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 </head>
 <body>
@@ -119,7 +119,7 @@
       <span class="env-name">证明.</span> 求导
       \[\frac{\mathrm{d} E}{\mathrm{d} t}=m\dot x\ddot x+\frac{\mathrm{d} V}{\mathrm{d} x}\frac{\mathrm{d} x}{\mathrm{d} t}=\dot x(m\ddot x-F)=0,\]
       所以 \(E\) 是守恒量。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e7"><span class="env-name">命题1.7.</span>
       若粒子只受一个一维保守力，我们有算法解出 \(x(t)\)。</div>
@@ -132,7 +132,7 @@
       正负号的选取取决于实际情况。左边从 \(t_0\) 到 \(t\) 积分，右边从 \(x_0=x(t_0)\) 到 \(x=x(t)\) 积分：
       <div class="eqw" id="eq-t">\[t-t_0=\pm\int_{x_0}^x\frac{\mathrm{d} \chi}{\sqrt{2(E-V(\chi))/m}},\tag{*}\]</div></div>
       这就得到了 \(t\) 关于 \(x\) 的表达式 \(t=t(x)\)，求反函数就得到 \(x=x(t)\)。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span>
 
     <div class="env rem" id="e8"><span class="env-name">注记1.8.</span>
       这里存在数学严格性的问题：直接拆开 \(\mathrm{d} x/\!\mathrm{d} t\)；求反函数需要条件 \(t'(x)\ne 0\)。
@@ -167,7 +167,7 @@
       <span class="env-name">物理学家的证明.</span> 不妨设 \(x_0=0\)。条件给出 \(V(0)=0\)，\(V'(0)=0\)，Taylor 展开给出
       \[V(x)=\frac{1}{2}V''(0)x^2+O(x^3),\]
       其中 \(V''(0)>0\)。忽略小量后与简谐振子的势能项 \(V=kx^2/2\) 相同。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e11"><span class="env-name">注记1.11.</span>
       这里存在数学严格性的问题：为什么可以忽略小量？需要一些误差估计。
@@ -231,7 +231,7 @@
       即 \(W\) 为起点与终点的势能之差，与路径 \(C\) 无关。那么对 \(i=1,2,3\)，有
       \[\frac{\partial V}{\partial x_i}=\lim_{t\to 0}\frac{1}{t}\bigl(V(\vec x+t\hat e_i)-V(\vec x)\bigr) =-\lim_{t\to 0}\frac{1}{t}\int_0^t \vec F(\vec x+\tau\hat e_i)\cdot\hat e_i\mathrm{d} \tau=-\lim_{t\to 0}\frac{1}{t}\int_0^t F_i(\vec x+\tau \hat e_i)\mathrm{d} \tau =-F_i(x),\]
       因此 \(\nabla V=-\vec F\)。
-      <span class="qed">∎</span></p></div></div>
+      <span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e16"><span class="env-name">定理2.3.</span>
       存在标量函数 \(V\) 使得 \(\vec F(\vec x)=-\nabla V\) 的充要条件是<em>旋度</em> \(\nabla\times \vec F=0\)，其中
@@ -253,7 +253,7 @@
       只需证明 \(V\) 的定义不依赖于路径选取，即对任意闭合曲线 \(C\)，有
       \[\int_C\vec F\cdot\mathrm{d}\vec x=0,\]
       这是 Stokes 定理的推论。
-      <span class="qed">∎</span></p></div></div>
+      <span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e17"><span class="env-name">定理2.4（Stokes）.</span>
       对 \(\mathbb{R}^3\) 中的光滑曲面 \(\Sigma\)，其边界 \(\partial\Sigma\) 是一个闭合曲线（取定向使得 \(\Sigma\) 在 \(\partial\Sigma\) 左边），那么
@@ -261,7 +261,7 @@
 
     <div class="proof">
       <span class="env-name">证明.</span> 严格的证明很复杂，请参考叶东老师在数学分析III课程中的讲解。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <h3 id="s3">3. 重力与引力</h3>
 
@@ -282,7 +282,7 @@
       其中第二个等号是因为注意 \(r=(x_1^2+x_2^2+x_3^2)^{1/2}\)，因此对 \(i=1,2,3\)，
       \[\frac{\partial r}{\partial x_i}=\frac{2x_i}{2(x_1^2+x_2^2+x_3^2)^{1/2}}=\frac{x_i}{r}.\]
       这就证明了万有引力是保守力，且势能只与 \(r\) 有关。
-</p>      <span class="qed">∎</span></div></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e20"><span class="env-name">注记3.3.</span>
       我们一般称 \(\phi(r)=-GM/r\) 为<em>引力势</em>。</div>
@@ -311,7 +311,7 @@
       &=-\frac{GmM}{r},
       \end{aligned}\]
       这与球心质量为 \(M\) 的粒子产生的势能相同。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e23"><span class="env-name">例3.6（重力加速度的定义与逃逸速度）.</span>
       设行星质量为 \(M\)、半径为 \(R\)。万有引力给质量为 \(m\)、到行星表面距离为 \(h\ll R\) 的粒子的势能为
@@ -358,7 +358,7 @@
       <span class="env-name">证明.</span> Maxwell 方程给出 \(\nabla\times \mathbf E=0\)，因此电势能的定义合理。求导
       \[\frac{\mathrm{d} E}{\mathrm{d} t}=m\dot{\vec x}\ddot{\vec x}+q\nabla\phi\cdot \dot{\vec x}=\dot{\vec x}\cdot (\vec F-q\mathbf E)=\dot{\vec x}\cdot( q\dot{\vec x}\times \mathbf B)=q(\dot{\vec x} \times \dot{\vec x})\cdot \mathbf B=0,\]
       最后一步用到了混合积的性质。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e29"><span class="env-name">命题4.6.</span>
       若粒子在均匀静电场 \(\mathbf E\) 中运动，我们有算法可以解出 \(\vec x\)。</div>
@@ -374,7 +374,7 @@
       容易解出
       \[\vec x(t)=\Bigl(\frac{qE}{2m}t^2+\dot x_1(0)t+x_1(0),\ \dot x_2(0)t+x_2(0),\ \dot x_3(0)t+x_3(0)\Bigr).\]
       粒子做匀加速运动，运动轨迹是抛物线。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e30"><span class="env-name">命题4.7.</span>
       若粒子在均匀静磁场 \(\mathbf B\) 中运动，我们有算法可以解出 \(\vec x\)。</div>
@@ -392,7 +392,7 @@
       不妨设粒子从原点出发，记 \(\omega=qB/m\)。展开实部与虚部，得到
       \[\vec x(t)=\Bigl(\frac{\dot x_1(0)\sin\omega t+\dot x_2(0)(1-\cos\omega t)}{\omega}, \frac{\dot x_2(0)\sin\omega t-\dot x_1(0)(1-\cos\omega t)}{\omega}, \dot x_3(0)t\Bigr).\]
       粒子在 \(e_1Oe_2\) 平面做匀速圆周运动，整体螺旋运动。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
   </article>
 
@@ -402,9 +402,9 @@
     <a class="next" href="mech-03.html">第三章 中心力 → 下一章</a>
   </nav>
   <!-- ========== 改这里结束 ========== -->
-</main>
 
-</div>
+
+
 
 <footer class="site-footer">
   <div class="container">

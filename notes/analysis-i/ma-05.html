@@ -25,9 +25,9 @@
 })();
 </script>
 <!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 </head>
 <body>
@@ -86,7 +86,7 @@
       <span class="env-name">解.</span> 记 \(F(x)=\displaystyle \lim_{t\to x^+}f(t)\)，熟知 \(F(x)\) 在 \(\mathbb{R}\) 上有定义。下证 \(\displaystyle \lim_{x\to x_0^+}F(x)=F(x_0)\) 对任意 \(x_0\in\mathbb{R}\) 成立，即对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使当 \(x\in U^\circ_+(x_0,\delta)\) 时，\(\bigl|\displaystyle \lim_{t\to x^+}f(t)-F(x_0)\bigr|&lt;\varepsilon\)，即
       \[\lim_{t\to x^+}|f(t)-F(x_0)|&lt;\varepsilon.\]
       这可由 \(F(x)\) 的定义直接得到。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e4"><span class="env-name">思考1.4.</span>
       若对任意 \(x_0\)，\(\displaystyle \lim_{x\to x_0}f(x)\) 存在，则 \(F(x)=\displaystyle \lim_{t\to x}f(t)\) 是否在任意 \(x_0\) 连续？</div>
@@ -95,7 +95,7 @@
       <span class="env-name">解.</span> 下证 \(\displaystyle \lim_{x\to x_0}F(x)=F(x_0)\) 对任意 \(x_0\in\mathbb{R}\) 成立，即对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使当 \(x\in U^\circ(x_0,\delta)\) 时，\(\bigl|\displaystyle \lim_{t\to x}f(t)-F(x_0)\bigr|&lt;\varepsilon\)，即
       \[\lim_{t\to x}|f(t)-F(x_0)|&lt;\varepsilon.\]
       这可由 \(F(x)\) 的定义直接得到。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e5"><span class="env-name">命题1.5.</span>
       记 \(\Delta y=f(x_0+\Delta x)-f(x_0)\)，则 \(f(x)\) 在 \(x_0\) 连续的充要条件是 \(\displaystyle \lim_{\Delta x\to0} \Delta y=0\)。</div>
@@ -118,7 +118,7 @@
     <div class="proof"><span class="env-name">证明.</span>
       
       连续点的集合应该是一个 \(G_\delta\) 集，但 \(\mathbb{Q}\) 不是。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e10"><span class="env-name">命题1.10.</span>
       设 \(x_0\) 是 \(f(x)\) 的可去间断点。记
@@ -140,7 +140,7 @@
     <div class="proof"><span class="env-name">证明.</span>
       
       只有跳跃间断点。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env def" id="e13"><span class="env-name">定义1.13.</span>
       若 \(\displaystyle \lim_{x\to x_0^+}f(x)\) 与 \(\displaystyle \lim_{x\to x_0^-}f(x)\) 都存在，则称为<em>第一类间断点</em>，否则称为<em>第二类间断点</em>。</div>
@@ -162,7 +162,7 @@
       \[\lim_{x\to x_0^+}=\sum_{k\in N_x}\frac{1}{k^2},\quad \lim_{x\to x_0^-}=\sum_{k\in N_x^\circ}\frac{1}{k^2},\]
       其中 \[N_x^\circ=\{k\in\mathbb{N}\mid \alpha(k)&lt; x\}.\]
       因此 \(f(x)\) 在无理点连续，在有理点 \(q\) 跳跃间断，差距为 \(1/(\alpha^{-1}(q))^2\)。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e16"><span class="env-name">思考1.16.</span>
       是否存在单调函数 \(f(x)\) 使得其在无理点连续，在有理点可去间断？</div>
@@ -170,7 +170,7 @@
     <div class="proof"><span class="env-name">证明.</span>
       
       不存在。显然如果单调函数 \(f(x)\) 有间断点，只能是跳跃间断点。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env def" id="e17"><span class="env-name">定义1.17.</span>
       如果 \(f(x)\) 在 \([a,b]\) 上只有有限个第一类间断点，则称 \(f(x)\) 是<em>分段连续</em>的。</div>
@@ -181,7 +181,7 @@
     <div class="proof"><span class="env-name">证明.</span>
       
       考虑 \(y=(x-x_1)(x-x_2)\cdots(x-x_n)D(x)\) 即可。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <h3 id="s2">2. 连续函数的性质</h3>
 
@@ -206,7 +206,7 @@
     <div class="proof"><span class="env-name">解.</span>
       
       直接计算 \(\displaystyle \lim_{x\to 1}\sin(1-x^2)=\sin\bigl(\displaystyle \lim_{x\to 1}(1-x^2)\bigr)=0\)。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e25"><span class="env-name">定理2.7.</span>
       若 \(f(x)\) 在 \([a,b]\) 连续，则 \(f(x)\) 在 \([a,b]\) 有界。</div>
@@ -214,7 +214,7 @@
     <div class="proof"><span class="env-name">证明.</span>
       
       对任意 \(x_0\)，存在 \(U(x_0)\) 使得 \(f\) 在 \(U(x_0)\) 有界，那么 \(\{U(x_0)\mid x_0\in[a,b]\}\) 是 \([a,b]\) 的一个开覆盖，从而存在有限覆盖 \(U(x_1),\ldots,U(x_N)\)。这就证明了有界性。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e26"><span class="env-name">定理2.8.</span>
       若 \(f(x)\) 在 \([a,b]\) 连续，则 \(f(x)\) 能在 \([a,b]\) 取到最大（小）值。</div>
@@ -226,7 +226,7 @@
       由四则运算知 \(g\) 在 \([a,b]\) 连续，从而也有界，设 \(|g(x)|\leqslant K\)。因此
       \[|g(x)|\leqslant \Bigl|\frac{1}{\sup E-f(x)}\Bigr|\leqslant K,\quad x\in[a,b],\]
       即 \(f(x)\leqslant \sup E-1/K\)，说明 \( \sup E-1/K\) 也是 \(f(x)\) 上界，矛盾。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e27"><span class="env-name">注记2.9.</span>
       如果将上述两个定理改成开区间，结论都不对。</div>
@@ -242,14 +242,14 @@
 </p>      <p>若 \(f(A)>0\)，则由保号性知存在 \(U(A,\delta^*)\) 使 \(f(x)>0\) 在 \(U(A,\delta^*)\) 中成立。对任意 \(\varepsilon>0\)，\(f\) 在 \([a,\sup E-\varepsilon]\) 上都小于0，但
       \[[a,\sup E-\delta^*/2]\cap(A-\delta^*,A+\delta^*)\ne \varnothing,\]
       矛盾。因此只能 \(f(A)=0\)。
-</p>      <span class="qed">∎</span></div></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e29"><span class="env-name">例题2.11.</span>
       对任意正整数 \(n\)，方程 \(x^n=a\)（\(a>0\)）在 \((0,+\infty)\) 上有唯一解。</div>
 
     <div class="proof">
       <span class="env-name">证明.</span> 考虑函数 \(F(x)=x^n-a\)，则 \(F(0)=-a&lt;0\)，\(\displaystyle \lim_{x\to\infty}F(x)=+\infty\)，因此存在 \(b>0\) 使得 \(F(b)>0\)。根据根的存在性定理，\(F(x)\) 有零点。<p>若 \(F(x_1)=F(x_2)=0\)，那么 \(x_1^n-a=x_2^n-a\)，即 \[(x_1-x_2)(x_1^{n-1}+\cdots+x_2^{n-1})=0,\] 只能 \(x_1=x_2\)。
-</p>      <span class="qed">∎</span></div></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e30"><span class="env-name">推论2.12.</span>
       若 \(f(x)\) 在 \([a,b]\) 连续，\(\mu\) 是介于 \(f(a)\) 与 \(f(b)\) 之间的数，则存在 \(\xi\in(a,b)\)，使得 \(f(\xi)=\mu\)。</div>
@@ -259,7 +259,7 @@
 
     <div class="proof">
       <span class="env-name">证明.</span> 记 \(F(x)=f(x)-x\)，则 \(F(a)\geqslant0\)，\(F(b)\leqslant0\)。不妨设 \(F(a),F(b)\ne 0\)，则存在 \(\xi\in(a,b)\)，使得 \(F(\xi)=0\)，即 \(f(\xi)=\xi\)。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env def" id="e32"><span class="env-name">定义定理2.14.</span>
       对于 \(f(x)\)，考虑
@@ -280,7 +280,7 @@
       \[\lim_{n\to\infty}f(\overline{x}_n)=L,\quad \lim_{n\to\infty}f(\widetilde{x}_n)=l.\]<p>当 \(\lambda=l\) 或 \(\lambda=L\) 时，结论明显成立，下设 \(l&lt;\lambda&lt;L\)。那么对充分大的 \(n\)，总有
       \[l\leftarrow f(\widetilde{x}_n)\leqslant \lambda\leqslant f(\overline{x}_n)\to L.\]
       由介值定理，存在 \(\widetilde{x}_n\) 与 \(\overline{x}_n\) 间的数 \(\widehat{x}_n\) 满足 \(f(\widehat{x}_n)=\lambda\)。根据迫敛性，\(\widehat{x}_n\to a^+\)，得证。
-</p>      <span class="qed">∎</span></div></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env def" id="e34"><span class="env-name">定义2.16.</span>
       若对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使对任意 \(x',x''\in I\)，\(|x'-x''|&lt;\delta\)，都有 \(|f(x')-f(x'')|&lt;\varepsilon\)，则称 \(f\) 在 \(I\) 上<em>一致连续</em>。</div>
@@ -295,7 +295,7 @@
       <span class="env-name">证明.</span> 取 \(\varepsilon_0=1/2\)。对任意 \(\delta>0\)，取正整数 \(n>1/(2\delta)\)，令 \(x'=1/n\)、\(x''=1/(2n)\)，则 \(|x'-x''|=1/(2n)&lt;\delta\)，而
       \[|f(x')-f(x'')|=n>\frac{1}{2}=\varepsilon_0.\]
       这就证明了不一致连续性。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e36"><span class="env-name">例题2.18.</span>
       \(f(x)=x^2\) 在 \(\mathbb{R}\) 上不一致连续。</div>
@@ -305,7 +305,7 @@
       取 \(\varepsilon_0=1\)。对任意 \(\delta>0\)，取正整数 \(n>1/\delta\)，令 \(x'=n\)、\(x''=n+1/n\)，则 \(|x'-x''|=1/n&lt;\delta\)，而
       \[|f(x')-f(x'')|=|x'-x''||x'+x''|=\frac1n\Bigl(2n+\frac1n\Bigr)=2+\frac{1}{n^2}>2>\varepsilon_0=1\]
       这就证明了不一致连续性。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e37"><span class="env-name">命题2.19.</span>
       \(f\) 在 \(I\) 上一致连续的充要条件是对任意 \(\{x_n'\},\{x_n''\}\subseteq I\)，\(\displaystyle \lim_{n\to\infty}(x_n'-x_n'')=0\)，都有 \(\displaystyle \lim_{n\to\infty}(f(x_n')-f(x_n''))=0\)。</div>
@@ -313,7 +313,7 @@
     <div class="proof"><span class="env-name">证明.</span>
       
       \((\Rightarrow)\) 对任意 \(\varepsilon>0\)，存在 \(\delta>0\) 与 \(N>0\)，使得当 \(n>N\) 时，\(|x_n'-x_n''|&lt;\delta\)，那么 \(|f(x_n')-f(x_n'')|&lt;\varepsilon\)，从而 \(\displaystyle \lim_{n\to\infty}(f(x_n')-f(x_n''))=0\)。<p>\((\Leftarrow)\) 若 \(f\) 在 \(I\) 上不一致连续，那么存在 \(\varepsilon_0>0\)，使得对任意 \(\delta=1/n\)，都存在 \(x_n',x_n''\) 满足 \(|x_n'-x_n''|&lt;1/n\)，使得 \(|f(x_n')-f(x_n'')|\geqslant \varepsilon_0\)，这与 \(\displaystyle \lim_{n\to\infty}(f(x_n')-f(x_n''))=0\) 矛盾。
-</p>      <span class="qed">∎</span></div></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e38"><span class="env-name">例题2.20.</span>
       \(f(x)=\sin 1/x\) 在 \((0,1)\) 上不一致连续。</div>
@@ -324,7 +324,7 @@
       那么 \(|x_n'-x_n''|=\pi/(4n^2\pi^2-\pi^2/4)\to0\)，但
       \[|f(x_n')-f(x_n'')|=\Bigl|\sin\Bigl(2n\pi+\frac{\pi}{2}\Bigr)-\sin\Bigl(2n\pi-\frac{\pi}{2}\Bigr)\Bigr|=2\not\to0.\]
       这就证明了不一致连续性。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e39"><span class="env-name">定理2.21.</span>
       如果 \(f\) 在 \([a,b]\) 连续，则 \(f\) 在 \([a,b]\) 一致连续。</div>
@@ -333,7 +333,7 @@
       
       若 \(f\) 在 \([a,b]\) 不一致连续，则存在 \(\{x_n'\}\to x_0\)、\(\{x_n''\}\to x_0\)，满足
       \[\lim_{n\to\infty}(x_n'-x_n'')=0,\quad\lim_{n\to\infty}(f(x_n')-f(x_n''))\ne0.\]<p>由 \(f\) 在 \(x_0\) 连续，知 \(\displaystyle \lim_{n\to\infty}f(x_n')=f(x_0)=\displaystyle \lim_{n\to\infty}f(x_n'')\)，矛盾。
-</p>      <span class="qed">∎</span></div></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e40"><span class="env-name">定理2.22.</span>
       如果 \(f\) 在区间 \(I_1\)、\(I_2\) 上一致连续，且 \(I_1\cap I_2\ne\varnothing\)，则 \(f\) 在 \(I_1\cup I_2\) 一致连续。</div>
@@ -349,7 +349,7 @@
       &lt;\frac{\varepsilon}{2}+\frac{\varepsilon}{2}
       =\varepsilon.\]
       得证。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <h3 id="s3">3. 初等函数的连续性</h3>
 
@@ -363,7 +363,7 @@
       取 \(\delta=\min\bigl\{f(x_0)-f(x_0-\varepsilon),f(x_0+\varepsilon)-f(x_0)\bigr\}>0\)，则对任意 \(y\in U(y_0,\delta)\)，
       \[f^{-1}(y)\in U(x_0,\varepsilon)=U(f^{-1}(y_0),\varepsilon),\]
       即 \(|f^{-1}(y)-f^{-1}(y_0)|&lt;\varepsilon\)，得证。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env def" id="e42"><span class="env-name">定义定理3.2.</span>
       常值函数、幂函数、指数函数、对数函数、三角函数、反三角函数及它们经过有限次四则运算与复合运算的结果统称<em>初等函数</em>。初等函数在其定义域上连续。</div>
@@ -383,14 +383,14 @@
       y+1/2,&amp;y\in(0,1],
       \end{cases}\]
       那么 \(f\)、\(f\circ g=\mathrm{id}_I\)、\(g\circ f=\mathrm{id}_Z\) 都连续，但 \(g\) 在 \(0\) 处不连续。
-</p>      <span class="qed">∎</span></div></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e44"><span class="env-name">思考3.4.</span>
       如果单射 \(f(x)\) 处处连续，那么 \(f^{-1}(x)\) 是否可能处处不连续？</div>
 
     <div class="proof">
       <span class="env-name">解.</span> 可能。考虑双射 \(f\colon \mathbb{Z}\to \mathbb{Q}\)，它显然是连续的。\(f^{-1}\colon \mathbb{Q}\to\mathbb{Z}\) 显然处处不连续。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
   </article>
 

@@ -153,9 +153,9 @@ body {
 
 .name {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 1.9rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 
@@ -186,9 +186,9 @@ section {
 }
 
 h2 {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 700;
   margin: 0 0 14px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
@@ -262,9 +262,9 @@ li { margin-bottom: 6px; }
 
 .page-title {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 1.7rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 
@@ -399,9 +399,10 @@ li { margin-bottom: 6px; }
 
 /* ---------- 笔记正文（代数几何笔记等长文笔记） ---------- */
 /* 正文首行起点固定（= article 的 padding-top），供左侧目录首行对齐 */
-/* 仅侧目录页（有 nav.toc 直子）归零正文首子 margin，保证目录首行与正文首行同线；
+/* 仅侧目录页（有 nav.toc 直子）：窄屏目录堆叠在正文上方，正文首子保留上边距；
+   >=1024px 目录 absolute 挂侧边时再归零，保证目录首行与正文首行同线；
    课程 hub 的目录是文内列表，不受影响 */
-.note-layout:has(> nav.toc) .note-entry > :first-child { margin-top: 0; }
+.note-layout:has(> nav.toc) .note-entry > :first-child { margin-top: 0.5em; }
 .note-body h3 { margin: 1.8em 0 0.6em; font-size: 1.3em; font-weight: 600; }
 .note-body h4 { margin: 1.4em 0 0.5em; font-size: 1em; font-weight: 600; }
 .note-body p { margin: 0.7em 0; }
@@ -432,6 +433,7 @@ p.sig { text-align: right; margin: 1.4em 0 0.4em; color: var(--muted); }
 p.req { color: var(--muted); font-size: 0.92em; margin: 0 0 1.2em; }
 .sheet-head { color: var(--muted); font-size: 0.92em; margin: 0 0 1.2em; }
 ol.cparen.half > li::before { content: "(" counter(cparen) ") "; }
+ol.cparen.half.alpha > li::before { content: "(" counter(cparen, lower-alpha) ") "; }
 /* 大作业页：每个问题的解答框 */
 .sol-box { border: 1px solid var(--line); background: var(--panel);
   padding: 0.2em 1em; margin: 1.1em 0; }
@@ -523,6 +525,7 @@ blockquote.mumford .src { font-style: normal; text-align: right; }
   /* 目录 absolute 挂在左侧留白：top 30px = article.note-entry 的 padding-top，
      使目录首行与正文首行同线（正文首子元素 margin-top 已归零）；
      高度随条目自然向下延伸，不 sticky、不内部滚动 */
+  .note-layout:has(> nav.toc) .note-entry > :first-child { margin-top: 0; }
   .note-layout { position: relative; }
   .note-layout:not(.no-toc) > .toc {
     position: absolute;
@@ -622,6 +625,9 @@ html[data-theme="dark"] .dia-color { filter: invert(1) hue-rotate(180deg); }
 .note-body ol.prob { list-style: none; margin: 0.8em 0 0.8em 0.2em; padding: 0; }
 .note-body ol.prob > li { margin: 0.7em 0; }
 .note-body ol.prob > li > .lab { font-weight: 600; margin-right: 0.4em; }
+.note-body ol.prob ol:not(.cparen) { padding-left: 1.6em; }
+#ex4 + ol.prob table { margin: 0.8em auto; }
+#ex1 { margin-top: 1.5em; }
 .note-body ol.prob img.dia-img { width: 132px; max-width: 100%; height: auto; }
 .course-sub { padding: 2px 16px 10px; font-size: 0.92rem; }
 .course-sub a { text-decoration: none; }

@@ -25,9 +25,9 @@
 })();
 </script>
 <!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 </head>
 <body>
@@ -80,7 +80,7 @@
       <span class="env-name">证明.</span> 直接计算<em>力矩</em>
       \[\vec \tau=\frac{\mathrm{d}\vec L}{\mathrm{d} t}=m\dot{\vec x}\times \dot{\vec x}+m\vec x\times \ddot{\vec x}=\vec x\times \vec F,\]
       由于 \(\vec F\) 是中心力，所以 \(\vec \tau=\vec x\times \vec F=0\)。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e2"><span class="env-name">命题1.2.</span>
       在 \(\vec L\ne 0\) 时，受有心力的粒子永远在与角动量 \(\vec L\) 垂直的平面运动。</div>
@@ -88,7 +88,7 @@
     <div class="proof"><span class="env-name">证明.</span>
       
       直接计算 \(\vec L\cdot\vec x=m\vec x\times \dot{\vec x}\cdot \vec x=m(\vec x\times \vec x)\cdot \dot{\vec x}=0\)，用到了混合积的性质。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e3"><span class="env-name">推论1.3.</span>
       我们可以不妨设 \(\vec L=(0,0,L)\)，\(L>0\)，这样粒子在 \(e_1Oe_2\) 平面内运动。</div>
@@ -110,7 +110,7 @@
       再计算速度和加速度
       \[\dot{\vec x}=\dot r\hat r+r\frac{\mathrm{d}\hat r}{\mathrm{d} t}=\dot r\hat r+r\dot\theta\hat\theta.\]
       \[\ddot{\vec x}=\ddot r\hat r+\dot r\dot\theta\hat\theta+(\dot r\dot\theta+r\ddot\theta)\hat\theta+r\dot\theta\frac{\mathrm{d}\hat\theta}{\mathrm{d} t} =\ddot r\hat r+\dot r\dot\theta\hat\theta+(\dot r\dot\theta+r\ddot\theta)\hat\theta-r\dot\theta^2\hat r =(\ddot r-r\dot\theta^2)\hat r+(r\ddot\theta+2\dot r\dot\theta)\hat\theta.\]
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e6"><span class="env-name">命题1.6.</span>
       受保守中心力的粒子的势能只与其到原点的距离有关。</div>
@@ -120,7 +120,7 @@
       设 \(\vec F(\vec x)=f(\vec x)\hat r\)，则由 \(\vec F\) 保守知
       \[0=\nabla \times \vec F=\nabla\times (f\hat r) =\nabla f\times\hat r+f(\nabla\times\hat r) =\nabla f\times\hat r+f(\nabla\times(\nabla r)) =\nabla f\times\hat r.\]
       那么 \(\nabla f\) 与 \(\hat r\) 平行，即 \(f\) 的变化方向只能是径向的，也即 \(f\) 只与 \(r\) 有关。取势能 \(V\) 为 \(-f(r)\) 的原函数即可。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e7"><span class="env-name">命题1.7.</span>
       若粒子只受一个三维保守中心力，我们有算法解出 \(\vec x(t)\)。</div>
@@ -143,7 +143,7 @@
       利用 <a class="eqref" href="mech-02.html#eq-t">\((*)\)</a> 得到
       \[t-t_0=\pm\int_{r_0}^r\frac{\mathrm{d} \rho}{\sqrt{2(E-V_{\text{eff}}(\rho))/m}},\]
       这就得到了 \(t\) 关于 \(r\) 的表达式 \(t=t(r)\)，求反函数就得到 \(r=r(t)\)。根据 \(\dot\theta=\ell/r^2\) 解出 \(\theta=\theta(t)\)，最终就得到 \(\vec x=\vec x(t)=(r(t),\theta(t))\)。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span>
 
     <div class="env rem" id="e8"><span class="env-name">注记1.8.</span>
       这里存在一些疑问：解三维 Newton 第二定律需要 5 个守恒量，但中心保守力只提供了 4 个。</div>
@@ -190,7 +190,7 @@
       解得 \(d=3\)。考虑临界情形 \(d=4\)，此时 \(V'(r_*)=0\) 要求 \(V_{\text{eff}}(f)\equiv 0\)，这是退化情况，显然不稳定。因此在 \(d\ge 3\) 维空间中，只有三维空间稳定。在 \(d=2\) 时，\(V(r)\sim\ln r\)，那么
       \[V''_{\text{eff}}(r_*)=V''(r_*)+\frac{3}{r_*}V'(r_*)=2r_*^{-2}>0,\]
       圆周运动也稳定。
-</p>      <span class="qed">∎</span></div></div>
+</p>      <span class="qed">∎</span></div>
 
     <h3 id="s2">2. Kepler 行星运动定律</h3>
 
@@ -213,7 +213,7 @@
       \[r(\theta)=\frac{1}{A\cos\theta+k/\ell^2}=\frac{\ell^2/k}{1
       +(\ell^2 A/k)\cos\theta}.\]
       这是二次曲线，太阳位于焦点。由于行星绕太阳做轨迹闭合的周期运动，所以轨迹是椭圆。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e15"><span class="env-name">命题2.3.</span>
       形如
@@ -236,7 +236,7 @@
       <p>当 \(e=1\) 时，直接得到
       \[x_2^2=r_0^2-2r_0x_1,\]
       这是抛物线。很明显在三种情况中，原点都是焦点，且 \(e\) 就是离心率。
-</p>      <span class="qed">∎</span></div></div>
+</p>      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e16"><span class="env-name">定理2.4（Kepler 第二定律）.</span>
       行星与太阳连线在相等时间扫过相等面积。</div>
@@ -246,7 +246,7 @@
       在极短的时间 \(\mathrm{d} t\) 内，扫过的区域可以近似为一个扇形，其面积 \(\mathrm{d} S=r^2\mathrm{d} \theta/2\)，因此面积的变化率
       \[\frac{\mathrm{d} S}{\mathrm{d} t}=\frac{r^2\mathrm{d} \theta/2}{\mathrm{d} t}=\frac{1}{2}r^2\dot\theta=\frac{\ell}{2}\]
       守恒，这就保证在相等时间内扫过的面积相等。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e17"><span class="env-name">注记2.5.</span>
       对任意有心力，Kepler 第二定律都成立。</div>
@@ -258,7 +258,7 @@
       
       在周期时间 \(T\)，扫过的区域就是整个椭圆，面积为 \(\pi ab\)，那么结合 \(r_0=\ell^2/k\)，就有
       \[T=\frac{\pi ab}{\ell/2}=\frac{2\pi}{\ell}\frac{r_0^2}{(1-e^2)^{3/2}}=\frac{2\pi}{\sqrt{k}}\frac{r_0^{3/2}}{(1-e^2)^{3/2}}=\frac{2\pi}{\sqrt{GM}}a^{3/2}.\]
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e19"><span class="env-name">例2.7.</span>
       我们利用极坐标方程重新计算万有引力的能量守恒。先计算
@@ -286,9 +286,9 @@
     <a class="next" href="mech-04.html">第四章 质点系 → 下一章</a>
   </nav>
   <!-- ========== 改这里结束 ========== -->
-</main>
 
-</div>
+
+
 
 <footer class="site-footer">
   <div class="container">

@@ -25,9 +25,9 @@
 })();
 </script>
 <!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 </head>
 <body>
@@ -115,7 +115,7 @@
 \[
 f(\lambda):=\lambda^m+ \frac{c_{m-1}}{c_m}\lambda^{m-1}+\cdots+ \frac{c_1}{c_m}\lambda+ \frac{c_0}{c_m}\in k[\lambda]
 \]
-就是满足条件的多项式。 <span class="qed">∎</span></div></div>
+就是满足条件的多项式。 <span class="qed">∎</span></div>
 
 <p>由于 \(k\) 代数闭，因此 \(\mathcal A\) 的零化多项式可分解为一次因式的乘积，不妨记为
 \[f(\lambda)=:(\lambda_1-\lambda)^{a_1}\cdots(\lambda_r-\lambda)^{a_r}.\]</p>
@@ -164,7 +164,7 @@ v=u_1(\mathcal{A})p_1(\mathcal{A})v+\cdots+u_r(\mathcal{A})p_r(\mathcal{A})v.
         &=u_i(\mathcal{A})\bigl((\lambda_i\operatorname{id}-\mathcal{A})^{a_i}p_i(\mathcal{A})\bigr)v
         =u_i(\mathcal{A})f(\mathcal{A})v=0.
 \end{aligned}\]
-</p>因此 \(v=v_1+\cdots+v_r\) 就给出了任意 \(v\in V\) 的分解，我们完成了证明。 <span class="qed">∎</span></div></div>
+</p>因此 \(v=v_1+\cdots+v_r\) 就给出了任意 \(v\in V\) 的分解，我们完成了证明。 <span class="qed">∎</span></div>
 
 <p>为得到 \(\mathcal A\) 在上述直和分解是分块对角的，我们需要以下的引理：</p>
 
@@ -178,7 +178,7 @@ v=u_1(\mathcal{A})p_1(\mathcal{A})v+\cdots+u_r(\mathcal{A})p_r(\mathcal{A})v.
     =\mathcal{A}\bigl((\lambda_i\operatorname{id}-\mathcal{A})^{a_i}v\bigr)
     =0.
 \]
-故 \(\mathcal{A}v\in\ker(\lambda_i\operatorname{id}-\mathcal{A})^{a_i}=\overline{V}_{\lambda_i}\)。由 \(v\) 的任意性即得 \(\mathcal{A}(\overline{V}_{\lambda_i})\subseteq\overline{V}_{\lambda_i}\)。 <span class="qed">∎</span></div></div>
+故 \(\mathcal{A}v\in\ker(\lambda_i\operatorname{id}-\mathcal{A})^{a_i}=\overline{V}_{\lambda_i}\)。由 \(v\) 的任意性即得 \(\mathcal{A}(\overline{V}_{\lambda_i})\subseteq\overline{V}_{\lambda_i}\)。 <span class="qed">∎</span></div>
 
 <p>根据上述讨论可知，若根据广义特征子空间的直和分解取定 \(V\) 的一组有序基，则 \(\mathcal A\) 在这组基下的表示矩阵是一个分块对角矩阵。因此，我们只需要考虑每个对角块即可。从线性映射的角度看，就是研究限制映射 \(\mathcal A|_{\overline{V}_{\lambda_i}}\)。</p>
 
@@ -194,7 +194,7 @@ v=u_1(\mathcal{A})p_1(\mathcal{A})v+\cdots+u_r(\mathcal{A})p_r(\mathcal{A})v.
 \[
 \{0\}\ \subseteq\ \ker\mathcal A\ \subseteq\ \ker\mathcal A^2\ \subseteq\ \cdots\ \subseteq\ V.
 \]
-\(\mathcal A\) 的幂零性保证最终一定达到 \(V\)。只要包含关系有一步取等，那么后续的升链稳定；如果不取等，则维数严格增大。因此升链的长度不超过 \(n+1\)，即 \(s\le n\)。 <span class="qed">∎</span></div></div>
+\(\mathcal A\) 的幂零性保证最终一定达到 \(V\)。只要包含关系有一步取等，那么后续的升链稳定；如果不取等，则维数严格增大。因此升链的长度不超过 \(n+1\)，即 \(s\le n\)。 <span class="qed">∎</span></div>
 
 <p>自然地，我们也可以定义 \(V\) 中的向量 \(v\) 的<strong>幂零指数</strong> \(s\)，即 \(\mathcal A^s v=0\)，\(\mathcal A^{s-1} v\ne 0\)。接下来，我们按照幂零指数来分类 \(V\) 中的元素，进而给出一系列直和分解：</p>
 
@@ -234,7 +234,7 @@ v=u_1(\mathcal{A})p_1(\mathcal{A})v+\cdots+u_r(\mathcal{A})p_r(\mathcal{A})v.
 \]
 根据归纳假设的直和分解 \((*)\)，必须有每个分量为零，即
 \[\mathcal{A}^{i-1}(x_s)=\cdots=x_{s-i+1}=0,\quad \Delta_i=0.\]
-</p>对每一项作用 \(\mathcal A\)，就有 \(\mathcal{A}^{i}(x_s)=\cdots=\mathcal{A}(x_{s-i+1})=0\)。代回零分解的式子 \((\dagger)\)，导出最后一项 \(y_{s-i-1}\) 也为零，证毕。 <span class="qed">∎</span></div></div>
+</p>对每一项作用 \(\mathcal A\)，就有 \(\mathcal{A}^{i}(x_s)=\cdots=\mathcal{A}(x_{s-i+1})=0\)。代回零分解的式子 \((\dagger)\)，导出最后一项 \(y_{s-i-1}\) 也为零，证毕。 <span class="qed">∎</span></div>
 
 <p>值得指出的是，上述对 \(W_i\) 递归的定义实际上可以不依赖先前 \(W_i\) 的选取。我们用一则引理来刻画这一点。</p>
 
@@ -258,7 +258,7 @@ v=u_1(\mathcal{A})p_1(\mathcal{A})v+\cdots+u_r(\mathcal{A})p_r(\mathcal{A})v.
 \[
 \operatorname{im}\mathcal A\cap\ker\mathcal A^i\subseteq\mathcal A(\ker\mathcal A^{i+1})=\mathcal A(S_{i+1})+\mathcal A(\ker\mathcal A^i)+\mathcal A( W_{i+1})\subseteq S_{i}+\ker\mathcal A^{i-1}.
 \]
-</p>其中最后一步是因为 \(S_i=\mathcal A(S_{i+1})+\mathcal A(W_{i+1})\)。我们完成了证明。 <span class="qed">∎</span></div></div>
+</p>其中最后一步是因为 \(S_i=\mathcal A(S_{i+1})+\mathcal A(W_{i+1})\)。我们完成了证明。 <span class="qed">∎</span></div>
 
 <p>定义 <a class="ref" href="#e7">2.2</a> 的直接推论是所谓<strong>三角图分解</strong>：</p>
 
@@ -293,7 +293,7 @@ V=\bigoplus_{i=1}^{s}\bigoplus_{j=0}^{i-1}\mathcal A^{j}(W_i).
     &&&&&&&\mathcal A^{s-1}(w_{s1}), & \ldots,&\mathcal A^{s-1}(w_{sm_s}).
 \end{array}
 \]
-</p>观察上述基的每一列 \(w_{ij},\mathcal A(w_{ij}),\ldots,\mathcal A^{i-1}(w_{ij})\)，不难发现 \(\mathcal A\) 在这组基下的表示矩阵就是 \(\boldsymbol{J}_{i}(0)\)。因此 \(\mathcal A\) 在这组基按列排序后得到的表示矩阵就是 \(m_i\) 个 \(\boldsymbol{J}_i(0)\) 的分块，其中 \(i=1,\ldots,s\)。不难验证这些 \(\boldsymbol{J}_i(0)\) 的特征值都是0。 <span class="qed">∎</span></div></div>
+</p>观察上述基的每一列 \(w_{ij},\mathcal A(w_{ij}),\ldots,\mathcal A^{i-1}(w_{ij})\)，不难发现 \(\mathcal A\) 在这组基下的表示矩阵就是 \(\boldsymbol{J}_{i}(0)\)。因此 \(\mathcal A\) 在这组基按列排序后得到的表示矩阵就是 \(m_i\) 个 \(\boldsymbol{J}_i(0)\) 的分块，其中 \(i=1,\ldots,s\)。不难验证这些 \(\boldsymbol{J}_i(0)\) 的特征值都是0。 <span class="qed">∎</span></div>
 
 <p>我们终于回到定理 <a class="ref" href="#e1">1</a> 的证明，分存在性和唯一性两部分。</p>
 
@@ -311,7 +311,7 @@ V=\bigoplus_{i=1}^{r}\overline{V}_{\lambda_i},
         &&\boldsymbol{J}_{k_s}(\lambda_s)
     \end{pmatrix},
     \]
-</p>其中 \(\lambda_1,\ldots,\lambda_s\) 是 \(\boldsymbol{J}\) 的所有特征值。由于特征值是相似的不变量，因此这些 \(\lambda_1,\ldots,\lambda_s\) 也是 \(\mathcal A\) 的所有特征值。 <span class="qed">∎</span></div></div>
+</p>其中 \(\lambda_1,\ldots,\lambda_s\) 是 \(\boldsymbol{J}\) 的所有特征值。由于特征值是相似的不变量，因此这些 \(\lambda_1,\ldots,\lambda_s\) 也是 \(\mathcal A\) 的所有特征值。 <span class="qed">∎</span></div>
 
 <div class="proof"><span class="env-name">定理 <a class="ref" href="#e1">1</a> 唯一性的证明.</span> 只需要在幂零矩阵上考虑。用定理 <a class="ref" href="#e10">3.1</a> 证明中的记号，即证
 \[
@@ -327,7 +327,7 @@ V=\bigoplus_{i=1}^{r}\overline{V}_{\lambda_i},
     &=2\dim\ker\mathcal A^d-\dim\ker\mathcal A^{d+1}-\dim\ker\mathcal A^{d-1}\\
     &=\operatorname{rank}\mathcal A^{d+1}+\operatorname{rank}\mathcal A^{d-1}-2\operatorname{rank}\mathcal A^{d},
 \end{aligned}\]
-</p>其中倒数第二步用到了 \((\ddagger)\)。我们完成了证明。 <span class="qed">∎</span></div></div>
+</p>其中倒数第二步用到了 \((\ddagger)\)。我们完成了证明。 <span class="qed">∎</span></div>
 
 <h3 id="s4">4. 应用</h3>
 
@@ -345,7 +345,7 @@ V=\bigoplus_{i=1}^{r}\overline{V}_{\lambda_i},
 \[\begin{aligned}
 \chi_{\boldsymbol{J}}(\boldsymbol{J})=\prod_{i=1}^s(\boldsymbol{J}-\lambda_i\boldsymbol{I})^{k_i}&=\prod_{i=1}^s\operatorname{diag}\{\boldsymbol{J}_{k_1}(\lambda_1-\lambda_i)^{k_i},\ldots,\boldsymbol{J}_{k_s}(\lambda_s-\lambda_i)^{k_i}\}\\
 &=\operatorname{diag}\Biggl\{\prod_{i=1}^s\boldsymbol{J}_{k_1}(\lambda_1-\lambda_i)^{k_i},\ldots,\prod_{i=1}^s\boldsymbol{J}_{k_s}(\lambda_s-\lambda_i)^{k_i}\Biggr\}=0.
-\end{aligned}\] <span class="qed">∎</span></div></div>
+\end{aligned}\] <span class="qed">∎</span></div>
 
 </article>
 

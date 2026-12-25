@@ -25,9 +25,9 @@
 })();
 </script>
 <!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 </head>
 <body>
@@ -102,7 +102,7 @@
       <span class="env-name">解.</span> 不能。考虑 \(D(x)\)，注意到 \(f(x_0+\Delta x_n)-f(x_0)=0\)，因此
       \[\lim_{n\to\infty}\frac{f(x_0+\Delta x_n)-f(x_0)}{\Delta x_n}=0,\]
       但 \(D(x)\) 处处不可导。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e6"><span class="env-name">例题1.6.</span>
       讨论 \(f(x)=x^2D(x)\) 的可导性。</div>
@@ -111,7 +111,7 @@
       <span class="env-name">解.</span> 当 \(x_0\ne 0\) 时，\(f(x)\) 不连续，自然不可导。当 \(x_0=0\) 时，
       \[\frac{\Delta y}{\Delta x}=\begin{cases}\Delta x,&\Delta x\in\mathbb{Q},\\ 0,&\Delta x\notin\mathbb{Q}\end{cases}\to0,\]
       因此 \(f(x)\) 在0处可导。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <div class="env thm" id="e7"><span class="env-name">推论1.7.</span>
       \(f\) 在 \(x_0\) 可导不能推出 \(f\) 在 \(U(x_0)\) 连续。</div>
@@ -129,7 +129,7 @@
       知 \(\{a_n\}\) 收敛到 \(x_0\)。另一方面，注意 \(R(a_n)\geqslant 1/n\)（\(a_n\) 的最简分母整除 \(n\)），
       \[\Biggl|\frac{R(a_n)-R(x_0)}{a_n-x_0}\Biggr|=\frac{R(a_n)}{|a_n-x_0|}\geqslant \frac{1/n}{|\lfloor n x_0\rfloor/n-x_0|}=\Biggl|\frac{1}{\lfloor n x_0\rfloor-nx_0}\Biggr|>1,\]
       因此 \(R(x)\) 在无理数点 \(x_0\) 也不可导。
-      <span class="qed">∎</span></div></div>
+      <span class="qed">∎</span></div>
 
     <h3 id="s2">2. 求导法则</h3>
 
