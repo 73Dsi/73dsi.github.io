@@ -86,7 +86,7 @@
       <span class="env-name">证明.</span> 直接计算
       \[\vec F=\sum_{i=1}^N\vec F_i=\sum_{i=1}^n\Biggl(\vec F_i^{\text{ext}}+\sum_{j\ne i}\vec F_{ij}\Biggr)=\sum_{i=1}^N\vec F_i^{\text{ext}}+\sum_{1\le i&lt;j\le N}(\vec F_{ij}+\vec F_{ji})=\sum_{i=1}^N\vec F_i^{\text{ext}},\]
       其中最后一步是因为 Newton 第三定律给出的 \(\vec F_{ij}=-\vec F_{ji}\)。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env def" id="e4"><span class="env-name">定义定理1.4.</span>
       记系统<em>总质量</em> \(M=m_1+\cdots+m_N\)。设<em>质心</em> \(\vec R\) 满足 \(\vec F=M\ddot{\vec R}\)，且当所有质点重合时，质心也在这个位置。如此定义的质心唯一：
@@ -100,7 +100,7 @@
       代入 \(\vec x_i=\vec x\)，得到
       \[\vec x=\frac{1}{M}\sum_{i=1}^nm_i\vec x+\vec C_1 t+\vec C_2=\vec x+\vec C_1 t+\vec C_2,\quad t\in\mathbb{R},\]
       那么 \(\vec C_1=\vec C_2=0\)，证毕。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env def" id="e5"><span class="env-name">定义1.5.</span>
       定义粒子的<em>动量</em> \(\vec p=m\dot{\vec x}\)。</div>
@@ -136,7 +136,7 @@
       &=\vec \tau,
       \end{aligned}\]
       最后一步依赖强 Newton 第三定律。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env thm" id="e12"><span class="env-name">命题1.12.</span>
       记 \(\vec y_i=\vec x_i-\vec R\)，则系统<em>总动能</em>是质心的动能与质点相对质心的动能之和
@@ -148,7 +148,7 @@
       整理中间一项
       \[\sum_{i=1}^Nm_i\dot{\vec R}\cdot\dot{\vec y}_i=\dot{\vec R}\cdot\sum_{i=1}^Nm_i(\dot{\vec x}_i-\dot{\vec R})=\dot{\vec R}\cdot\Biggl(\sum_{i=1}^Nm_i\dot{\vec x}_i-M\dot{\vec R}\Biggr)=0,\]
       证毕。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env def" id="e13"><span class="env-name">定义定理1.13.</span>
       考虑第 \(i\) 个粒子从点 \(\vec x_{i}(t_1)\) 到点 \(\vec x_i(t_2)\) 沿曲线 \(C_i\) 运动。我们称系统是<em>保守系统</em>，如果外力与系统内任何一个力都是保守力，即它们做的功
@@ -166,7 +166,7 @@
       &=\sum_{i=1}^N\int_{t_1}^{t_2}\vec F_i(\vec x(t))\cdot\frac{\mathrm{d} \vec x_i}{\mathrm{d} t}\mathrm{d} t\\
       &=\sum_{i=1}^N\int_{t_1}^{t_2}m\ddot{\vec{x}}_i\cdot\dot{\vec{x}}_i\mathrm{d} t\\
       &=T(t_2)-T(t_1)=V(x_1)-V(x_2),
-      \end{aligned}\]</div>
+      \end{aligned}\]</div></div>
       那么势能 \(V\) 与路径 \(C_i\) 无关，但该条件弱于保守系统，即 <a class="eqref" href="#eq-1">\((1)\)</a> 中每个积分都与路径无关。
       <span class="qed">∎</span></div>
 
@@ -250,7 +250,7 @@
     <div class="proof">
       <span class="env-name">证明.</span> 不妨设粒子绕 \(e_3\) 轴旋转，到轴距离为 \(d\)，在 \(e_3\) 方向坐标为 \(x_3\)。那么粒子位置的极坐标形式为 \[\vec x=(d\cos\theta,d\sin\theta,x_3)\]
       则 \(\dot{\vec x}=(-d\sin\theta\dot\theta,d\cos\theta\dot\theta,0)\)。取 \(\vec \omega=(0,0,\dot\theta)\) 即可。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env thm" id="e23"><span class="env-name">推论2.4.</span>
       \(\vec \omega\) 的大小 \(\omega=\dot\theta\)，方向平行于旋转轴；刚体运动的<em>线速度</em> \(v=|\dot{\vec x}|=\dot\theta d=\omega d\)。</div>
@@ -258,21 +258,21 @@
     <div class="env thm" id="e24"><span class="env-name">命题2.5.</span>
       刚体绕轴旋转时，刚体上不在轴上的每个粒子的角速度都相同。</div>
 
-    <div class="proof">
+    <div class="proof"><span class="env-name">证明.</span>
       
       考虑粒子的柱坐标 \(\vec{x}_i=(d_i,\theta_i,x_{3i})\)。由于刚体绕轴旋转，因此 \(d_i\) 与 \(x_{3i}\) 不变。那么
       \[0=\frac{\mathrm{d}}{\mathrm{d} t}|\vec x_i(t)-\vec x_j(t)|^2 =\frac{\mathrm{d}}{\mathrm{d} t}(d_i^2+d_j^2-2d_id_j\cos(\theta_i-\theta_j)+(x_{3i}-x_{3j})^2)=2d_id_j\sin(\theta_i-\theta_j)(\dot{\theta}_i-\dot{\theta}_j),\]
       无论如何总有 \(\dot{\theta}_i=\dot{\theta}_j\)。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env def" id="e25"><span class="env-name">定义2.6.</span>
       记刚体的<em>转动惯量</em> \(I=m_1d_1^2+\cdots+m_Nd_N^2\)，则刚体的动能 \(T=I\omega^2/2\)。</div>
 
-    <div class="proof">
+    <div class="proof"><span class="env-name">证明.</span>
       
       直接计算
       \[T=\frac{1}{2}\sum_{i=1}^Nm_i\dot{\vec {x}}_i\cdot\dot{\vec {x}}_i=\frac{1}{2}\sum_{i=1}^Nm_id_i^2\omega^2=\frac{1}{2} I\omega^2.\]
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env rem" id="e26"><span class="env-name">注记2.7.</span>
       转动惯量可以与一般动能公式中的质量类比。</div>
@@ -280,7 +280,7 @@
     <div class="env thm" id="e27"><span class="env-name">命题2.8.</span>
       \(\vec L\cdot\vec\omega=I\omega^2=2T\)。</div>
 
-    <div class="proof">
+    <div class="proof"><span class="env-name">证明.</span>
       
       直接计算
       <div class="eqw" id="eq-2">
@@ -289,7 +289,7 @@
       &=\sum_{i=1}^Nm_i\Bigl((\vec x_i\cdot\vec x_i)\vec \omega-(\vec \omega\cdot\vec x_i)\vec x_i\Bigr)\tag{2}\\
       &=\sum_{i=1}^Nm_i\Bigl((d_i^2+x_{3i}^2)\vec \omega-(x_{3i} \omega)\vec x_i\Bigr)\\
       &=\sum_{i=1}^Nm_i\Bigl(-d_i\cos\theta_ix_{3i}\omega,\ -d_i\sin\theta_ix_{3i}\omega,\ d_i^2\omega \Bigr),
-      \end{aligned}\]</div>
+      \end{aligned}\]</div></div>
       这里利用了坐标 \(\vec \omega=(0,0,\omega)\) 与 \(\vec x_i=(d_i\cos\theta_i,d_i\sin\theta_i,x_{3i})\)。那么明显地有 \(\vec L\cdot\vec \omega=I\omega^2\)。
       <span class="qed">∎</span></div>
 
@@ -302,12 +302,12 @@
     <div class="env thm" id="e30"><span class="env-name">命题2.11.</span>
       惯性张量是刚体的内在属性，不依赖于转动轴。</div>
 
-    <div class="proof">
+    <div class="proof"><span class="env-name">证明.</span>
       
       直接根据 <a class="eqref" href="#eq-2">\((2)\)</a> 将向量内积改写成矩阵乘法
       \[\vec L=\sum_{i=1}^Nm_i\Bigl(\vec \omega(|\vec x_i|^2\boldsymbol{I}_3)-(\vec \omega\vec x_i^\intercal)\vec x_i\Bigr)=\vec\omega\underbrace{\sum_{i=1}^Nm_i\Bigl(|\vec x_i|^2\boldsymbol{I}_3-\vec x_i^\intercal\vec x_i\Bigr)}_{=\boldsymbol{\mathcal I}},\]
       因此 \(\boldsymbol{\mathcal I}\) 确实与转动轴无关。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env thm" id="e31"><span class="env-name">推论2.12.</span>
       \(2T=\vec{\omega}\boldsymbol{\mathcal I}\vec\omega^\intercal\)。</div>
@@ -336,7 +336,7 @@
       第三项
       \[\sum_{i=1}^Nm_i|\hat e_3\times \vec y_i|^2=I_C,\]
       证毕。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env thm" id="e35"><span class="env-name">例2.16.</span>
       依旧考虑上个例子中的细杆，现在让旋转轴通过质心，那么转动惯量
@@ -346,7 +346,7 @@
       设刚体质心位置为 \(\vec R(t)\)，刚体绕过质心的轴旋转，角速度为 \(\vec\omega\)。那么动能
       \[T=\frac{1}{2}M|\dot{\vec R}|^2+\frac{1}{2}I_C\omega^2.\]</div>
 
-    <div class="proof">
+    <div class="proof"><span class="env-name">证明.</span>
       
       直接计算
       \[\begin{aligned}
@@ -354,7 +354,7 @@
       &=\sum_{i=1}^Nm_i|\dot{\vec{R}}|^2+2\sum_{i=1}^Nm_i{\vec y}_i\cdot(\dot{\vec{R}}\times \vec\omega )+\sum_{i=1}^Nm_i|\vec\omega\times {\vec y}_i|^2\\
       &=M|\dot{\vec R}|^2+I_C\omega^2.
       \end{aligned}\]
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env thm" id="e37"><span class="env-name">例2.18（均匀细杆单摆）.</span>
       长为 \(\ell\)，质量为 \(M\) 的均匀细杆一段固定。设细杆与竖直方向的夹角为 \(\theta\)。不难知道 \(v=-\ell\dot\theta\)，则 \(a=-\ell\ddot\theta\)。考虑动能

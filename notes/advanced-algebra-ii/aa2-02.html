@@ -102,7 +102,7 @@
 
     <div class="proof">
       <span class="env-name">证明.</span> \(f={\boldsymbol{X}}^{\intercal}\boldsymbol{MX}={(\boldsymbol{PY})}^{\intercal}\boldsymbol{M}(\boldsymbol{PY})={\boldsymbol{Y}}^{\intercal}({\boldsymbol{P}}^{\intercal}\boldsymbol{MP})\boldsymbol{Y}\)。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env thm" id="e8"><span class="env-name">命题1.8.</span>
       实二次型可以通过一个非退化线性替换，使得其在新变量下只含平方项。</div>
@@ -111,7 +111,7 @@
       <span class="env-name">证明.</span> 对实二次型 \(f={\boldsymbol{X}}^{\intercal}\boldsymbol{MX}\)，度量矩阵 \(\boldsymbol{M}\) 为实对称矩阵。存在 \(\boldsymbol{P}\in\mathrm{O}_n(\mathbb{R})\)，使得
       \[{\boldsymbol{P}}^{\intercal}\boldsymbol{MP}=\operatorname{diag}\{\lambda_1,\ldots,\lambda_n\},\]
       其中 \(\lambda_1,\ldots,\lambda_n\) 是 \(n\) 个特征值。作非退化的线性替换，得到 \(f=\lambda_1 y_1^2+\cdots+\lambda_n y_n^2\)。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env rem" id="e9"><span class="env-name">注记1.9.</span>
       上述线性替换称为<em>正交替换</em>。</div>
@@ -119,24 +119,24 @@
     <div class="env thm"><span class="env-name">例.</span>
       \(f(x_1,x_2,x_3)=x_1^2+2x_2^2-x_3^2+4x_1x_2-4x_1x_3-4x_2x_3\)。</div>
 
-    <div class="proof">
+    <div class="proof"><span class="env-name">解.</span>
       
       直接主元配方
       \[f(x_1,x_2,x_3)=(x_1+2x_2-2x_3)^2-2x_2^2+4x_2x_3-5x_3^2 =(x_1+2x_2-2x_3)^2-2(x_2-x_3)^2-3x_3^2.\]
       令 \(y_1=x_1+2x_2-2x_3\)，\(y_2=x_2-x_3\)，\(y_3=x_3\)，得 \(f=y_1^2-2y_2^2-3y_3^2\)。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env thm"><span class="env-name">例.</span>
       \(g(x_1,x_2,x_3)=x_1x_2+x_1x_3-3x_2x_3\)。</div>
 
-    <div class="proof">
+    <div class="proof"><span class="env-name">解.</span>
       
       先作替换 \(x_1=y_1+y_2\)，\(x_2=y_1-y_2\)，\(x_3=y_3\)，得到
       \[
       g=y_1^2-y_2^2-2y_1y_3+4y_2y_3,
       \]
       可以进一步配方。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env def" id="e10"><span class="env-name">定义1.10.</span>
       上述只含平方项的二次型称为<em>标准型</em>。</div>
@@ -147,7 +147,7 @@
     <div class="env thm" id="e12"><span class="env-name">定理1.12.</span>
       设 \(\operatorname{char}\mathbb{F}\ne 2\)，则 \(\mathbb{F}\) 上的二次型都有标准型。</div>
 
-    <div class="proof">
+    <div class="proof"><span class="env-name">证明.</span>
       
       设 \(f(x)={\boldsymbol{X}}^{\intercal}\boldsymbol{MX}\)，其中 \(\boldsymbol{M}\) 是对称矩阵。\(\boldsymbol{M}=0\) 的情形显然，下设 \(\boldsymbol{M}\ne 0\)。由于 \(\operatorname{char}\mathbb{F}\ne2\)，若所有对角元为零，则取非零的非对角元 \(a_{ij}\) 并作可逆替换 \(e_i\mapsto e_i+e_j\)，便可使某个对角元非零。于是通过行列变换，不妨设 \(a_{11}\ne 0\)，记
       \[
@@ -164,7 +164,7 @@
       \end{pmatrix}.
       \]
       其中 \(\boldsymbol{B}\) 是对称矩阵。进一步对 \(\boldsymbol{B}\) 操作，以此类推，最后就得到一个对角阵。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env thm" id="e13"><span class="env-name">推论1.13.</span>
       设 \(\operatorname{char}\mathbb{F}\ne 2\)，则 \(\mathbb{F}\) 上的对称矩阵一定可以相合对角化。</div>
@@ -191,7 +191,7 @@
     <div class="env def" id="e17"><span class="env-name">定义定理2.3（惯性定理）.</span>
       对实二次型 \(f\)，\(p\) 与 \(q\) 为定值，分别称为<em>正惯性指数</em>，<em>负惯性指数</em>。\(s=p-q\) 记为<em>符号差</em>。对实对称矩阵也可以作类似的定义。</div>
 
-    <div class="proof">
+    <div class="proof"><span class="env-name">证明.</span>
       
       设 \(f\) 经过非退化线性变换后得到两个规范型
       \[f(x)=y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_r^2 =z_1^2+\cdots+z_q^2-z_{q+1}^2-\cdots-z_r^2.\]
@@ -206,7 +206,7 @@
       由于 \(p&gt;q\)，因此将前 \(q\) 个式子看作齐次线性方程组，一定存在非零的 \((k_1,\ldots,k_p)\)，使得
       \[z_1=\cdots,z_q=0.\]
       代入第二式，不超过零，矛盾。
-      <span class="qed">∎</span></div>
+      <span class="qed">∎</span></div></div>
 
     <div class="env def" id="e18"><span class="env-name">定义2.4.</span>
       实对称矩阵唯一地相合于某个
@@ -245,7 +245,7 @@
         <li>\(\boldsymbol{A}\) 的特征值都大于零。</li>
       </ul></div>
 
-    <div class="proof">
+    <div class="proof"><span class="env-name">证明.</span>
       
       后三条彼此等价：由推论2.5，正惯性指数 \(p=n\) 等价于特征值全为正；而 \(p=n\) 又等价于 \(\boldsymbol{A}\) 相合于 \(\boldsymbol{I}_n\)（规范型中 \(q=r=0\)）。下面证明第一条也与它们等价。
       下设 \(\boldsymbol{A}\) 正定。若 \(p&lt;n\)，设存在 \(\boldsymbol{Q}\in\operatorname{GL}_n(\mathbb{R})\)，使得
@@ -260,7 +260,7 @@
       \[
           {\alpha}^{\intercal}\boldsymbol{A}\alpha={\alpha}^{\intercal}({\boldsymbol{Q}}^{\intercal})^{-1}\boldsymbol{Q}^{-1}\alpha={(\boldsymbol{Q}^{-1}\alpha)}^{\intercal}(\boldsymbol{Q}^{-1}\alpha)&gt;0,
       \]
-</p>      即 \(\boldsymbol{A}\) 正定。<span class="qed">∎</span></div>
+</p>      即 \(\boldsymbol{A}\) 正定。<span class="qed">∎</span></div></div>
 
     <div class="env thm" id="e25"><span class="env-name">推论3.3.</span>
       正定性是实对称矩阵的相合不变量。</div>
@@ -298,7 +298,7 @@
           0&amp;b
       \end{pmatrix}(\boldsymbol{P}\alpha)={\beta}_{n-1}^{\intercal}\boldsymbol{A}_{n-1}\beta_{n-1}+bc^2\geqslant 0,
       \]
-</p>      注意等号不能同时取到，因此 \(\boldsymbol{A}\) 正定。<span class="qed">∎</span></div>
+</p>      注意等号不能同时取到，因此 \(\boldsymbol{A}\) 正定。<span class="qed">∎</span></div></div>
 
     <div class="env thm" id="e28"><span class="env-name">推论3.6.</span>
       设 \(\boldsymbol{A}\) 是实对称矩阵，则 \(\boldsymbol{A}\) 正定的充要条件是 \(\boldsymbol{A}\) 的所有主子式大于零。</div>

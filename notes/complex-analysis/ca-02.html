@@ -130,7 +130,7 @@
       \[
       f'(z_0)=v_y(x_0,y_0)-\mathrm{i}u_y(x_0,y_0).
       \]
-      根据极限唯一性，得证。<span class="qed">∎</span></div>
+      根据极限唯一性，得证。<span class="qed">∎</span></div></div>
 
     <div class="env rem" id="e8"><span class="env-name">注记2.3.</span>
       Cauchy–Riemann方程不是充要条件。比如考虑 \(f(z)=\sqrt{|xy|}\) 在 \(z_0=0\) 处显然满足Cauchy–Riemann方程，但考虑从对角线逼近 \(\Delta z=\Delta x+\mathrm{i}\Delta x\)，则
@@ -164,7 +164,7 @@
       \[
       \Delta f(z)=f'(z_0)\Delta z+(\eta_1+\mathrm{i}\eta_2),
       \]
-      不难验证这就是我们想要的余项。<span class="qed">∎</span></div>
+      不难验证这就是我们想要的余项。<span class="qed">∎</span></div></div>
 
     <div class="env thm" id="e10"><span class="env-name">推论2.5.</span>
       假设同上。如果 \(u\) 和 \(v\) 在 \((x_0,y_0)\) 附近存在连续一阶偏导数，且它们满足Cauchy–Riemann方程，则 \(f(z)\) 在点 \(z=z_0\) 处可导。</div>
@@ -263,15 +263,15 @@
 
     <div class="env thm" id="e33"><span class="env-name">例3.12.</span>
       解方程 \(\sin z=1/2\)。</div>
-    <div class="proof">
+    <div class="proof"><span class="env-name">解.</span>
       
-      令 \(w=\mathrm{e}^{\mathrm{i}z}\)，则 \(w-w^{-1}=\mathrm{i}\)，即 \(w^2-\mathrm{i}w-1=0\)，解得 \(w=(\mathrm{i}\pm\sqrt3)/2\)。由于 \(\mathrm{e}^{\mathrm{i}z}=w=\mathrm{e}^{-y+\mathrm{i}x}\)，那么 \(y=0\)，从而 \(z\in\mathbb{R}\)。得到的就是中学学过的所有实数解。<span class="qed">∎</span></div>
+      令 \(w=\mathrm{e}^{\mathrm{i}z}\)，则 \(w-w^{-1}=\mathrm{i}\)，即 \(w^2-\mathrm{i}w-1=0\)，解得 \(w=(\mathrm{i}\pm\sqrt3)/2\)。由于 \(\mathrm{e}^{\mathrm{i}z}=w=\mathrm{e}^{-y+\mathrm{i}x}\)，那么 \(y=0\)，从而 \(z\in\mathbb{R}\)。得到的就是中学学过的所有实数解。<span class="qed">∎</span></div></div>
 
     <div class="env thm" id="e34"><span class="env-name">例3.13.</span>
       解方程 \(\cos z=2\)。</div>
-    <div class="proof">
+    <div class="proof"><span class="env-name">解.</span>
       
-      令 \(w=\mathrm{e}^{\mathrm{i}z}\)，则 \(w^2-4w+1=0\)，解得 \(w=2\pm \sqrt{3}\)。由于 \(\mathrm{e}^{\mathrm{i}z}=w=\mathrm{e}^{-y+\mathrm{i}x}\)，那么 \(x=2k\pi\)，\(y=-\ln(2\pm \sqrt{3})\)。<span class="qed">∎</span></div>
+      令 \(w=\mathrm{e}^{\mathrm{i}z}\)，则 \(w^2-4w+1=0\)，解得 \(w=2\pm \sqrt{3}\)。由于 \(\mathrm{e}^{\mathrm{i}z}=w=\mathrm{e}^{-y+\mathrm{i}x}\)，那么 \(x=2k\pi\)，\(y=-\ln(2\pm \sqrt{3})\)。<span class="qed">∎</span></div></div>
 
     <div class="env rem" id="e35"><span class="env-name">注记3.14.</span>
       类似地，可以定义<em>正切</em>，<em>余切</em>函数。</div>
@@ -281,9 +281,9 @@
     <div class="env def" id="e36"><span class="env-name">定义4.1.</span>
       规定<em>对数函数</em>为指数函数的反函数，即若 \(\mathrm{e}^w=z\)（\(z\ne 0,\infty\)），则称 \(w\) 为 \(z\) 的对数。所有 \(z\) 的对数的集合记为 \(\operatorname{Ln}z=\ln|z|+\mathrm{i}\operatorname{Arg} z\)。</div>
 
-    <div class="proof">
+    <div class="proof"><span class="env-name">证明.</span>
       
-      令 \(z=r\mathrm{e}^{\mathrm{i}\theta}\)，\(w=u+\mathrm{i}v\)，则 \(\mathrm{e}^u=r\)，\(v=\theta+2k\pi\)，即 \(w=\ln|z|+\mathrm{i}\operatorname{Arg} z\)。<span class="qed">∎</span></div>
+      令 \(z=r\mathrm{e}^{\mathrm{i}\theta}\)，\(w=u+\mathrm{i}v\)，则 \(\mathrm{e}^u=r\)，\(v=\theta+2k\pi\)，即 \(w=\ln|z|+\mathrm{i}\operatorname{Arg} z\)。<span class="qed">∎</span></div></div>
 
     <div class="env rem" id="e37"><span class="env-name">注记4.2.</span>
       多值的原因来自于辐角的多值性。我们可以规定辐角范围，得到单值函数。</div>
@@ -297,13 +297,13 @@
     <div class="env thm" id="e40"><span class="env-name">命题4.5.</span>
       \(\ln z\) 在 \(\mathbb{C}\setminus\mathbb{R}_{\le 0}\) 解析，且 \((\ln z)'=1/z\)。</div>
 
-    <div class="proof">
+    <div class="proof"><span class="env-name">证明.</span>
       
       我们直接应用Cauchy–Riemann方程的极坐标形式（这是课后习题）
       \[
       \frac{\partial u}{\partial r}=\frac{1}{r}\frac{\partial v}{\partial \theta},\quad \frac{\partial v}{\partial r}=-\frac{1}{r}\frac{\partial u}{\partial \theta}.
       \]
-      求导验证，很显然。<span class="qed">∎</span></div>
+      求导验证，很显然。<span class="qed">∎</span></div></div>
 
     <div class="env thm" id="e41"><span class="env-name">例4.6.</span>
       \(\operatorname{Ln}(1+\mathrm{i})=\ln\sqrt{2}+\mathrm{i}(\pi/4+2k\pi)\)。</div>
