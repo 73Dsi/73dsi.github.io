@@ -25,9 +25,9 @@
 })();
 </script>
 <!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
-<link rel="stylesheet" href="../../assets/katex/katex.min.css">
-<script defer src="../../assets/katex/katex.min.js"></script>
-<script defer src="../../assets/katex/contrib/auto-render.min.js"
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
         <div class="controls">
           <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
             <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M19.07 4.93l-1.41 1.41"/></svg>
           </button>
         </div>
   </div>
@@ -553,28 +553,32 @@ I=\int_{0}^{1}\frac{x-1}{\ln x}\,\mathrm{d}x.
 \iint_{\Omega}e^{\frac{x-y}{x+y}}\,\mathrm{d}x\,\mathrm{d}y .
 \]
 </li>
+      <li><span class="lab">80.</span>设 \(\Omega = (0,+\infty) \times (0,2\pi)\)，\(\Delta \subset \overline{\Omega}\) 为有面积集，则 \(F(\Delta)\) 也为有面积集。如果 \(f\) 在 \(\mathbb{R}^2\) 上连续，则
+\[
+\iint_{F(\Delta)} f(x,y)\,\mathrm{d}x\,\mathrm{d}y = \iint_{\Delta} f(r\cos\varphi, r\sin\varphi)\, r\,\mathrm{d}r\,\mathrm{d}\varphi.
+\]</li>
     </ol>
     <h3 id="s6">6 曲线和曲线积分</h3>
     <h4 id="s6-1">6.1 第一型曲线积分：参数化与对称性</h4>
     <ol class="prob">
-      <li><span class="lab">80.</span>计算第一型曲线积分
-      \[I=\int_L\sqrt{x^2+y^2}\,\mathrm{d}s,\qquad L:x^2+y^2=ax.\]</li>
       <li><span class="lab">81.</span>计算第一型曲线积分
+      \[I=\int_L\sqrt{x^2+y^2}\,\mathrm{d}s,\qquad L:x^2+y^2=ax.\]</li>
+      <li><span class="lab">82.</span>计算第一型曲线积分
       \[\int_C\frac{z^2}{x^2+y^2}\,\mathrm{d}s,\]
       其中 \(C\) 为圆柱螺线
       \[(x,y,z)=(a\cos t,\ a\sin t,\ bt),\qquad t\in[0,2\pi].\]</li>
-      <li><span class="lab">82.</span>计算第一型曲线积分 \(\int_C xy\,\mathrm{d}s\)，其中 \(C\) 为球面 \(x^2+y^2+z^2=a^2\) 与平面 \(x+y+z=0\) 交成的圆周。</li>
+      <li><span class="lab">83.</span>计算第一型曲线积分 \(\int_C xy\,\mathrm{d}s\)，其中 \(C\) 为球面 \(x^2+y^2+z^2=a^2\) 与平面 \(x+y+z=0\) 交成的圆周。</li>
     </ol>
 
     <h4 id="s6-2">6.2 第二型曲线积分与 Green 公式</h4>
     <ol class="prob">
-      <li><span class="lab">83.</span>计算
+      <li><span class="lab">84.</span>计算
       \[I=\oint_L\frac{x\,\mathrm{d}y-y\,\mathrm{d}x}{x^2+y^2},\]
       其中 \(L\) 为任一不包含原点的闭区域的边界线。</li>
-      <li><span class="lab">84.</span>计算第二型曲线积分
+      <li><span class="lab">85.</span>计算第二型曲线积分
       \[I=\oint_C\frac{e^x}{x^2+y^2}\Bigl[(x\sin y-y\cos y)\,\mathrm{d}x+(x\cos y+y\sin y)\,\mathrm{d}y\Bigr],\]
       其中 \(C\) 是包含原点在其内部的分段 \(C^1\) 闭曲线，以逆时针方向为定向。</li>
-      <li><span class="lab">85.</span>设 \(f(x,y)\) 在 \(\mathbb{R}^2\) 上连续，\(r\) 为定数，记 \(D\) 是以 \((x,y)\) 点为心、以 \(r\) 为半径的圆，即 \((\xi-x)^2+(\eta-y)^2\le r^2\)，\(L\) 为 \(D\) 的边界沿逆时针方向。令
+      <li><span class="lab">86.</span>设 \(f(x,y)\) 在 \(\mathbb{R}^2\) 上连续，\(r\) 为定数，记 \(D\) 是以 \((x,y)\) 点为心、以 \(r\) 为半径的圆，即 \((\xi-x)^2+(\eta-y)^2\le r^2\)，\(L\) 为 \(D\) 的边界沿逆时针方向。令
       \[F(x,y)=\iint_D f(\xi,\eta)\,\mathrm{d}\xi\,\mathrm{d}\eta.\]
       证明：
       (1) \(F(x,y)\) 的偏导数存在，且
@@ -584,27 +588,27 @@ I=\int_{0}^{1}\frac{x-1}{\ln x}\,\mathrm{d}x.
 
     <h4 id="s6-3">6.3 调和函数的曲线积分刻画</h4>
     <ol class="prob">
-      <li><span class="lab">86.</span>设 \(D\) 为平面区域，\(u(x,y)\in C^2(D)\)。证明：\(u(x,y)\) 是调和函数，即 \(u\) 满足 \(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}\equiv 0\) 的充要条件是：对 \(D\) 内任一圆周 \(L\)，且 \(L\) 所围圆属于 \(D\)，都有
+      <li><span class="lab">87.</span>设 \(D\) 为平面区域，\(u(x,y)\in C^2(D)\)。证明：\(u(x,y)\) 是调和函数，即 \(u\) 满足 \(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}\equiv 0\) 的充要条件是：对 \(D\) 内任一圆周 \(L\)，且 \(L\) 所围圆属于 \(D\)，都有
       \[\int_L\frac{\partial u}{\partial n}\,\mathrm{d}s=0.\]</li>
-      <li><span class="lab">87.</span>在上题的条件下，证明 \(u(x,y)\) 在 \(D\) 上是调和函数的充要条件为：\(\forall P_0(x_0,y_0)\in D\)，
+      <li><span class="lab">88.</span>在上题的条件下，证明 \(u(x,y)\) 在 \(D\) 上是调和函数的充要条件为：\(\forall P_0(x_0,y_0)\in D\)，
       \[u(x_0,y_0)=\frac{1}{2\pi}\int_0^{2\pi}u(x_0+r\cos\theta,\ y_0+r\sin\theta)\,\mathrm{d}\theta,\qquad 0&lt;r&lt;d=\rho(P_0,\partial D).\]</li>
     </ol>
 
     <h3 id="s7">7 曲面与曲面积分</h3>
     <h4 id="s7-1">7.1 曲面面积与球面坐标下的重积分</h4>
     <ol class="prob">
-      <li><span class="lab">88.</span>求球面 \(x^2+y^2+z^2=a^2\) 被柱面 \(x^2+y^2=ax\) 截下部分的面积.</li>
-      <li><span class="lab">89.</span>求 \(n-1\) 维单位球面 \(S^{n-1}(1)\) 的面积（\(n-1\) 维体积）.</li>
-      <li><span class="lab">90.</span>设 \(f(x)\in C[0,1]\)，证明：
+      <li><span class="lab">89.</span>求球面 \(x^2+y^2+z^2=a^2\) 被柱面 \(x^2+y^2=ax\) 截下部分的面积.</li>
+      <li><span class="lab">90.</span>求 \(n-1\) 维单位球面 \(S^{n-1}(1)\) 的面积（\(n-1\) 维体积）.</li>
+      <li><span class="lab">91.</span>设 \(f(x)\in C[0,1]\)，证明：
       (1) \[\int_0^{\pi/2}\!\int_0^{\pi/2}\sin\varphi\, f(\sin\theta\sin\varphi)\,\mathrm{d}\theta\,\mathrm{d}\varphi=\frac{\pi}{2}\int_0^{\pi/2}\sin\varphi\, f(\cos\varphi)\,\mathrm{d}\varphi;\]
       (2) 计算重积分 \[I=\iint_{0\le\theta,\varphi\le\pi/2}\sin\varphi\, e^{\sin\theta\sin\varphi}\,\mathrm{d}\theta\,\mathrm{d}\varphi.\]</li>
     </ol>
 
     <h4 id="s7-2">7.2 第一型曲面积分</h4>
     <ol class="prob">
-      <li><span class="lab">91.</span>计算第一型曲面积分
+      <li><span class="lab">92.</span>计算第一型曲面积分
       \[I=\iint_S (x+y+z)\,\mathrm{d}S,\qquad S:x^2+y^2+z^2=a^2,\quad z\ge 0.\]</li>
-      <li><span class="lab">92.</span>(1) 求积分
+      <li><span class="lab">93.</span>(1) 求积分
       \[I=\iint_{x^2+y^2+z^2=R^2}\frac{\mathrm{d}S}{\sqrt{x^2+y^2+(z-h)^2}}\qquad (h\ne R);\]
       (2) 求积分
       \[u(a,b,c)=\iint_{x^2+y^2+z^2=R^2}\frac{\mathrm{d}S}{\sqrt{(x-a)^2+(y-b)^2+(z-c)^2}}\qquad (a^2+b^2+c^2\ne R^2).\]</li>
@@ -612,63 +616,63 @@ I=\int_{0}^{1}\frac{x-1}{\ln x}\,\mathrm{d}x.
 
     <h4 id="s7-3">7.3 第二型曲面积分与 Gauß 公式</h4>
     <ol class="prob">
-      <li><span class="lab">93.</span>计算第二型曲面积分
+      <li><span class="lab">94.</span>计算第二型曲面积分
       \[I=\iint_{x^2+y^2+z^2=R^2}\frac{x\,\mathrm{d}y\,\mathrm{d}z+y\,\mathrm{d}z\,\mathrm{d}x+z\,\mathrm{d}x\,\mathrm{d}y}{\left(x^2+y^2+z^2\right)^{3/2}}.\]</li>
-      <li><span class="lab">94.</span>计算第一型曲面积分
+      <li><span class="lab">95.</span>计算第一型曲面积分
       \[I=\iint_S\frac{x\,\mathrm{d}y\,\mathrm{d}z+y\,\mathrm{d}z\,\mathrm{d}x+z\,\mathrm{d}x\,\mathrm{d}y}{\left(x^2+y^2+z^2\right)^{3/2}}.\]
       (1) \(S:x^2+y^2+z^2=\varepsilon^2\)；
       (2) \(S\) 是不含原点在其内部的光滑闭曲面；
       (3) \(S\) 是含原点在其内部的光滑闭曲面.</li>
-      <li><span class="lab">95.</span>计算曲面积分
+      <li><span class="lab">96.</span>计算曲面积分
       \[I=\iint_S x^2\,\mathrm{d}y\,\mathrm{d}z+y^2\,\mathrm{d}z\,\mathrm{d}x+z^2\,\mathrm{d}x\,\mathrm{d}y,\]
       其中 \(S\) 为锥面 \(x^2+y^2=z^2\)（\(0\le z\le h\)）所示那部分的外侧.</li>
-      <li><span class="lab">96.</span>求
+      <li><span class="lab">97.</span>求
       \[I=\iint_{\Sigma}4xz\,\mathrm{d}y\,\mathrm{d}z-2yz\,\mathrm{d}z\,\mathrm{d}x+\left(1-z^2\right)\mathrm{d}x\,\mathrm{d}y,\]
       其中 \(\Sigma\) 是曲线 \(z=e^y\)（\(0\le y\le a\)）绕 \(z\) 轴旋转生成的旋转面，取下侧.</li>
-      <li><span class="lab">97.</span>设 \(\vec{\Sigma}\) 为曲面 \(|x-y+z|+|y-z+x|+|z-x+y|=1\) 的外表面. 计算第二型曲面积分
+      <li><span class="lab">98.</span>设 \(\vec{\Sigma}\) 为曲面 \(|x-y+z|+|y-z+x|+|z-x+y|=1\) 的外表面. 计算第二型曲面积分
       \[\iint_{\vec{\Sigma}}(x+y-z)\,\mathrm{d}y\wedge\mathrm{d}z+\left[2y+\sin(z+x)\right]\mathrm{d}z\wedge\mathrm{d}x+\left(3z+e^{x+y}\right)\mathrm{d}x\wedge\mathrm{d}y.\]</li>
-      <li><span class="lab">98.</span>设 \(\vec{\Sigma}\) 为 \[1-\frac{z}{7}=\frac{(x-2)^2}{25}+\frac{(y-1)^2}{16}\quad (z\ge 0)\] 的上侧. 证明：第二型曲面积分
+      <li><span class="lab">99.</span>设 \(\vec{\Sigma}\) 为 \[1-\frac{z}{7}=\frac{(x-2)^2}{25}+\frac{(y-1)^2}{16}\quad (z\ge 0)\] 的上侧. 证明：第二型曲面积分
       \[\iint_{\vec{\Sigma}}\frac{x\,\mathrm{d}y\wedge\mathrm{d}z+y\,\mathrm{d}z\wedge\mathrm{d}x+z\,\mathrm{d}x\wedge\mathrm{d}y}{\sqrt{\left(x^2+y^2+z^2\right)^3}}=2\pi.\]</li>
-          <li><span class="lab">99.</span>求
+          <li><span class="lab">100.</span>求
       \[\iint_{\Sigma^{+}}\frac{x\,\mathrm{d}y\,\mathrm{d}z+z^{2}\,\mathrm{d}x\,\mathrm{d}y}{x^{2}+y^{2}+z^{2}},\]
       其中 \(\Sigma\) 是 \(x^{2}+y^{2}=R^{2}\) 及 \(z=R\) 与 \(z=-R\) 所围成的几何体表面.</li>
 </ol>
     <h4 id="s7-4">7.4 空间曲线积分与 Stokes 公式</h4>
     <ol class="prob">
-      <li><span class="lab">100.</span>求
+      <li><span class="lab">101.</span>求
       \[I=\oint_{C}(y^{2}-z^{2})\,\mathrm{d}x+(z^{2}-x^{2})\,\mathrm{d}y+(x^{2}-y^{2})\,\mathrm{d}z,\]
       其中 \(C\) 是立方体 \(\{0\le x\le a,\ 0\le y\le a,\ 0\le z\le a\}\) 的表面与平面 \(x+y+z=\frac{3}{2}a\) 的交线，取向从 \(z\) 轴正向看去是逆时针方向.</li>
-      <li><span class="lab">101.</span>计算
+      <li><span class="lab">102.</span>计算
       \[I=\oint_{C}(y^{2}+z^{2})\,\mathrm{d}x+(z^{2}+x^{2})\,\mathrm{d}y+(x^{2}+y^{2})\,\mathrm{d}z,\]
       其中 \(C\) 为 \(x^{2}+y^{2}+z^{2}=2Rx\) 与 \(x^{2}+y^{2}=2rx\) 的交线（\(0&lt;r&lt;R\)，\(z&gt;0\)），\(C\) 的定向使得 \(C\) 所包围的球面上较小区域保持在左边.</li>
     </ol>
 
     <h4 id="s7-5">7.5 场论恒等式：Green 公式与散度定理的推论</h4>
     <ol class="prob">
-      <li><span class="lab">102.</span>设 \(\boldsymbol{p}=(x,y,z)\)，\(p=\|\boldsymbol{p}\|\)，\(\boldsymbol{F}=\dfrac{\boldsymbol{p}}{p^{3}}\)，\(\Sigma\) 为 \(\mathbb{R}^{3}\) 中 \(C^{1}\) 正则（即具有处处非零的连续法向量场）的封闭曲面. 证明：
+      <li><span class="lab">103.</span>设 \(\boldsymbol{p}=(x,y,z)\)，\(p=\|\boldsymbol{p}\|\)，\(\boldsymbol{F}=\dfrac{\boldsymbol{p}}{p^{3}}\)，\(\Sigma\) 为 \(\mathbb{R}^{3}\) 中 \(C^{1}\) 正则（即具有处处非零的连续法向量场）的封闭曲面. 证明：
       \[\iint_{\Sigma}\frac{\cos(\boldsymbol{p},\boldsymbol{n}_{0})}{p^{2}}\,\mathrm{d}\sigma=\iint_{\Sigma}\vec F\cdot\boldsymbol{n}_{0}\,\mathrm{d}\sigma=\begin{cases}0, & \text{当原点在曲面 }\Sigma\text{ 的外部时},\\[0.2em]4\pi, & \text{当原点在曲面 }\Sigma\text{ 的内部时},\\[0.2em]2\pi, & \text{当原点在曲面 }\Sigma\text{ 上时},\end{cases}\]
       其中 \(\boldsymbol{n}_{0}\) 为方向朝外的连续单位法向量场，\(\vec\Sigma\) 为相应的定向曲面.</li>
-      <li><span class="lab">103.</span>设 \(\Sigma\) 为包围区域 \(V\) 的闭光滑曲面，\(F(x,y,z)\) 在区域 \(V\) 内直到边界 \(\Sigma\) 上有连续的一阶偏导数，\(G(x,y,z)\) 有连续的二阶偏导数，\(n\) 是 \(\Sigma\) 的外法线单位向量. 证明 Green 第一公式
+      <li><span class="lab">104.</span>设 \(\Sigma\) 为包围区域 \(V\) 的闭光滑曲面，\(F(x,y,z)\) 在区域 \(V\) 内直到边界 \(\Sigma\) 上有连续的一阶偏导数，\(G(x,y,z)\) 有连续的二阶偏导数，\(n\) 是 \(\Sigma\) 的外法线单位向量. 证明 Green 第一公式
       \[\iiint_{V}F\Delta G\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z=\iint_{\Sigma}F\frac{\partial G}{\partial n}\,\mathrm{d}S-\iiint_{V}\operatorname{grad}F\cdot\operatorname{grad}G\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z.\]</li>
-      <li><span class="lab">104.</span>设 \(\Sigma\) 为包围区域 \(V\) 的闭光滑曲面，\(u=u(x,y,z)\)，\(v=v(x,y,z)\)，在 \(V\) 内直到边界 \(\Sigma\) 上有连续的二阶偏导数. 试证
+      <li><span class="lab">105.</span>设 \(\Sigma\) 为包围区域 \(V\) 的闭光滑曲面，\(u=u(x,y,z)\)，\(v=v(x,y,z)\)，在 \(V\) 内直到边界 \(\Sigma\) 上有连续的二阶偏导数. 试证
       \[\iint_{\Sigma}(u\nabla v-v\nabla u)\cdot\vec n\,\mathrm{d}S=\iiint_{V}\bigl(u\nabla^{2}v-v\nabla^{2}u\bigr)\,\mathrm{d}V,\]
       其中 \(\vec n\) 为单位外法向量.</li>
     </ol>
 
     <h4 id="s7-6">7.6 球面平均、Poisson 公式与齐次函数</h4>
     <ol class="prob">
-      <li><span class="lab">105.</span>证明 Poisson 公式
+      <li><span class="lab">106.</span>证明 Poisson 公式
       \[I=\iint_{S}f(ax+by+cz)\,\mathrm{d}S=2\pi\int_{-1}^{1}f\Bigl(u\sqrt{a^{2}+b^{2}+c^{2}}\Bigr)\mathrm{d}u,\]
       其中 \(S\) 为球面，方程为 \[x^{2}+y^{2}+z^{2}=1.\]</li>
-      <li><span class="lab">106.</span>设 \(f(x)\) 连续，证明 Poisson 公式
+      <li><span class="lab">107.</span>设 \(f(x)\) 连续，证明 Poisson 公式
       \[\begin{aligned}&\int_{0}^{2\pi}\mathrm{d}\theta\int_{0}^{\pi}f(a\sin\varphi\cos\theta+b\sin\varphi\sin\theta+c\cos\varphi)\sin\varphi\,\mathrm{d}\varphi\\&\qquad=2\pi\int_{-1}^{1}f(kz)\,\mathrm{d}z,\qquad \bigl(k=\sqrt{a^{2}+b^{2}+c^{2}}\bigr).\end{aligned}\]</li>
-      <li><span class="lab">107.</span>设 \(f(x)\) 在 \(|x|\le\sqrt{a^{2}+b^{2}+c^{2}}\)（\(a^{2}+b^{2}+c^{2}\neq0\)）上连续. 证明：
+      <li><span class="lab">108.</span>设 \(f(x)\) 在 \(|x|\le\sqrt{a^{2}+b^{2}+c^{2}}\)（\(a^{2}+b^{2}+c^{2}\neq0\)）上连续. 证明：
       \[\iiint_{\Omega}f\left(\frac{ax+by+cz}{\sqrt{x^{2}+y^{2}+z^{2}}}\right)\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z=\frac{2\pi}{3}\int_{-1}^{1}f\Bigl(u\sqrt{a^{2}+b^{2}+c^{2}}\Bigr)\,\mathrm{d}u,\]
       其中 \(\Omega\) 为单位球体 \(x^{2}+y^{2}+z^{2}\le1\).</li>
-      <li><span class="lab">108.</span>设 \(f(t)\) 在 \(|t|\le1\) 内连续可导，\(f(-1)=f(1)=0\)，\(M=\max_{-1\le t\le1}\bigl\{|f'(t)|\bigr\}\)，\(S^{2}(1)\) 是中心在原点半径为 \(1\) 的球面. 证明：
+      <li><span class="lab">109.</span>设 \(f(t)\) 在 \(|t|\le1\) 内连续可导，\(f(-1)=f(1)=0\)，\(M=\max_{-1\le t\le1}\bigl\{|f'(t)|\bigr\}\)，\(S^{2}(1)\) 是中心在原点半径为 \(1\) 的球面. 证明：
       \[\left|\iint_{S^{2}(1)}f(mx+ny+pz)\,\mathrm{d}\sigma\right|\le2\pi M,\]
       其中 \(m^{2}+n^{2}+p^{2}=1\)，\(m,n,p\) 为常数.</li>
-      <li><span class="lab">109.</span>(i) 假设 \(\Omega\) 是以 \(z\) 轴作中轴的有界旋转体被 \(z=0\) 平面切下的上半部分，\(\Omega\) 的体积为 \(V\)，边界光滑或分片光滑（记为 \(S\)，\(S^{+}\) 表示外侧），试证：
+      <li><span class="lab">110.</span>(i) 假设 \(\Omega\) 是以 \(z\) 轴作中轴的有界旋转体被 \(z=0\) 平面切下的上半部分，\(\Omega\) 的体积为 \(V\)，边界光滑或分片光滑（记为 \(S\)，\(S^{+}\) 表示外侧），试证：
       \[V=\iint_{S^{+}}x^{2}yz^{2}\,\mathrm{d}y\,\mathrm{d}z-xy^{2}z^{2}\,\mathrm{d}z\,\mathrm{d}x+z(1+xyz)\,\mathrm{d}x\,\mathrm{d}y;\]
       (ii) 设 \(f(x,y,z)\) 为 \(n\)（\(n\ge1\)）次齐次函数：试证：若 \(f\) 有连续二阶偏导数，对任意球面 \(S\) 有
       \[\iint_{S}f(x,y,z)\,\mathrm{d}S=0,\]

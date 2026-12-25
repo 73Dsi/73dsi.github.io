@@ -25,9 +25,9 @@
 })();
 </script>
 <!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
-<link rel="stylesheet" href="../../assets/katex/katex.min.css">
-<script defer src="../../assets/katex/katex.min.js"></script>
-<script defer src="../../assets/katex/contrib/auto-render.min.js"
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
         <div class="controls">
           <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
             <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M19.07 4.93l-1.41 1.41"/></svg>
           </button>
         </div>
   </div>
@@ -89,11 +89,144 @@
 
 <h3 id="s2">2. 对称原理与单值性定理</h3>
 
+<div class="env thm" id="e9"><span class="env-name">定理2.1（对称原理）.</span> 设 \(D\) 是上半平面内的区域，\(\ell\subset\mathbb R\) 是 \(D\) 的边界上的开区间，\(D^*\) 是 \(D\) 关于实轴的对称区域。假设 \(D\cup\ell\cup D^*\) 是区域。若 \(f\) 在 \(D\) 内解析，在 \(D\cup\ell\) 上连续，且对任意 \(x\in\ell\) 都有 \(f(x)\in\mathbb R\)，则存在 \(f\) 在 \(D\cup\ell\cup D^*\) 上的解析延拓。</div>
+
+<div class="proof"><span class="env-name">证明.</span> 定义
+\[
+F(z)=
+\begin{cases}
+f(z),&amp;z\in D\cup\ell,\\[1mm]
+\overline{f(\bar z)},&amp;z\in D^*.
+\end{cases}
+\]
+当 \(x\in\ell\) 时，\(f(x)\in\mathbb R\)，故
+\[
+\overline{f(\bar x)}=\overline{f(x)}=f(x),
+\]
+所以 \(F\) 在 \(\ell\) 上定义相容，并且在 \(D\cup\ell\cup D^*\) 上连续。它在 \(D\) 和 \(D^*\) 内分别解析。对任一闭三角形 \(\Delta\subset D\cup\ell\cup D^*\)，若 \(\Delta\) 与 \(\ell\) 相交，沿 \(\ell\) 将 \(\Delta\) 分成位于上、下半平面的两部分；由 \(F\) 在 \(\ell\) 上的连续性，两部分在 \(\ell\) 上的积分相消。因此
+\[
+\int_{\partial\Delta}F(z)\,dz=0.
+\]
+由 Morera 定理，\(F\) 在 \(D\cup\ell\cup D^*\) 上解析。最后由解析函数的唯一性定理，延拓是唯一的。 <span class="qed">∎</span></div>
+
+<div class="env thm" id="e10"><span class="env-name">命题2.2.</span> 若 \(f\) 在 \(|z|&lt;1\) 内解析，在 \(|z|\le1\) 上连续，且在 \(|z|=1\) 上取实值，则 \(f\) 为常数。</div>
+
+<div class="proof"><span class="env-name">证明.</span> 令
+\[
+F(z)=
+\begin{cases}
+f(z),&amp;|z|\le1,\\[1mm]
+\overline{f(1/\bar z)},&amp;|z|&gt;1.
+\end{cases}
+\]
+不难验证 \(F\) 为有界整函数。由 Liouville 定理，\(F\) 为常数，从而 \(f\) 为常数。 <span class="qed">∎</span></div>
+
+<div class="env def" id="e11"><span class="env-name">定义2.3.</span> 设 \(\gamma:[0,1]\to\mathbb C\) 是连接 \(a=\gamma(0)\) 与 \(b=\gamma(1)\) 的道路。设 \(\{(f_t,D_t)\}\) 是一族解析元素，其中
+\[
+D_t=\{z\colon |z-\gamma(t)|&lt;R_t\},\qquad R_t&gt;0.
+\]
+若对每个 \(t_0\in[0,1]\)，存在 \(\delta&gt;0\)，使得当 \(t\in[0,1]\)、\(|t-t_0|&lt;\delta\) 时，
+\[
+\gamma(t)\in D_{t_0},\qquad
+f_t=f_{t_0}\quad\text{在 }D_t\cap D_{t_0}\text{ 上},
+\]
+则称其给出 \((f_0,D_0)\) <em>沿 \(\gamma\) 的解析延拓</em>，并称 \((f_0,D_0)\)、\((f_1,D_1)\) 分别为初始元素和终端元素。</div>
+
+<div class="env thm" id="e12"><span class="env-name">定理2.4.</span> 若 \(\{(f_t,D_t)\}\) 与 \(\{(g_t,\Omega_t)\}\) 都是同一解析元素沿 \(\gamma\) 的解析延拓，则在 \(D_1\cap\Omega_1\) 上有 \(f_1=g_1\)。</div>
+
+<div class="proof"><span class="env-name">证明.</span> 记 \(D_t=\{z:|z-\gamma(t)|&lt;R_t\}\)，\(\Omega_t=\{z:|z-\gamma(t)|&lt;S_t\}\)。限制到
+\[
+D_t\cap\Omega_t=\{z:|z-\gamma(t)|&lt;\min(R_t,S_t)\}
+\]
+上，仍用 \(f_t,g_t,D_t\) 表示。这样可设两族定义在同一族圆盘 \(D_t\) 上，且 \(f_0=g_0\)。令
+\[
+E=\{t\in[0,1]:f_t=g_t\ \text{在 }D_t\text{ 上}\}.
+\]
+只需证明 \(E\ne\varnothing\)，且既开又闭，那么 \(E=[0,1]\)。非空是显然的。
+<p>若 \(t_0\in E\)，取 \(\delta&gt;0\)，使得当 \(|t-t_0|&lt;\delta\) 时 \(\gamma(t)\in D_{t_0}\)，且在 \(D_t\cap D_{t_0}\) 上
+\[
+f_t=f_{t_0},\quad g_t=g_{t_0}.
+\]
+由于 \(f_{t_0}=g_{t_0}\) 于 \(D_{t_0}\)，故在 \(D_t\cap D_{t_0}\) 上 \(f_t=g_t\)。该交集是 \(D_t\) 的非空开子集，由解析函数的唯一性定理，\(f_t=g_t\) 于 \(D_t\)，即 \(t\in E\)。因此 \(E\) 为开集。</p>
+<p>若 \(t_0\in\overline E\)，取 \(t_n\in E\) 使 \(t_n\to t_0\)。对充分大的 \(n\)，有 \(\gamma(t_n)\in D_{t_0}\)，且在 \(D_{t_n}\cap D_{t_0}\) 上
+\[
+f_{t_n}=f_{t_0},\quad g_{t_n}=g_{t_0}.
+\]
+又因 \(t_n\in E\)，故在 \(D_{t_n}\) 上 \(f_{t_n}=g_{t_n}\)。于是在 \(D_{t_n}\cap D_{t_0}\) 上 \(f_{t_0}=g_{t_0}\)。该交集非空且开，故由唯一性定理，\(f_{t_0}=g_{t_0}\) 于 \(D_{t_0}\)，即 \(t_0\in E\)。因此 \(E\) 为闭集。 <span class="qed">∎</span></p></div>
+
+<div class="env thm" id="e13"><span class="env-name">定理2.5（单值性定理）.</span> 设 \(D\) 为单连通区域，\(a,b\in D\)，\((f,G)\) 是 \(a\) 处的解析元素，且 \(G\subset D\)。若 \((f,G)\) 可沿 \(D\) 内任一从 \(a\) 到 \(b\) 的道路解析延拓，则沿不同道路延拓到 \(b\) 所得的终端元素相同。若对每个 \(b\in D\) 上述结论都成立，则得到一个在 \(D\) 上单值的解析函数。</div>
+
+<div class="env thm" id="e14"><span class="env-name">引理2.6.</span> 设 \(\gamma:[0,1]\to\mathbb C\) 为连接 \(a,b\) 的道路，\(\{(f_t,D_t)\}\) 是沿 \(\gamma\) 的解析延拓，\(r(t)\) 为 \(f_t\) 在 \(\gamma(t)\) 处幂级数展开的收敛半径。则或者 \(r(t)\equiv+\infty\)，或者 \(r(t)\) 在 \([0,1]\) 上连续且有限。</div>
+
+<div class="proof"><span class="env-name">证明.</span> \(r(t)=+\infty\) 的情况平凡，以下设所有 \(r(t)&lt;+\infty\)。记 \(\tilde f_t\) 为 \(f_t\) 用其在 \(\gamma(t)\) 处的幂级数延拓到 \(B_t=B(\gamma(t),r(t))\) 后得到的函数。由于 \(f_t\) 在 \(D_t\) 上解析，\(D_t\subset B_t\)。
+<p>固定 \(t\in[0,1]\)，取 \(\delta&gt;0\)，使得当 \(|s-t|&lt;\delta\) 时
+\[
+|\gamma(s)-\gamma(t)|&lt;\frac{r(t)}3.
+\]
+由于 \(D_t\cap D_s\ne\varnothing\)，且 \(f_t,f_s\) 在其上相等，而 \(B_t\cap B_s\) 非空且为凸集，故由唯一性定理，在 \(B_t\cap B_s\) 上 \(\tilde f_t=\tilde f_s\)。记 \(d=|\gamma(s)-\gamma(t)|\)。在 \(\gamma(s)\) 处重新展开 \(\tilde f_t\) 的幂级数，该级数至少在 \(B(\gamma(s),r(t)-d)\) 内收敛，且与 \(\tilde f_s\) 在 \(\gamma(s)\) 处的幂级数相同，故
+\[
+r(s)\ge r(t)-d.
+\]
+若 \(r(s)\le r(t)\)，则
+\[
+|r(s)-r(t)|\le d.
+\]
+若 \(r(s)&gt;r(t)\)，则 \(d&lt;r(t)&lt;r(s)\)，从而 \(\gamma(t)\in B_s\)。同法在 \(\gamma(t)\) 处重新展开 \(\tilde f_s\) 的幂级数，得到 \(\tilde f_t\) 的幂级数至少在 \(B(\gamma(t),r(s)-d)\) 内收敛，故 \(r(t)\ge r(s)-d\)。</p>
+<p>综上所述，两种情形都有
+\[
+|r(s)-r(t)|\le|\gamma(s)-\gamma(t)|.
+\]
+令 \(s\to t\)，得 \(r(s)\to r(t)\)，故 \(r\) 连续。 <span class="qed">∎</span></p></div>
+
+<div class="env thm" id="e15"><span class="env-name">引理2.7.</span> 设 \(\gamma\) 为连接 \(a,b\) 的道路，\(\{(f_t,D_t)\}\) 是沿 \(\gamma\) 的解析延拓。则存在 \(\varepsilon&gt;0\)，使得若 \(\gamma'\) 是另一条连接 \(a,b\) 的道路，且
+\[
+|\gamma'(t)-\gamma(t)|&lt;\varepsilon,\qquad t\in[0,1],
+\]
+则初始元素可沿 \(\gamma'\) 解析延拓；并且若 \(\{(f_t',D_t')\}\) 是沿 \(\gamma'\) 的任一解析延拓，且其初始元素与 \((f_0,D_0)\) 相同，则在 \(D_1\cap D_1'\) 上 \(f_1=f_1'\)。</div>
+
+<div class="proof"><span class="env-name">证明.</span> 用前一引理的记号，不妨设 \(r(t)\) 有限，那么 \(r\) 连续且恒正，故可取 \(\varepsilon&gt;0\) 使对 \(t\in[0,1]\)，有 \(r(t)&gt;2\varepsilon\)。设 \(\gamma'\) 满足题设。定义
+\[
+E_t=
+\begin{cases}
+D_0,&amp;t=0,\\[1mm]
+B(\gamma'(t),r(t)-\varepsilon),&amp;0&lt;t&lt;1,\\[1mm]
+B_1,&amp;t=1,
+\end{cases}
+\qquad
+g_t=
+\begin{cases}
+f_0,&amp;t=0,\\[1mm]
+\tilde f_t|_{E_t},&amp;0&lt;t&lt;1,\\[1mm]
+\tilde f_1,&amp;t=1.
+\end{cases}
+\]
+\(0&lt;t&lt;1\) 时，由 \(|\gamma'(t)-\gamma(t)|&lt;\varepsilon\) 得 \(E_t\subset B_t\)，故 \(g_t\) 有定义且解析。下面验证局部相容性。
+<p>在 \(t_0=0\) 处，当 \(s\to0\) 时 \(\gamma'(s)\in D_0\)；对 \(z\in E_s\cap D_0\)，有 \(z\in B_s\cap D_0\)，故
+\[
+g_s(z)=\tilde f_s(z)=\tilde f_0(z)=f_0(z)=g_0(z).
+\]
+在 \(t_0=1\) 处同理。若 \(t_0\in(0,1)\)，当 \(s\) 充分接近 \(t_0\) 时 \(\gamma'(s)\in E_{t_0}\)，且由在 \(B_s\cap B_{t_0}\) 上 \(\tilde f_s=\tilde f_{t_0}\)，得在 \(E_s\cap E_{t_0}\) 上 \(g_s=g_{t_0}\)。因此 \(\{(g_t,E_t)\}\) 是沿 \(\gamma'\) 的解析延拓，其终端元素为 \((\tilde f_1,B_1)\)。</p>
+<p>由沿道路延拓的唯一性引理，任一以 \((f_0,D_0)\) 为初始元素的沿 \(\gamma'\) 的解析延拓，其终端在 \(D_1'\cap B_1\) 上与 \(\tilde f_1\) 相同；又 \(D_1\subset B_1\)，故在 \(D_1'\cap D_1\) 上 \(f_1'=f_1\)。 <span class="qed">∎</span></p></div>
+
+<div class="proof"><span class="env-name">单值性定理的证明.</span> 不妨设 \(G\) 为以 \(a\) 为心的小圆盘，并记 \((f_0,D_0)\) 为相应的初始元素。
+<p>设 \(\gamma_0,\gamma_1\) 是 \(D\) 内连接 \(a,b\) 的两条道路。因 \(D\) 单连通，存在道路同伦 \(H:[0,1]^2\to D\) 满足
+\[
+H(0,t)=\gamma_0(t),\quad H(1,t)=\gamma_1(t),\quad H(s,0)=a,\quad H(s,1)=b.
+\]
+记 \(\gamma_s(t)=H(s,t)\)。由假设，\((f_0,D_0)\) 可沿每个 \(\gamma_s\) 解析延拓。记沿 \(\gamma_s\) 延拓到 \(b\) 的终端元素为 \((g_s,E_s)\)，其中 \(E_s\) 为以 \(b\) 为心的最大收敛圆盘。由沿固定道路延拓的唯一性，\((g_s,E_s)\) 作为 \(b\) 处的元素是唯一确定的。令
+\[
+E=\{s\in[0,1]\colon g_s=g_0\ \text{在 }E_s\cap E_0\text{ 上}\}.
+\]
+则 \(0\in E\)。只需证明 \(E\) 在 \([0,1]\) 中既开又闭。</p>
+<p>任取 \(s_0\in E\)。对道路 \(\gamma_{s_0}\) 应用稳定性引理。由 \(H\) 在紧集 \([0,1]^2\) 上的一致连续性，当 \(s\) 充分接近 \(s_0\) 时，\(\gamma_s\) 与 \(\gamma_{s_0}\) 满足引理中的 \(\varepsilon\)-条件，于是在 \(E_s\cap E_{s_0}\) 上 \(g_s=g_{s_0}\)。
+又因 \(s_0\in E\)，有在 \(E_0\cap E_{s_0}\) 上 \(g_{s_0}=g_{0}\)，那么在 \(E_0\cap E_s\cap E_{s_0}\) 上 \(g_s=g_{0}\)。该交集是 \(b\) 的一个非空开邻域。由解析函数的唯一性定理，在 \(E_s\cap E_{0}\) 上 \(g_s=g_{s_0}\)。因此 \(E\) 为开集。</p>
+<p>设 \(s_0\in\bar{E}\)，取 \(s_n\in E\) 使 \(s_n\to s_0\)。由 \(H\) 的一致连续性，当 \(n\) 充分大时，\(\gamma_{s_n}\) 与 \(\gamma_{s_0}\) 满足稳定性引理的条件，故在 \(E_{s_n}\cap E_{s_0}\) 上 \(g_{s_n}=g_{s_0}\)。又 \(s_n\in E\)，即在 \(E_{s_n}\cap E_{0}\) 上 \(g_{s_n}=g_{0}\)。于是在 \(E_{s_0}\cap E_{s_n}\cap E_{0}\) 上 \(g_{s_0}=g_{0}\)。从而由唯一性定理，\(s_0\in E\)。故 \(E\) 为闭集。 <span class="qed">∎</span></p></div>
+
 </article>
 
 <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
 <nav class="chap-nav">
-  <a class="prev" href="ca-06.html">← 上一章：第六章 留数理论</a>
+  <a class="prev" href="ca-07.html">← 上一章：第七章 共形映射</a>
 </nav>
 <!-- ========== 改这里结束 ========== -->
 </main>
