@@ -68,3 +68,99 @@
     if (t.nodeValue.indexOf('。') !== -1) t.nodeValue = t.nodeValue.replace(/。/g, '．');
   });
 })();
+
+/* ============================================================
+   笔记目录体验（读 .note-layout > nav.toc 的页面才生效）：
+   - 宽屏（≥1360px）目录跟随滚动：滚过顶部后 fixed 钉在视口上沿，
+     滚回自然位置上方时解除；
+   - 滚动到哪一节，目录里对应条目加 .active 高亮；
+   - 窄屏（目录在正文上方）注入悬浮「↑ 目录」按钮，页顶自动隐藏，
+     点击平滑滚回目录。
+   ============================================================ */
+(function () {
+  var toc = document.querySelector('.note-layout > nav.toc');
+  if (!toc) return;
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var heads = links.map(function (a) {
+    try { return document.querySelector(a.getAttribute('href')); }
+    catch (e) { return null; }
+  }).filter(Boolean);
+  var wide = window.matchMedia('(min-width: 1360px)');
+  var stuck = false;
+  var natTop = 0;
+  var fab = document.createElement('button');
+  fab.type = 'button';
+  fab.className = 'toc-fab has-toc';
+  // 英文页面显示英文文案（CSS 按 lang 类切换）
+  fab.innerHTML = '<span data-lang="zh">↑ 目录</span><span data-lang="en">↑ Contents</span>';
+  document.body.appendChild(fab);
+  fab.addEventListener('click', function () {
+    toc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  function barGap() {
+    var bar = document.querySelector('.top-bar');
+    return bar ? bar.getBoundingClientRect().height : 0;
+  }
+  function unstick() {
+    stuck = false;
+    toc.style.position = '';
+    toc.style.top = '';
+    toc.style.left = '';
+    toc.style.right = '';
+    toc.style.width = '';
+    toc.style.maxHeight = '';
+    toc.style.overflow = '';
+    toc.style.zIndex = '';
+  }
+  function measure() {
+    natTop = toc.getBoundingClientRect().top + window.scrollY;
+  }
+  function onScroll() {
+    if (wide.matches) {
+      if (!stuck) {
+        var r = toc.getBoundingClientRect();
+        if (r.top <= barGap() && window.scrollY > 0) {
+          stuck = true;
+          // 顶栏是 sticky、z-index 更高：钉住时要让开它的高度，否则被遮住
+          var bar = document.querySelector('.top-bar');
+          var barH = bar ? bar.getBoundingClientRect().height : 0;
+          toc.style.position = 'fixed';
+          toc.style.top = Math.round(barH) + 10 + 'px';
+          toc.style.left = r.left + 'px';
+          toc.style.width = r.width + 'px';
+          toc.style.right = 'auto';
+          toc.style.maxHeight = 'calc(100vh - 60px)';
+          toc.style.overflow = 'auto';
+          toc.style.zIndex = '5';
+        }
+      } else if (natTop - window.scrollY >= barGap() + 10) {
+        unstick();
+      }
+    } else if (stuck) {
+      unstick();
+    }
+    var cur = null;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getBoundingClientRect().top <= 90) cur = heads[i];
+      else break;
+    }
+    links.forEach(function (a) {
+      a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur.id);
+    });
+    fab.classList.toggle('at-top', window.scrollY < 160);
+  }
+  var queued = false;
+  function tick() { queued = false; onScroll(); }
+  window.addEventListener('scroll', function () {
+    if (!queued) { queued = true; window.requestAnimationFrame(tick); }
+  }, { passive: true });
+  window.addEventListener('resize', function () {
+    // 宽度变化后 absolute 位置、阈值媒体查询都变了：先解除 fixed，
+    // 再按新布局重新测量；滚动位置仍越过顶部时 onScroll 会重新钉住
+    unstick();
+    measure();
+    onScroll();
+  });
+  measure();
+  onScroll();
+})();

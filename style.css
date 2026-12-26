@@ -518,10 +518,36 @@ blockquote.mumford .src { font-style: normal; text-align: right; }
 .toc li { margin: 0.3em 0; }
 .toc a { text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
+/* 滚动到哪一节，目录里对应条目高亮（main.js 加 .active） */
+.toc a.active { font-weight: 700; color: var(--accent); }
+/* 窄屏（目录在正文上方时）的悬浮「回目录」按钮，main.js 注入；
+   页面滚到顶部时自动隐藏 */
+.toc-fab {
+  display: none;
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 40;
+  padding: 0.45em 0.9em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9em;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+@media (max-width: 1359.98px) {
+  .toc-fab.has-toc { display: block; }
+  .toc-fab.has-toc.at-top { display: none; }
+}
 
-/* >=1024px：目录 absolute 挂在容器左侧留白，右缘与顶栏返回箭头左缘（容器内容左缘）对齐；
-   标题与正文占满容器整个内容宽 */
-@media (min-width: 1024px) {
+/* >=1360px：目录 absolute 挂在容器左侧留白，右缘与顶栏返回箭头左缘（容器内容左缘）对齐；
+   标题与正文占满容器整个内容宽。
+   阈值取 1360：再窄的话 calc(50vw - 516px) 只剩一二十像素，目录会被压成
+   一行一个汉字；1360 以下继续用正文上方的目录。 */
+@media (min-width: 1360px) {
   /* 目录 absolute 挂在左侧留白：top 30px = article.note-entry 的 padding-top，
      使目录首行与正文首行同线（正文首子元素 margin-top 已归零）；
      高度随条目自然向下延伸，不 sticky、不内部滚动 */

@@ -559,9 +559,13 @@
   var count = document.querySelector('.search-count');
   var empty = document.querySelector('.search-empty');
   var savedOpen = null;
-  // 搜索标准化：NFKC 统一全半角与 Unicode 罗马数字字符（Ⅰ→I、ⅱ→ii 等），
-  // 课程序号式的罗马数字（II、IV、I…）转阿拉伯；单字母只认 i/v/x，
-  // 避免把孤立的 c/d/m/l 误当罗马数字；最后忽略大小写与一切空白。
+  // 课程名搜索别名：用户输入只做 NFKC、大小写、空白标准化；课程名侧
+  // 为每种语言预生成两种归一形态：
+  //   sq(名)：保留原样（罗马数字原样保留）；
+  //   ar(名)：只把「课程序号位」的罗马数字（以空白分隔的整 token，
+  //   后可带 (H) 这类括号标记）转成阿拉伯数字——Complex、Basic、
+  //   Algebraic 这类单词末尾的字母因此不会被误转。
+  // Notes / 笔记 徽标不参与匹配（否则罗马数字会和徽标文字粘连）。
   var ROMAN = { i: 1, v: 5, x: 10, l: 50, c: 100, d: 500, m: 1000 };
   function romanToNum(s) {
     var total = 0;
@@ -573,27 +577,95 @@
     }
     return String(total);
   }
-  function norm(s) {
-    s = s.normalize('NFKC');
-    s = s.replace(/\b(?:[ivxlcdm]{2,}|[ivx])\b/gi, romanToNum);
-    return s.toLowerCase().replace(/\s+/g, '');
+  function sq(s) {
+    return s.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
   }
-  // 中英文名分别标准化、分别匹配：textContent 会把中英拼在一起
-  // （「表示论 IIRepresentation Theory II」），粘住的 II 没有词边界。
-  function normPair(el) {
-    var zh = '', en = '';
-    el.querySelectorAll('[data-lang="zh"]').forEach(function (n) { zh += n.textContent + ' '; });
-    el.querySelectorAll('[data-lang="en"]').forEach(function (n) { en += n.textContent + ' '; });
-    if (!zh && !en) { zh = el.textContent; en = el.textContent; }
-    return [norm(zh), norm(en)];
+  function toArabic(s) {
+    return sq(s.split(/\s+/).map(function (t) {
+      var m = t.match(/^(.*?)([（(][^）)]*[）)])?$/);
+      var core = m[1], tail = m[2] || '';
+      return /^[ivxlcdm]+$/i.test(core) ? romanToNum(core) + tail : t;
+    }).join(' '));
+  }
+  // 括号标记扫描用 indexOf 写，避免在脚本里出现反斜杠加括号的字面量
+  // （sync-chrome 的 KaTeX 需求检查会把它误判成公式定界符）。
+  function inParen(k, ch) {
+    var i = k.indexOf('(');
+    while (i !== -1) {
+      var j = k.indexOf(')', i);
+      if (j === -1) break;
+      var at = k.indexOf(ch, i);
+      if (at !== -1 && at < j) return true;
+      i = k.indexOf('(', j + 1);
+    }
+    return false;
+  }
+  // 中英文名分别收集（排除徽标 span），每种语言给两种别名形态
+  function nameAliases(el) {
+    var out = { zh: [], en: [] };
+    ['zh', 'en'].forEach(function (lang) {
+      var t = '';
+      el.querySelectorAll('[data-lang="' + lang + '"]').forEach(function (n) {
+        if (n.closest('.note-badge')) return;
+        t += n.textContent + ' ';
+      });
+      if (!t) {
+        var c = el.cloneNode(true);
+        c.querySelectorAll('.note-badge').forEach(function (b) { b.remove(); });
+        t = c.textContent;
+      }
+      var a = sq(t), b = toArabic(t);
+      out[lang] = a === b ? [a] : [a, b];
+    });
+    return out;
+  }
+  // 匹配时若查询以课程序号结尾（整 token 是罗马数字，或汉字后紧跟罗马数字，
+  // 如「Representation Theory I」「代数II」），要求别名里匹配处后面是
+  // 非字母数字边界，否则 I 会前缀命中 II、II 会命中 III；
+  // 「analysi」这类还没打完的单词不受影响。
+  function hasBoundaryTrigger(raw) {
+    var t = raw.split(/\s+/).pop() || '';
+    if (/^[ivxlcdm]+$/i.test(t)) return true;
+    return /[一-鿿]/.test(t) && /[ivxlcdm]$/i.test(t);
+  }
+  function containsB(alias, q, bnd) {
+    var i = alias.indexOf(q);
+    while (i !== -1) {
+      var e = i + q.length;
+      if (!bnd || e >= alias.length || !/[a-z0-9]/i.test(alias.charAt(e))) return true;
+      i = alias.indexOf(q, i + 1);
+    }
+    return false;
   }
   function apply() {
-    var q = norm(input.value.trim());
+    var raw = input.value.trim();
+    var q = sq(raw);
+    var bnd = hasBoundaryTrigger(raw);
     var cards = document.querySelectorAll('.course-list > li');
     var n = 0;
     cards.forEach(function (li) {
-      var names = normPair(li.querySelector('summary') || li);
-      var hit = !q || names[0].indexOf(q) !== -1 || names[1].indexOf(q) !== -1;
+      var names = nameAliases(li.querySelector('summary') || li);
+      // 单个拉丁字母视为标记查询（如 H = 荣誉课 (H)）：只匹配括号里的标记，
+      // 单个罗马数字字母再按其数值匹配一遍（查 I 命中序号 1 的课）；
+      // 不做整串子串匹配，否则 h 会命中 theory 里那个字母。
+      var marker = /^[a-z]$/.test(q);
+      var dig = marker ? ROMAN[q] : 0;
+      var hit = !q;
+      if (!hit && !marker) {
+        ['zh', 'en'].forEach(function (lang) {
+          names[lang].forEach(function (alias) {
+            if (containsB(alias, q, bnd)) hit = true;
+          });
+        });
+      }
+      if (!hit && marker) {
+        ['zh', 'en'].forEach(function (lang) {
+          names[lang].forEach(function (alias) {
+            if (dig && containsB(alias, String(dig), false)) hit = true;
+            if (inParen(alias, q)) hit = true;
+          });
+        });
+      }
       li.style.display = hit ? '' : 'none';
       if (hit) n++;
     });

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="lang-zh">
+<html lang="en" class="lang-en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,13 +26,14 @@
 </script>
 <script>
 (function () {
-  /* 语言初始化：沿用顶页的语言选择（默认中文） */
+  /* 语言初始化：沿用顶页的语言选择（默认英文，与主页 / 课程目录一致） */
   var d = document.documentElement;
   try {
-    if (localStorage.getItem('lang') === 'en') {
-      d.classList.remove('lang-zh');
-      d.classList.add('lang-en');
-    }
+    var l = localStorage.getItem('lang');
+    if (l !== 'zh' && l !== 'en') l = 'en';
+    d.classList.remove('lang-zh', 'lang-en');
+    d.classList.add('lang-' + l);
+    d.lang = l === 'zh' ? 'zh-CN' : 'en';
   } catch (e) {}
 })();
 </script>
@@ -43,6 +44,7 @@
   <div class="container top-bar-inner">
         <a class="back-link" href="../../notes.html">←
           <span data-lang="zh">返回笔记目录</span>
+          <span data-lang="en">Back to notes</span>
         </a>
         <div class="controls">
           <button id="lang-toggle" type="button" aria-label="Switch language / 切换语言">

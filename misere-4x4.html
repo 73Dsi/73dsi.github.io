@@ -706,11 +706,12 @@
     render();
 
     const seq = state.seq;
-    const difficulty = state.difficulty;
 
     state.timer = setTimeout(() => {
       state.timer = null;
       if (seq !== state.seq || state.phase !== "playing" || state.turn !== 1) return;
+      // 计算时才读最新难度：AI 思考期间切换难度，本回合立即生效
+      const difficulty = state.difficulty;
 
       let cell = -1;
       try {
@@ -728,7 +729,7 @@
       state.busy = false;
       if (cell >= 0 && state.board[cell] === null) makeMove(cell, "O");
       else render();
-    }, difficulty === "strong" ? 260 : 220);
+    }, state.difficulty === "strong" ? 260 : 220);
   }
 
   function onCellClick(cell) {
