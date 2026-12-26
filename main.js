@@ -26,7 +26,13 @@
 
   /* 页面加载时先同步一次标题（语言由 head 里的脚本决定） */
   applyTitle();
-  root.lang = currentLang() === 'zh' ? 'zh-CN' : 'en';
+  /* 固定单语的页面（无语言切换按钮）以 <html lang> 声明为准，不改写；
+     否则会把固定英文页的 lang="en" 改成 zh-CN。 */
+  if (document.getElementById('lang-toggle')) {
+    root.lang = currentLang() === 'zh' ? 'zh-CN' : 'en';
+  } else if (root.getAttribute('lang') !== 'en' && root.getAttribute('lang') !== 'zh-CN') {
+    root.lang = currentLang() === 'zh' ? 'zh-CN' : 'en';
+  }
 
   /* 语言切换按钮（笔记页固定单一语言，没有这个按钮，所以判空） */
   var langBtn = document.getElementById('lang-toggle');

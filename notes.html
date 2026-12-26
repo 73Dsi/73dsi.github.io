@@ -559,13 +559,41 @@
   var count = document.querySelector('.search-count');
   var empty = document.querySelector('.search-empty');
   var savedOpen = null;
+  // 搜索标准化：NFKC 统一全半角与 Unicode 罗马数字字符（Ⅰ→I、ⅱ→ii 等），
+  // 课程序号式的罗马数字（II、IV、I…）转阿拉伯；单字母只认 i/v/x，
+  // 避免把孤立的 c/d/m/l 误当罗马数字；最后忽略大小写与一切空白。
+  var ROMAN = { i: 1, v: 5, x: 10, l: 50, c: 100, d: 500, m: 1000 };
+  function romanToNum(s) {
+    var total = 0;
+    for (var i = 0; i < s.length; i++) {
+      var v = ROMAN[s[i].toLowerCase()];
+      var w = i + 1 < s.length ? ROMAN[s[i + 1].toLowerCase()] : 0;
+      if (i + 1 < s.length && w > v) total -= v;
+      else total += v;
+    }
+    return String(total);
+  }
+  function norm(s) {
+    s = s.normalize('NFKC');
+    s = s.replace(/\b(?:[ivxlcdm]{2,}|[ivx])\b/gi, romanToNum);
+    return s.toLowerCase().replace(/\s+/g, '');
+  }
+  // 中英文名分别标准化、分别匹配：textContent 会把中英拼在一起
+  // （「表示论 IIRepresentation Theory II」），粘住的 II 没有词边界。
+  function normPair(el) {
+    var zh = '', en = '';
+    el.querySelectorAll('[data-lang="zh"]').forEach(function (n) { zh += n.textContent + ' '; });
+    el.querySelectorAll('[data-lang="en"]').forEach(function (n) { en += n.textContent + ' '; });
+    if (!zh && !en) { zh = el.textContent; en = el.textContent; }
+    return [norm(zh), norm(en)];
+  }
   function apply() {
-    var q = input.value.trim().toLowerCase();
+    var q = norm(input.value.trim());
     var cards = document.querySelectorAll('.course-list > li');
     var n = 0;
     cards.forEach(function (li) {
-      var name = (li.querySelector('summary') || li).textContent.toLowerCase();
-      var hit = !q || name.indexOf(q) !== -1;
+      var names = normPair(li.querySelector('summary') || li);
+      var hit = !q || names[0].indexOf(q) !== -1 || names[1].indexOf(q) !== -1;
       li.style.display = hit ? '' : 'none';
       if (hit) n++;
     });
