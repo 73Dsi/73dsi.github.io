@@ -83,9 +83,9 @@
     <div class="env def" id="e1"><span class="env-name">定义1.1.</span>
       \(d\colon E\times E\to \mathbb{R}\) 称为 \(E\) 上的<em>距离</em>或<em>度量</em>，若其满足
       <ul>
-        <li><strong>（正定性）</strong>对任意 \(x,y\in E\)，\(d(x,y)\ge 0\)，且 \(d(x,y)=0\iff x=y\)；</li>
-        <li><strong>（对称性）</strong>对任意 \(x,y\in E\)，\(d(x,y)=d(y,x)\)；</li>
-        <li><strong>（三角不等式）</strong>对任意 \(x,y,z\in E\)，\(d(x,z)\le d(x,y)+d(y,z)\)．</li>
+        <li><em>（正定性）</em>对任意 \(x,y\in E\)，\(d(x,y)\ge 0\)，且 \(d(x,y)=0\iff x=y\)；</li>
+        <li><em>（对称性）</em>对任意 \(x,y\in E\)，\(d(x,y)=d(y,x)\)；</li>
+        <li><em>（三角不等式）</em>对任意 \(x,y,z\in E\)，\(d(x,z)\le d(x,y)+d(y,z)\)．</li>
       </ul>
       此时称 \((E,d)\) 为一个<em>度量空间</em>．</div>
 
@@ -203,7 +203,7 @@
       \[
       \langle x,y\rangle_{\boldsymbol{M}}=x^{\mathrm{T}}\boldsymbol{M}y.
       \]
-      取 \(\boldsymbol{M}=\boldsymbol{I}\)，得到 <em>Euclid 内积</em>
+      取 \(\boldsymbol{M}=\boldsymbol{I}\)，得到 <strong>Euclid 内积</strong>
       \[
       \langle x,y\rangle=\sum_{i=1}^nx_iy_i.
       \]</div>
@@ -268,7 +268,7 @@
       \(n\ge 2\) 与 \(n=1\) 时的本质区别：有无穷多个方向．距离不断减少为零，但方向可以任意变化．</div>
 
     <div class="env rem" id="e38"><span class="env-name">注记4.8.</span>
-      对矩阵空间 \(\mathrm{M}_n(\mathbb{R})\simeq\mathbb{R}^{n^2}\)，可以定义<em>矩阵范数</em>
+      对矩阵空间 \(\mathrm{M}_n(\mathbb{R})\simeq\mathbb{R}^{n^2}\)，可以定义<strong>矩阵范数</strong>
       \[
       \lVert \boldsymbol{A}\rVert_*=\sup_{x\ne 0}\frac{\lVert \boldsymbol{A}x\rVert}{\lVert x\rVert}=\sup_{\lVert x\rVert= 1}{\lVert \boldsymbol{A}x\rVert}
       \]
@@ -340,7 +340,7 @@
       \(F\subseteq \mathbb{R}^n\) 是闭集当且仅当 \(F\) 中任意收敛序列的极限属于 \(F\)．</div>
 
     <div class="env thm" id="e52"><span class="env-name">例4.22.</span>
-      <em>闭球</em> \(\bar B(x,r)=\{y\in\mathbb{R}^n\mid d(x,y)\le r\}\) 是闭集．</div>
+      <strong>闭球</strong> \(\bar B(x,r)=\{y\in\mathbb{R}^n\mid d(x,y)\le r\}\) 是闭集．</div>
 
     <div class="proof">
       <span class="env-name">证明.</span> 任取序列 \((x^k)\subseteq \bar B(x,r)\)，且 \(x^k\to b\in\mathbb{R}^n\)．条件给出
@@ -350,7 +350,7 @@
     <div class="env rem" id="e53"><span class="env-name">注记4.23.</span>
       前面所述复杂的集合 \(V\) 之所以是开集，是因为明显地，其补集 \(V^c\) 中任意收敛序列的极限都在 \(V^c\) 中．</div>
 
-    <div class="env thm" id="e54"><span class="env-name">定理4.24（闭集套原理）.</span> 设 \(F_k\) 是 \(\mathbb{R}^n\) 中的非空<em>闭集套</em>，即 \(F_k\ne\varnothing\) 闭，且对任意 \(k\) 有 \(F_{k+1}\subseteq F_k\)，并满足
+    <div class="env thm" id="e54"><span class="env-name">定理4.24（闭集套原理）.</span> 设 \(F_k\) 是 \(\mathbb{R}^n\) 中的非空<strong>闭集套</strong>，即 \(F_k\ne\varnothing\) 闭，且对任意 \(k\) 有 \(F_{k+1}\subseteq F_k\)，并满足
       \[\lim_{k\to\infty}\operatorname{diam}(F_k)=0.\]
       则存在 \(a\in\mathbb{R}^n\)，使得 \(\cap^{\infty} F_k=\{a\}\)．</div>
 

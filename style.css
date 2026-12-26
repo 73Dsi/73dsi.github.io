@@ -530,7 +530,7 @@ blockquote.mumford .src { font-style: normal; text-align: right; }
   z-index: 40;
   padding: 0.45em 0.9em;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--bg);
   color: var(--text);
   font: inherit;

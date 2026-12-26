@@ -82,7 +82,7 @@
   <p>Throughout, \(G\) is a finite group and \(F\) is a field.</p>
 
   <div class="env def" id="e1"><span class="env-name">1.1. Definition (Representation).</span>
-    A <strong>representation</strong> of \(G\) is a pair \((\rho,V)\) where
+    A <em>representation</em> of \(G\) is a pair \((\rho,V)\) where
     <ul>
       <li>\(V\) is a vector space over \(F\) (finite-dimensional, unless stated otherwise);</li>
       <li>\(\rho \colon G \to \mathrm{GL}(V)\) is a homomorphism of groups.</li>
@@ -98,7 +98,7 @@
       f(gv) = g\,f(v) \qquad \text{for all } g \in G,\ v \in V_1 .
     \]
     The set of such morphisms is written \(\operatorname{Hom}_G(V_1,V_2)\). The map \(f\) is an
-    <strong>isomorphism</strong> if it is moreover bijective.
+    <em>isomorphism</em> if it is moreover bijective.
   </div>
 
   <div class="env def" id="e3"><span class="env-name">1.3. Definition (Matrix form).</span>
@@ -140,7 +140,7 @@
               = \bigl\{\xi_m \colon G \to \mathbb{C}^{\times},\ 1 \mapsto \zeta_n^{m}\bigr\}_{0 \le m \le n-1}
               \simeq G ,
             \]
-            where \(\zeta_n\) is a fixed <em>primitive</em> \(n\)-th root of unity.
+            where \(\zeta_n\) is a fixed <strong>primitive</strong> \(n\)-th root of unity.
           </li>
           <li>\(G = G_1 \times G_2\) with \(G_1, G_2\) finite abelian (iterate the previous item):
             \[
@@ -227,14 +227,14 @@
   <div class="env def" id="e11"><span class="env-name">1.11. Definition.</span>
     Let \(V \in \mathrm{Rep}(G)\).
     <ul>
-      <li>A <strong>subrepresentation</strong> is a subspace \(W \subseteq V\) with
+      <li>A <em>subrepresentation</em> is a subspace \(W \subseteq V\) with
         \(g(W) \subseteq W\) for all \(g \in G\); equivalently \(W\) is a sub
         \(F[G]\)-module.
       </li>
-      <li>The <strong>quotient representation</strong> corresponds to the quotient
+      <li>The <em>quotient representation</em> corresponds to the quotient
         \(F[G]\)-module.
       </li>
-      <li>\(V\) is <strong>irreducible</strong> (written \(V \in \mathrm{Irr}(G)\)) if \(V \neq 0\) and
+      <li>\(V\) is <em>irreducible</em> (written \(V \in \mathrm{Irr}(G)\)) if \(V \neq 0\) and
         the only subrepresentations are \(0\) and \(V\); equivalently \(V\) is a
         simple module.
       </li>
@@ -351,14 +351,14 @@
   <div class="env def" id="e20"><span class="env-name">1.20. Definition (Basic constructions).</span>
     Let \(V, W \in \mathrm{Rep}(G)\).
     <ul>
-      <li><strong>Direct sum</strong> \(V \oplus W\): \(g(v + w) = gv + gw\), i.e.
+      <li><em>Direct sum</em> \(V \oplus W\): \(g(v + w) = gv + gw\), i.e.
         \[
           \rho_{V\oplus W}(g)
           = \begin{pmatrix} \rho_V(g) & 0 \\ 0 & \rho_W(g)\end{pmatrix},
           \qquad \dim(V\oplus W) = \dim V + \dim W .
         \]
       </li>
-      <li><strong>Tensor product</strong> \(V \otimes W\): \(g(v \otimes w) = gv \otimes gw\),
+      <li><em>Tensor product</em> \(V \otimes W\): \(g(v \otimes w) = gv \otimes gw\),
         i.e.
         \[
           \rho_{V\otimes W}(g) = \rho_V(g) \otimes \rho_W(g),
@@ -368,7 +368,7 @@
         (\(\xi_m \colon 1 \mapsto \zeta_n^{m}\)) multiply by
         \(\xi_a \otimes \xi_b = \xi_{a+b}\).
       </li>
-      <li><strong>Dual</strong> \(V^{*}\): for \(f \in V^{*}\) and \(v \in V\),
+      <li><em>Dual</em> \(V^{*}\): for \(f \in V^{*}\) and \(v \in V\),
         \[
           (g\cdot f)(v) = f(g^{-1}v),
           \qquad
@@ -376,7 +376,7 @@
         \]
         For \(G = \mathbb{Z}/n\mathbb{Z}\): \((\xi_a)^{*} = \xi_{-a}\).
       </li>
-      <li><strong>\(\operatorname{Hom}\)-space</strong>: \(\operatorname{Hom}(V,W) = V^{*} \otimes W\) with
+      <li><em>\(\operatorname{Hom}\)-space</em>: \(\operatorname{Hom}(V,W) = V^{*} \otimes W\) with
         \[
           (g\cdot f)(v) = g\bigl(f(g^{-1}v)\bigr).
         \]
@@ -426,7 +426,7 @@
    <span class="qed">∎</span></div>
 
   <div class="env def" id="e24"><span class="env-name">2.4. Definition.</span>
-    Let \(V \in \mathrm{Rep}(G)\). The <strong>character</strong> of \(V\) is
+    Let \(V \in \mathrm{Rep}(G)\). The <em>character</em> of \(V\) is
     \[
       \chi_V \colon G \to \mathbb{C}, \qquad g \mapsto \operatorname{tr}\bigl(\rho(g)\bigr).
     \]
@@ -444,7 +444,7 @@
   </div>
 
   <div class="env def" id="e26"><span class="env-name">2.6. Definition.</span>
-    A <strong>class function</strong> is a function \(f \colon G \to \mathbb{C}\) such that
+    A <em>class function</em> is a function \(f \colon G \to \mathbb{C}\) such that
     \[
       f(ghg^{-1}) = f(h) \qquad (g,h \in G).
     \]
@@ -545,8 +545,8 @@
       = \frac{1}{|G|}\sum_{g\in G} \chi_{\operatorname{Hom}(W,V)}(g) . \tag{$*$}
     \]
     It remains to evaluate \(\frac{1}{|G|}\sum_{g\in G}\chi_H(g)\) for the module
-    \(H := \operatorname{Hom}(W,V)\); <em>the averaging operator has to be applied to \(H\), not to
-    \(V\).</em> Consider
+    \(H := \operatorname{Hom}(W,V)\); <strong>the averaging operator has to be applied to \(H\), not to
+    \(V\).</strong> Consider
     \[
       P = \frac{1}{|G|}\sum_{g\in G}\rho_H(g) \colon H \longrightarrow H^{G}
       = \operatorname{Hom}_G(W,V).
@@ -930,7 +930,7 @@
       = \frac{1}{\dim V}\sum_{g\in G} f(g)\,\chi_V(g)
       = \frac{|G|}{\dim V}\,\langle f,\overline\chi_V\rangle .
     \]
-    The assignment \(f \mapsto\) (that scalar) is <em>not</em> a ring homomorphism; it is
+    The assignment \(f \mapsto\) (that scalar) is <strong>not</strong> a ring homomorphism; it is
     the value at \(e_f\) of the central character attached to \(V\).
 
 </p>  <div class="env thm" id="e45"><span class="env-name">4.1. Theorem.</span>
@@ -1062,7 +1062,7 @@
         \(\sigma(\chi(C))\) is again a sum of \(n\) roots of unity, so
         \(|\sigma(x)| \le 1\); and \(|\sigma(x)| = 1\) would force
         \(|\chi(C)| = n\), which is excluded. Hence \(|\sigma(x)| &lt; 1\) for
-        <em>every</em> \(\sigma\), and therefore
+        <strong>every</strong> \(\sigma\), and therefore
         \[
           \bigl|N_{\mathbb{Q}(\zeta_{|G|})/\mathbb{Q}}(x)\bigr|
           = \prod_{\sigma}|\sigma(x)| &lt; 1 ,
@@ -1094,7 +1094,7 @@
     <p><strong>Step II.</strong> There exists a conjugacy class \(C \neq \{1\}\) with
       \(|C| = p^{m}\). Indeed, each \(|C|\) divides \(|G| = p^{a}q^{b}\), so either
       \(q \nmid |C|\) — and then \(|C| = p^{m}\) — or \(q \mid |C|\). If the second
-      alternative held for <em>every</em> nontrivial class, the class equation
+      alternative held for <strong>every</strong> nontrivial class, the class equation
       \(|G| = 1 + \sum_{C \neq \{1\}}|C|\) would give \(q \mid |G| - 1\), contradicting
       \(q \mid |G|\).
 </p>    <p><strong>Step III.</strong> There exists an irreducible character \(\chi \neq \mathbf{1}\) with
@@ -1136,7 +1136,7 @@
       \operatorname{Ind}_H^G W := \mathbb{C}[G]\otimes_{\mathbb{C}[H]} W
     \]
     with the left \(\mathbb{C}[G]\)-module structure on the first factor; this is the
-    <strong>induced representation</strong>. Equivalently
+    <em>induced representation</em>. Equivalently
     \[
       \mathbb{C}[G]\otimes_{\mathbb{C}[H]} W
       \;\simeq\; \operatorname{Hom}_{\mathbb{C}[H]}\bigl(\mathbb{C}[G], W\bigr)
@@ -1535,7 +1535,7 @@
   </div>
 
   <div class="env def" id="e74"><span class="env-name">6.5. Definition (Supersolvable).</span>
-    \(G\) is <strong>supersolvable</strong> if there is a chain
+    \(G\) is <em>supersolvable</em> if there is a chain
     \[
       \{1\} = G_0 \trianglelefteq G_1 \trianglelefteq \cdots \trianglelefteq G_n = G
       \qquad\text{such that}\qquad G_i \trianglelefteq G
@@ -1566,7 +1566,7 @@
    <span class="qed">∎</span></div>
 
   <div class="env def" id="e78"><span class="env-name">6.9. Definition (Monomial).</span>
-    \(G\) is <strong>monomial</strong> if every irreducible representation is induced from a
+    \(G\) is <em>monomial</em> if every irreducible representation is induced from a
     \(1\)-dimensional representation of a subgroup.
   </div>
 
@@ -1846,7 +1846,7 @@
   </div>
 
   <div class="env def" id="e95"><span class="env-name">8.8. Definition (Projective envelope).</span>
-    Let \(V \in \mathrm{Irr}_F(G)\). Its <strong>projective envelope</strong> is the unique projective
+    Let \(V \in \mathrm{Irr}_F(G)\). Its <em>projective envelope</em> is the unique projective
     indecomposable \(F[G]\)-module whose unique irreducible quotient is isomorphic to
     \(V\); it is denoted \(P(V)\) (it is a direct summand of the free module \(F[G]\)).
   </div>
@@ -2228,7 +2228,7 @@
     \]
     be the Teichmüller lift: the unique character of \(\mu_{m'}(k)\) whose values are
     the roots of unity of order prime to \(p\) in \(\mathbb{C}\) (it is inverse to reduction
-    modulo \(p\) on the \(p'\)-th roots of unity). The <strong>Brauer character</strong> of \(V\) is
+    modulo \(p\) on the \(p'\)-th roots of unity). The <em>Brauer character</em> of \(V\) is
     \[
       \varphi_V(g) = \widehat{\lambda_1} + \cdots + \widehat{\lambda_n} \in \mathbb{C} ,
       \qquad\text{and } \varphi_V(g) := 0 \text{ for } g \in G_{\mathrm{sing}} .

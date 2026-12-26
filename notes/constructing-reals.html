@@ -76,7 +76,7 @@
 <main class="container note-body">
   <article class="note-entry" id="reals">
 
-    <p class="centered"><em>本题的目标是利用Cantor的基本列方法，从有理数 \(\mathbb{Q}\) 构造实数 \(\mathbb{R}\)。</em></p>
+    <p class="centered"><strong>本题的目标是利用Cantor的基本列方法，从有理数 \(\mathbb{Q}\) 构造实数 \(\mathbb{R}\)。</strong></p>
 
     <p>定义 \(\mathbb{Q}^\mathbb{N}\) 为所有有理数列构成的集合。设
     \[\mathcal R:=\{r\in\mathbb{Q}^\mathbb{N}\mid \text{\(r\) 是Cauchy序列}\},\quad \mathfrak{c}_0:=\{r\in\mathbb{Q}^\mathbb{N}\mid \text{\(r\) 是收敛到0的序列}\}.\]
@@ -90,20 +90,20 @@
       <li><span class="lab">A5.</span>叙述环的<strong>子环</strong>的定义，并验证 \(\mathcal R\) 是 \(\mathbb{Q}^\mathbb{N}\) 的子环。<span class="hint">（提示：只需验证封闭性。）</span></li>
       <li><span class="lab">A6.</span>叙述交换环 \(\mathcal R\) 的<strong>理想</strong>的定义，并说明 \(\{\boldsymbol{0}\}\) 和 \(\mathcal R\) 都是 \(\mathcal R\) 的理想。</li>
       <li><span class="lab">A7.</span>证明 \(\mathfrak{c}_0\) 是 \(\mathcal R\) 的<strong>非零真理想</strong>，即 \(\mathfrak{c}_0\) 是 \(\mathcal R\) 的理想，且 \(\{\boldsymbol{0}\}\subsetneq\mathfrak{c}_0\subsetneq\mathcal R\)。</li>
-      <li><span class="lab">A8.</span>叙述<strong>域</strong>的定义，并证明域 \(F\) 的所有非零理想都是 \(F\) 自身。进而推出 \(\mathcal R\)<em>不是</em>域。</li>
+      <li><span class="lab">A8.</span>叙述<strong>域</strong>的定义，并证明域 \(F\) 的所有非零理想都是 \(F\) 自身。进而推出 \(\mathcal R\)<strong>不是</strong>域。</li>
     </ol>
 
-    <p>数学分析I告诉我们 \(\mathbb{Q}\) 中任何Cauchy列 \(r\in\mathcal R\) 将会收敛到一个实数，于是我们就能将有理数列与我们想构造的实数对应起来。自然的想法是直接将 \(\mathbb{R}\) 等同于 \(\mathcal R\)，但遗憾的是 \(\mathcal R\) 不是域，因此 \(\mathcal R\not\simeq\mathbb{R}\)。问题出在上面的对应不是双射：会有很多不同序列收敛到同一个实数！所以我们想把这些序列<em>等同</em>起来，或者放进同一个等价类。这就自然想到构造<strong>商环</strong>\(R:=\mathcal R/\mathfrak{c}_0\)，行将证明 \(R\) 就可以被视为实数域 \(\mathbb{R}\)。</p>
+    <p>数学分析I告诉我们 \(\mathbb{Q}\) 中任何Cauchy列 \(r\in\mathcal R\) 将会收敛到一个实数，于是我们就能将有理数列与我们想构造的实数对应起来。自然的想法是直接将 \(\mathbb{R}\) 等同于 \(\mathcal R\)，但遗憾的是 \(\mathcal R\) 不是域，因此 \(\mathcal R\not\simeq\mathbb{R}\)。问题出在上面的对应不是双射：会有很多不同序列收敛到同一个实数！所以我们想把这些序列<strong>等同</strong>起来，或者放进同一个等价类。这就自然想到构造<strong>商环</strong>\(R:=\mathcal R/\mathfrak{c}_0\)，行将证明 \(R\) 就可以被视为实数域 \(\mathbb{R}\)。</p>
 
     <p>或许你不记得商环是什么了，我们回忆一下。如果你熟悉，可以跳过这组题。</p>
 
     <ol class="prob" id="gB">
-      <li><span class="lab">B1.</span>叙述<em>集合</em>\(A\) 关于等价关系 \(\sim\) 的<strong>商集</strong>的定义。这是我们的出发点。</li>
-      <li><span class="lab">B2.</span>设 \(p\geqslant 2\)。回忆商环的实例 \[\mathbb Z/p\mathbb Z=\{[0],[1],\ldots,[p-1]\}.\] 证明 \(p\mathbb Z\) 是环 \(\mathbb Z\) 的理想。验证两个整数 \(a,b\in\mathbb Z\) 在 \(\mathbb Z/p\mathbb Z\) 的同一个元素中，当且仅当 \(a-b\in p\mathbb Z\)。定义 \(\mathbb Z\) 上的关系 \(a\sim b:\iff a-b\in p\mathbb Z\)，验证它是等价关系，且作为<em>集合</em>，\(\mathbb Z/\sim=\mathbb Z/p\mathbb Z\)。写出 \(\mathbb Z/p\mathbb Z\) 作为<em>环</em>的加法与乘法。</li>
-      <li><span class="lab">B3.</span>现在我们有一个<em>交换环</em>\(A\)，子集 \(I\subseteq A\)。我们想定义某种商环 \(A/I\)。仿照 \(\mathbb Z/p\mathbb Z\) 的例子，定义关系 \(a\sim b:\iff a-b\in I\)，验证关系是等价关系当且仅当 \(I\) 是 \(A\) 的<em>加法子群</em>。所以当 \(I\) 是一个加法子群时，可以定义商集的结构。</li>
-      <li><span class="lab">B4.</span>现在设 \(I\subseteq A\) 是加法子群，根据B3我们得到一个<em>商集</em>\(A/I\)，但我们还希望在上面定义环的运算。仿照 \(\mathbb Z/p\mathbb Z\) 的例子，定义运算
+      <li><span class="lab">B1.</span>叙述<strong>集合</strong>\(A\) 关于等价关系 \(\sim\) 的<strong>商集</strong>的定义。这是我们的出发点。</li>
+      <li><span class="lab">B2.</span>设 \(p\geqslant 2\)。回忆商环的实例 \[\mathbb Z/p\mathbb Z=\{[0],[1],\ldots,[p-1]\}.\] 证明 \(p\mathbb Z\) 是环 \(\mathbb Z\) 的理想。验证两个整数 \(a,b\in\mathbb Z\) 在 \(\mathbb Z/p\mathbb Z\) 的同一个元素中，当且仅当 \(a-b\in p\mathbb Z\)。定义 \(\mathbb Z\) 上的关系 \(a\sim b:\iff a-b\in p\mathbb Z\)，验证它是等价关系，且作为<strong>集合</strong>，\(\mathbb Z/\sim=\mathbb Z/p\mathbb Z\)。写出 \(\mathbb Z/p\mathbb Z\) 作为<strong>环</strong>的加法与乘法。</li>
+      <li><span class="lab">B3.</span>现在我们有一个<strong>交换环</strong>\(A\)，子集 \(I\subseteq A\)。我们想定义某种商环 \(A/I\)。仿照 \(\mathbb Z/p\mathbb Z\) 的例子，定义关系 \(a\sim b:\iff a-b\in I\)，验证关系是等价关系当且仅当 \(I\) 是 \(A\) 的<strong>加法子群</strong>。所以当 \(I\) 是一个加法子群时，可以定义商集的结构。</li>
+      <li><span class="lab">B4.</span>现在设 \(I\subseteq A\) 是加法子群，根据B3我们得到一个<strong>商集</strong>\(A/I\)，但我们还希望在上面定义环的运算。仿照 \(\mathbb Z/p\mathbb Z\) 的例子，定义运算
       \[(a+I)+(b+I)=(a+b)+I,\quad (a+I)\cdot (b+I)=ab+I.\]
-      验证运算<strong>良好定义</strong>，即与等价类代表元的选取无关当且仅当 \(I\) 是 \(A\) 的<em>理想</em>。</li>
+      验证运算<strong>良好定义</strong>，即与等价类代表元的选取无关当且仅当 \(I\) 是 \(A\) 的<strong>理想</strong>。</li>
       <li><span class="lab">B5.</span>我们来看一个例子。设 \(I=(x-1)\subseteq\mathbb{Q}[x]\) 是由 \(x-1\) 生成的理想。证明商环 \(\mathbb{Q}[x]/I\) 中的元素与有理数一一对应。<span class="hint">（提示：用带余除法找到等价类的代表元。实际上 \(\mathbb{Q}[x]/I\simeq \mathbb{Q}\) 是同构。值得思考的问题是：\(\mathbb{Q}[x]/(x^2-2)\) 是什么？）</span></li>
     </ol>
 
@@ -128,8 +128,8 @@
     <span class="hint">（可以把 \(\mathcal P\) 当成某种“正实数集”，但这只提供直观与证明思路，不能直接使用。）</span></p>
 
     <ol class="prob" id="gD">
-      <li><span class="lab">D1.</span>说明上面定义的正序列和各项为正数的序列并<em>不等价</em>。</li>
-      <li><span class="lab">D2.</span>验证对任意 \(r,s\in\mathcal P\)，成立 \(r+s\in\mathcal P\) 与 \(rs\in\mathcal P\)，但 \(\mathcal P\)<em>不是</em>\(\mathcal R\) 的子环。</li>
+      <li><span class="lab">D1.</span>说明上面定义的正序列和各项为正数的序列并<strong>不等价</strong>。</li>
+      <li><span class="lab">D2.</span>验证对任意 \(r,s\in\mathcal P\)，成立 \(r+s\in\mathcal P\) 与 \(rs\in\mathcal P\)，但 \(\mathcal P\)<strong>不是</strong>\(\mathcal R\) 的子环。</li>
       <li><span class="lab">D3.</span>验证上面定义的序关系是良好定义的，即定义与等价类代表元的选取无关。</li>
       <li><span class="lab">D4.</span>叙述<strong>偏序关系</strong>的定义，并验证上面定义的序关系是 \(R\) 上的偏序关系。</li>
       <li><span class="lab">D5.</span>证明上面定义的序关系是 \(R\) 上的<strong>全序关系</strong>，即对任意 \(r,s\in \mathcal R\)，
@@ -155,14 +155,14 @@
       <li><span class="lab">E3.</span>证明若 \(\mathfrak m\) 是交换环 \(A\) 的极大理想，则 \(A/\mathfrak m\) 是域。由此推出 \(R\) 是一个域。<span class="hint">（注：我们证明了一个一般的环论命题，但实际上E1已经给出了逆元。）</span></li>
     </ol>
 
-    <p>至此我们证明了 \(R\) 是一个包含 \(\mathbb{Q}\) 的<strong>有序域</strong>，即 \(R\) 的全序关系与域的运算兼容。接下来我们考虑 \(R\) 的Archimedes性。一个包含 \(\mathbb{Q}\) 的有序域 \(F\) 称为 <strong>Archimedes 有序域</strong>，如果对任意 \(x\in F\)，存在 \(n\in\mathbb{N}\) 使 \(x&lt;\varphi(n)\)，其中 \(\varphi\colon \mathbb{Q}\to F\) 是相应的域嵌入。</p>
+    <p>至此我们证明了 \(R\) 是一个包含 \(\mathbb{Q}\) 的<strong>有序域</strong>，即 \(R\) 的全序关系与域的运算兼容。接下来我们考虑 \(R\) 的Archimedes性。一个包含 \(\mathbb{Q}\) 的有序域 \(F\) 称为 <em>Archimedes 有序域</em>，如果对任意 \(x\in F\)，存在 \(n\in\mathbb{N}\) 使 \(x&lt;\varphi(n)\)，其中 \(\varphi\colon \mathbb{Q}\to F\) 是相应的域嵌入。</p>
 
     <ol class="prob" id="gF">
       <li><span class="lab">F1.</span>验证 \(\mathbb{Q}\) 是Archimedes 有序域。</li>
       <li><span class="lab">F2.</span>证明 \(R\) 是Archimedes 有序域。<span class="hint">（提示：利用A3与F1。）</span></li>
     </ol>
 
-    <p>至此我们证明了 \(R\) 是一个包含 \(\mathbb{Q}\) 的<strong>Archimedes有序域</strong>。最后我们来证明 \(R\) 是<strong>Cauchy完备的</strong>，即 \(R\) 满足<strong>Cauchy收敛准则</strong>。利用Archimedes原理，我们还能证明 \(R\) 是<strong>Dedekind完备的</strong>，即 \(R\) 满足<strong>确界原理</strong>。<em>这一部分比较困难，请做好准备。</em></p>
+    <p>至此我们证明了 \(R\) 是一个包含 \(\mathbb{Q}\) 的<strong>Archimedes有序域</strong>。最后我们来证明 \(R\) 是<strong>Cauchy完备的</strong>，即 \(R\) 满足<strong>Cauchy收敛准则</strong>。利用Archimedes原理，我们还能证明 \(R\) 是<strong>Dedekind完备的</strong>，即 \(R\) 满足<strong>确界原理</strong>。<strong>这一部分比较困难，请做好准备。</strong></p>
 
     <ol class="prob" id="gG">
       <li><span class="lab">G1.</span>定义 \(R\) 中的绝对值
@@ -200,7 +200,7 @@
 
     <p>从有理数 \(\mathbb{Q}\) 构造实数 \(\mathbb{R}\) 的故事到这里就结束了，接下来是一个额外的故事。</p>
 
-    <p>从 \(\mathbb{Q}\) 构造 \(\mathbb{R}\) 的过程称为<strong>完备化</strong>。我们可以把这个过程从有理数域推广到一般的空间。现在我们忘掉 \(\mathbb{Q}\) 的有序域结构，保留其<strong>度量空间</strong>的结构。所谓度量空间，就是一个集合 \(X\) 配有一个<strong>度量函数</strong>\(d\colon X\times X\to\mathbb{R}\)，满足</p>
+    <p>从 \(\mathbb{Q}\) 构造 \(\mathbb{R}\) 的过程称为<em>完备化</em>。我们可以把这个过程从有理数域推广到一般的空间。现在我们忘掉 \(\mathbb{Q}\) 的有序域结构，保留其<strong>度量空间</strong>的结构。所谓度量空间，就是一个集合 \(X\) 配有一个<strong>度量函数</strong>\(d\colon X\times X\to\mathbb{R}\)，满足</p>
 
     <ul>
       <li><strong>正定性</strong>：对任意 \(x\in X\)，\(d(x,x)\geqslant 0\)，且 \(d(x,y)=0\iff x=y\)；</li>
@@ -237,7 +237,7 @@
       进而证明 \(d_p\) 是度量函数，从而 \((\mathbb{Q},d_p)\) 是度量空间。</li>
       <li><span class="lab">J2.</span>验证在 \(\mathbb{Q}_5\) 中有
       \[1+5+5^2+\cdots=-\frac{1}{4}.\]</li>
-      <li><span class="lab">J3.</span>证明 \((\mathbb{Q},d_p)\)<em>不是</em>Cauchy完备的度量空间。<span class="hint">（提示：和A4大同小异。类似于有理数的10进小数表示，有理数的 \(p\) 进展开总是无限循环的。）</span></li>
+      <li><span class="lab">J3.</span>证明 \((\mathbb{Q},d_p)\)<strong>不是</strong>Cauchy完备的度量空间。<span class="hint">（提示：和A4大同小异。类似于有理数的10进小数表示，有理数的 \(p\) 进展开总是无限循环的。）</span></li>
       <li><span class="lab">J4.</span>验证用 \(p\) 进展开构造的 \(\mathbb{Q}_p\) 满足完备化的泛性质，从而就是 \((\mathbb{Q},d_p)\) 的完备化。</li>
     </ol>
 

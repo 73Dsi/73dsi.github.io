@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>代数学 I（H）· 大作业 2 · 半直积</title>
+<meta name="description" content="代数学 I（H）大作业：内半直积与外半直积、同态截面与补群、D_n 与 S_4 的分解、pq 阶群的分类">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../../notes.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">代数学 I（H）· 大作业 2 · 半直积</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#e2">问题1</a></li>
+    <li><a href="#e4">问题2</a></li>
+    <li><a href="#e6">问题3</a></li>
+    <li><a href="#e7">问题4</a></li>
+    <li><a href="#e8">问题5</a></li>
+    <li><a href="#e9">问题6</a></li>
+    <li><a href="#e10">问题7</a></li>
+    <li><a href="#e11">问题8</a></li>
+    <li><a href="#e12">问题9</a></li>
+    <li><a href="#e14">问题10</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <!-- ========== 改这里开始 ========== -->
+  <article class="note-entry hw">
+
+    <p>半直积把一个正规子群与另一个子群对它的作用结合起来，是构造群和研究群结构的基本方法。本次作业从直积出发，引入内半直积与外半直积，研究它们的基本性质，并应用于若干具体群及 \(pq\) 阶群的分类。下文记 \(C_m\) 为 \(m\) 阶循环群，置换从右向左复合。</p>
+
+    <p>回顾第九讲，若 \(N, H \trianglelefteq G\)，\(G = NH\) 且 \(N \cap H = \{e\}\)，则 \(G\) 是 \(N, H\) 的内直积，乘法映射
+    \[
+    N \times H \longrightarrow G, \quad (n, h) \longmapsto nh
+    \]
+    是群同构，其中 \(N \times H\) 使用逐坐标乘法。下面考察 \(S_3\) 中的一个分解。</p>
+
+    <div class="env ex" id="e2"><span class="env-name">问题1.</span>
+      在 \(S_3\) 中取 \(a = (123)\)、\(b = (12)\)，令 \(N = \langle a \rangle\)、\(H = \langle b \rangle\)。
+      <ol>
+        <li>列出 \(a^i b^j\)（\(0 \leqslant i &lt; 3, 0 \leqslant j &lt; 2\)）给出的六个元素，说明每个元素的这种表示唯一。判断 \(N, H\) 是否正规于 \(S_3\)，并计算 \(bab^{-1}\)。</li>
+        <li>证明乘法映射 \(\mu: N \times H \to S_3\) 是双射，但不是群同态。请给出两个具体元素，检验 \(\mu\) 是否保持它们的乘积。</li>
+        <li>证明 \(S_3\) 不能同构于两个非平凡群的直积。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">解.</span> (1)
+      六个元素为 \(e,a=(123),a^2=(132),b=(12),ab=(13), a^2b=(23)\)。易得 \(N\cap H=\{e\}\)，那么若 \(a^ib^j=a^{i'}b^{j'}\)，则 \(a^{i-i'}=b^{j'-j}=e\)，所以表示唯一。\(N\simeq A_3\trianglelefteq S_3\)，但 \(aba^{-1}=(23)\notin H\)，所以 \(H\) 不正规。直接计算 \(bab^{-1}=(12)(123)(12)=(132)=a^{-1}\)。
+    </div>
+<div class="proof"><span class="env-name">解.</span> (2)
+      由上一问定义的 \(\mu\colon N\times H\to S_3\) 直接肉眼看出是双射。但它不是群同态，因为
+      \[\mu\bigl((e,b)(a,e)\bigr)=\mu(a,b)=ab\ne ba=\mu(e,b)\mu(a,e).\]<span class="qed">∎</span>
+    </div>
+<div class="proof"><span class="env-name">证明.</span> (3)
+      若 \(S_3\simeq G\times H\) 非平凡，则它们的阶只能分别为2，3。阶为 \(2\) 或 \(3\) 的群都是 Abel 群，因此 \(G\times H\) 是 Abel 群，但 \(S_3\) 非交换。<span class="qed">∎</span>
+    </div>
+    </div>
+
+    <div class="env def" id="e1"><span class="env-name">定义1.</span> 设 \(N, H \leqslant G\)。若
+      \[
+      N \trianglelefteq G, \quad G = NH, \quad N \cap H = \{e\},
+      \]
+      则称 \(G\) 是 \(N\) 与 \(H\) 的<em>内半直积</em> (internal semidirect product)，记为 \(G = N \rtimes H\)。此时称 \(H\) 为 \(N\) 在 \(G\) 中的<em>补群</em> (complement)。
+    </div>
+
+    <p>这里的记号指明 \(N\) 是正规因子。定义对有限群和无限群都适用。</p>
+
+    <div class="env ex" id="e4"><span class="env-name">问题2.</span>
+      设 \(G = N \rtimes H\)。
+      <ol>
+        <li>证明每个 \(g \in G\) 都唯一写成 \(g = nh\)，其中 \(n \in N, h \in H\)。若 \(G\) 有限，证明 \(|G| = |N||H|\)。</li>
+        <li>对 \(h \in H\)，令 \(\varphi(h)(n) = hnh^{-1}\)（\(n \in N\)）。证明 \(\varphi\colon H \to \operatorname{Aut}(N)\) 是群同态，并证明
+        \[
+        (nh)(mk) = n\varphi(h)(m) hk, \quad n,m \in N,\  h,k \in H.
+        \]</li>
+        <li>证明 \(H \to G/N, h \mapsto hN\) 是群同构。把本题应用于练习 1，写出 \(S_3\) 的内半直积分解及相应作用。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> (1)
+      显然每个元素都可写成 \(nh\)，只需证明唯一性。若 \(nh=n'h'\)，则
+      \[
+      n'^{-1}n=h'h^{-1}\in N\cap H=\{e\},
+      \]
+      所以表示唯一。当 \(G\) 有限时，显然 \(|G|=|N||H|\)。<span class="qed">∎</span>
+    </div>
+<div class="proof"><span class="env-name">证明.</span> (2)
+      对 \(h\in H\)，因 \(N\trianglelefteq G\)，映射 \(n\mapsto hnh^{-1}\) 是 \(N\) 的自同构。并且
+      \[\varphi(hk)(n)=hknk^{-1}h^{-1}
+      =\varphi(h)\bigl(\varphi(k)(n)\bigr),\]
+      故 \(\varphi\colon H\to\operatorname{Aut}(N)\) 是群同态。对 \(n,m\in N\)、\(h,k\in H\)，有
+      \[(nh)(mk)=n(hmh^{-1})hk=n\varphi(h)(m)hk.\]<span class="qed">∎</span>
+    </div>
+<div class="proof"><span class="env-name">解.</span> (3)
+      映射是商群诱导的群同态，其核为 \(\ker\pi|_H=N\cap H=\{e\}\)，因此是同构。
+      <p>对 \(S_3\)，有 \(S_3=A_3\rtimes C_2\)，相应作用为 \(\varphi(b)(a)=bab^{-1}=a^{-1}\)。<span class="qed">∎</span></p>
+    </div>
+    </div>
+
+    <p>上面的乘法公式说明，在已知 \(N, H\) 及作用 \(\varphi\) 后，可以直接写出整个群的乘法。</p>
+
+    <div class="env def" id="e3"><span class="env-name">定义2.</span> 设 \(N, H\) 是群，\(\varphi\colon H \to \operatorname{Aut}(N)\) 是群同态。在集合 \(N \times H\) 上定义乘法
+      \[(n, h)(m, k) = (n\varphi(h)(m), hk).\]
+      这个运算使 \(N \times H\) 成为群，称为关于 \(\varphi\) 的<em>外半直积</em> (external semidirect product)，记为 \(N \rtimes_\varphi H\)。群公理将在下题中验证。
+    </div>
+
+    <div class="env ex" id="e6"><span class="env-name">问题3.</span>
+      沿用上述定义，分别记 \(N, H\) 的单位元为 \(e_N, e_H\)。
+      <ol>
+        <li>验证外半直积的结合律，求其单位元，并证明
+        \[(n, h)^{-1} = (\varphi(h^{-1})(n^{-1}), h^{-1}).\]</li>
+        <li>在 \(E = N \rtimes_\varphi H\) 中，令 \(N_0 = N \times \{e_H\}\)、\(H_0 = \{e_N\} \times H\)。证明 \(N_0 \simeq N\)、\(H_0 \simeq H\)，且 \(E = N_0 \rtimes H_0\) 是内半直积。写出一个满同态 \(E \to H\)，求其核，并由此确定 \(E/N_0\) 的同构类型。</li>
+        <li>若 \(G = N \rtimes H\) 是内半直积，\(\varphi(h)(n) = hnh^{-1}\)，证明乘法映射
+        \[
+        N \rtimes_\varphi H \longrightarrow G, \quad (n, h) \longmapsto nh
+        \]
+        是群同构。结合第 2 问，说明内半直积与外半直积之间的关系。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">解.</span> (1)
+      其实只需验证第一个分量的结合律。记 \(\varphi_{h}(n)=\varphi(h)(n)\)。注意
+      \[\begin{aligned}
+      \bigl((n_1,h_1)(n_2,h_2)\bigr)(n_3,h_3)&=(n_1\varphi_{h_1}(n_2),h_1h_2)(n_3,h_3)\\
+      &=(n_1\varphi_{h_1}(n_2)\varphi_{h_1h_2}(n_3),h_1h_2h_3)\\
+      &=\bigl(n_1\varphi_{h_1}\bigl(n_2\varphi_{h_2}(n_3)\bigr),h_1h_2h_3\bigr)\\
+      &=(n_1,h_1)\bigl(n_2\varphi_{h_2}(n_3),h_2h_3\bigr)=(n_1,h_1)\bigl((n_2,h_2)(n_3,h_3)\bigr),
+      \end{aligned}\]
+      因此结合律成立。单位元为 \((e_N,e_H)\)。验证左逆，右逆同理
+      \[(n,h)\bigl(\varphi_{h^{-1}}(n^{-1}),h^{-1}\bigr)=\bigl(n\varphi_h(\varphi_{h^{-1}}(n^{-1})),hh^{-1}\bigr)=(e_N,e_H).\]<span class="qed">∎</span>
+    </div>
+<div class="proof"><span class="env-name">解.</span> (2)
+      显然 \(N_0\simeq N\)，\(H_0\simeq H\)。且 \(N_0\cap H_0=\{(e_N,e_H)\}\)。对 \((n,h)\in E\)，有
+      \[(n,h)(m,e_H)(n,h)^{-1}=(n\varphi_h(m)n^{-1},e_H)\in N_0,\]
+      故 \(N_0\trianglelefteq E\)，于是 \(E=N_0\rtimes H_0\) 是内半直积。
+      <p>典范的投影 \(\pi\colon E\to H,(m,h)\mapsto h\) 是满同态，且 \(\ker\pi=N_0\)，从而 \(E/N_0\simeq H\)。<span class="qed">∎</span></p>
+    </div>
+<div class="proof"><span class="env-name">解.</span> (3)
+      映射
+      \[\Phi\colon N\rtimes_\varphi H\to G,\qquad (n,h)\mapsto nh\]
+      是显然的双射，并且
+      \[\Phi((n,h)(m,k))
+      =\Phi(n\varphi(h)(m),hk)
+      =n\varphi(h)(m)hk
+      =(nh)(mk)
+      =\Phi(n,h)\Phi(m,k).\]
+      故 \(\Phi\) 是群同构。这说明内半直积与外半直积在同构意义下是一样的。<span class="qed">∎</span>
+    </div>
+    </div>
+
+    <p>下面用商群的自然同态刻画补群的存在性。</p>
+    <div class="env def" id="e5"><span class="env-name">定义3.</span>
+      设 \(N \trianglelefteq G\)，\(\pi: G \to G/N\) 为自然同态。若群同态 \(s: G/N \to G\) 满足 \(\pi \circ s = \operatorname{id}_{G/N}\)，则称 \(s\) 为 \(\pi\) 的一个<em>同态截面</em> (homomorphic section)。
+    </div>
+
+    <div class="env ex" id="e7"><span class="env-name">问题4.</span>
+      设 \(N \trianglelefteq G\)，\(\pi\colon G \to G/N\) 为自然同态。
+      <ol>
+        <li>对于群 \(H \leqslant G\)，证明下列条件等价：
+        <ul>
+          <li>\(G = N \rtimes H\)；</li>
+          <li>每个 \(g \in G\) 都唯一写成 \(g = nh\)，其中 \(n \in N\)、\(h \in H\)；</li>
+          <li>\(\pi|_H: H \to G/N\) 是群同构。</li>
+        </ul></li>
+        <li>证明 \(N\) 在 \(G\) 中有补群，当且仅当 \(\pi\) 有同态截面。若 \(s\) 为同态截面，证明 \(s\) 是单射且 \(s(G/N)\) 是补群。反过来，给定补群 \(H\)，请构造相应的同态截面。</li>
+        <li>取 \(G = C_4 = \langle a \rangle\)、\(N = \langle a^2 \rangle\)。证明 \(N\) 没有补群，并用元素的阶说明自然同态 \(C_4 \to C_4/N\) 没有同态截面。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> (1)
+      若 \(G=N\rtimes H\)，之前已经证明了元素写法唯一。
+      <p>若元素写法唯一，那么 \(\ker\pi|_H=N\cap H=\{e\}\)，且 \(gN=nhN=hN=\pi(h)\)，所以是同构。</p>
+      <p>若 \(\pi|_H\) 是群同构，则 \(N\cap H=\{e\}\)，且 \(G=NH\)，所以 \(G=N\rtimes H\)。<span class="qed">∎</span></p>
+    </div>
+<div class="proof"><span class="env-name">证明.</span> (2)
+      若 \(N\) 有补群 \(H\)，则 \(\pi|_H:H\to G/N\) 是同构，那么 \(s=(\pi|_H)^{-1}\) 是同态截面。
+      <p>若 \(s\) 是同态截面，考虑 \(s(x)=e\)，有 \(x=\pi(s(x))=e\)，自然是单射。下面证明 \(H=s(G/N)\) 是补群。这是因为 \(\pi|_{H}\) 是同构，所以 \(G=N\rtimes H\)。<span class="qed">∎</span></p>
+    </div>
+<div class="proof"><span class="env-name">证明.</span> (3)
+      若 \(N\) 有补群 \(H\)，则 \(|H|=2\)。但 \(C_4\) 中唯一的二阶子群就是 \(N\)，矛盾了。
+      <p>自然同态 \(\pi\colon C_4\to C_4/N\simeq C_2\) 若有同态截面 \(s\)，则 \(\operatorname{ord} s(\bar a)=2\)，从而 \(s(\bar a)\in N\)，矛盾。<span class="qed">∎</span></p>
+    </div>
+    </div>
+
+    <div class="env ex" id="e8"><span class="env-name">问题5.</span>
+      设 \(G = N \rtimes H\)，相应的共轭作用为 \(\varphi: H \to \operatorname{Aut}(N)\)。
+      <ol>
+        <li>证明下列条件等价：
+        <ul>
+          <li>\(H \trianglelefteq G\)；</li>
+          <li>\(N\) 与 \(H\) 中的元素彼此交换；</li>
+          <li>\(\varphi\) 是平凡同态；</li>
+          <li>给定的 \(N, H\) 构成 \(G\) 的内直积。</li>
+        </ul></li>
+        <li>证明 \(G\) 是 Abel 群，当且仅当 \(N, H\) 均为 Abel 群且 \(\varphi\) 是平凡同态。</li>
+        <li>利用第一次大作业的结论，证明 \(G\) 可解当且仅当 \(N, H\) 都可解。在可解的情形下，证明 \(\ell(G) \leqslant \ell(N) + \ell(H)\)，其中 \(\ell\) 表示导出长度。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> (1)
+      若 \(H\trianglelefteq G\)，则对任意 \(n\in N\)，\(h\in H\)，有
+      \[[n,h]=nhn^{-1}h^{-1}\in N\cap H=\{e\},\]
+      即 \(n\) 与 \(h\) 交换。如果所有元素都交换，\(\varphi\) 自然是平凡同态；如果 \(\varphi\) 是平凡同态，\(N,H\) 显然构成内直积；如果 \(N,H\) 构成内直积，按定义 \(H\trianglelefteq G\)。<span class="qed">∎</span>
+    </div>
+<div class="proof"><span class="env-name">证明.</span> (2)
+      \((\Rightarrow)\) 平凡。\((\Leftarrow)\) 由条件得到 \(G=N\times H\)，由于 \(N,H\) 是Abel群，\(G\) 自然也是。<span class="qed">∎</span>
+    </div>
+<div class="proof"><span class="env-name">证明.</span> (3)
+      \(G\) 可解当且仅当 \(N\) 和 \(G/N\) 都可解，但 \(H\simeq G/N\)。当可解时，
+      \[\ell(G)\le \ell(N)+\ell(G/N)
+      =\ell(N)+\ell(H).\]<span class="qed">∎</span>
+    </div>
+    </div>
+
+    <div class="env ex" id="e9"><span class="env-name">问题6.</span>
+      设 \(n \geqslant 3\)，\(D_n\) 为正 \(n\) 边形的对称群，其阶为 \(2n\)。令 \(r\) 为绕中心逆时针旋转 \(2\pi/n\)，\(s\) 为关于一条对称轴的反射。可使用
+      \[
+      D_n = \{r^i s^j \mid 0 \leqslant i &lt; n, 0 \leqslant j &lt; 2\}, \quad r^n = s^2 = e, \quad srs^{-1} = r^{-1}.
+      \]
+      <ol>
+        <li>证明 \(D_n = \langle r \rangle \rtimes \langle s \rangle\)，并明确写出对应的 \(C_2 \to \operatorname{Aut}(C_n)\)。</li>
+        <li>证明
+        \[(r^i s^j)(r^k s^l) = r^{i+(-1)^j k} s^{j+l},\]
+        其中两个指数分别按模 \(n\)、模 \(2\) 理解。求 \(\langle s \rangle\) 是否正规，并判断这两个因子是否构成内直积。</li>
+        <li>比较 \(n=3\) 时的作用与练习 1 中的计算，写出 \(D_3 \simeq S_3\) 的一个具体同构。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> (1)
+      明显地有 \(\langle r\rangle\cap\langle s\rangle=\{e\}\) 与 \(D_n=\langle r\rangle\langle s\rangle\)，且 \(\langle r\rangle\trianglelefteq D_n\)，因此确实 \(D_n=\langle r\rangle\rtimes\langle s\rangle\)。对应的作用是 \(e\mapsto \operatorname{id}\)，\(s\mapsto[r\mapsto r^{-1}]\)。<span class="qed">∎</span>
+    </div>
+<div class="proof"><span class="env-name">证明.</span> (2)
+      直接验证
+      \[(r^is^j)(r^ks^l)=r^i\varphi_{s^j}(r^k)s^{j+l}=r^{i+(-1)^jk}s^{j+l}.\]
+      又因为 \(n\ge3\) 时 \(rsr^{-1}=r^2s\notin\langle s\rangle\)，故 \(\langle s\rangle\) 不正规。因此两个因子不构成内直积。<span class="qed">∎</span>
+    </div>
+<div class="proof"><span class="env-name">解.</span> (3)
+      令 \(r=(123)\)，\(s=(12)\)，则 \(D_3\to S_3\)，\(r^is^j\mapsto (123)^i(12)^j\) 是与问题 1 中 \(S_3\) 的半直积分解相对应的群同构。<span class="qed">∎</span>
+    </div>
+    </div>
+
+    <div class="env ex" id="e10"><span class="env-name">问题7.</span>
+      在 \(S_4\) 中记
+      \[
+      x = (12)(34), \quad y = (13)(24), \quad z = (14)(23), \quad V_4 = \{e, x, y, z\}.
+      \]
+      可引用 \(V_4 \trianglelefteq S_4\) 以及 \(V_4 \simeq C_2 \times C_2\)。
+      <ol>
+        <li>令 \(t = (123)\)。证明 \(A_4 = V_4 \rtimes \langle t \rangle\)，并分别计算 \(txt^{-1}, tyt^{-1}, tzt^{-1}\)。据此明确写出 \((C_2 \times C_2) \rtimes C_3\) 中所用的作用。</li>
+        <li>令 \(H = \{\sigma \in S_4 \mid \sigma(4) = 4\}\)。证明 \(H \simeq S_3\)，且 \(S_4 = V_4 \rtimes H\)。计算 \((12)\) 对 \(x, y, z\) 的共轭作用，结合第 1 问说明 \(H \to \operatorname{Aut}(V_4)\) 是群同构。</li>
+        <li>证明 \(S_4 = A_4 \rtimes \langle (12) \rangle\)，并写出相应的作用。比较它与第 2 问的分解，说明一个群的半直积分解是否唯一。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">解.</span> (1)
+      回忆 \(V_4\trianglelefteq A_4\)，且 \(V_4\cap\langle t\rangle=\{e\}\)。比较元素个数知 \(A_4=V_4\langle t\rangle\)，那么 \(A_4=V_4\rtimes\langle t\rangle\)。计算得
+      \[txt^{-1}=z,\qquad tyt^{-1}=x,\qquad tzt^{-1}=y.\]
+      因此对应的作用为 \(\varphi_t(x)=z\)，\(\varphi_t(y)=x\)，\(\varphi_t(z)=y\)。<span class="qed">∎</span>
+    </div>
+<div class="proof"><span class="env-name">解.</span> (2)
+      显然 \(H\simeq S_3\)。不难验证 \(V_4\cap H=\{e\}\)，且 \(S_4=V_4H\)，那么 \(S_4=V_4\rtimes H\)。
+      <p>令 \(h=(12)\)，则
+      \[hxh^{-1}=x,\qquad hyh^{-1}=z,\qquad hzh^{-1}=y.\]
+      \(\varphi(t)=(xzy)\)，\(\varphi(h)=(zy)\) 生成 \(S_3\)。但 \(\operatorname{Aut}(V_4)\simeq S_3\)，因此这是一个满同态，结合 \(|H|=|S_3|\) 知这是一个同构。<span class="qed">∎</span></p>
+    </div>
+<div class="proof"><span class="env-name">解.</span> (3)
+      首先 \(A_4\trianglelefteq S_4\)，\(A_4\cap \langle(12)\rangle=\{e\}\)，\(S_4=A_4\langle (12)\rangle\)，所以 \(S_4=A_4\rtimes\langle (12)\rangle\)，对应作用是
+      \[hxh^{-1}=x,\quad hyh^{-1}=z,\quad hzh^{-1}=y,\quad hth^{-1}=t^{-1}.\]
+      <p>两问分别给出 \(S_4=V_4\rtimes S_3=A_4\rtimes C_2\)，所以半直积分解不唯一。<span class="qed">∎</span></p>
+    </div>
+    </div>
+
+    <div class="env ex" id="e11"><span class="env-name">问题8.</span>
+      沿用第三讲中的四元数群
+      \[
+      Q_8 = \{\pm 1, \pm \mathrm{i}, \pm \mathrm j, \pm \mathrm k\}, \quad \mathrm i^2 = \mathrm j^2 = \mathrm k^2 = \mathrm{ijk} = -1.
+      \]
+      这里 \(1\) 是单位元，\(-1\) 是二阶中心元素。可以直接使用第三讲给出的矩阵模型。
+      <ol>
+        <li>求 \(Q_8\) 中各元素的阶，证明 \(-1\) 是唯一的二阶元素。</li>
+        <li>证明 \(Q_8\) 的每个非平凡子群都包含 \(-1\)，从而 \(Q_8\) 不能表示为两个非平凡子群的半直积。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">解.</span> (1)
+      直接计算 \(\operatorname{ord}(1)=1\)，\(\operatorname{ord}(-1)=2\)，\(\operatorname{ord}(\pm \mathrm i)=\operatorname{ord}(\pm \mathrm j)=\operatorname{ord}(\pm \mathrm k)=4\)。所以唯一的二阶元素是 \(-1\)。<span class="qed">∎</span>
+    </div>
+<div class="proof"><span class="env-name">证明.</span> (2)
+      如果非平凡子群不包含 \(-1\)，那么就有4阶元，平方一下就有 \(-1\)，矛盾。
+      <p>若 \(Q_8=N\rtimes H\)，且 \(N,H\) 均非平凡，则 \(-1\in N\cap H\)，矛盾。<span class="qed">∎</span></p>
+    </div>
+    </div>
+
+    <p>半直积的构造包含作用的选择。下面研究改变生成元怎样影响作用。</p>
+
+    <div class="env ex" id="e12"><span class="env-name">问题9.</span>
+      设 \(\varphi, \psi\colon H \to \operatorname{Aut}(N)\) 是群同态。
+      <ol>
+        <li>若存在 \(\alpha \in \operatorname{Aut}(N)\)、\(\beta \in \operatorname{Aut}(H)\)，使
+        \[\psi(\beta(h)) = \alpha \circ \varphi(h) \circ \alpha^{-1}, \quad h \in H,\]
+        证明映射 \((n, h) \mapsto (\alpha(n), \beta(h))\) 给出同构 \(N \rtimes_\varphi H \simeq N \rtimes_\psi H\)。</li>
+        <li>取 \(N = C_7 = \langle a \rangle\)、\(H = C_3 = \langle b \rangle\)。分别令 \(\varphi(b)(a) = a^2\)、\(\psi(b)(a) = a^4\)。验证这两个作用均有定义，并用第 1 问构造相应半直积之间的同构。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> (1)
+      设 \(F\colon (n, h) \mapsto (\alpha(n), \beta(h))\)。双射是显然的，只需要证明 \(F\) 是群同态，这是因为
+      \[\begin{aligned}
+      F\bigl((n,h)(m,k)\bigr)
+      &=F\bigl(n\varphi_h(m),hk\bigr)\\
+      &=\bigl(\alpha(n)(\alpha\circ\varphi_h)(m),\beta(hk)\bigr)\\
+      &=\bigl(\alpha(n)\psi_{\beta(h)}(\alpha (m)),\beta(h)\beta(k)\bigr)\\
+      &=F(n,h)F(m,k).\end{aligned}\]<span class="qed">∎</span>
+    </div>
+<div class="proof"><span class="env-name">解.</span> (2)
+      注意 \(2^3\equiv4^3\equiv1\pmod7\)，且 \(\gcd(2,7)=\gcd(4,7)=1\)，故两个同态良好定义。
+      <p>不难验证 \(\alpha=\mathrm{id}_{C_7}\) 和 \(\beta(b)=b^2\) 满足上一问的条件，所以 \((a^i,b^j)\mapsto(a^i,b^{2j})\) 给出了 \(C_7\rtimes_{\varphi}C_3\to C_7\rtimes_{\psi}C_3\) 之间的同构。<span class="qed">∎</span></p>
+    </div>
+    </div>
+
+    <div class="env rem" id="e13"><span class="env-name">注记1.</span>
+      第五讲已给出：对素数 \(q\)，
+      \[\operatorname{Aut}(C_q) \simeq U(q) \simeq C_{q-1},\]
+      其中 \(U(q)\) 是模 \(q\) 的非零剩余类在乘法下构成的群。自同构 \(a \mapsto a^r\) 对应于 \(\overline{r} \in U(q)\)。下题可以直接使用这一结论，以及循环群的子群分类。
+    </div>
+
+    <div class="env ex" id="e14"><span class="env-name">问题10.</span>
+      设 \(p &lt; q\) 为两个素数，\(G\) 是 \(pq\) 阶群。
+      <ol>
+        <li>取 Sylow \(q\) 子群 \(N\) 和 Sylow \(p\) 子群 \(H\)。由第八讲的结论可知 \(N \trianglelefteq G\)。证明 \(G = N \rtimes H\)，因而 \(G \simeq C_q \rtimes_\varphi C_p\)。</li>
+        <li>写 \(N = \langle a \rangle\)、\(H = \langle b \rangle\)，设 \(bab^{-1} = a^r\)。证明 \(r^p \equiv 1 \pmod q\)。反过来，对每个满足此条件的 \(r\)，利用外半直积构造一个 \(pq\) 阶群 \(G_r\)，并写出标准形式 \(a^i b^j\) 的乘法公式。证明 \(G_r\) 为 Abel 群当且仅当 \(r \equiv 1 \pmod q\)，并确定此时 \(G_r\) 的同构类型。</li>
+        <li>若 \(p \nmid (q-1)\)，说明作用 \(\varphi\) 只能为平凡同态，从而每个 \(pq\) 阶群都是循环群。此结论已见于第八讲，这里用半直积的作用重新解释它。</li>
+        <li>若 \(p \mid (q-1)\)，证明存在非平凡作用。对两个非平凡作用的参数 \(r, r'\)，利用 \(U(q)\) 中 \(p\) 阶子群的唯一性，证明存在 \(1 \leqslant t &lt; p\) 使 \((r')^t \equiv r \pmod q\)，再通过更换 \(C_p\) 的生成元证明 \(G_r \simeq G_{r'}\)。由此证明此时恰有两个同构类型，并说明它们为什么不同构。</li>
+        <li>应用上述结论，分别列出 \(6, 15, 21\) 阶群的所有同构类型。对非交换类型写出半直积的具体作用，并与前面的例子对应。</li>
+      </ol>
+    </div>
+
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> (1)
+      设 \(N\) 为 Sylow \(q\)-子群，\(H\) 为 Sylow \(p\)-子群。Sylow 定理给出
+      \[n_q\mid p,\qquad n_q\equiv1\pmod q.\]
+      由于 \(p&lt;q\)，只能有 \(n_q=1\)，故 \(N\trianglelefteq G\)。剩下两个条件 \(N\cap H=\{e\}\) 和 \(G=NH\) 都是容易验证的，因此 \(G=N\rtimes H\simeq C_q\rtimes_\varphi C_p\)。<span class="qed">∎</span>
+    </div>
+<div class="proof"><span class="env-name">解.</span> (2)
+      由于 \(b^p=e\)，则 \(a=b^p a b^{-p}=a^{r^p}\)，故 \(r^p\equiv1\pmod q\)。反之，若 \(r^p\equiv1\pmod q\)，则不难验证映射 \(b\mapsto(a\mapsto a^r)\) 给出同态 \(C_p\to\operatorname{Aut}(C_q)\)，故可构造外半直积 \(G_r=C_q\rtimes_r C_p\)，乘法为
+      \[(a^ib^j)(a^kb^l)=a^{i+r^jk}b^{j+l}.\]
+      <p>若 \(r\equiv1\pmod q\)，则 \(a,b\) 交换，故 \(G_r\) 是 Abel 群，且
+      \[G_r\simeq C_q\times C_p\simeq C_{pq}.\]
+      反之，若 \(G_r\) 是 Abel 群，则 \(bab^{-1}=a\)，故 \(a^r=a\)，从而 \(r\equiv1\pmod q\)。<span class="qed">∎</span></p>
+    </div>
+<div class="proof"><span class="env-name">证明.</span> (3)
+      作用 \(\varphi\colon C_p\to\operatorname{Aut}(C_q)\simeq U(q)\) 的像中，非单位元素的阶是 \(p\) 和 \(q-1\) 的因数，但 \(p\nmid(q-1)\)，得作用平凡。于是 \(G\) 是 Abel 群，从而是循环群 \(C_{pq}\)。<span class="qed">∎</span>
+    </div>
+<div class="proof"><span class="env-name">证明.</span> (4)
+      若 \(p\mid(q-1)\)，则 \(U(q)\) 是阶为 \(q-1\) 的循环群，故它有唯一的 \(p\) 阶子群，因而存在非平凡作用。设两个非平凡作用的参数为 \(r,r'\)，则 \(r,r'\) 都属于这个唯一的 \(p\) 阶子群，且阶均为 \(p\)。因此存在 \(1\le t&lt;p\) 使 \((r')^t=r\)。
+      <p>在 \(G_{r'}\) 中换生成元 \(b'\) 为 \((b')^t\)，就知道它们同构。</p>
+      <p>因此恰有两个不同构同构类型：循环群 \(C_{pq}\) 和一个非交换半直积 \(C_q\rtimes C_p\)。<span class="qed">∎</span></p>
+    </div>
+<div class="proof"><span class="env-name">解.</span> (5)
+      6阶群的同构类为 \(C_6\)，\(S_3=C_3\rtimes C_2\)；15阶群的同构类为 \(C_{15}\)；21阶群的同构类为 \(C_{21}\)，\(C_7\rtimes C_3\)。最后一个半直积的作用在前面题中恰好构造过。<span class="qed">∎</span>
+    </div>
+    </div>
+  <nav class="chap-nav">
+    <a class="prev" href="solvable.html">← 上一次大作业：可解群</a>
+  </nav>
+  </article>
+
+<!-- ========== 改这里结束 ========== -->
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+
+</body>
+</html>

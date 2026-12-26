@@ -100,18 +100,18 @@
       \[x^{(n)}=f(x,\dot x,\ldots,x^{(n-1)}).\]
       记 \(y_i=x^{(i-1)}\)，\(1\le i\le n\)，原微分方程化为
       \[\dot y_1=y_2,\quad \dot y_2=y_3,\quad\ldots,\quad \dot y_{n-1}=y_n,\quad \dot y_n=f(y_1,\ldots,y_n).\]
-      假设有初始值 \(\bigl(y_1(0),\ldots,y_n(0)\bigr)\)，相当于在 \(n\) 维<em>相空间</em> \(\mathbb{R}^n\) 上考虑 \(\bigl(y_1(t),\ldots,y_n(t)\bigr)\) 的轨迹。
-      <p>核心想法是<em>找守恒量</em>。如果存在函数 \(g\in C^{\infty}(\mathbb{R}^n,\mathbb{R})\)，满足
+      假设有初始值 \(\bigl(y_1(0),\ldots,y_n(0)\bigr)\)，相当于在 \(n\) 维<strong>相空间</strong> \(\mathbb{R}^n\) 上考虑 \(\bigl(y_1(t),\ldots,y_n(t)\bigr)\) 的轨迹。
+      <p>核心想法是<strong>找守恒量</strong>。如果存在函数 \(g\in C^{\infty}(\mathbb{R}^n,\mathbb{R})\)，满足
       \[g\bigl(y_1(t),\ldots,y_n(t)\bigr)\equiv C,\]
       就相当于对应了 \(\mathbb{R}^n\) 上的一个 \(n-1\) 维曲面。如果找到 \(n-1\) 个这样的约束，轨迹就被确定。</p>
-      <p>对保守力的情况，只需要找到一个守恒量即可。实际上，这就是<em>能量守恒</em>。</p></div>
+      <p>对保守力的情况，只需要找到一个守恒量即可。实际上，这就是<strong>能量守恒</strong>。</p></div>
 
     <div class="env def" id="e5"><span class="env-name">定义1.5.</span>
       对一维保守力 \(F(x)\)，定义其<em>势能</em> \(V\) 为 \(-F(x)\) 的原函数，即
       \[F(x)=-\frac{\mathrm{d} V}{\mathrm{d} x}.\]</div>
 
     <div class="env thm" id="e6"><span class="env-name">命题1.6.</span>
-      若粒子只受一个一维保守力，那么<em>能量</em>
+      若粒子只受一个一维保守力，那么<strong>能量</strong>
       \[E=\frac{1}{2}m\dot x^2+V(x)\]
       是一个守恒量。</div>
 
@@ -136,7 +136,7 @@
 
     <div class="env rem" id="e8"><span class="env-name">注记1.8.</span>
       这里存在数学严格性的问题：直接拆开 \(\mathrm{d} x/\!\mathrm{d} t\)；求反函数需要条件 \(t'(x)\ne 0\)。
-      <p>对问题一，考虑微分方程 \(\mathrm{d} x/\!\mathrm{d} t=f(x)g(t)\)，\(f(x)\ne 0\)。下面给出严格的<em>分离变量法</em>。
+      <p>对问题一，考虑微分方程 \(\mathrm{d} x/\!\mathrm{d} t=f(x)g(t)\)，\(f(x)\ne 0\)。下面给出严格的<strong>分离变量法</strong>。
 </p>      <p>设 \(G(x)\) 是 \(1/f(x)\) 的原函数，则
       \[g(t)=\frac1{f(x)}\cdot\frac{\mathrm{d} x}{\mathrm{d} t}=\frac{\mathrm{d} G(x(t))}{\mathrm{d} t},\]
       两边从 \(t_0\) 到 \(t\) 积分，得到
@@ -148,8 +148,8 @@
       <figure id="fig1"><img class="dia-color" src="dia/mech-02-f1.svg" alt="三次势能曲线 V(x)=m(x^3-3x)：坐标轴、势阱虚线、稳定与不稳定平衡点"></figure>
       有以下结论：
       <ul>
-        <li>当 \(x_0\in(-1,1)\cup(1,2)\) 时，粒子在<em>势阱</em>内往复运动；</li>
-        <li>当 \(x_0= 1\) 时，粒子静止，这是一个<em>稳定平衡点</em>（\(V'(x_0)=0\)，\(V''(x_0)>0\)）；</li>
+        <li>当 \(x_0\in(-1,1)\cup(1,2)\) 时，粒子在<strong>势阱</strong>内往复运动；</li>
+        <li>当 \(x_0= 1\) 时，粒子静止，这是一个<strong>稳定平衡点</strong>（\(V'(x_0)=0\)，\(V''(x_0)>0\)）；</li>
         <li>当 \(x_0=- 1\) 时，粒子静止，这不是稳定平衡点；</li>
         <li>当 \(x_0&lt;-1\) 时，粒子向左运动，加速趋于 \(-\infty\)；</li>
         <li>当 \(x_0>2\) 时，粒子向左运动，先越过势阱，再加速趋于 \(-\infty\)；</li>
@@ -199,7 +199,7 @@
         &=4\sqrt{\ell/g}\int_0^{\theta_0}\frac{\mathrm{d}\theta}{\sqrt{\theta_0^2-\theta^2}}\Biggl(1+2\cdot\frac{g(\theta)-g(\theta_0)}{\theta_0^2-\theta^2}\Biggr)^{-1/2}\\
         &=2\pi\sqrt{\ell/g}\cdot \bigl(1+O(\theta_0^2)\bigr).
         \end{aligned}\]
-        其中 \(\cos\theta=1-\theta^2/2+g(\theta)\)，\(g(\theta)=O(\theta^4)\)。当 \(\theta_0\ll 1\) 很小时，可以忽略小量，得到<em>单摆的周期公式</em>。</li>
+        其中 \(\cos\theta=1-\theta^2/2+g(\theta)\)，\(g(\theta)=O(\theta^4)\)。当 \(\theta_0\ll 1\) 很小时，可以忽略小量，得到<strong>单摆的周期公式</strong>。</li>
       </ul></div>
 
     <h3 id="s2">2. 三维空间的势能</h3>
@@ -216,7 +216,7 @@
       若 \(\vec F(\vec x)\) 只与位置有关，且存在标量函数 \(V(\vec x)\)（称为<em>势能</em>）的<em>梯度</em>为 \(-\vec F(\vec x)\)，即 \[\vec F(\vec x)=-\nabla V(\vec x)=-\Bigl(\frac{\partial V}{\partial x_1},\frac{\partial V}{\partial x_2},\frac{\partial V}{\partial x_3}\Bigr),\] 则称 \(\vec F\) 为<em>保守力</em>。</div>
 
     <div class="env thm" id="e15"><span class="env-name">定理2.2.</span>
-      记<em>动能</em> \(T(\vec x)=m|\dot{\vec x}|^2/2\)。设粒子只受一个只与位置有关的力 \(\vec F\)，则<em>能量</em>
+      记<strong>动能</strong> \(T(\vec x)=m|\dot{\vec x}|^2/2\)。设粒子只受一个只与位置有关的力 \(\vec F\)，则<strong>能量</strong>
       \[E=T(\vec x)+V(\vec x)\]
       是一个守恒量的充要条件是 \(\vec F\) 为保守力。</div>
 
@@ -224,7 +224,7 @@
       <span class="env-name">证明.</span> \((\Leftarrow)\) 求导
       \[\frac{\mathrm{d} E}{\mathrm{d} t}=m(\dot x_1\ddot x_1 +\dot x_2 \ddot x_2 +\dot x_3 \ddot x_3 ) +\frac{\partial V}{\partial x_1}\dot x_1+\frac{\partial V}{\partial x_2}\dot x_2 +\frac{\partial V}{\partial x_3}\dot x_3 =m\dot {\vec x}\ddot {\vec x}+\nabla V\cdot \dot{\vec x} =\dot {\vec x}\cdot(m\ddot {\vec x}-\vec F)=0,\]
       所以 \(E\) 是守恒量。
-      <p>\((\Rightarrow)\) 考虑粒子从点 \(\vec x(t_1)\) 到点 \(\vec x(t_2)\) 沿曲线 \(C\) 运动，做的<em>功</em>为
+      <p>\((\Rightarrow)\) 考虑粒子从点 \(\vec x(t_1)\) 到点 \(\vec x(t_2)\) 沿曲线 \(C\) 运动，做的<strong>功</strong>为
       \[W=\int_C\vec{F}(\vec x)\cdot\mathrm{d}\vec x=\int_{t_1}^{t_2}\vec F\bigl(\vec x(t)\bigr)\cdot\frac{\mathrm{d} \vec x}{\mathrm{d} t}\mathrm{d} t=\int_{t_1}^{t_2}m\ddot{\vec x}\cdot\dot{\vec x}\mathrm{d} t=T\bigl(\vec x(t_2)\bigr)-T\bigl(\vec x(t_1)\bigr),\]
       即终点与起点的动能之差。根据能量守恒，有
       \[\int_C\vec{F}(\vec x)\mathrm{d}\vec x=W=V\bigl(x(t_1)\bigr)-V\bigl(x(t_2)\bigr),\]
@@ -234,7 +234,7 @@
       <span class="qed">∎</span></p></div>
 
     <div class="env thm" id="e16"><span class="env-name">定理2.3.</span>
-      存在标量函数 \(V\) 使得 \(\vec F(\vec x)=-\nabla V\) 的充要条件是<em>旋度</em> \(\nabla\times \vec F=0\)，其中
+      存在标量函数 \(V\) 使得 \(\vec F(\vec x)=-\nabla V\) 的充要条件是<strong>旋度</strong> \(\nabla\times \vec F=0\)，其中
       \[\nabla\times \vec  F=\begin{vmatrix}
         \hat e_1&\hat e_2&\hat e_3\\
         {\partial}/{\partial x_1}&{\partial}/{\partial x_2}&{\partial}/{\partial x_3}\\
@@ -285,7 +285,7 @@
 </p>      <span class="qed">∎</span></div>
 
     <div class="env rem" id="e20"><span class="env-name">注记3.3.</span>
-      我们一般称 \(\phi(r)=-GM/r\) 为<em>引力势</em>。</div>
+      我们一般称 \(\phi(r)=-GM/r\) 为<strong>引力势</strong>。</div>
 
     <div class="env thm" id="e21"><span class="env-name">例3.4.</span>
       固定 \(n\) 个粒子，质量分别为 \(M_i\)、位于点 \(x_i\) 处，则系统对外的势能与力分别为
@@ -350,9 +350,9 @@
       如果 \(\partial\mathbf E/\partial t=0\)，就称 \(\mathbf E(\vec x)\) 为<em>静电场</em>。类似地，可以定义<em>静磁场</em>。</div>
 
     <div class="env thm" id="e28"><span class="env-name">命题4.5.</span>
-      在静电场中，<em>能量</em>
+      在静电场中，<strong>能量</strong>
       \[E=\frac{1}{2}m|\dot{\vec x}|^2+q\phi(\vec x)\]
-      守恒，其中<em>电势能</em> \(\phi(\vec x)\) 满足 \(\mathbf E=-\nabla\phi\)。</div>
+      守恒，其中<strong>电势能</strong> \(\phi(\vec x)\) 满足 \(\mathbf E=-\nabla\phi\)。</div>
 
     <div class="proof">
       <span class="env-name">证明.</span> Maxwell 方程给出 \(\nabla\times \mathbf E=0\)，因此电势能的定义合理。求导
