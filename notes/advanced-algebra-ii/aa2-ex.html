@@ -157,7 +157,7 @@
 
     <div class="env thm" id="e9"><span class="env-name">定理2.2.</span>
       令 \(S = \{v_1,\ldots, v_n\}\) 是 \(V\) 的一组基，那么我们有自然的一一对应
-      \[\operatorname{Map}(S,W)\cong\operatorname{Hom}_k (V,W)\]
+      \[\operatorname{Map}(S,W)\simeq\operatorname{Hom}_k (V,W)\]
       其中 \(\operatorname{Map}(S,W)\) 是所有 \(S\) 到 \(W\) 的映射，\(\operatorname{Hom}_k(V,W)\) 是所有线性映射。</div>
 
     <div class="env def" id="e10"><span class="env-name">定义2.3（直和）.</span>
@@ -292,7 +292,7 @@
       即 \(\operatorname{ker}\boldsymbol{A}\subseteq\operatorname{im}\boldsymbol{B}\)。接下来考虑两个分块矩阵诱导的映射
       \[\varphi_1\colon k^{m+n}\to k^{s+n},\quad \varphi_2\colon k^{m+n}\to k^{s+n},\]
       那么第二个条件等价于 \(\dim\operatorname{im}\varphi_1=\dim\operatorname{im}\varphi_2\)，即 \(\dim\operatorname{ker}\varphi_1=\dim\operatorname{ker}\varphi_2\)。考虑投影映射<figure><img class="dia-img" src="dia/aa2-ex-f4.svg" alt="交换图：上行 ker φ1 ⊆ k^{n+m} ⊇ ker φ2（虚箭头）；ker φ1 经双头斜箭头 p、ker φ2 经双头斜箭头 q 指向下方 ker A"></figure>
-      <p>显然 \(p\)，\(q\) 都良定，且 \(q\) 是满射。注意到 \(\operatorname{ker} p=\operatorname{ker} q\cong\operatorname{ker}\boldsymbol{B}\)，因此条件等价于 \(p\) 也是满射，即对任意 \(x\in\operatorname{ker}\boldsymbol{A}\)，存在 \(y\in k^{n}\)，使得
+      <p>显然 \(p\)，\(q\) 都良定，且 \(q\) 是满射。注意到 \(\operatorname{ker} p=\operatorname{ker} q\simeq\operatorname{ker}\boldsymbol{B}\)，因此条件等价于 \(p\) 也是满射，即对任意 \(x\in\operatorname{ker}\boldsymbol{A}\)，存在 \(y\in k^{n}\)，使得
       \[\begin{pmatrix}
         \boldsymbol{A}&amp;\boldsymbol{0}\\
         \boldsymbol{I}_n&amp;\boldsymbol{B}
@@ -496,7 +496,7 @@
       实际上，该结论与基域的选取无关。其实还有 \(\boldsymbol{A}\) 与 \({\boldsymbol{A}}^{\intercal}\) 合同。</div>
 
     <div class="env thm" id="e42"><span class="env-name">命题6.5.</span>
-      对任意 \(\lambda\ne 0\)，都成立 \(\operatorname{ker}(\lambda \boldsymbol{I}-\boldsymbol{AB})\cong\operatorname{ker}(\lambda \boldsymbol{I}-\boldsymbol{BA})\)。</div>
+      对任意 \(\lambda\ne 0\)，都成立 \(\operatorname{ker}(\lambda \boldsymbol{I}-\boldsymbol{AB})\simeq\operatorname{ker}(\lambda \boldsymbol{I}-\boldsymbol{BA})\)。</div>
 
     <div class="proof">
       <span class="env-name">证明一.</span> 考虑映射<figure><img class="dia-img" src="dia/aa2-ex-f9.svg" alt="交换图：上行 ker(λI−AB) → ker(λI−BA) → ker(λI−AB)；第二行 x ↦ p1 Bx；第三行 x ↦ p2 Ax"></figure>
@@ -518,7 +518,7 @@
       <span class="env-name">证明.</span> 对任意 \(\lambda\ne 0\) 与正整数 \(k\)，可以归纳地证明恒等式
       \[(\lambda\boldsymbol{I}-\boldsymbol{BA})^k\boldsymbol{B}=\boldsymbol{B}(\lambda\boldsymbol{I}-\boldsymbol{AB})^k,\]
       由此不难证明同构
-      \[\operatorname{ker}(\lambda \boldsymbol{I}-\boldsymbol{AB})^k\cong\operatorname{ker}(\lambda \boldsymbol{I}-\boldsymbol{BA})^k.
+      \[\operatorname{ker}(\lambda \boldsymbol{I}-\boldsymbol{AB})^k\simeq\operatorname{ker}(\lambda \boldsymbol{I}-\boldsymbol{BA})^k.
       \]
       因此 \(\boldsymbol{BA}\) 与 \(\boldsymbol{AB}\) 的广义特征子空间对应同构，自然导出特征多项式相同。
       <span class="qed">∎</span></div>
@@ -1016,7 +1016,7 @@
     <div class="env thm" id="e105"><span class="env-name">定理13.5.</span>
       令 \(R\) 是PID，给定不可约元 \(p \in R\)，以及有限生成 \(p\)-挠模 \(V\) 。那么存在非零 \(v_1,\ldots , v_m \in V\) 使得
       \[V=\bigoplus_{i=1}^m\langle v_i\rangle,\]
-      且 \(\langle v_i\rangle\cong R/p^{d_i}R\) 对某个正整数 \(d_i\)。</div>
+      且 \(\langle v_i\rangle\simeq R/p^{d_i}R\) 对某个正整数 \(d_i\)。</div>
 
     <div class="proof">
       <span class="env-name">证明.</span> 不妨设 \(V\ne 0\)，且 \(V=\langle \alpha_1,\ldots,\alpha_m\rangle\)，对 \(m\) 用归纳法，奠基显然。<p>设 \(d_i\) 是最小的满足 \(p^{d_i}\alpha_i=0\) 的正整数，不妨设 \(d_1\geqslant \cdots\geqslant d_m\)。令 \(s=d_1\)，则 \(p^sv=0\) 对任意 \(v\in V\) 成立。考虑商映射
@@ -1032,7 +1032,7 @@
 
     <div class="env thm" id="e106"><span class="env-name">定理13.6（PID上的有限生成模结构定理）.</span>
       令 \(R\) 是PID，\(V\) 是有限生成模，则
-      \[V\cong R^r\oplus\bigoplus_{i=1}^sR/p_i^{d_i}R,\]
+      \[V\simeq R^r\oplus\bigoplus_{i=1}^sR/p_i^{d_i}R,\]
       其中 \(R^r\) 是秩为 \(r\) 的自由模，\(p_i\) 是不可约元（可重复），\(d_i&gt;0\)。它在相伴和置换意义下唯一。</div>
 
     <div class="env thm" id="e107"><span class="env-name">命题13.7.</span>

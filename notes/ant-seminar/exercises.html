@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANT Seminar · Problem Sets (Fall 2026)</title>
+<meta name="description" content="Problem sets (Exercises 1–4) for the Algebraic Number Theory Seminar (Fall 2026), reference: Neukirch, Algebraic Number Theory. Problems only; solutions omitted.">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+
+<body>
+
+<!-- 顶部固定栏：返回链接与主题切换，滚动时固定在页面最上方 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../../notes.html">←
+          <span>Back to notes index</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title"><span class="sc">ANT Seminar</span> · <span class="sc">Problem Sets</span> (Fall 2026)</h1>
+    <p class="disclaimer"><span>Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">Contents</p>
+  <ol>
+    <li><a href="#ex1">Exercise 1</a></li>
+    <li><a href="#ex2">Exercise 2</a></li>
+    <li><a href="#ex3">Exercise 3</a></li>
+    <li><a href="#ex4">Exercise 4</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+
+  <article>
+    <h2 id="ex1">Exercise 1</h2>
+    <ol class="prob">
+      <li><span class="lab">1.</span>Show that, in the ring \(\mathbb{Z}[\sqrt{-1}]\), the relation \(\alpha\beta = \varepsilon\gamma^n\), for \(\alpha, \beta\) relatively prime numbers and \(\varepsilon\) a unit, implies \(\alpha = \varepsilon'\xi^n\) and \(\beta = \varepsilon''\eta^n\), with \(\varepsilon', \varepsilon''\) units.</li>
+      <li><span class="lab">2.</span>Show that the ring \(\mathbb{Z}[\sqrt{d}] = \mathbb{Z} + \mathbb{Z}\sqrt{d}\), for any squarefree rational integer \(d > 1\), has infinitely many units.</li>
+      <li><span class="lab">3.</span>Show that the ring \(\mathbb{Z}[\sqrt{2}] = \mathbb{Z} + \mathbb{Z}\sqrt{2}\) is euclidean. Show furthermore that its units are given by \(\pm(1 + \sqrt{2})^n\), \(n \in \mathbb{Z}\), and determine its prime elements.</li>
+      <li><span class="lab">4.</span>Is \((3+2\sqrt{6})/(1-\sqrt{6})\) an algebraic integer?</li>
+      <li><span class="lab">5.</span>In the polynomial ring \(A=\mathbb{Q}[X,Y]\), consider the principal ideal \(\mathfrak p=(X^2-Y^3)\). Show that \(\mathfrak p\) is a prime ideal, but \(A/\mathfrak p\) is not integrally closed.</li>
+      <li><span class="lab">6.</span>Let \(D\) be a squarefree rational integer \(\ne 0,1\) and \(d\) the discriminant of the quadratic number field \(K = \mathbb{Q}(\sqrt{D})\). Show that
+      \[
+      d=\begin{cases}
+      D,&\text{if }D\equiv 1\mod 4,\\
+      4D,&\text{if }D\equiv 2\text{ or }3\mod 4.
+      \end{cases}
+      \]
+      and that an integral basis of \(K\) is given by \(\{1,\sqrt{D}\}\) in the second case, by \(\{1, (1 +\sqrt{D})/2\}\) in the first case, and by \(\{1,(d + \sqrt{d})/2\}\) in both cases.</li>
+      <li><span class="lab">7.</span>Show that \(\bigl\{1, \sqrt[3]{2}, \sqrt[3]{2}^2\bigr\}\) is an integral basis of \(\mathbb{Q}(\sqrt[3]{2})\).</li>
+      <li><span class="lab">8.</span>Show that \(\{1,\theta, (\theta+\theta^2)/2\}\) is an integral basis of \(\mathbb{Q}(\theta)\), \(\theta^3 - \theta - 4 = 0\).</li>
+      <li><span class="lab">9.</span><strong>(Stickelberger's discriminant relation)</strong>
+      The discriminant \(d_K\) of an algebraic number field \(K\) is always \(\equiv 0 \mod 4\) or \(\equiv 1 \mod 4\).</li>
+      <li><span class="lab">10.</span>For a number field \(K\) with \([K: \mathbb{Q}] = n\), let \(\mathcal O_K\) be its ring of algebraic integers. Show that for \(\alpha_1,\ldots,\alpha_n\in\mathcal O_K\), if the discriminant \(d(\alpha_1,\ldots, \alpha_n)\) is a square-free rational integer, then \(\{\alpha_i\}\) forms an integral basis.</li>
+      <li><span class="lab">11.</span>For number fields \(K\), \(L\) with \([K: \mathbb{Q}] = n\) and \([L: \mathbb{Q}] = m\), if \([KL: \mathbb{Q}] = mn\) while
+      \(\gcd(d_K, d_L) = 1\), prove that \(d_{KL} = d^m_Kd^n_L\).</li>
+      <li><span class="lab">12.</span>Let \(a \in \mathbb{Z}\) be square-free and let \(\alpha=\sqrt[3]{a}\) be a root of \(f(x) = x^3-a\). Recall that the discriminant \(\operatorname{disc}(f) = -27a^2\). Denote \(K = \mathbb{Q}(\alpha)\). Show that the ring of integers \(\mathcal O_K\) has integral basis
+      \[\begin{aligned}
+      \{1,\alpha,\alpha^2\}\quad &\text{if }a\not\equiv \pm 1\pmod 9,\text{ and}\\
+      \{1,\alpha,(1\pm\alpha+\alpha^2)/3\}\quad &\text{if }a\equiv \pm 1\pmod 9.
+      \end{aligned}\]</li>
+      <li><span class="lab">13.</span>Let \(F = \mathbb{Q}(\alpha)\) be a number field and \(\mathcal O_F\) be its ring of integers. Let \(f(x) \in \mathbb{Z}[x]\) be the minimal polynomial of \(\alpha\).
+      <ol>
+        <li>Suppose \(\alpha_1,\ldots,\alpha_n\in\mathcal O_F\) form a basis of \(F/\mathbb{Q}\) and
+        \[M =\sum_{i=1}^n\mathbb{Z}\alpha_i,\]
+        then prove that the following statements are equivalent:
+        <ol class="cparen half alpha">
+          <li>\(\alpha_1,\ldots,\alpha_n\) do not form an integral basis of \(F\).</li>
+          <li>There exists some prime \(p\) with \(p \mid [\mathcal O_F : M]\).</li>
+          <li>There exists an element of order-\(p\) in the group \(\mathcal O_F /M\).</li>
+          <li>There exists a prime \(p\) and integers \(x_1,\ldots, x_n\) such that not all the \(x_i\)'s can be divided by \(p\) and
+          \[\sum_{i=1}^nx_i\alpha_i\in p\mathcal O_F.\]</li>
+        </ol>
+        </li>
+        <li>A monic \(g(x) = x^n + a_1x^{n-1} +\cdots + a_n\in\mathbb{Z}[x]\) is called an <strong>Eisenstein polynomial associated to</strong> \(p\) if for each \(a_i\), \(p\mid a_i\) while \(p^2 \nmid a_n\). For \(x_0,\ldots , x_{n-1} \in \{0, 1, \ldots , p - 1\}\) with at least one non-zero element, let \(j = \min\{0 \le i \le n - 1\mid x_i \ne 0\}\) and \(b\) be the norm of
+        \[\sum_{i=j}^{n-1}x_i\alpha^{i-j}.\]
+        Suppose \(f\) is an Eisenstein polynomial associated to \(p\) with degree \(n\), show that \(b \equiv x^n_j\pmod p\), hence \(p \nmid b\).</li>
+        <li>Show that if \(f\) is an Eisenstein polynomial associated to \(p\), then \(p \nmid [\mathcal O_F : \mathbb{Z}[\alpha]]\).</li>
+        <li>If for any prime \(p\) with \(p^2 \mid d(1, \alpha,\ldots , \alpha^{n-1})\), there exists an integer \(i\) such that \(f(x + i)\) is an Eisenstein polynomial associated to \(p\), then show that \(\mathcal O_F = \mathbb{Z}[\alpha]\).</li>
+        <li>Can you do Problem 12 again?</li>
+      </ol></li>
+      <li><span class="lab">14.</span>Let \(K=\mathbb{Q}[\sqrt{m},\sqrt{n}]\) where \(m\) and \(n\) are distinct squarefree integers \(\neq 1\). Then \(K\) contains \(\mathbb{Q}[\sqrt{k}]\), where
+      \[k=\frac{mn}{(m,n)^2}.\]
+      <ol class="cparen half alpha">
+        <li>For \(\alpha\in K\), show that \(\alpha\in\mathcal{O}_K\) iff the relative norm and trace
+        \[N_{\mathbb{Q}[\sqrt{m}]}^{K}(\alpha)\quad\text{and}\quad T_{\mathbb{Q}[\sqrt{m}]}^{K}(\alpha)\]
+        are algebraic integers.</li>
+        <li>Suppose \(m\equiv 3\pmod 4\), \(n\equiv k\equiv 2\pmod 4\). Show that every \(\alpha\in\mathcal{O}_K\) has the form
+        \[a+b\sqrt{m}+c\sqrt{n}+d\sqrt{k}\]
+        for some \(a,b,c,d\in\mathbb{Z}\). Show that \(a\) and \(b\) must be even and \(c\equiv d\pmod 2\) by considering \(N_{\mathbb{Q}[\sqrt{m}]}^{K}(\alpha)\). Conclude that an integral basis for \(\mathcal{O}_K\) is
+        \[\left\{1,\sqrt{m},\sqrt{n},\frac{\sqrt{n}+\sqrt{k}}{2}\right\}.\]</li>
+        <li>Next suppose \(m\equiv 1\pmod 4\), \(n\equiv k\equiv 2\) or \(3\pmod 4\). Again show that each \(\alpha\in\mathcal{O}_K\) has the form
+        \[\frac{a+b\sqrt{m}+c\sqrt{n}+d\sqrt{k}}{2}.\]
+        Show that \(a\equiv b\pmod 2\) and \(c\equiv d\pmod 2\). Conclude that an integral basis for \(\mathcal{O}_K\) is
+        \[\left\{1,\frac{1+\sqrt{m}}{2},\sqrt{n},\frac{\sqrt{n}+\sqrt{k}}{2}\right\}.\]</li>
+        <li>Now suppose \(m\equiv n\equiv k\equiv 1\pmod 4\). Show that every \(\alpha\in\mathcal{O}_K\) has the form
+        \[a+b\sqrt{m}+c\sqrt{n}+d\sqrt{k},\]
+        and using
+        \[\frac{1+\sqrt{m}}{2},\qquad \frac{1+\sqrt{k}}{2},\]
+        we can obtain a member of \(\mathcal{O}_K\) having the form
+        \[\frac{r+s\sqrt{m}+t\sqrt{n}}{2}\]
+        with \(r,s,t\in\mathbb{Z}\); moreover show that
+        \[r+s+t\equiv 0\pmod 2.\]
+        Conclude that an integral basis for \(\mathcal{O}_K\) is
+        \[\left\{1,\frac{1+\sqrt{m}}{2},\frac{1+\sqrt{n}}{2},\left(\frac{1+\sqrt{m}}{2}\right)\left(\frac{1+\sqrt{k}}{2}\right)\right\}.\]</li>
+        <li>Show that (b), (c), and (d) cover all cases except for rearrangements of \(m\), \(n\), and \(k\).</li>
+        <li>Show that the discriminant is \(64mnk\) in (b), \(16mnk\) in (c), and \(mnk\) in (d). Verify that in all cases \(d_K\) is the product of the discriminants of the three quadratic subfields.</li>
+      </ol></li>
+    </ol>
+
+    <h2 id="ex2">Exercise 2</h2>
+<ol class="prob">
+      <li><span class="lab">1.</span>Decompose \(33+11\sqrt{-7}\) into irreducible integral elements of \(\mathbb{Q}(\sqrt{-7})\).</li>
+      <li><span class="lab">2.</span>Show that
+      \[54=2\cdot 3^3=\frac{13+\sqrt{-47}}{2}\cdot\frac{13-\sqrt{-47}}{2}\]
+      are two essentially different decompositions into irreducible integral elements of \(\mathbb{Q}(\sqrt{-47})\).</li>
+      <li><span class="lab">3.</span>Let \(d\) be squarefree and \(p\) a prime number not dividing \(2d\). Let \(\mathcal O\) be the ring of integers of \(\mathbb{Q}(\sqrt{d})\). Show that \((p) = p \mathcal O\) is a prime ideal of \(\mathcal O\) if and only if the congruence \(x^2 = d \mod p\) has no solution.</li>
+      <li><span class="lab">4.</span>Dedekind domain with a finite number of prime ideals is a principal domain.</li>
+      <li><span class="lab">5.</span>The quotient ring \(\mathcal O/\mathfrak a\) of a Dedekind domain by an ideal \(\mathfrak a \ne 0\) is a principal ideal ring.</li>
+      <li><span class="lab">6.</span>Every ideal of a Dedekind domain can be generated by two elements.</li>
+      <li><span class="lab">7.</span>In a noetherian ring \(R\) in which every prime ideal is maximal, each descending chain of ideals \(\mathfrak a_1\supseteq\mathfrak a_2\supseteq\cdots\) becomes stationary.</li>
+      <li><span class="lab">8.</span>Let \(\mathfrak m\) be a nonzero integral ideal of the Dedekind domain \(\mathcal O\). Show that in every ideal class of \(\mathrm{Cl}_K\), there exists an integral ideal prime to \(\mathfrak m\).</li>
+      <li><span class="lab">9.</span>Let \(\mathcal O\) be an integral domain in which all nonzero ideals admit a unique factorization into prime ideals. Show that \(\mathcal O\) is a Dedekind domain.</li>
+      <li><span class="lab">10.</span>The fractional ideal \(\mathfrak a\) of a Dedekind domain \(\mathcal O\) is a projective \(\mathcal O\)-module, i.e., given any surjective homomorphism \(M \xrightarrow{f} N\) of \(\mathcal O\)-modules, each homomorphism \(\mathfrak a \xrightarrow{g} N\) can be lifted to a homomorphism \(h \colon \mathfrak a \to M\) such that \(f\circ h=g\).</li>
+      <li><span class="lab">11.</span>Let \(L/F\) be an extension of number fields.
+      <ol class="cparen half alpha">
+        <li>Let \(\mathfrak a\) and \(\mathfrak b\) be ideals of \(\mathcal O_F\). Prove: If \(\mathfrak a \mathcal O_L \mid \mathfrak b\mathcal O_L\), then \(\mathfrak a \mid\mathfrak b\).</li>
+        <li>Let \(\mathfrak a\) be an ideal of \(\mathcal O_F\). Prove: \(\mathfrak a = (\mathfrak a\mathcal O_L) \cap \mathcal O_F\).</li>
+      </ol></li>
+    </ol>
+
+    <h2 id="ex3">Exercise 3</h2>
+<ol class="prob">
+      <li><span class="lab">1.</span>Show that Minkowski's lattice point theorem cannot be improved, by giving an example of a centrally symmetric convex set \(X\subseteq V\) such that \(\operatorname{vol}(X) = 2^n \operatorname{vol}(r)\) which does not contain any nonzero point of the lattice \(\Gamma\). If X is compact, however, then Minkowski's Lattice Point Theorem does remain true in the case of equality.</li>
+      <li><span class="lab">2.</span><strong>(Minkowski's Theorem on Linear Forms)</strong> Let
+      \[L_i(x_1,\ldots,x_n)=\sum_{j=1}^na_{ij}x_j,\quad i=1,\ldots,n,\]
+      be real linear forms such that \(\det(a_{ij})\ne 0\), and let \(c_1,\ldots,c_n\) be positive real numbers such that \(c_1\cdots c_n>|\det(a_{ij})|\). Show that there exist integers \(m_1,\ldots,m_n\in\mathbb{Z}\) such that
+      \(|L_i(m_1,\ldots,m_n)|&lt;c_i,\quad i=1,\ldots,n\).</li>
+      <li><span class="lab">3.</span>Write down a constant \(A\) which depends only on \(K\) such that every integral ideal \(\mathfrak a\ne 0\) of \(K\) contains an element \(a\ne 0\) satisfying
+      \[|\tau a|&lt;A(\mathcal O_K:\mathfrak{a})^{1/n}\quad \text{for a }\tau\in\operatorname{Hom}(K,\mathbb{C}),\ n=[K:\mathbb{Q}].\]</li>
+      <li><span class="lab">4.</span>Show that the convex, centrally symmetric set
+      \[X=\Bigl\{(z_\tau)\in K_\R\mid \sum_{\tau}|z_\tau|&lt;t\Bigr\}\]
+      has volume \(\operatorname{vol}(X) = 2^r\pi^s t^n/n!\).</li>
+      <li><span class="lab">5.</span>Show that in every ideal \(\mathfrak a \ne 0\) of \(\mathcal O_K\) there exists an \(a \ne 0\) such that
+      \(|K_{K/\mathbb{Q}}(a)|\le M(\mathcal O_K:\mathfrak a)\),
+      where
+      \[M=\frac{n!}{n^n}\Bigl(\frac{4}{\pi}\Bigr)^s\sqrt{|d_K|},\]
+      the so-called <strong>Minkowski bound</strong>.</li>
+      <li><span class="lab">6.</span>Let \(\Lambda=\mathbb{Z}^{n}\) be the standard lattice in \(\mathbb{R}^{n}\). Define
+      \[K=\{(x_{1},\ldots,x_{n})\in\mathbb{R}^{n}:
+      |x_{1}|+\cdots+|x_{n}|\leq r\}.\]
+      Prove that if \(r^n&gt;n!\), then \(K\) contains a nonzero integer point.</li>
+      <li><span class="lab">7.</span>Let \(\Lambda\subset\mathbb{R}^{2}\) be a lattice with \(\operatorname{det}(\Lambda)=d\). Prove that if \(K\) is a centrally symmetric convex body satisfying \(\operatorname{Area}(K)&gt;4d\), then \(K\cap(\Lambda\setminus\{0\})\neq\emptyset\).</li>
+      <li><span class="lab">8.</span>Prove Minkowski Convex Body Theorem.</li>
+      <li><span class="lab">9.</span><strong>(Lattice Proof of Dirichlet Approximation Theorem)</strong>
+      Let \(\alpha\in\mathbb{R}\). Prove that for every positive integer \(N\), there exist integers \(p,q\) such that \(1\leq q\leq N\) and \(|q\alpha-p|&lt;\frac{1}{N}\).</li>
+      <li><span class="lab">10.</span><strong>(Diophantine Approximation)</strong>
+      Prove that for every irrational number \(\alpha\), there exist infinitely many coprime integer pairs \((p,q)\) satisfying
+      \(\left|\alpha-\frac{p}{q}\right|&lt;\frac{1}{q^2}\).
+      Give a proof using lattice methods.</li>
+      <li><span class="lab">11.</span><strong>(Pell Equation and Lattice Methods)</strong>
+      Let \(d\) be a positive nonsquare integer.
+      Using the geometry of numbers, prove that there exist nonzero integers \((x,y)\) satisfying
+      \(\left|x^{2}-dy^{2}\right|&lt;C\sqrt{d}\).
+      Discuss the relation between this result and the Pell equation
+      \(x^{2}-dy^{2}=1\).</li>
+      <li><span class="lab">12.</span><strong>(Minkowski Bound for Imaginary Quadratic Fields)</strong>
+      Let \(K=\mathbb{Q}(\sqrt{-d})\) be an imaginary quadratic field. Prove that every ideal class contains an integral ideal \(I\) satisfying \(N(I)\leq \frac{2}{\pi}\sqrt{|D_K|}\).
+      Use this result to discuss estimates for the class number \(h_K\).</li>
+    </ol>
+    <h2 id="ex4">Exercise 4</h2>
+    <ol class="prob">
+      <li><span class="lab">1.</span>Show that the quadratic fields with discriminant \(5, 8, 11, -3, -4, -7, -8, -11\) have class number \(1\).</li>
+      <li><span class="lab">2.</span>Show that the absolute value of the discriminant \(|d_K|\) is \(> 1\) for every algebraic number field \(K \ne \mathbb{Q}\).</li>
+      <li><span class="lab">3.</span>Show that the absolute value of the discriminant \(|d_K|\) tends to \(\infty\) with the degree \(n\) of the field.</li>
+      <li><span class="lab">4.</span>Let \(\mathfrak a\) be an integral ideal of \(K\) and \(\mathfrak a^m = (\alpha)\). Show that \(\mathfrak a\) becomes a principal ideal in the field \(L = K(\sqrt[m]{\alpha})\), in the sense that \(\mathfrak a O_L = (\alpha)\).</li>
+      <li><span class="lab">5.</span>Show that, for every number field \(K\), there exists a finite extension \(L\) such that every ideal of \(K\) becomes a principal ideal.</li>
+      <li><span class="lab">6.</span>Let \(D > 1\) be a squarefree integer and \(d\) the discriminant of the real quadratic number field \(K = \mathbb{Q}(\sqrt{D})\). Let \(x_1, y_1\) be the uniquely determined rational integer solution of the equation
+      \[x^2 - dy^2 = -4,\]
+      or — in case this equation has no rational integer solutions — of the equation
+      \[x^2 - dy^2 = 4,\]
+      for which \(x_1, y_1 > 0\) are as small as possible. Then
+      \[\varepsilon_1 = \frac{x_1 + y_1\sqrt{d}}{2}\]
+      is a fundamental unit of \(K\). (The pair of equations \(x^2 - dy^2 = \pm 4\) is called Pell's equation.)</li>
+      <li><span class="lab">7.</span>Check the following table of fundamental units \(\varepsilon_1\) for \(\mathbb{Q}(\sqrt{D})\):
+      <table>
+        <tr><td>\(D\)</td><td>\(2\)</td><td>\(3\)</td><td>\(5\)</td><td>\(6\)</td><td>\(7\)</td><td>\(10\)</td></tr>
+        <tr><td>\(\varepsilon_1\)</td><td>\(1+\sqrt{2}\)</td><td>\(2+\sqrt{3}\)</td><td>\((1+\sqrt{5})/2\)</td><td>\(5+2\sqrt{6}\)</td><td>\(8+3\sqrt{7}\)</td><td>\(3+\sqrt{10}\)</td></tr>
+      </table></li>
+      <li><span class="lab">8.</span><strong>The Battle of Hastings</strong> (October 14, 1066).<br>
+      “The men of Harold stood well together, as their wont was, and formed thirteen squares, with a like number of men in every square thereof, and woe to the hardy Norman who ventured to enter their redoubts; for a single blow of a Saxon war-hatched would break his lance and cut through his coat of mail… When Harold threw himself into the fray the Saxons were one mighty square of men, shouting the battle-cries, ‘Ut!’, ‘Olicrosse!’, ‘Godemite!’”<br>
+      [Fictitious historical text, following essentially problem no. 129 in: H.E. Dundeney, <strong>Amusements in Mathematics</strong>, 1917 (Dover reprints 1958 and 1970.)]<br>
+      Question. How many troops does this suggest Harold II had at the battle of Hastings?</li>
+      <li><span class="lab">9.</span>Give an example of a Dedekind domain which is not a PID, taking \(R = \mathbb{Z}[\sqrt{-5}]\). Compute the ideal class group \(\mathrm{Cl}(R)\), and justify your answer.</li>
+      <li><span class="lab">10.</span>
+      <ol>
+        <li>Compute the class group of \(\mathbb{Q}(\sqrt{-13})\).</li>
+        <li>Explain how this computation can be used to find all integer solutions of \(y^2 = x^3 - 13\).</li>
+        <li>Which property of the unit group of an imaginary quadratic field is used in this argument?</li>
+      </ol></li>
+      <li><span class="lab">11.</span>
+      <ol>
+        <li>Compute the class number of \(\mathbb{Q}(\sqrt{-23})\).</li>
+        <li>Can the class number be 2 if 23 is replaced by a composite integer? Begin by considering \(\mathbb{Q}(\sqrt{-46})\).</li>
+        <li>Let \(d = p_1 \cdots p_n\), where \(p_1, . . . , p_n\) are distinct primes and \(d \equiv 3 \pmod 4\). What can be said about the size of \(\mathrm{Cl}(\mathbb{Q}(\sqrt{-d}))[2]\)?</li>
+      </ol></li>
+      <li><span class="lab">12.</span>Let \(K = \mathbb{Q}(\sqrt{35})\).
+      <ol>
+        <li>Compute the class group \(\mathrm{Cl}(K)\).</li>
+        <li>Using your computation, explain what class field theory implies about abelian extensions of \(K\), and determine its Hilbert class field.</li>
+      </ol></li>
+      <li><span class="lab">13.</span>Let \(K = \mathbb{Q}(\sqrt{10})\).
+      <ol>
+        <li>Compute the class group \(\mathrm{Cl}(K)\).</li>
+        <li>Determine the unit group \(\mathcal O_K^\times\), including its torsion subgroup, its free rank, and a fundamental unit.</li>
+      </ol></li>
+      <li><span class="lab">14.</span>Let \(K/\mathbb{Q}\) be a quadratic extension. What proportion of the prime ideals of \(\mathcal O_K\) are principal? Prove your answer, either by using L-functions and equidistribution in ideal classes, or by using the Hilbert class field.</li>
+      <li><span class="lab">15.</span>Sketch a proof of Dirichlet's unit theorem. Can you use the theorem to find a fundamental unit of \(\mathbb{Q}(\sqrt[3]{2})\)?</li>
+      <li><span class="lab">16.</span>Let \(K = \mathbb{Q}(\zeta_7)\), where \(\zeta_7\) is a primitive seventh root of unity.
+      <ol>
+        <li>Describe the structure of \(\mathcal O_K^\times\), including its torsion subgroup and its free rank.</li>
+        <li>Explain how Dirichlet's unit theorem produces a system of fundamental units.</li>
+        <li>Exhibit elements of \(\mathbb{Z}[\zeta_7]^\times\) other than roots of unity.</li>
+      </ol></li>
+      <li><span class="lab">17.</span>
+      <ol>
+        <li>Describe the structure of the unit group of the ring of integers of a real quadratic field. Explain intuitively, using the geometry of numbers, why the associated Pell equation has a nontrivial solution.</li>
+        <li>Let \(d\) be a squarefree integer. For which integers \(m\) does
+        \[x^2 - dy^2 = m\]
+        have an integer solution? Discuss how the answer depends on the splitting of primes, the class group, and the norms of units.</li>
+      </ol></li>
+      <li><span class="lab">18.</span>Let \(n\) be a positive integer such that \(d = n^2 + 1\) is squarefree. Define the regulator of \(\mathbb{Q}(\sqrt{d})\), estimate it using the Pell equation, and use Siegel's theorem and the class number formula to describe the behavior of \(h(\mathbb{Q}(\sqrt{d}))\) as \(n \to \infty\).
+      <p>Hint: <strong>Siegel's Theorem (1935).</strong> For every \(\varepsilon > 0\), there exists a positive constant \(c(\varepsilon)\) such that, for every nonprincipal primitive real Dirichlet character \(\chi\) of modulus \(q > 1\),
+      \[L(1, \chi) \ge c(\varepsilon) q^{-\varepsilon}.\]
+      Equivalently, \[L(1, \chi) \gg_{\varepsilon} q^{-\varepsilon}.\]
+      The constant \(c(\varepsilon)\) is generally ineffective: the proof does not provide an explicitly computable value for it.</p>
+      <p>In terms of quadratic number fields, the class number formula yields the following statements:
+      <ol>
+        <li>If \(K\) is an imaginary quadratic field, then
+        \[h_K \gg_{\varepsilon} |\Delta_K|^{\frac{1}{2}-\varepsilon}.\]</li>
+        <li>If \(K\) is a real quadratic field, then
+        \[h_K R_K \gg_{\varepsilon} \Delta_K^{\frac{1}{2}-\varepsilon},\]
+        where \(h_K\) denotes the class number, \(R_K\) the regulator, and \(\Delta_K\) the discriminant of \(K\).</li>
+      </ol></li>
+    </ol>
+
+  </article>
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span>© 2026 73Dsi · Last updated: December 2026</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>

@@ -72,7 +72,7 @@
       <li><span class="lab">4.</span>Let \(G\) be a group, let \(F\) be a field, and let \(V\) be a finite-dimensional \(G\)-representation over \(F\). Fix an \(F\)-basis \(e_1,\dots,e_n\) of \(V\) with dual basis \(f_1,\dots,f_n\). Write down the matrix representation of the contragredient representation \(V^{*}\) under the basis \(f_1,\dots,f_n\).</li>
       <li><span class="lab">5.</span>Let \(G\) be a group, let \(F\) be a field, and let \(V_1,V_2\) be two finite-dimensional \(G\)-representations over \(F\). Prove that as \(G\)-representations,
 \[
-  \operatorname{Hom}_F(V_1,V_2)\cong V_1^{*}\otimes_F V_2.
+  \operatorname{Hom}_F(V_1,V_2)\simeq V_1^{*}\otimes_F V_2.
 \]</li>
       <li><span class="lab">6.</span>Let \(G\) be a group, let \(F\) be a field, and let \(F[G]\) be the regular representation of \(G\).
 <ol class="alpha">
@@ -133,7 +133,7 @@ Prove that:
       <li><span class="lab">16.</span>In class we have computed the character table of the quaternion group \(Q_8\). It has four 1-dimensional representations and one 2-dimensional irreducible representation. Can you construct the 2-dimensional irreducible representation concretely?</li>
       <li><span class="lab">17.</span>Assume \(\operatorname{Irr} G=\{V_1,\dots,V_n\}\). Recall that in class we proved that there is a natural isomorphism
 \[
-  \mathbb{C}[G]\cong\bigoplus_{i=1}^n \operatorname{End}_{\mathbb{C}}(V_i),
+  \mathbb{C}[G]\simeq\bigoplus_{i=1}^n \operatorname{End}_{\mathbb{C}}(V_i),
 \]
 and the projection onto \(\operatorname{End}_{\mathbb{C}}(V_i)\) is given by
 \[
@@ -148,11 +148,11 @@ Write the inverse of the above isomorphism.</li>
 \]</li>
       <li><span class="lab">21.</span>Let \(H\) be a subgroup of \(G\) and let \(V\) be a representation of \(H\). Prove that the two definitions of the induced representation \(\operatorname{Ind}_H^G V\) are equivalent:
 \[
-  \mathbb{C}[G]\otimes_{\mathbb{C}[H]}V\cong\operatorname{Hom}_{\mathbb{C}[H]}(\mathbb{C}[G],V).
+  \mathbb{C}[G]\otimes_{\mathbb{C}[H]}V\simeq\operatorname{Hom}_{\mathbb{C}[H]}(\mathbb{C}[G],V).
 \]</li>
       <li><span class="lab">22.</span>Let \(S_n\) be the permutation group on \(n\) elements, and let \(V_{\mathrm{std}}\) be the standard \((n-1)\)-dimensional representation of \(S_n\). Prove that
 \[
-  \operatorname{Ind}_{S_{n-1}}^{S_n}\mathbb{C}\cong V_{\mathrm{std}}.
+  \operatorname{Ind}_{S_{n-1}}^{S_n}\mathbb{C}\simeq V_{\mathrm{std}}.
 \]</li>
       <li><span class="lab">23.</span>Recall that
 \[
@@ -161,8 +161,8 @@ Write the inverse of the above isomorphism.</li>
 is a normal subgroup of \(S_4\). Denote by \(\chi_{1,-1}\) the character of \(H\) sending \((12)(34)\) to \(1\) and \((13)(24)\) to \(-1\). Decompose \(\operatorname{Ind}_H^{S_4}\chi_{1,-1}\) into the direct sum of irreducible representations.</li>
       <li><span class="lab">24.</span>Let \(H\) be a subgroup of \(G\). Let \(V\) be a representation of \(G\) and \(W\) a representation of \(H\). Prove that:
 <ol class="alpha">
-  <li> \(\operatorname{Ind}_H^G(W\otimes V|_H)\cong(\operatorname{Ind}_H^G W)\otimes V\);
-  <li> \(\operatorname{Ind}_H^G(W^{*})\cong(\operatorname{Ind}_H^G W)^{*}\).
+  <li> \(\operatorname{Ind}_H^G(W\otimes V|_H)\simeq(\operatorname{Ind}_H^G W)\otimes V\);
+  <li> \(\operatorname{Ind}_H^G(W^{*})\simeq(\operatorname{Ind}_H^G W)^{*}\).
 </ol></li>
       <li><span class="lab">25.</span>Let \(G\) be a finite group of odd order, and let \(V\) be an irreducible complex representation with \(\dim(V)>1\). Prove that \(V\) cannot be defined over \(\mathbb{R}\).</li>
       <li><span class="lab">26.</span>Let \(G\) be a finite group, and let \(V\) be a finite-dimensional complex representation of \(G\) with character \(\chi\). Define a linear map
@@ -196,7 +196,7 @@ is a normal subgroup of \(S_4\). Denote by \(\chi_{1,-1}\) the character of \(H\
   \]
   <li> Assume \(V\) is irreducible. Prove that: if \(\chi\) is not real-valued, then \(\nu(V)=0\); if \(\chi\) is real-valued, then \(\nu(V)\in\{1,-1\}\).
 </ol>
-A complex representation \(V\) is said to be realizable over \(\mathbb{R}\) if there exists a real \(G\)-representation \(V_0\) such that \(V\cong V_0\otimes_{\mathbb{R}}\mathbb{C}\).
+A complex representation \(V\) is said to be realizable over \(\mathbb{R}\) if there exists a real \(G\)-representation \(V_0\) such that \(V\simeq V_0\otimes_{\mathbb{R}}\mathbb{C}\).
 <ol class="alpha" start="6" style="counter-reset: alpha 5">
   <li> Prove that \(V\) admits a nonzero \(G\)-invariant symmetric (respectively, skew-symmetric) bilinear form if and only if \(S^2V\) (respectively, \(\Lambda^2V\)) contains the trivial representation \(\mathbf{1}_G\).
   <li> Prove that \(V\) is realizable over \(\mathbb{R}\) if and only if \(V\) admits a non-degenerate, \(G\)-invariant symmetric bilinear form.

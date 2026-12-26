@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANT Seminar · Project (Fall 2026)</title>
+<meta name="description" content="Project (Problems 1-4) for the Algebraic Number Theory Seminar (Fall 2026): ring of integers of cyclotomic fields, unit groups, quadratic subfields, Kummer theorem on Fermat equations">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+
+<body>
+
+<!-- 顶部固定栏：返回链接与主题切换，滚动时固定在页面最上方 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../../notes.html">←
+          <span>Back to notes index</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title"><span class="sc">ANT Seminar</span> · <span class="sc">Project</span> (Fall 2026)</h1>
+    <p class="disclaimer"><span>Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">Contents</p>
+  <ol>
+    <li><a href="#p1">Problem 1</a></li>
+    <li><a href="#p2">Problem 2</a></li>
+    <li><a href="#p3">Problem 3</a></li>
+    <li><a href="#p4">Problem 4</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+
+  <article>
+
+    <h2 id="p1">Problem 1</h2>
+    <p>In this problem we determine the ring of integers of an arbitrary cyclotomic field \(\mathbb{Q}(\zeta)\), where \(\zeta\) is a primitive \(n\)-th root of unity. Throughout, \(\mathcal O\) denotes the ring of integers of \(\mathbb{Q}(\zeta)\), and \(d=[\mathbb{Q}(\zeta):\mathbb{Q}]=\varphi(n)\).</p>
+    <ol class="prob">
+      <li><span class="lab">1.</span>Let \(m>3\) and let \(\zeta\) be a primitive \(m\)-th root of unity (here \(m\) is an arbitrary integer \(>3\)). Show that for every integer \(k\) with \((k,m)=1\) the number \(\varepsilon_k=(\zeta^k-1)/(\zeta-1)=1+\zeta+\cdots+\zeta^{k-1}\) is a unit of \(\mathbb{Z}[\zeta]\); the subgroup of \(\mathbb{Z}[\zeta]^{\times}\) that these elements generate is called the <em>group of cyclotomic units</em>. In the prime-power case \(m=\ell^{\nu}\), multiplying \(\ell=\prod_{g\in(\mathbb{Z}/m\mathbb{Z})^{\times}}(1-\zeta^{g})\) by the inverses of the units \(\varepsilon_g\) gives the factorization \(\ell=\varepsilon\,(1-\zeta)^{\varphi(m)}\) with \(\varepsilon=\prod_{g}\varepsilon_g\) a unit.</li>
+      <li><span class="lab">2.</span>Now let \(n=\ell^{\nu}\) be a prime power (so \(d=\varphi(\ell^{\nu})\)) and put \(\lambda=1-\zeta\). Using the fact that \(\ell\) factors in \(\mathcal O\) as \((\ell)=\prod_{i}\mathfrak{p}_i^{e_i}\) with fundamental identity \(\sum_{i=1}^{r}e_if_i=d\), together with the equality \(\ell\mathcal O=(\lambda)^{d}\), show that \((\lambda)\) is a prime ideal of degree \(1\).</li>
+      <li><span class="lab">3.</span>Let \(\zeta=\zeta_1,\dots,\zeta_d\) be the conjugates of \(\zeta\) and put \(\Delta=\pm\operatorname{disc}(1,\zeta,\dots,\zeta^{d-1})\). Prove that
+      \[\Delta=\pm\prod_{i&lt;j}(\zeta_i-\zeta_j)^2 =\pm\prod_{i=1}^{d}\Phi_n'(\zeta_i) =\pm N_{\mathbb{Q}(\zeta)/\mathbb{Q}}\bigl(\Phi_n'(\zeta)\bigr);\]
+      more precisely,
+      \[\operatorname{disc}(1,\zeta,\dots,\zeta^{d-1}) =\prod_{i&lt;j}(\zeta_i-\zeta_j)^2 =(-1)^{d(d-1)/2}\prod_{i=1}^{d}\Phi_n'(\zeta_i).\]</li>
+      <li><span class="lab">4.</span>Differentiate the relation \((X^{\ell^{\nu-1}}-1)\,\Phi_n(X)=X^{\ell^{\nu}}-1\) and substitute \(X=\zeta\). Deduce that
+      \[(\zeta^{\ell^{\nu-1}}-1)\,\Phi_n'(\zeta)=\ell^{\nu}\zeta^{\ell^{\nu}-1}.\]
+      (Hint: write \(\zeta^{\ell^{\nu-1}}\) as a primitive \(\ell\)-th root of unity.)</li>
+      <li><span class="lab">5.</span>Using \(N_{\mathbb{Q}(\zeta)/\mathbb{Q}}(\zeta^{\ell^{\nu-1}}-1)=\pm\ell^{\ell^{\nu-1}}\), conclude from the preceding step that
+      \[N_{\mathbb{Q}(\zeta)/\mathbb{Q}}\bigl(\Phi_n'(\zeta)\bigr)=\pm\ell^{s}, \qquad s=\ell^{\nu-1}(\nu\ell-\nu-1),\]
+      and hence that \(\operatorname{disc}(1,\zeta,\dots,\zeta^{d-1})=\pm\ell^{s}\).</li>
+      <li><span class="lab">6.</span>Deduce from \((\lambda)\) being a prime ideal of degree \(1\) that \(\mathcal O=\mathbb{Z}+\lambda\mathcal O\), hence \(\lambda\mathcal O+\mathbb{Z}[\zeta]=\mathcal O\), and prove by induction that \(\lambda^{t}\mathcal O+\mathbb{Z}[\zeta]=\mathcal O\) for all \(t\geq 1\).</li>
+      <li><span class="lab">7.</span>Using \(\ell\mathcal O=(\lambda)^{d}\) and the identity above with \(t=d\), deduce that \(\mathcal O=\mathbb{Z}[\zeta]\) in the prime-power case.</li>
+      <li><span class="lab">8.</span>Now let \(n=\ell_1^{\nu_1}\cdots\ell_r^{\nu_r}\) be arbitrary. Put \(\zeta_i=\zeta^{n/\ell_i^{\nu_i}}\) and \(K_i=\mathbb{Q}(\zeta_i)\). Show that \(\mathbb{Q}(\zeta)=K_1\cdots K_r\) and that \(K_1\cdots K_{i-1}\cap K_i=\mathbb{Q}\).</li>
+      <li><span class="lab">9.</span>In the prime-power case, the elements \(1,\zeta_i,\dots,\zeta_i^{d_i-1}\) (with \(d_i=\varphi(\ell_i^{\nu_i})\)) form an integral basis of \(K_i\mid\mathbb{Q}\) with discriminant \(\pm\ell_i^{s_i}\). Explaining why these discriminants are pairwise relatively prime, show successively that the products \(\zeta_1^{j_1}\cdots\zeta_r^{j_r}\) (\(0\leq j_i\leq d_i-1\)) form an integral basis of \(\mathbb{Q}(\zeta)\mid\mathbb{Q}\).</li>
+      <li><span class="lab">10.</span>Conclude that \(\mathcal O=\mathbb{Z}+\mathbb{Z}\zeta+\cdots+\mathbb{Z}\zeta^{d-1}=\mathbb{Z}[\zeta]\), and that \(1,\zeta,\dots,\zeta^{d-1}\) is an integral basis.</li>
+    </ol>
+
+    <h2 id="p2">Problem 2</h2>
+    <p>In this problem we determine the unit group of a special cyclotomic field. Let \(p\) be an odd prime and \(\zeta\) a primitive \(p\)-th root of unity. Write \(K=\mathbb{Q}(\zeta)\) and \(K^{+}=\mathbb{Q}(\zeta+\zeta^{-1})\).</p>
+    <ol class="prob">
+      <li><span class="lab">1.</span>Show that \(K^{+}=\mathbb{Q}(\zeta+\zeta^{-1})\) is the maximal real subfield of \(K\) and that \([K:K^{+}]=2\).</li>
+      <li><span class="lab">2.</span>Using Problem 1, prove that \(\mathcal O^{+}=\mathcal O\cap K^{+}=\mathbb{Z}[\zeta+\zeta^{-1}]\), i.e. that \(\mathbb{Z}[\zeta+\zeta^{-1}]\) is the full ring of integers of \(K^{+}\).</li>
+      <li><span class="lab">3.</span>Show that \((1-\zeta)\) is a prime ideal of \(\mathbb{Z}[\zeta]\) and that \((1-\zeta)\cap\mathbb{Z}=p\mathbb{Z}\). (You may use \(N_{\mathbb{Q}(\zeta)/\mathbb{Q}}(1-\zeta)=p\).)</li>
+      <li><span class="lab">4.</span>Let \(\varepsilon\in\mathbb{Z}[\zeta]^{\times}\). Writing \(\varepsilon=re^{i\theta}\) with \(r\geq 0\), show that \(e^{2i\theta}=\varepsilon/\bar{\varepsilon}\) is a root of unity, and deduce (using \((1-\zeta)\) from the preceding part to rule out the case \(e^{2i\theta}=-\zeta^{a}\)) that \(e^{i\theta}=\pm\zeta^{b}\) for some \(b\in\mathbb{Z}\).</li>
+      <li><span class="lab">5.</span>Conclude from the preceding part that \(r\in\mathbb{Z}[\zeta+\zeta^{-1}]^{\times}\), and hence prove \(\mathbb{Z}[\zeta]^{\times}=\langle\zeta\rangle\,\mathbb{Z}[\zeta+\zeta^{-1}]^{\times}\).</li>
+    </ol>
+
+    <h2 id="p3">Problem 3</h2>
+    <p>In this problem we study the quadratic subfields of a cyclotomic field. Let \(\ell\) be an odd prime, \(\zeta\) a primitive \(\ell\)-th root of unity, and \(\ell^{*}=(-1)^{(\ell-1)/2}\ell\). For general \(n\) we write \(\zeta_n\) for a primitive \(n\)-th root of unity.</p>
+    <ol class="prob">
+      <li><span class="lab">1.</span>Using the quadratic Gauß sum \(\tau=\sum_{a}\bigl(\frac{a}{\ell}\bigr)\zeta^{a}\) (where \(\bigl(\frac{a}{\ell}\bigr)\) is the Legendre symbol), show that \(\tau^{2}=\ell^{*}\), and hence \(\mathbb{Q}(\sqrt{\ell^{*}})\subset\mathbb{Q}(\zeta)\).</li>
+      <li><span class="lab">2.</span>Prove that for an odd prime \(p\neq\ell\), \(p\) is totally split in \(\mathbb{Q}(\sqrt{\ell^{*}})\) if and only if \(p\) splits in \(\mathbb{Q}(\zeta)\) into an even number of prime ideals.</li>
+      <li><span class="lab">3.</span>Deduce the quadratic reciprocity law
+      \[\Bigl(\frac{p}{\ell}\Bigr)\Bigl(\frac{\ell}{p}\Bigr) =(-1)^{\frac{\ell-1}{2}\cdot\frac{p-1}{2}}\]
+      from the preceding parts, using the decomposition law for \(p\) in \(\mathbb{Q}(\zeta)\).</li>
+      <li><span class="lab">4.</span>Show that every quadratic number field \(\mathbb{Q}(\sqrt{D})\) (with \(D\) a squarefree integer) is contained in some cyclotomic field \(\mathbb{Q}(\zeta_n)\).</li>
+      <li><span class="lab">5.</span>Describe the quadratic subfields of \(\mathbb{Q}(\zeta_n)\mid\mathbb{Q}\) when \(n\) is odd.</li>
+      <li><span class="lab">6.</span>Show that the quadratic subfields of \(\mathbb{Q}(\zeta_{2^{t}})\mid\mathbb{Q}\) for \(t\geq 3\) are exactly \(\mathbb{Q}(\sqrt{-1})\), \(\mathbb{Q}(\sqrt{2})\), and \(\mathbb{Q}(\sqrt{-2})\).</li>
+    </ol>
+
+    <h2 id="p4">Problem 4</h2>
+    <p>In this problem we prove Kummer's theorem on Fermat's equation \(x^{p}+y^{p}=z^{p}\). Let \(p\) be an odd prime, \(\zeta\) a primitive \(p\)-th root of unity, \(K=\mathbb{Q}(\zeta)\), and \(h_p\) the class number of \(K\). We will show that if \(p\nmid h_p\), then \(x^{p}+y^{p}=z^{p}\) has no solution in integers with \(p\nmid xyz\) (the first case), and, more generally, no nontrivial solution in \(\mathbb{Z}[\zeta]\) with \(p\mid xyz\) (the second case). Throughout we may assume \(x,y,z\) pairwise coprime.</p>
+    <ol class="prob">
+      <li><span class="lab">1.</span>Assume \(p\nmid xyz\), so that \((x,y)=(x,z)=(y,z)=1\) and \(p\nmid xy\). Show that the elements \(x+\zeta^{i}y\) (\(0\leq i\leq p-1\)) are pairwise coprime in \(\mathbb{Z}[\zeta]\). (Hint: if a prime ideal \(\mathfrak{q}\) divides both \(x+\zeta^{i}y\) and \(x+\zeta^{j}y\), \(i\neq j\), then \(\mathfrak{q}\) divides \(y\zeta^{i}(\zeta^{j-i}-1)\) and \(x\); the only prime above \(p\) is \((1-\zeta)\), and \(p\nmid x+y\).)</li>
+      <li><span class="lab">2.</span>In \(\mathbb{Z}[\zeta]\), prove the factorization \(\prod_{i=0}^{p-1}(x+\zeta^{i}y)=(z)^{p}\), and deduce that each ideal \((x+\zeta^{i}y)\) is the \(p\)-th power of an ideal \(\mathfrak{a}_i\). Using \(p\nmid h_p\), conclude that \(\mathfrak{a}_i\) is principal, so \(x+\zeta^{i}y=\varepsilon_i\alpha_i^{p}\) with \(\alpha_i\in\mathbb{Z}[\zeta]\) and \(\varepsilon_i\in\mathcal O^{\times}\).</li>
+      <li><span class="lab">3.</span>Show that the unit \(\varepsilon_i\) can be adjusted (by absorbing a power of \(\zeta\) into \(\alpha_i\)) so that it lies in the real subfield; consequently for some \(j\in\mathbb{Z}\) and some unit \(\varepsilon\) fixed by complex conjugation we have
+      \[x+\zeta y=\zeta^{j}\varepsilon\alpha^{p},\qquad \alpha\in\mathbb{Z}[\zeta].\]</li>
+      <li><span class="lab">4.</span>Write \(\alpha=a+b(1-\zeta)\) with \(a\in\mathbb{Z}\) and \(b\in\mathbb{Z}[\zeta]\), and reduce modulo \(p\) to show \(\alpha^{p}\equiv a^{p}\equiv a \pmod{p}\) and likewise \(\bar{\alpha}^{p}\equiv a \pmod{p}\). Since \(\varepsilon\) is fixed by complex conjugation while \(\zeta\mapsto\zeta^{-1}\), deduce from \(x+\zeta y=\zeta^{j}\varepsilon\alpha^{p}\) and its conjugate the two congruences
+      \[x\zeta^{-j}+\zeta^{1-j}y\equiv\varepsilon a, \qquad x\zeta^{j}+\zeta^{j-1}y\equiv\varepsilon a \pmod{p}.\]
+      Eliminating the common right-hand side, conclude
+      \[x\zeta^{-2j}+y\zeta^{1-2j}\equiv x+y\zeta^{-1} \pmod{p}.\]</li>
+      <li><span class="lab">5.</span>Comparing coefficients, show that any \(p-1\) of the residues \(1,\zeta,\dots,\zeta^{p-1}\) are \(\mathbb{F}_p\)-linearly independent modulo \(p\) (because \(1+\zeta+\cdots+\zeta^{p-1}=0\) is the only relation among them), and hence the congruence is impossible unless \(p\geq 5\), \(j\equiv (p+1)/2 \pmod{p}\) (i.e. the exponent \(t=-2j\equiv-1 \pmod{p}\)), and \(x\equiv y \pmod{p}\). In that exceptional case, apply the same congruence argument after permuting the three terms of the equation, using that \(p\) is odd (for instance \(x^{p}+(-z)^{p}=(-y)^{p}\)). If the exceptional case occurred for all three choices, one would get \(x\equiv y\equiv-z \pmod{p}\), and then \(x+y\equiv z \pmod{p}\) gives \(3x\equiv 0 \pmod{p}\), impossible for \(p\geq 5\) since \(p\nmid x\). Treat \(p=3\) separately (e.g. by reducing modulo \(9\)). Conclude the first case: \(x^{p}+y^{p}=z^{p}\) has no solution with \(p\nmid xyz\).</li>
+      <li><span class="lab">6.</span>Assume \(p\nmid h_p\). We prove: any unit \(\varepsilon\in\mathcal O^{\times}\) with \(\varepsilon\equiv a \pmod{p\mathcal O}\) for some rational integer \(a\) with \(p\nmid a\) (equivalently, modulo \(\mathfrak{p}^{p-1}\), where \(\mathfrak{p}=(1-\zeta)\)) is a \(p\)-th power, \(\varepsilon=\eta^{p}\) with \(\eta\in\mathcal O^{\times}\). From here to the end of the proof we work \(p\)-adically: \(\mathcal O\) is the valuation ring of the completion \(K_{\mathfrak{p}}\), \(v\) is the normalized valuation with \(v(\mathfrak{p})=1\), and \(p\mathcal O=\mathfrak{p}^{p-1}\).</li>
+      <li><span class="lab">7.</span>Since \(p\) is totally ramified in \(K_{\mathfrak{p}}\), the residue field is \(\mathbb{F}_p\) and \(K_{\mathfrak{p}}\mid\mathbb{Q}_p\) is totally ramified of degree \(p-1\). Using Hensel's lemma, prove that there exists a unique prime element \(\lambda\) of \(K_{\mathfrak{p}}\) satisfying
+      \[(-\lambda)^{p-1}=-p,\qquad \lambda\equiv 1-\zeta \pmod{\mathfrak{p}^{2}},\]
+      and prove that \(1,\lambda,\dots,\lambda^{p-2}\) is a \(\mathbb{Z}_p\)-basis of \(\mathcal O\).</li>
+      <li><span class="lab">8.</span>Let \(\xi=-\zeta^{(p+1)/2}\) be the primitive \(2p\)-th root of unity satisfying \(\xi^{2}=\zeta\) (equivalently, if \(\xi\) is written as \(-\zeta^{a}\) with \(1\leq a\leq p-1\), require \(2a\equiv 1 \pmod{p}\)), and set, for \(2\leq k\leq\frac{p-1}{2}\),
+      \[\theta_k=\frac{\xi^{k}-\xi^{-k}}{\xi-\xi^{-1}}.\]
+      Show that \(\theta_k\) is a unit of the maximal real subfield, and that \(\theta_k\equiv a_k \pmod{\mathfrak{p}}\) for some \(a_k\in\mathbb{Z}\) with \(p\nmid a_k\).</li>
+      <li><span class="lab">9.</span>Prove that the \(p\)-adic logarithm maps the group of units congruent to \(1\) (mod \(\mathfrak{p}\)) onto a \(\mathbb{Z}_p\)-lattice; extending it to all units by \(\log u:=\frac{1}{p-1}\log(u^{p-1})\), in particular \(\log\theta_k\) is well defined. Using \(N(\theta_k)=\pm 1\) and the identity \(T(\log\theta_k)=\log N(\theta_k)=0\), show that \(\log\theta_k\) lies in the trace-zero lattice \(M\) of the maximal real subfield (here \(N\) and \(T\) are the norm and trace of \(K^{+}\mid\mathbb{Q}\), extended to the complete real subfield).</li>
+      <li><span class="lab">10.</span>The lattice \(M\) admits the \(\mathbb{Z}_p\)-basis \(\lambda^{2},\lambda^{4},\dots,\lambda^{p-3}\) (adapted to the real subfield of degree \(\frac{p-1}{2}\)); write \(\log\theta_k=\sum_{i=1}^{(p-3)/2}b_{ki}\lambda^{2i}\) with \(b_{ki}\in\mathbb{Z}_p\). Show that, modulo \(p\), the matrix \(B=(b_{ki})\) is of the form \(B\equiv DC\), where
+      \[D_{ki}=k^{2i}-1 \qquad\Bigl(2\leq k\leq\tfrac{p-1}{2},\ 1\leq i\leq\tfrac{p-3}{2}\Bigr),\]
+      and \(C\) is an upper triangular matrix whose diagonal entries are (up to signs)
+      \[c_i=\frac{B_{2i}}{(2i)!}\cdot\frac{1}{2^{i}},\]
+      where the Bernoulli numbers \(B_n\) are defined by \(\dfrac{x}{e^{x}-1}=\sum_{n\geq 0}\dfrac{B_n}{n!}x^{n}\).</li>
+      <li><span class="lab">11.</span>Show that \(p\nmid h_p\) implies \(v_p(B_{2i})=0\) for \(1\leq i\leq\frac{p-3}{2}\). Deduce that \(\det B\not\equiv 0 \pmod{p}\) (using the Vandermonde-type determinant \(\prod(r^{2}-s^{2})\not\equiv 0\)), so \(\log\theta_k\) (\(2\leq k\leq\frac{p-1}{2}\)) form a \(\mathbb{Z}_p\)-basis of \(M\) and in particular are \(\mathbb{Z}_p\)-linearly independent.</li>
+      <li><span class="lab">12.</span>Conclude that the units \(\theta_k\) generate a subgroup \(C\) of the unit group \(U\) of the maximal real subfield that is free abelian of rank equal to the \(\mathbb{Z}\)-rank of \(U\); hence \([U:C]\) is finite, and every unit has a power in \(C\): \(\varepsilon^{d}=\prod_{k}\theta_k^{l_k}\) with \(l_k\in\mathbb{Z}\).</li>
+      <li><span class="lab">13.</span>Reduce \(\varepsilon\) to the maximal real subfield: writing \(\varepsilon=\varepsilon_1\zeta^{s}\) with \(\varepsilon_1\) a real unit, use \(\varepsilon\equiv a \pmod{p\mathcal O}\) (and its conjugate) together with a comparison modulo \(\mathfrak{p}^{2}\) to force \(p\mid s\), so that \(\varepsilon\) may be assumed real.</li>
+      <li><span class="lab">14.</span>For a real unit \(\varepsilon\), take \(p\)-adic logarithms in \(\varepsilon^{d}=\prod_{k}\theta_k^{l_k}\) and expand both sides in the \(\mathbb{Z}_p\)-basis \(\log\theta_k\) of \(M\); comparing coefficients and using that \(\log\varepsilon\in pM\) (which follows from \(\varepsilon\equiv a \pmod{p\mathcal O}\) and \(T(\log\varepsilon)=0\)), deduce \(p\mid l_k\) for all \(k\).</li>
+      <li><span class="lab">15.</span>Since \(p\mid l_k\) for all \(k\), write \(l_k=p\,l_k'\) and set \(\gamma=\prod_{k}\theta_k^{l_k'}\), so \(\varepsilon^{d}=\gamma^{p}\). Show that one may choose \(d\) with \(p\nmid d\); then pick \(u,u'\) with \(ud+u'p=1\) and deduce
+      \[\varepsilon=\varepsilon^{ud+u'p}=\bigl(\varepsilon^{u}\gamma^{u'}\bigr)^{p}.\]
+      Conclude that every unit \(\varepsilon\equiv a \pmod{p\mathcal O}\) is a \(p\)-th power, \(\varepsilon=\eta^{p}\).</li>
+      <li><span class="lab">16.</span>Now prove the more general statement: for an odd prime \(p\) with \(p\nmid h_p\), the equation \(x^{p}+y^{p}=z^{p}\) has no solution in \(\mathbb{Z}[\zeta]\) with \(x,y,z\) pairwise coprime and \((1-\zeta)\mid xyz\neq 0\). By permuting the three terms (using that \(p\) is odd), assume \(\mathfrak{p}\mid z\) and \(\mathfrak{p}\nmid xy\); write \(m=v_{\mathfrak{p}}(z)\geq 1\) and put the equation in the form \(x^{p}+y^{p}=\varepsilon\,\mathfrak{p}^{pm}z^{p}\) with \(\mathfrak{p}\nmid xyz\) and \(\varepsilon\) a unit. Assume a solution with \(m\geq 1\) minimal, and show that
+      \[(x+y)=\mathfrak{p}^{(m-1)p+1}\mathfrak{A}_0^{p},\qquad (x+\zeta^{i}y)=\mathfrak{p}\,\mathfrak{A}_i^{p}\quad(1\leq i\leq p-1),\]
+      where the ideals \(\mathfrak{A}_0,\dots,\mathfrak{A}_{p-1}\) are pairwise coprime.</li>
+      <li><span class="lab">17.</span>Using \(p\nmid h_p\), derive from the preceding part an element equation of the shape
+      \[\zeta^{t}(1-\zeta)^{p(m-1)}\cdot(\text{unit}) =(\text{ratio of }p\text{-th powers}),\]
+      and show that it produces a new solution \((x',y',z')\) of the same equation with a strictly smaller \(m\). Applying the result of the earlier steps (that the unit \(\varepsilon\) is a \(p\)-th power) to remove the residual unit, deduce the contradiction, and conclude the second case.</li>
+    </ol>
+  </article>
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span>© 2026 73Dsi · Last updated: December 2026</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>
