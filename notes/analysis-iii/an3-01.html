@@ -449,8 +449,8 @@
       比较两边的基数就得到矛盾．</p>
       <p>(\(\text{序列紧}\Rightarrow \text{有界闭}\)) 这是平凡的．</p>
       <p>(\(\text{有界闭}\Rightarrow\text{紧}\)) 先证明有界闭能推出准紧．</p>
-      <p>对任意有界序列，Bolzano–Weierstraß 定理给出收敛性，闭性给出极限在 \(A\) 中，至此证明了有界闭能推出序列紧．</p>
-      <p>设 \(A\) 是序列紧但不是准紧的，即存在 \(\epsilon&gt;0\)，使得 \(A\) 不能用有限个半径为 \(\varepsilon\) 的球覆盖．取 \(x^1 \in A\)，使得 \(A \not\subseteq B(x^1, \varepsilon)\)．因此存在 \( x^2 \in A \cap (B(x^1, \varepsilon)^c)\)，使得 \(A \not\subseteq \bigcup_{k=1}^2 B(x^k, \varepsilon)\)．以此归纳，得到序列 \(\{x^k\} \subseteq A\)，满足 \(x^k \in A \setminus (\bigcup_{i=1}^{k-1} B(x^i, \varepsilon))\)，从而 \(d(x^k,x^\ell)\ge \epsilon\) 恒成立，导致 \(\{x^k\}\) 没有收敛子列．与序列紧矛盾．</p>
+      <p>对任意有界序列，Bolzano–Weierstraß 定理给出收敛子列，闭性给出极限在 \(A\) 中，至此证明了有界闭能推出序列紧．</p>
+      <p>设 \(A\) 是序列紧但不是准紧的，即存在 \(\epsilon&gt;0\)，使得 \(A\) 不能用有限个半径为 \(\varepsilon\) 的球覆盖．取 \(x^1 \in A\)，使得 \(A \not\subseteq B(x^1, \varepsilon)\)．因此存在 \( x^2 \in A \cap (B(x^1, \varepsilon)^c)\)，使得 \(A \not\subseteq \bigcup_{k=1}^2 B(x^k, \varepsilon)\)．以此归纳，得到序列 \(\{x^k\} \subseteq A\)，满足 \(x^k \in A \setminus (\bigcup_{i=1}^{k-1} B(x^i, \varepsilon))\)，从而 \(k\ne\ell\) 时 \(d(x^k,x^\ell)\ge \epsilon\) 恒成立，导致 \(\{x^k\}\) 没有收敛子列．与序列紧矛盾．</p>
       <p>回到原题．设 \(A\) 有界闭，设 \(\{O_\sigma\}\) 是开覆盖．由行将证明的引理，存在 Lebesgue 数 \(r_0 &gt; 0\)．</p>
       <p>根据准紧性，存在 \(x^1, \dots, x^m \in A\)，使得 \(A \subset \bigcup_{k=1}^m B(x^k, r_0)\)．对任意 \(k = 1, \dots, m\)，存在 \(\sigma_k\) 使得 \(B(x^k, r_0) \subseteq O_{\sigma_k}\)，从而
       \[A \subseteq \bigcup_{k=1}^m B(x^k, r_0) \subseteq \bigcup_{k=1}^m O_{\sigma_k},\]

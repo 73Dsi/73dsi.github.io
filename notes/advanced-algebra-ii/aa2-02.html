@@ -194,17 +194,17 @@
     <div class="proof"><span class="env-name">证明.</span>
       
       设 \(f\) 经过非退化线性变换后得到两个规范型
-      \[f(x)=y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_r^2 =z_1^2+\cdots+z_q^2-z_{q+1}^2-\cdots-z_r^2.\]
-      若 \(p\ne q\)，不妨设 \(p&gt;q\)。待定 \(0\ne \boldsymbol{Y}={(k_1,\ldots,k_p,0,\ldots,0)}^{\intercal}\in\mathbb{R}^n\)，代入第一式，大于零；作非退化线性变换 \(\boldsymbol{Z}=\boldsymbol{AY}\)（其中 \(\boldsymbol{A}=(a_{ij})_{n}\)），即
+      \[f(x)=y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_r^2 =z_1^2+\cdots+z_{p'}^2-z_{p'+1}^2-\cdots-z_r^2.\]
+      若 \(p\ne p'\)，不妨设 \(p&gt;p'\)。待定 \(0\ne \boldsymbol{Y}={(k_1,\ldots,k_p,0,\ldots,0)}^{\intercal}\in\mathbb{R}^n\)，代入第一式，大于零；作非退化线性变换 \(\boldsymbol{Z}=\boldsymbol{AY}\)（其中 \(\boldsymbol{A}=(a_{ij})_{n}\)），即
       \[\begin{aligned}
       z_1&amp;=a_{11}k_1+\cdots+a_{1p}k_p,\\
       &amp;\cdots\\
-      z_q&amp;=a_{q1}k_1+\cdots+a_{qp}k_p,\\
+      z_{p'}&amp;=a_{p'1}k_1+\cdots+a_{p'p}k_p,\\
       &amp;\cdots\\
       z_n&amp;=a_{n1}k_1+\cdots+a_{np}k_p,
       \end{aligned}\]
-      由于 \(p&gt;q\)，因此将前 \(q\) 个式子看作齐次线性方程组，一定存在非零的 \((k_1,\ldots,k_p)\)，使得
-      \[z_1=\cdots,z_q=0.\]
+      由于 \(p&gt;p'\)，因此将前 \(p'\) 个式子看作齐次线性方程组，一定存在非零的 \((k_1,\ldots,k_p)\)，使得
+      \[z_1=\cdots,z_{p'}=0.\]
       代入第二式，不超过零，矛盾。
       <span class="qed">∎</span></div>
 
@@ -247,7 +247,7 @@
 
     <div class="proof"><span class="env-name">证明.</span>
       
-      后三条彼此等价：由推论2.5，正惯性指数 \(p=n\) 等价于特征值全为正；而 \(p=n\) 又等价于 \(\boldsymbol{A}\) 相合于 \(\boldsymbol{I}_n\)（规范型中 \(q=r=0\)）。下面证明第一条也与它们等价。
+      后三条彼此等价：由推论2.5，正惯性指数 \(p=n\) 等价于特征值全为正；而 \(p=n\) 又等价于 \(\boldsymbol{A}\) 相合于 \(\boldsymbol{I}_n\)（规范型中 \(q=0\)，且无零块）。下面证明第一条也与它们等价。
       下设 \(\boldsymbol{A}\) 正定。若 \(p&lt;n\)，设存在 \(\boldsymbol{Q}\in\operatorname{GL}_n(\mathbb{R})\)，使得
       \[
       {\boldsymbol{Q}}^{\intercal}\boldsymbol{AQ}=\begin{pmatrix}
@@ -256,7 +256,7 @@
           &amp;&amp;0
       \end{pmatrix}_n.
       \]
-      取 \(\alpha={(\underbrace{0,\ldots,0}_p,1,\ldots,1)}^{\intercal}\)，则 \({\alpha}^{\intercal}\boldsymbol{A}\alpha\leqslant 0\)，矛盾；<p>若存在 \(\boldsymbol{Q}\in\operatorname{GL}_n(\mathbb{R})\)，使得 \({\boldsymbol{Q}}^{\intercal}\boldsymbol{AQ}=\boldsymbol{I}_n\)，则对任意 \(0\ne \alpha\in\mathbb{R}^n\)，有
+      取 \(\alpha={(\underbrace{0,\ldots,0}_p,1,\ldots,1)}^{\intercal}\)，则 \({\alpha}^{\intercal}{\boldsymbol{Q}}^{\intercal}\boldsymbol{AQ}\alpha\leqslant 0\)；再令 \(\beta=\boldsymbol{Q}\alpha\ne0\)，得到 \({\beta}^{\intercal}\boldsymbol{A}\beta\leqslant 0\)，与正定性矛盾；<p>若存在 \(\boldsymbol{Q}\in\operatorname{GL}_n(\mathbb{R})\)，使得 \({\boldsymbol{Q}}^{\intercal}\boldsymbol{AQ}=\boldsymbol{I}_n\)，则对任意 \(0\ne \alpha\in\mathbb{R}^n\)，有
       \[
           {\alpha}^{\intercal}\boldsymbol{A}\alpha={\alpha}^{\intercal}({\boldsymbol{Q}}^{\intercal})^{-1}\boldsymbol{Q}^{-1}\alpha={(\boldsymbol{Q}^{-1}\alpha)}^{\intercal}(\boldsymbol{Q}^{-1}\alpha)&gt;0,
       \]

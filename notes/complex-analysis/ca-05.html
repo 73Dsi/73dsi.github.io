@@ -80,16 +80,16 @@
     <h3 id="s1">1. 双边幂级数</h3>
 
     <div class="env def" id="e1"><span class="env-name">定义1.1.</span> 形如
-      \[\sum_{n=-\infty}^{+\infty}c_n(z-a)^n=\cdots+c_{-n}(z-a)^{-n}+\cdots+c_0+c_1(z-a)+\cdots+z_n(z-a)^n+\cdots\]
+      \[\sum_{n=-\infty}^{+\infty}c_n(z-a)^n=\cdots+c_{-n}(z-a)^{-n}+\cdots+c_0+c_1(z-a)+\cdots+c_n(z-a)^n+\cdots\]
       的函数项级数称为<em>双边幂级数</em>，或 <em>Laurent级数</em>。规定双边幂级数收敛当且仅当
       \[\sum_{n=0}^{+\infty}c_n(z-a)^n,\quad \sum_{n=-1}^{-\infty}c_n(z-a)^n\]
       都收敛。</div>
 
-    <div class="env thm" id="e2"><span class="env-name">命题1.2.</span> 令 \(r\) 为 \(\sum_{n=-1}^{\infty}c_{-n}\omega^n\) 的收敛半径，则 \(\sum_{n=-1}^{-\infty}c_n(z-a)^n\) 在 \(|z-a|>1/r\) 上内闭一致收敛。</div>
+    <div class="env thm" id="e2"><span class="env-name">命题1.2.</span> 令 \(r\) 为 \(\sum_{n=1}^{\infty}c_{-n}\omega^n\) 的收敛半径，则 \(\sum_{n=-1}^{-\infty}c_n(z-a)^n\) 在 \(|z-a|>1/r\) 上内闭一致收敛。</div>
 
     <div class="proof"><span class="env-name">证明.</span> 作换元 \(\omega=1/(z-a)\) 即可。<span class="qed">∎</span></div>
 
-    <div class="env tl" id="e3"><span class="env-name">推论1.3.</span> 双边幂级数的收敛区域是一个圆盘 \(r<|z-a|&lt;R\)。称上述圆盘域为双边幂级数的<em>收敛域</em>。</div>
+    <div class="env tl" id="e3"><span class="env-name">推论1.3.</span> 双边幂级数的收敛区域是一个圆盘 \(1/r&lt;|z-a|&lt;R\)。称上述圆盘域为双边幂级数的<em>收敛域</em>。</div>
 
     <div class="env rem" id="e4"><span class="env-name">注记1.4.</span> 自然的问题是：圆环域上的解析函数能否展开成双边幂级数？</div>
 
@@ -151,7 +151,7 @@
       <ul>
         <li>若 \(f(z)\) 在 \(z=a\) 处的主要部分为0，则称点 \(a\) 为 \(f(z)\) 的<em>可去奇点</em>。</li>
         <li>若 \(f(z)\) 在 \(z=a\) 处的主要部分只有有限项
-          \[\frac{c_{-m}}{(z-a)^m}+\frac{c_{-m+1}}{(z-a)^{m-1}}+\cdots+c_{-1},\]
+          \[\frac{c_{-m}}{(z-a)^m}+\frac{c_{-m+1}}{(z-a)^{m-1}}+\cdots+\frac{c_{-1}}{z-a},\]
           且 \(c_{-m}\ne 0\)，则称点 \(a\) 为 \(f(z)\) 的 <em>\(m\) 阶极点</em>。</li>
         <li>若 \(f(z)\) 在 \(z=a\) 处的主要部分有无穷多项，则称点 \(a\) 为 \(f(z)\) 的<em>本性奇点</em>。</li>
       </ul></div>

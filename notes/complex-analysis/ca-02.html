@@ -325,17 +325,13 @@
       称 \(w=\alpha^z=\mathrm{e}^{z\operatorname{Ln}\alpha}\) 为一般的<em>指数函数</em>。</div>
 
     <div class="env rem" id="e47"><span class="env-name">注记4.12.</span>
-      \(\alpha^z\) 为多值函数，但一旦指定 \(\operatorname{Ln}z\) 的具体值，那么 \(\alpha^z\) 就成为单值函数。</div>
+      \(\alpha^z\) 为多值函数，但一旦指定 \(\operatorname{Ln}\alpha\) 的具体值，那么 \(\alpha^z\) 就成为单值函数。</div>
 
     <div class="env thm" id="e48"><span class="env-name">例4.13.</span>
       \(\mathrm{i}^{-1}=\mathrm{e}^{-1\operatorname{Ln}\mathrm{i}}=\mathrm{e}^{-(\pi/2+2k\pi)\mathrm{i}}=1/\mathrm{i}=-\mathrm{i}\)。</div>
 
     <div class="env thm" id="e49"><span class="env-name">例4.14.</span>
-      \(\mathrm{i}^{1+\mathrm{i}}=\mathrm{e}^{(1+\mathrm{i})\ln\mathrm{i}}=\mathrm{e}^{(1+\mathrm{i})(\pi/2+2k\pi)\mathrm{i}}=\mathrm{e}^{(-\pi/2-2k\pi)+\mathrm{i}(\pi/2+2k\pi)}\) 多值。</div>
-
-  </article>
-
-  <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
+      \(\mathrm{i}^{1+\mathrm{i}}=\mathrm{e}^{(1+\mathrm{i})\operatorname{Ln}\mathrm{i}}=\mathrm{e}^{(1+\mathrm{i})(\pi/2+2k\pi)\mathrm{i}}=\mathrm{e}^{(-\pi/2-2k\pi)+\mathrm{i}(\pi/2+2k\pi)}\) 多值。</div>
 
     <!-- 源文 \section{*支割线}：星号保留，节不编号（照编译稿）；环境号按第 5 节位编 5.x -->
     <h3 id="s5">5. *支割线</h3>
@@ -348,13 +344,19 @@
       \[w_0=\sqrt{|z|}\exp\Bigl(\frac{\arg z}{2}\mathrm{i}\mkern1mu\Bigr),\quad w_1=\sqrt{|z|}\exp\Bigl(\frac{\arg z+2\pi}{2}\mathrm{i}\mkern1mu\Bigr).\]</div>
 
     <div class="env thm" id="e53"><span class="env-name">例5.4.</span> 多值函数 \(w=\sqrt{z(z-1)}\) 的支点为 \(z=0,1\)，割开 \([0,1]\) 区间，得到两个单值解析分支
-      \[w_0=\sqrt{|z||z-1|}\exp\Bigl(\frac{\arg z(z-1)}{2}\mathrm{i}\mkern1mu\Bigr),\quad w_1=\sqrt{|z||z-1|}\exp\Bigl(\frac{\arg z(z-1)+2\pi}{2}\mathrm{i}\mkern1mu\Bigr).\]</div>
+      \[w_\pm(z)=\pm z\sqrt{1-\frac1z}\quad(\text{根号取主支}).\]</div>
 
     <div class="env thm" id="e54"><span class="env-name">例5.5.</span> 多值函数 \(w=\sqrt{z(z-1)(z-2)}\) 的支点为 \(z=0,1,2,\infty\)，割开 \([0,1]\) 区间与 \([2,+\infty)\)，对应代数方程
       \[(w(p))^2=z(p)\bigl(z(p)-1\bigr)\bigl(z(p)-2\bigr).\]</div>
 
     <div class="env thm" id="e55"><span class="env-name">例5.6.</span> 多值函数 \(w=\operatorname{Ln}z\) 的支点为 \(z=0,\infty\)，取支割线为负实轴（含零点），得到无穷多个单值解析分支
       \[w_k=\ln|z|+\mathrm{i}\mkern1mu\bigl(\arg z+2k\pi\bigr),\qquad k\in\mathbb{Z}.\]</div>
+
+  </article>
+
+  </article>
+
+  <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
 
   <nav class="chap-nav">
     <a class="prev" href="ca-01.html">← 上一章：第一章 概述与基础知识</a>

@@ -73,7 +73,7 @@
     <p>设参考系 \(S'\) 以速度 \(\vec v=(v,0,0)\) 远离 \(S\)。</p>
 
     <div class="env thm" id="e1"><span class="env-name">命题1.1</span>
-      设参考系 \(S'\) 中的一个铯原子钟在坐标原点以时间间隔 \(T\) 震荡。那么在参考系 \(S\) 中观测到的时间间隔为 \(\gamma T\)。
+      设参考系 \(S'\) 中的一个铯原子钟在坐标原点以时间间隔 \(T\) 振荡。那么在参考系 \(S\) 中观测到的时间间隔为 \(\gamma T\)。
     </div>
     <div class="proof"><span class="env-name">证明.</span>
       直接写出Lorentz变换
@@ -183,10 +183,10 @@
       <p>\[\Delta s^2=c^2\Delta t^2-\Delta x_1^2-\Delta x_2^2-\Delta x_3^2\]</p>
       <p>在这两个惯性系中都不变，称为<em>时空间隔</em>。</p>
     </div>
-    <div class="proof"><span class="env-name">证明.</span> 其实 \(\Delta x_2^2=\Delta x_3^2=0\)。在参考系 \(S'\) 中有
+    <div class="proof"><span class="env-name">证明.</span> 其实横向分量不变：\(\Delta x_2'=\Delta x_2,\ \Delta x_3'=\Delta x_3\)，两边相同的横向项可以消去。在参考系 \(S'\) 中有
       <p>\[c\Delta t'=ct_2'-ct_1'=\gamma\Bigl(c\Delta t-\frac{v}{c}\Delta x_1\Bigr),\quad \Delta x'=x_{12}'-x_{11}'=\gamma\Bigl(\Delta x_1-\frac{v}{c}c\Delta t\Bigr).\]</p>
       <p>那么直接计算</p>
-      <p>\[\begin{aligned}\Delta s'^2=c\Delta t'^2-\Delta x_1'^2&=c^2\gamma^2\Bigl(c\Delta t-\frac{v}{c}\Delta x_1\Bigr)^2-\gamma^2\Bigl(\Delta x_1-\frac{v}{c}c\Delta t\Bigr)^2\\&=\gamma^2\Bigl((c-v)\Delta t+(1-v/c)\Delta x_1\Bigr)\Bigl((c+v)\Delta t-(1+v/c)\Delta x_1\Bigr)\\&=\gamma^2(1-v/c)(1+v/c)(c\Delta t+\Delta x_1)(c\Delta t-\Delta x_1)\\&=c\Delta t^2-\Delta x_1^2.\end{aligned}\]</p>
+      <p>\[\begin{aligned}\Delta s'^2&=c^2\Delta t'^2-\Delta x_1'^2\\&=\gamma^2\Bigl[\Bigl(c\Delta t-\frac{v}{c}\Delta x_1\Bigr)^2-\Bigl(\Delta x_1-v\Delta t\Bigr)^2\Bigr]\\&=c^2\Delta t^2-\Delta x_1^2.\end{aligned}\]</p>
       <span class="qed">∎</span>
     </div>
     <div class="env thm" id="e21"><span class="env-name">命题4.2</span>
@@ -195,9 +195,9 @@
     <div class="proof"><span class="env-name">证明.</span> 记 \(v=|\vec v|\)，\(\hat v=\vec v/v\)。注意
       <p>\[\Delta s^2=c^2\Delta t^2-|\Delta \vec x|^2.\]</p>
       <p>其中 \(|\Delta\vec x|^2=\Delta x_1^2+\Delta x_2^2+\Delta x_3^2\)。考虑 \(\Delta\vec x\) 在 \(\hat v\) 的分解</p>
-      <p>\[\Delta \vec x_{\parallel}=\Delta\vec x\cdot\hat v,\quad \Delta \vec x_{\perp}=\Delta\vec x-\Delta\vec x_{\parallel},\]</p>
-      <p>从而 \(|\Delta\vec x|^2=|\Delta\vec x_{\parallel}|^2+|\Delta\vec x_{\perp}|^2\)。把新的 \(x_1\) 轴选在 \(\vec v\) 方向，那么</p>
-      <p>\[c\Delta t'=\gamma\Bigl(c\Delta t-\frac{v}{c}\Delta \vec x_{\parallel}\Bigr),\quad \Delta\vec x'_{\parallel}=\gamma\Bigl(\Delta\vec x'_{\parallel}-\frac{v}{c}c\Delta t\Bigr),\]</p>
+      <p>\[\Delta \vec x_{\parallel}=(\Delta\vec x\cdot\hat v)\hat v,\quad \Delta \vec x_{\perp}=\Delta\vec x-\Delta\vec x_{\parallel},\]</p>
+      <p>从而 \(|\Delta\vec x|^2=|\Delta\vec x_{\parallel}|^2+|\Delta\vec x_{\perp}|^2\)。把新的 \(x_1\) 轴选在 \(\vec v\) 方向，并定义有向平行分量 \(s=\Delta\vec x\cdot\hat v\)。那么</p>
+      <p>\[c\Delta t'=\gamma\Bigl(c\Delta t-\frac{v}{c}s\Bigr),\quad s'=\gamma(s-v\Delta t).\]</p>
       <p>这就退化回一维的情形，立刻得到</p>
       <p>\[\Delta s'^2=c\Delta t'^2-|\Delta\vec x_{\parallel}|^2-|\Delta\vec x_{\perp}|^2=\Delta s^2.\]</p>
       <span class="qed">∎</span>
@@ -227,7 +227,7 @@
       <p>由于 \(f\) 可逆，因此 \(f(Z)\) 可以生成 \(\mathbb{R}^4\)。结合 \(\eta\) 定义的伪内积非退化，就得到 \(W=0\)，即 \(f\) 线性。</p>
       <p>最后设 \(f(X)=\boldsymbol{\Lambda}X\)，则</p>
       <p>\[X^\intercal(\boldsymbol{\Lambda}^\intercal \boldsymbol{\eta \Lambda})Y=(\boldsymbol{\Lambda}X)^\intercal \boldsymbol{\eta} (\boldsymbol{\Lambda}Y)=\langle f(X),f(Y)\rangle=\langle X,Y\rangle=X^\intercal \boldsymbol{\eta} Y,\]</p>
-      <p>即 \(\boldsymbol{\Lambda}^\intercal \boldsymbol{\eta A}=\boldsymbol{\eta}\)。<span class="qed">∎</span></p>
+      <p>即 \(\boldsymbol{\Lambda}^\intercal \boldsymbol{\eta}\boldsymbol{\Lambda}=\boldsymbol{\eta}\)。<span class="qed">∎</span></p>
     </div>
     <div class="proof"><span class="env-name">证明二.</span> 考虑旋转矩阵
       <p>\[\boldsymbol{\mathcal R}=\begin{pmatrix}1&0\\0&\boldsymbol{R}\end{pmatrix},\quad \boldsymbol{R}\in\mathrm{SO}(3)\]</p>
@@ -357,7 +357,7 @@
       \(P=(E/c,\vec p^\intercal)^\intercal\)。
     </div>
     <div class="env thm" id="e49"><span class="env-name">命题5.21</span>
-      运动能量与动量有关系 \(E^2=m^2c^4+|\vec p|^2c^2\)。
+      总能量与动量有关系 \(E^2=m^2c^4+|\vec p|^2c^2\)。
     </div>
     <div class="proof"><span class="env-name">证明.</span> 由于 \(\langle U,U\rangle _{\boldsymbol{\eta}}=c^2\)，因此
       <p>\[m^2c^2=\langle P,P\rangle _{\boldsymbol{\eta}}=\begin{pmatrix}E/c&\vec p^\intercal\end{pmatrix}\begin{pmatrix}1\\&-\boldsymbol{I}_3\end{pmatrix}\begin{pmatrix}E/c\\\vec p\end{pmatrix}=\Bigl(\frac{E}{c}\Bigr)^2-|\vec p|^2,\]</p>
