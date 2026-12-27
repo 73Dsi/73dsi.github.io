@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>代数几何 · 大作业解答</title>
+<meta name="description" content="代数几何大作业解答：Bézout 定理与平面代数曲线、单位圆的群结构、椭圆曲线上的点、相交数与拐点、双有理变换、除子类与 j-不变量">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+<!-- 顶部固定栏：返回目录与主题切换 -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../../notes.html">←
+          <span data-lang="zh">返回笔记目录</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">代数几何 · 大作业解答</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>
+    <li><a href="#e1">问题1</a></li>
+    <li><a href="#e2">问题2</a></li>
+    <li><a href="#e3">问题3</a></li>
+    <li><a href="#e4">问题4</a></li>
+    <li><a href="#e5">问题5</a></li>
+    <li><a href="#e6">问题6</a></li>
+    <li><a href="#e7">问题7</a></li>
+    <li><a href="#e8">问题8</a></li>
+    <li><a href="#e9">问题9</a></li>
+    <li><a href="#e10">问题10</a></li>
+    <li><a href="#e11">问题11</a></li>
+    <li><a href="#e12">问题12</a></li>
+    <li><a href="#e13">问题13</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <!-- ========== 改这里开始 ========== -->
+  <article class="note-entry hw">
+
+    <div class="env ex" id="e1"><span class="env-name">问题1.</span> 选取射影平面上一般位置的5个点，即没有三点共线。用Bézout定理证明存在唯一一条二次曲线通过这5个点。</div>
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> 先证明唯一性。如果有两条没有公共分支的二次曲线都通过这5个点，那么根据Bézout定理，这两条二次曲线应该恰好相交于4个点（计重数），这就得到矛盾。
+      <p>再证明存在性。设5个点分别为 \(A\)，\(B\)，\(C\)，\(D\)，\(E\)。考虑二次曲线
+      \[Q_1=\ell_{AB}\ell_{CD},\quad Q_2=\ell_{AC}\ell_{BD}.\]
+      其中 \(\ell_{AB}\) 是通过 \(A\)，\(B\) 两点的直线的方程。由于没有三点共线，所以 \(Q_1(E)\ne 0\)，\(Q_2(E)\ne 0\)，所以考虑二次曲线
+      \[Q=Q_1(E)\cdot Q_2-Q_1\cdot Q_2(E),\]
+      它通过所有五个点 \(A\)，\(B\)，\(C\)，\(D\)，\(E\)。<span class="qed">∎</span></p>
+    </div>
+    </div>
+
+    <div class="env ex" id="e2"><span class="env-name">问题2.</span> 证明不可约 \(n\) 次曲线 \(C\) 上两点的重数之和不超过 \(n\)，\(5\) 个点的重数之和不超过 \(2n\)。</div>
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> 设 \(C\) 上五个点为 \(A_i\)，重数为 \(m_i\)，\(i=1,2,3,4,5\)。根据Bézout定理，通过 \(A_1\)，\(A_2\) 两点的直线 \(\ell_{A_1A_2}\) 与 \(C\) 恰好交于 \(n\) 个点（计重数）。在点 \(A_i\) 的重数至少为 \(m_i\)，所以 \(m_1+m_2\le n\)。
+      <p>根据上一个问题，存在一条二次曲线 \(E\) 恰好通过这5个点。根据Bézout定理，\(E\) 与 \(C\) 恰好交于 \(2n\) 个点（计重数），所以 \(m_1+m_2+m_3+m_4+m_5\le 2n\)。<span class="qed">∎</span></p>
+    </div>
+    </div>
+
+    <div class="env ex" id="e3"><span class="env-name">问题3.</span> 求射影曲线 \((X+Y+Z)^3-27XYZ=0\) 的奇点。</div>
+    <div class="sol-box">
+<div class="proof"><span class="env-name">解.</span> 设 \(F=(X+Y+Z)^3-27XYZ\)。奇点要求各个偏导数为0：
+      \[\begin{aligned}
+      F_X&=3(X+Y+Z)^2-27YZ=0,\\
+      F_Y&=3(X+Y+Z)^2-27XZ=0,\\
+      F_Z&=3(X+Y+Z)^2-27XY=0,
+      \end{aligned}\]
+      即 \(XY=XZ=YZ=(X+Y+Z)^2/9\)。如果 \(X\)，\(Y\)，\(Z\) 中有一个为零，那么不难得到它们都为零，矛盾。因此 \(XYZ\ne 0\)，立刻得到 \(X=Y=Z\)，即奇点为 \([1,1,1]\)。代入原方程知 \(F(1,1,1)=0\)，因此确实是奇点。
+      <p>综上，射影曲线 \((X+Y+Z)^3-27XYZ=0\) 的奇点为 \([1,1,1]\)。<span class="qed">∎</span></p>
+    </div>
+    </div>
+
+    <div class="env ex" id="e4"><span class="env-name">问题4.</span> 假设 \(m\le 6\)，\(m\) 个点对二次曲线没有给出独立条件，证明要么有4个点共线，要么 \(m=6\)，所有点共二次曲线。</div>
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> 根据定理1.6.9，若 \(m\le 3\)，则这 \(m\) 个点总给出独立条件；根据定理1.6.10，若 \(m=4\)，则这4个点没有给出独立条件当且仅当这4点共线。根据定理1.6.2，若 \(m=5\)，则这5个点没有给出独立条件当且仅当存在4点共线。
+      <p>现假设 \(m=6\)。若这6个点对二次曲线没有给出独立条件，则它们按定义共二次曲线，证毕。<span class="qed">∎</span></p>
+    </div>
+    </div>
+
+    <div class="env ex" id="e5"><span class="env-name">问题5.</span> 设 \(C\) 是单位圆 \(x^2+y^2=1\)，以 \(O=(1,0)\) 为基点定义圆上的加法 \(\oplus\)：
+      <ol>
+        <li>在平面坐标系下，求出圆上两个点 \(P\)，\(Q\) 相加点 \(P\oplus Q\) 的平面坐标；</li>
+        <li>圆上的点 \((x,y)\) 的 \(\oplus\)-逆元的坐标是什么？</li>
+        <li>证明 \(\sigma(x,y)=x+y\mathrm{i}\) 定义的映射 \(\sigma\colon C\to\mathbb{C}^*\) 是一个单同态，\(\sigma\) 的像是什么？</li>
+        <li>证明 \(\tau(\theta)=(\cos\theta,\sin\theta)\) 定义的映射 \(\tau\colon \mathbb{R}\to C\) 是一个满同态映射。</li>
+      </ol>
+    </div>
+    <div class="sol-box">
+<div class="proof"><span class="env-name">解.</span> (1) 我们先给出 <em>圆锥曲线群结构</em>的定义。给定 \(C\) 上的两个点 \(P\)，\(Q\)，定义 \(P\oplus Q\) 为 \(C\) 上唯一的点 \(S\) 使得 \(PQ\parallel OS\)。（当 \(P=Q\) 时，\(PQ\) 是 \(C\) 在 \(P\) 处的切线。如果 \(PQ\parallel OO\)，我们取 \(S=O\)。）我们不加证明地应用下面的结论：\(C\) 关于加法 \(\oplus\) 成为一个交换群，并且 \(O\) 为幺元。
+        <p>设 \(P(\cos\alpha,\sin\alpha)\)，\(Q(\cos\beta,\sin\beta)\)，\(P\oplus Q=(\cos\gamma,\sin\gamma)\)。计算斜率
+        \[\overrightarrow{PQ}=(\cos\beta-\cos\alpha,\sin\beta-\sin\alpha),\quad \overrightarrow{OS}=(\cos\gamma-1,\sin\gamma),\]
+        那么根据平行条件，利用和差化积公式得到
+        \[\begin{aligned}
+        0&=(\cos\beta-\cos\alpha)\sin\gamma-(\sin\beta-\sin\alpha)(\cos\gamma-1)\\
+        &=2\sin\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}\sin\gamma+2\cos\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}(\cos\gamma-1),
+        \end{aligned}\]
+        当 \(P\ne Q\) 时，可以约去公因子，得到
+        \[\sin\frac{\alpha+\beta}{2}\sin\gamma+\cos\frac{\alpha+\beta}{2}\cos\gamma=\cos\frac{\alpha+\beta}{2},\]
+        即
+        \[\cos\Bigl(\gamma-\frac{\alpha+\beta}{2}\Bigr)=\cos\frac{\alpha+\beta}{2}.\]
+        这要求 \(\gamma=\alpha+\beta\)。因此 \(P\oplus Q=\bigl(\cos(\alpha+\beta),\sin(\alpha+\beta)\bigr)\)，不难验证边界情况也成立。<span class="qed">∎</span></p>
+      </div>
+<div class="proof"><span class="env-name">解.</span> (2) 注意到幺元 \(O=(\cos0,\sin0)\)，因此若设 \(P=(x,y)=(\cos\alpha,\sin\alpha)\)，则\[P^{-1}=\bigl(\cos(-\alpha),\sin(-\alpha)\bigr)=(x,-y).\]<span class="qed">∎</span>
+    </div>
+<div class="proof"><span class="env-name">解.</span> (3) 根据第(1)问，对 \(P(x_1,y_1)\)，\(Q(x_2,y_2)\)，有 \(P\oplus Q=(x_1x_2-y_1y_2,x_1y_2+y_1x_2)\)。那么
+        \[\sigma(P\oplus Q)=(x_1x_2-y_1y_2)+(x_1y_2+y_1x_2)\mathrm{i}=(x_1+y_1\mathrm{i})(x_2+y_2\mathrm{i})=\sigma(P)\sigma(Q),\]
+        因此 \(\sigma\) 是群同态。
+        <p>若 \(\sigma(x_1,y_1)=\sigma(x_2,y_2)\)，则 \(x_1+y_1\mathrm{i}=x_2+y_2\mathrm{i}\)，这要求 \((x_1,y_1)=(x_2,y_2)\)，因此 \(\sigma\) 是单同态。</p>
+        <p>计算像 \(\sigma(C)=\{z\in\mathbb{C}\colon |z|=1\}=S^1\)。<span class="qed">∎</span></p>
+      </div>
+<div class="proof"><span class="env-name">证明.</span> (4) 验证
+        \[\tau(\sigma+\varphi)=(\cos(\theta+\varphi),\sin(\theta+\varphi))=\tau(\sigma)\oplus\tau(\varphi),\]
+        因此 \(\tau\) 是群同态。任取 \(C\) 上一点，表示为 \(P=(\cos\theta,\sin\theta)\)，则 \(\tau(\theta)=P\)。所以 \(\tau\) 是满同态。<span class="qed">∎</span>
+      </div>
+    </div>
+
+    <div class="env ex" id="e6"><span class="env-name">问题6.</span> 计算椭圆曲线 \(y^2=x^3-x^2-3x\) 上点 \(2P\)，\(3P\) 的坐标，其中 \(P=(-1,1)\)，无穷远处的拐点为加法的零元。</div>
+    <div class="sol-box">
+<div class="proof"><span class="env-name">解.</span> 切线 \(PP\) 的斜率为
+      \[\lambda_1=\frac{3a_0x_1^2+2a_1x_1+a_2}{2y_1}=\frac{3(-1)^2-2(-1)-3}{2}=1.\]
+      设 \(2P=(x_2,y_2)\)，就有：
+      \[x_2=\frac{\lambda_1^2-a_1}{a_0}-2x_1=\frac{1^2-(-1)}{1}-2(-1)=4,\  -y_2=\lambda_1(x_2-x_1)+y_1=1\bigl(4-(-1)\bigr)+1=6.\]
+      因此 \(2P=(4,-6)\)。割线 \(2PP\) 的斜率为
+      \[\lambda_2=\frac{y_2-y_1}{x_2-x_1}=\frac{-6-1}{4-(-1)}=-\frac{7}{5}.\]
+      设 \(3P=(x_3,y_3)\)，就有：
+      \[\begin{aligned}
+      x_3&=\frac{\lambda_2^2-a_1}{a_0}-x_1-x_2=\frac{(-7/5)^2-(-1)}{1}-(-1)-4=-\frac{1}{25},\\
+           -y_3&=\lambda_2(x_3-x_1)+y_1=-\frac{7}{5}\Bigl(-\frac{1}{25}-(-1)\Bigr)+1=-\frac{43}{125}.
+      \end{aligned}\]
+      因此 \(3P=(-1/25,43/125)\)。<span class="qed">∎</span>
+    </div>
+    </div>
+
+    <div class="env ex" id="e7"><span class="env-name">问题7.</span> 设 \(C\) 是不可约三次曲线；\(D\) 是另一条 \(d\) 次光滑曲线，通过 \(C\) 的一个拐点 \(p\)。证明：如果 \(d=2\)，那么 \(I_p(C,D)\le 2\)；如果 \(I_p(C,D)\ge 3\)，那么 \(p\) 也是 \(D\) 的拐点。</div>
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> 设 \(C\) 和 \(D\) 的仿射方程分别为 \(F\)，\(G\)。不妨设 \(p=(0,0)\)，切线为 \(\ell\colon y=0\)，那么\[3\le I_p(C,\ell)=\operatorname{ord}F(x,0).\]由于 \(\deg F=3\)，因此 \(I_p(C,\ell)=3\)。那么可不妨设 \(F(x,y)=x^3+y\varphi_1(x,y)\)。
+      <p>如果 \(D\) 在 \(p\) 处的切线不为 \(\ell\)，则可不妨设 \(G(x,y)\) 的线性部分为 \(x+ay\)，此时 \(I_p(C,D)=1\)。</p>
+      <p>如果 \(D\) 在 \(p\) 处的切线为 \(\ell\)，则可不妨设 \(G(x,y)=y+ax^2+bxy+cy^2+\varphi_2(x,y)\)，此时
+      \[I_p(C,D)=2,\ \text{如果 }a\ne 0\text{;}\quad I_p(C,D)\ge 3,\ \text{如果 }a= 0\text{.}\]
+      如果 \(I_p(C,D)\ge 3\)，则 \(a=0\)，那么 \(\operatorname{ord}G(x,0)\ge 3\)，即 \(p\) 是 \(D\) 的拐点。</p>
+      <p>如果 \(d=2\) 且 \(I_p(C,D)\ge 3\)，则 \(a=0\)，那么 \(G(x,y)\) 一定有因子 \(y\)，与 \(D\) 的光滑性矛盾。<span class="qed">∎</span></p>
+    </div>
+    </div>
+
+    <div class="env ex" id="e8"><span class="env-name">问题8.</span> 计算曲线对 \(x^2+2xy=4\) 和 \(x^2+y^2=4y+4\) 在交点 \(p=(-2,0)\) 处的相交数。</div>
+    <div class="sol-box">
+<div class="proof"><span class="env-name">解.</span> 做一个平移，记 \(p=(0,0)\)，\(C\colon x^2-4x+2xy-4y=0\) 与 \(D\colon x^2-4x+y^2-4y=0\)。
+      \[\begin{aligned}
+      I_p(C,D)&=I_p(x^2-4x+2xy-4y,x^2-4x+y^2-4y)\\
+      &=I_p(-y^2+2xy,x^2-4x+y^2-4y)\\
+      &=I_p(y,x^2-4x+y^2-4y)+I_p(-y+2x,x^2-4x+y^2-4y)\\
+      &=1+I_p\bigl(-y+2x,x^2-4x+(2x)^2-4(2x)\bigr)\\
+      &=1+I_p\bigl(-y+2x,x(5x-12)\bigr)\\
+      &=2.\end{aligned}\]<span class="qed">∎</span>
+    </div>
+    </div>
+
+    <div class="env ex" id="e9"><span class="env-name">问题9.</span> 设 \(C_2\)，\(C_3\) 是两条三次曲线，它们都通过一条固定三次曲线 \(C_1\) 上的7个固定点。又设 \(L_3\) 是连接 \(C_2\) 与 \(C_1\) 剩下的两个交点的直线，\(L_2\) 是连接 \(C_3\) 与 \(C_1\) 剩下的两个交点的直线，证明 \(L_2\) 与 \(L_3\) 的交点落在 \(C_1\) 上。</div>
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> 设 \(C_1\)，\(C_2\)，\(C_3\) 交于 \(p_1,\ldots,p_7\)；\(C_1\)，\(C_2\) 再交于 \(p_8\)，\(p_9\)；\(C_1\)，\(C_3\) 再交于 \(p_{10}\)，\(p_{11}\)；\(C_2\)，\(C_3\) 再交于 \(p_{12}\)，\(p_{13}\)；再设 \(L_1\) 是连接 \(C_2\) 与 \(C_3\) 剩下的两个交点的直线。设 \(C_i,L_i\) 的仿射方程分别为 \(F_i\)，\(\ell_i\)，其中 \(i=1,2,3\)。
+      <p>由Noether基本定理，存在一次多项式 \(A,B\)，使得
+      \[F_1\ell_1=AF_2+BF_3.\]
+      代入 \(p_{10}\)，\(p_{11}\) 知 \(A=\mu L_2\)；代入 \(p_{8}\)，\(p_{9}\) 知 \(B=\lambda L_3\)。设 \(T=L_2\cap L_3\)，知 \(T\in C_1\)。<span class="qed">∎</span></p>
+    </div>
+    </div>
+
+    <div class="env ex" id="e10"><span class="env-name">问题10.</span> 求双有理变换
+      \[\bar x=\frac{x-y}{y(x+1)},\quad \bar y=\frac{x(y-1)}{y(x+1)}\]
+      的逆变换、射影表示、没有定义的点以及例外曲线。</div>
+    <div class="sol-box">
+<div class="proof"><span class="env-name">解.</span> 注意
+      \[\bar x+\bar y=\frac{x-y+xy-x}{y(x+1)}=\frac{x-1}{x+1},\]
+      可以计算得到逆变换
+      \[x=\frac{1+\bar x+\bar y}{1-\bar x-\bar y},\quad y=\frac{1+\bar x+\bar y}{1+\bar x-\bar y}.\]
+      可以立刻得到射影表示
+      \[\begin{aligned}
+        [\bar X,\bar Y,\bar Z]&=\bigl[(X-Y)Z,\ (Y-Z)X,\ (X+Z)Y\bigr],\\
+        [X,Y,Z]&=\bigl[(\bar X+\bar Y+\bar Z)(\bar X-\bar Y+\bar Z),\ (\bar X+\bar Y+\bar Z)(\bar Z-\bar X-\bar Y),\ (\bar X-\bar Y+\bar Z)(\bar Z-\bar X-\bar Y)\bigr].
+      \end{aligned}\]
+      没有定义的点要求 \((X-Y)Z=(Y-Z)X=(X+Z)Y=0\)，即 \([1,0,0],[0,1,0],[0,0,1]\)。计算
+      \[X\Delta=\Bigl((X-Y)Z+(Y-Z)X+(X+Z)Y\Bigr)\Bigl((X-Y)Z-(Y-Z)X+(X+Z)Y\Bigr)=4X^2YZ,\]
+      所以例外曲线为 \(X=0\)，\(Y=0\)，\(Z=0\)。<span class="qed">∎</span>
+    </div>
+    </div>
+
+    <div class="env ex" id="e11"><span class="env-name">问题11.</span> 设 \(C\) 是不可约三次曲线，\(p\) 是 \(C\) 的拐点，\(L=0\) 是拐点处的切线，证明
+      \[L(3np)=\Bigl\{\frac{H}{L^n}\Bigr|_C\colon \deg H=n\Bigr\}\cup\{0\}.\]</div>
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> 由于 \(p\) 是 \(C\) 的拐点，有 \(I_p(L,C)\ge 3\)。但 \(C\) 是三次曲线，因此相交数恰为3，即 \(\operatorname{div}_C(L)=3p\)。
+      <p>先证明「\(\supseteq\)」。显然 \(0\in L(3np)\)。对任意 \(n\) 次齐次多项式 \(H\)，有
+      \[\operatorname{div}_C\Bigl(\frac{H}{L^n}\Bigr)+3np=\operatorname{div}_C(H)-\operatorname{div}_C(L^n)+3np=\operatorname{div}_C(H)\ge 0,\]
+      因此 \(H/L^n|_C\in L(3np)\)。再证明「\(\subseteq\)」。由于\[\operatorname{div}_C(L^n)=3np=D\ge (D+E)^+,\]那么根据定理3.2.4，\(L^n\) 是 \(L(3np)\) 的公分母，即所有 \(L(3np)\) 中的元素都具有 \(H/L^n\) 的形式。<span class="qed">∎</span></p>
+    </div>
+    </div>
+
+    <div class="env ex" id="e12"><span class="env-name">问题12.</span> 一条二次曲线通过不可约三次曲线 \(\Gamma\) 上四个固定点，证明连接剩下两个交点的直线通过三次曲线上的一个固定点。将二次曲线换成高次曲线也有类似结论，叙述并证明之。</div>
+    <div class="sol-box">
+<div class="proof"><span class="env-name">证明.</span> 我们直接证明一般的结论：一条 \(d\) 次曲线 \(C\) 通过不可约三次曲线 \(\Gamma\) 上 \(3d-2\) 个固定点 \(A_1,\ldots,A_{3d-2}\)，那么连接剩下两个交点 \(A_{3d-1}\)，\(A_{3d}\) 的直线通过三次曲线上的一个固定点。
+      <p>设 \(p\) 为 \(\Gamma\) 上一点，那么 \(C\) 在 \(\Gamma\) 上的限制除子线性等价于 \(dp\)，即
+      \[A_{3d-1}+A_{3d}\equiv dp-(A_{1}+\cdots+A_{3d-2})\]
+      不依赖于曲线 \(C\) 的选取。根据三次曲线的群结构，存在唯一的点 \(M\)，使得 \(A_{3d-1}+A_{3d}+M\equiv p\)，那么
+      \[M\equiv p-(A_{3d-1}+A_{3d})\equiv (A_{1}+\cdots+A_{3d-2})-(d-1)p,\]
+      这是不依赖于曲线 \(C\) 的选取的除子类，且 \(\deg M=1\)。所以点 \(M\) 是 \(\Gamma\) 的固定点。<span class="qed">∎</span></p>
+    </div>
+    </div>
+
+    <div class="env ex" id="e13"><span class="env-name">问题13.</span> 下面的方程
+      \[C_\lambda\colon y^2=x^3+3x^2+\lambda,\quad E_\mu\colon y^2=x^3+3x+\mu.\]
+      定义的两条射影曲线什么时候是光滑的？都光滑时求出 \(C_\lambda\) 同构于 \(E_\mu\) 的条件；还证明正好有一条椭圆曲线 \(F\)，使得对任何复数 \(\lambda\)，\(C_\lambda\) 不同构于 \(F\)，并写出 \(F\) 的方程。</div>
+    <div class="sol-box">
+<div class="proof"><span class="env-name">解.</span> 先平移到标准形式
+      \[C_\lambda\colon y^2=x^3-3x+(\lambda+2),\quad E_\mu\colon y^2=x^3+3x+\mu.\]
+      光滑的充要条件是判别式非零，即
+      \[\Delta_C=4\cdot (-3)^3+27(\lambda+2)^2=27\lambda(\lambda+4)\ne 0,\quad \Delta_E=4\cdot 3^3+27\mu^2=27(\mu+2\mathrm{i})(\mu-2\mathrm{i})\ne 0,\]
+      所以 \(\lambda\ne 0,-4\) 时 \(C_\lambda\) 光滑，\(\mu\ne \pm 2\mathrm{i}\) 时 \(E_\mu\) 光滑。计算 \(j\)-不变量
+      \[j(C_\lambda)=\frac{4\cdot (-3)^3}{27\lambda(\lambda+4)}=-\frac{4}{\lambda(\lambda+4)},\quad j(E_\mu)=\frac{4\cdot3^3}{27(\mu^2+4)},\]
+      两条曲线同构当且仅当 \(j\)-不变量相等，即 \(\mu=\pm\mathrm{i}(\lambda+2)\)。
+      <p>考虑 \(F\colon y^2=x^3+1\)，其 \(j\)-不变量为 \(j(F)=0\)。但 \(j(C_\lambda)\ne 0\) 恒成立，所以它们总是不同构。<span class="qed">∎</span></p>
+    </div>
+    </div>
+  </article>
+
+<!-- ========== 改这里结束 ========== -->
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+
+</body>
+</html>
