@@ -405,6 +405,7 @@ li { margin-bottom: 6px; }
 .note-layout:has(> nav.toc) .note-entry > :first-child { margin-top: 0.5em; }
 .note-body h3 { margin: 1.8em 0 0.6em; font-size: 1.3em; font-weight: 600; }
 .note-body h4 { margin: 1.4em 0 0.5em; font-size: 1em; font-weight: 600; }
+.note-body h5 { margin: 1.2em 0 0.45em; font-size: .95em; font-weight: 600; }
 .note-body p { margin: 0.7em 0; }
 .note-body ul, .note-body ol { margin: 0.5em 0 0.5em 1.4em; padding: 0; }
 .note-body li { margin: 0.25em 0; }
