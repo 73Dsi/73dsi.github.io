@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
-  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}]});"></script>
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 </head>
 <body>
 
@@ -61,20 +61,172 @@
   <ol>
     <li><a href="#s1">1. 共形映射的定义</a></li>
     <li><a href="#s2">2. 分式线性变换</a></li>
-    <li><a href="#s3">3. *初等函数定义的共形映射</a></li>
-    <li><a href="#s4">4. *Riemann映照定理</a></li>
+    <li><a href="#s3">3. *Riemann映照定理的证明</a></li>
   </ol>
 </nav>
 
 <main class="container note-body">
-<article class="note-entry">
-<h3 id="s1">1. 共形映射的定义</h3>
+<article class="note-entry" id="ca-07">
 
-<h3 id="s2">2. 分式线性变换</h3>
+    <!-- ============================================================
+         改这里：章正文。环境头部『名字 编号.』，编号按节内共享计数器
+         （第 N 节的环境从 N.1 起，定义/命题/定理/例/注记共用）。
+         源文宏：\dy=定义 \dl=定理 \tl=推论 \mt=命题 \lz=例 \zj=注记；
+         \ee→\mathrm{e} \ii→\mathrm{i}\mkern1mu \dd→\mathrm{d}；
+         \tgq/\thl 为证明方向标记，渲染为 ⟹/⟸；
+         星号环境（\dy* \dl* \dl[*X]）编号带 *，星号照留。
+         ============================================================ -->
 
-<h3 id="s3">3. *初等函数定义的共形映射</h3>
+    <h3 id="s1">1. 共形映射的定义</h3>
 
-<h3 id="s4">4. *Riemann映照定理</h3>
+    <p>从几何的角度理解复变函数：将其视为拓扑空间间的映射。Slogan：保角 \(\iff\) 解析。</p>
+
+    <div class="env def" id="e1"><span class="env-name">定义1.1.</span> 设 \(D\) 是一个区域，\(z_0\in D\)，\(C_1\colon z=\gamma_1(t)\)，\(C_2\colon z=\gamma_2(t)\) 为过 \(z_0\) 的两条光滑曲线。设 \(f\colon D\to\mathbb{C}\) 是一个 \(C^1\) 函数，\(\Gamma_1\colon f\circ\gamma_1\)，\(\Gamma_2\colon f\circ\gamma_2\) 为过 \(f(z_0)\) 的两条光滑曲线。若对任意 \(\gamma_1\)，\(\gamma_2\)，\(f\) 保持了 \(\gamma_1\)，\(\gamma_2\) 在 \(z_0\) 处的夹角和方向，就称 \(f(z)\) 在 \(z_0\) 处<em>保角</em>。</div>
+
+    <div class="env thm" id="e2"><span class="env-name">命题1.2.</span> 设 \(z=z(t)\) 被 \(f\) 映成了 \(\Gamma\colon w=w(t)=f(z(t))\)，则 \(f(z)\) 在 \(z_0\) 处保角等价于
+    \[\arg\frac{w'(t_0)}{z'(t_0)}=\arg f'(z_0)\]
+    不依赖 \(\gamma_1\)，\(\gamma_2\) 的选取，其中 \(z_0=z(t_0)\)。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 很明显等价。只需证明 \(\arg w'(t_0)/z'(t_0)=\arg f'(z_0)\)。由 \(z'(t)=x'(t)+\mathrm{i}\mkern1mu y'(t)\)，代入复合映射就得到
+    \[w'(t_0)=\frac{\partial f}{\partial x}x'(t_0)+\frac{\partial f}{\partial y}y'(t_0)=\frac{1}{2}\Bigl(\frac{\partial f}{\partial x}-\mathrm{i}\frac{\partial f}{\partial y}\Bigr)z'(t_0)+\frac{1}{2}\Bigr(\frac{\partial f}{\partial x}+\mathrm{i}\frac{\partial f}{\partial y}\Bigr)\bar{z}'(t_0),\]
+    因此
+    \[\frac{w'(t_0)}{z'(t_0)}=\frac{1}{2}\Bigl(\frac{\partial f}{\partial x}-\mathrm{i}\frac{\partial f}{\partial y}\Bigr)+\frac{1}{2}\Bigl(\frac{\partial f}{\partial x}+\mathrm{i}\frac{\partial f}{\partial y}\Bigr)\frac{\bar{z}'(t_0)}{z'(t_0)}.\]
+    由辐角不依赖于曲线选取，容易得到
+    \[\frac{\partial f}{\partial x}+\mathrm{i}\frac{\partial f}{\partial y}=0,\]
+    即Cauchy–Riemann方程成立。立刻得到 \(w'(t_0)/z'(t_0)=f'(z_0)\)。<span class="qed">∎</span></div>
+
+    <div class="env rem" id="e3"><span class="env-name">注记1.3.</span> 至此我们能发现复导数的几何意义：伸缩率为 \(|f'(z_0)|\)，旋转角为 \(\arg f'(z_0)\)。</div>
+
+    <div class="env tl" id="e4"><span class="env-name">推论1.4.</span> 若 \(f(z)\) 在区域 \(D\) 内解析，则 \(f(z)\) 在其导数不为零的点保角。</div>
+
+    <div class="env def" id="e5"><span class="env-name">定义1.5.</span> 若 \(f(z)\) 在区域 \(D\) 内是单射，且点点保角，则称 \(f(z)\) 是 \(D\) 内的<em>共形映射</em>。</div>
+
+    <div class="env thm" id="e6"><span class="env-name">定理1.6*.</span> 设 \(f(z)\) 在 \(D\) 内是解析的单射，则 \(f(z)\) 将 \(D\) 共形地映成区域 \(G=f(D)\)，且反函数 \(z=\varphi(w)=f^{-1}(w)\) 是 \(G\) 内的共形映射。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 由开映射定理知 \(G\) 为区域。若 \(f'(z_0)=0\)，则 \(z_0\) 为 \(f(z)-f(z_0)\) 的 \(m\) 阶零点，其中 \(m\ge 2\)。类比Rouché定理不难证明当 \(0&lt;|w-f(z_0)|\) 充分小时，\(f(z)=w\) 在 \(z_0\) 的某邻域内有 \(m\) 个相异的解，这与单叶性矛盾。故 \(f'(z)\ne 0\)，从而 \(f(z)\) 在 \(D\) 内保角。
+      <p>由于 \(f(z)\) 是单射，故反函数 \(z=\varphi(w)\) 良定且是单射。对任意开集 \(U\subset D\)，由开映射定理，\(\varphi^{-1}(U)=f(U)\) 为开集，从而 \(\varphi(w)\) 连续。令 \(w_0=f(z_0)\)，则 \(w\to w_0\) 时 \(z\to z_0\)，故
+      \[\lim_{w\to w_0}\frac{\varphi(w)-\varphi(w_0)}{w-w_0}=\lim_{z\to z_0}\frac{z-z_0}{w-w_0}=\lim_{z\to z_0}\frac{1}{(w-w_0)/(z-z_0)}=\frac{1}{f'(z_0)}.\]
+      所以 \(w=f(z)\) 解析，从而共形。<span class="qed">∎</span></div>
+
+    <div class="env def" id="e7"><span class="env-name">定义1.7.</span> 若 \(D_1\) 和 \(D_2\) 为复平面上两个区域，若存在一个从 \(D_1\) 到 \(D_2\) 的共形映射，即存在共形映射 \(f:D_1\to D_2\)，使得 \(f(D_1)=D_2\)，则称 \(D_1\) 与 \(D_2\) <em>共形等价</em>。这是一个等价关系。</div>
+
+    <div class="env rem" id="e8"><span class="env-name">注记1.8.</span> 共形等价的两个区域必同胚，若其中一个单连通，则另一个也单连通。</div>
+
+    <div class="env thm" id="e9"><span class="env-name">例1.9.</span> 复平面 \(\mathbb{C}\) 与单位圆盘 \(D\) 同胚，但不共形等价。事实上，若 \(f\colon \mathbb{C}\to D\) 为共形映射，则 \(f(z)\) 为有界整函数，由Liouville定理，\(f(z)\) 为常数，矛盾。</div>
+
+    <div class="env rem" id="e10"><span class="env-name">注记1.10.</span> 从代数的角度思考，自然的问题是：复平面上哪些区域共形等价？如何建立共形等价？下面我们引入一类经典的共形映射。</div>
+
+    <h3 id="s2">2. 分式线性变换</h3>
+
+    <div class="env def" id="e11"><span class="env-name">定义2.1（分式线性变换）.</span> 称
+    \[w(z)=\frac{az+b}{cz+d},\quad a,b,c,d\in\mathbb{C},\ ad-bc\ne 0\]
+    为<em>分式线性变换</em>，或<em>Möbius变换</em>。</div>
+
+    <div class="env rem" id="e12"><span class="env-name">注记2.2.</span> 可以从矩阵的角度理解，\(ad-bc\ne 0\) 的条件相当于说变换非退化。</div>
+
+    <div class="env thm" id="e13"><span class="env-name">命题2.3.</span> 分式线性变换 \(w(z)\) 是扩充复平面到扩充复平面的一一映射。
+      <p>若 \(c=0\)，则 \(w(\infty)=\infty\)；若 \(c\ne 0\)，则 \(w(-d/c)=\infty\)，\(w(\infty)=a/c\)。</p></div>
+
+    <div class="env thm" id="e14"><span class="env-name">命题2.4.</span> 两个分式线性变换的复合仍为分式线性变换，与 \(2\times 2\) 矩阵的乘法类似。</div>
+
+    <div class="env thm" id="e15"><span class="env-name">命题2.5.</span> 分式线性变换 \(w(z)\) 的导数
+    \[w'(z)=\frac{ad-bc}{(cz+d)^2}\ne 0\]
+    总成立。类似求逆矩阵的手段，不难发现分式线性变换的逆变换
+    \[w^{-1}(z)=\frac{dz-b}{-cz+a}.\]</div>
+
+    <div class="env rem" id="e16"><span class="env-name">注记2.6.</span> 扩充复平面上的分式线性变换组成的群是 \(\operatorname{PGL}_2(\mathbb{C})\)。</div>
+
+    <div class="env thm" id="e17"><span class="env-name">命题2.7.</span> 用下面四种变换的复合可以表示所有分式线性变换：
+      <ol>
+        <li><strong>旋转</strong> \(w(z)=\mathrm{e}^{\mathrm{i}\mkern1mu\theta}z\)，其中 \(\theta\in\mathbb{R}\)；</li>
+        <li><strong>伸缩</strong> \(w(z)=rz\)，其中 \(r&gt;0\)；</li>
+        <li><strong>平移</strong> \(w(z)=z+a\)，其中 \(a\in\mathbb{C}\)；</li>
+        <li><strong>反演</strong> \(w(z)=1/z\)。</li>
+      </ol></div>
+
+    <div class="proof"><span class="env-name">证明.</span> 注意到
+    \[\frac{az+b}{cz+d}=\frac{a}{c}+\frac{b-ad/c}{cz+d},\]
+    所以可以有
+    \[z\to cz+d\to\frac{1}{cz+d}\to\frac{a}{c}+\frac{b-ad/c}{cz+d},\]
+    至多只需作七次基本变换。<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e18"><span class="env-name">定理2.8（保圆性）.</span> 分式线性变换将复平面的圆和直线映成圆或直线。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 容易证明复平面上的圆和直线有如下表示：
+    \[Az\bar z+\bar B z+B\bar z+C=0,\quad A,C\in\mathbb{R},\ B\in\mathbb{C},\ |B|^2&gt;AC.\]
+    几何直观说旋转、平移、放缩显然将圆映成圆，直线映成直线。代入反演 \(w=1/z\)，得到
+    \[Cw\bar w+Bw+\bar B\bar w+A=0,\]
+    故反演将圆和直线映成圆或直线。<span class="qed">∎</span></div>
+
+    <div class="env def" id="e19"><span class="env-name">定义2.9.</span> 设 \(\Gamma\colon |z-a|=R\) 为一圆周，若 \(z_1\)，\(z_2\) 均落在点 \(a\) 出发的某一条射线上，且满足 \(|z_1-a|\cdot|z_2-a|=R^2\)，则称 \(z_1\)，\(z_2\) 关于圆 \(\Gamma\) <em>对称</em>，特别地，\(a\) 关于 \(\Gamma\) 的对称点定义为 \(\infty\)。</div>
+
+    <div class="env thm" id="e20"><span class="env-name">定理2.10（保对称点性）.</span> 设 \(z_1\)，\(z_2\) 关于圆 \(\Gamma\) 或直线 \(L\) 对称，\(w(z)\) 为一分式线性变换，则其像 \(w_1=w(z_1)\)，\(w_2=w(z_2)\) 关于 \(w(\Gamma)\) 或 \(w(L)\) 对称。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 几何直观说旋转、平移、伸缩显然保持对称性。中学平面几何说 \(z_1\)，\(z_2\) 关于 \(\Gamma\) 对称点充要条件是
+    \[Az_1\bar z_2+\bar B z_1+B\bar z_2+C=0.\]
+    代入反演 \(z_1=1/w_1\)，\(z_2=1/w_2\)，得到
+    \[Cw_1\bar w_2+Bw_1+\bar B\bar w_2+A=0\]
+    若有一点为 \(0\) 或 \(\infty\)，由连续性即得。<span class="qed">∎</span></div>
+
+    <div class="env def" id="e21"><span class="env-name">定义2.11.</span> 下面我们分别记<em>单位圆盘</em>与<em>上半平面</em>分别为
+    \[D=\{z\in\mathbb{C}\mid |z|&lt;1\},\quad \mathcal H=\{z\in\mathbb{C}\mid \operatorname{Im} z&gt;0\}.\]</div>
+
+    <div class="env thm" id="e22"><span class="env-name">例2.12.</span> 将 \(D\) 映成 \(D\) 的全部分式线性变换为
+    \[w(z)=\mathrm{e}^{\mathrm{i}\mkern1mu\theta}\frac{z-a}{\bar a z-1},\quad |a|&lt;1,\ \theta\in\mathbb{R}.\]
+    从Schwarz引理可以直接看出。</div>
+
+    <div class="env thm" id="e23"><span class="env-name">例2.13.</span> 将 \(\mathcal H\) 映成 \(\mathcal H\) 的分式线性变换为
+    \[w(z)=\frac{az+b}{cz+d},\quad a,b,c,d\in\mathbb{R},\ ad-bc&gt;0.\]
+    事实上，从保圆性能看出变换把实轴映到实轴，因此可以设 \(a,b,c,d\in\mathbb{R}\)。共形映射的保角性要求实轴映的方向也相同，即
+    \[w'(z)=\frac{ad-bc}{(cz+d)^2}&gt;0.\]
+    不难验证所有这些映射都满足条件。</div>
+
+    <div class="env thm" id="e24"><span class="env-name">例2.14.</span> 设 \(\operatorname{Im} a&gt;0\)。将 \(\mathcal H\) 映成 \(D\)，并使 \(a\mapsto 0\) 的分式线性变换为
+    \[w(z)=\mathrm{e}^{\mathrm{i}\mkern1mu\theta}\frac{z-a}{z-\bar a},\quad \theta\in\mathbb{R}.\]
+    事实上，保对称点性得出 \(w(\bar a)=\infty\)，那么
+    \[w(z)=k\frac{z-a}{z-\bar a}.\]
+    考虑 \(0\) 的像在单位圆上，那么 \(|w(0)|=|ka/\bar a|=|k|=1\)。</div>
+
+    <div class="env rem" id="e25"><span class="env-name">注记2.15.</span> 如果有额外的条件，如 \(w'(a)&gt;0\)，那么 \(k\) 可以被唯一确定。</div>
+
+    <div class="env thm" id="e26"><span class="env-name">例2.16*.</span> 求一分式线性变换 \(w=w(z)\)，将半平面 \(\operatorname{Im} z&gt;-1\) 映成圆盘 \(|w-1|&lt;2\)，满足 \(w(0)=1\)，\(w'(0)&gt;0\)。</div>
+
+    <div class="proof"><span class="env-name">解.</span> 不难得到
+    \[w(z)=2k\frac{z}{z+2\mathrm{i}\mkern1mu}+1\]
+    满足条件。由 \(w'(0)=k/\mathrm{i}\mkern1mu&gt;0\) 知 \(k=\mathrm{i}\mkern1mu\)，故所求的分式线性变换为
+    \[w(z)=2\mathrm{i}\mkern1mu\frac{z}{z+2\mathrm{i}\mkern1mu}+1.\]<span class="qed">∎</span></div>
+
+    <div class="env rem" id="e27"><span class="env-name">注记2.17.</span> 构造第一象限到 \(D\) 的共形映射，可以先构造第一象限到上半平面的共形映射，如 \(h(z)=z^2\)。其他象限乃至任何角形区域都能类似利用幂函数和根式函数操作。甚至将复平面沿非负实轴割开也可以。</div>
+
+    <div class="env rem" id="e28"><span class="env-name">注记2.18*.</span> 指数函数 \(w=\mathrm{e}^z\) 将带状区域 \(-\pi&lt;\Im z&lt;\pi\) 共形地映成 \(\mathbb{C}\setminus(-\infty,0]\)，因此任何带状区域都与单位圆盘共形等价。</div>
+
+    <div class="env thm" id="e29"><span class="env-name">例2.19*.</span> 求一共形映射，将上半单位圆盘 \(\{z\mid |z|&lt;1,\ \operatorname{Im} z&gt;0\}\) 映成单位圆盘。</div>
+
+    <div class="proof"><span class="env-name">解.</span> 若直接平方，则不能得到完整的单位圆盘。注意到单位圆周与实轴在 \(-1\)，\(1\) 处正交，若作一分式线性变换，将 \(-1\)，\(1\) 分别映成 \(0\)，\(\infty\)，则单位圆周与实轴均映成过原点的直线，且仍正交。为此取
+    \[w_1(z)=\frac{z+1}{z-1}.\]
+    由 \(w_1(0)=-1\)，\(w_1(\mathrm{i}\mkern1mu)=-\mathrm{i}\mkern1mu\) 知，直径 \((-1,1)\) 映成负实轴，上半圆弧映成负虚轴。又
+    \[w_1(z)=\frac{|z|^2-1-2\mathrm{i}\mkern1mu\operatorname{Im} z}{|z-1|^2},\]
+    故上半单位圆盘映成第三象限。将第三象限经平方映射映成上半平面，再作一分式线性变换即可，故可取
+    \[w(z)=\frac{w_1(z)^2-\mathrm{i}\mkern1mu}{w_1(z)^2+\mathrm{i}\mkern1mu}=\frac{(z+1)^2-\mathrm{i}\mkern1mu (z-1)^2}{(z+1)^2+\mathrm{i}\mkern1mu (z-1)^2}.\]<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e30"><span class="env-name">例2.20*.</span> 构造 \(|z-\mathrm{i}\mkern1mu|=\sqrt{2}\)，\(|z+\mathrm{i}\mkern1mu|=\sqrt{2}\) 所围的公共内部到单位圆盘的共形映射。</div>
+
+    <div class="proof"><span class="env-name">解.</span> 两圆交于 \(-1\)，\(1\)，且在交点处两圆的切线互相垂直。仍令
+    \[\zeta=\frac{z+1}{z-1},\]
+    则两圆弧映成两条互相垂直的射线。由对称性及 \(0\) 映成 \(-1\) 知，所得角形区域为
+    \[\frac{3\pi}{4}&lt;\arg\zeta&lt;\frac{5\pi}{4}.\]
+    将此区域顺时针旋转 \(3\pi/4\)，再作平方映射，则
+    \[\eta=\Bigl(\mathrm{e}^{-3\pi \mathrm{i}\mkern1mu/4}\zeta\Bigr)^2=\mathrm{i}\mkern1mu\zeta^2\in\mathcal H,\]
+    故可取
+    \[w(z)=\frac{\eta-\mathrm{i}\mkern1mu}{\eta+\mathrm{i}\mkern1mu}=\frac{\zeta^2-1}{\zeta^2+1}=\frac{2z}{1+z^2}.\]<span class="qed">∎</span></div>
+
+    <h3 id="s3">3. *Riemann映照定理的证明</h3>
+
+    <div class="env thm" id="e31"><span class="env-name">定理3.1（Riemann Mapping, 1851）.</span> 设 \(D\subsetneq\mathbb{C}\) 是单连通区域，则存在共形映射 \(f\) 使得 \(f(D)\) 是单位圆盘。若进一步 \(f(a)=0\)，\(f'(a)&gt;0\)，其中 \(a\in D\)，那么这个共形映射唯一。</div>
+
+    <div class="env rem" id="e32"><span class="env-name">注记3.2.</span> 作为本课程最后一个定理，这是一个Happy ending。这是Riemann博士论文中的结果，奠定了他的江湖地位。Riemann原始的证明利用了变分法，但这套理论当时不太严格，原始证明被Weierstraß发现了问题。几十年后Hilbert给出了严格的证明。</div>
+
+    <div class="env tl" id="e33"><span class="env-name">推论3.3.</span> \(\mathbb{C}\) 上只有两种共形等价类：\(\mathbb{C}\) 和其他。</div>
 </article>
 
 <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
