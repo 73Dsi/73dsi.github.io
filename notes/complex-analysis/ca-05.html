@@ -73,7 +73,7 @@
          改这里：章正文。环境头部『名字 编号.』，编号按节内共享计数器。
          源文宏：\dy=定义 \dl=定理 \tl=推论 \mt=命题 \lz=例 \zj=注记；
          \ee→\mathrm{e} \ii→\mathrm{i}\mkern1mu \dd→\mathrm{d}；
-         \tgq/\thl 为证明方向标记，渲染为 ⟹/⟸；
+         \tgq/\thl 为证明方向标记，渲染为 (⟹)/(⟸)；
          星号环境（\dy* \dl* \dl[*X]）不编号，星号照留。
          ============================================================ -->
 
@@ -288,7 +288,7 @@
 
     <div class="env thm" id="e43"><span class="env-name">定理4.5.</span> 有理函数等价于扩充复平面 \(\mathbb{C}_\infty\) 上的亚纯函数。</div>
 
-    <!-- 源文 \tgq / \thl 为证明方向标记，渲染为 ⟹/⟸ -->
+    <!-- 源文 \tgq / \thl 为证明方向标记，渲染为 (⟹)/(⟸) -->
     <div class="proof"><span class="env-name">证明.</span> \((\Rightarrow)\) 可由定义得出。\((\Leftarrow)\) 假设 \(f(z)\) 在扩充复平面上除极点外无其他奇点，则 \(z=\infty\) 为 \(f(z)\) 的孤立奇点，那么根据紧性 \(f(z)\) 在复平面上仅有有限多极点。不妨设为 \(a_1,\dots,a_m\)，阶数分别为 \(\ell_1,\dots,\ell_m\)。考虑
       \[g(z)=f(z)(z-a_1)^{\ell_1}\cdots(z-a_m)^{\ell_m},\]
       其为整函数，且 \(\lim\limits_{z\to\infty}g(z)\) 存在，故 \(g(z)\) 为多项式函数，从而 \(f(z)\) 为有理函数。<span class="qed">∎</span></div>

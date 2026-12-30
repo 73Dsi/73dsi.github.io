@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图论及其应用 · 第二章 路径与回路 · 笔记</title>
+<meta name="description" content="图论及其应用第二章：路径与回路">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../graph-theory.html">←
+          <span data-lang="zh">返回《图论及其应用》</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">图论及其应用 · 第二章 · 路径与回路</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>    <li><a href="#s1">1. Euler 回路</a></li>
+    <li><a href="#s2">2. Hamilton 路</a></li>
+    <li><a href="#s3">3. 中国邮路问题</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="gt-02">
+
+    <!-- ============================================================
+         改这里：章正文（照录讲义）。图源 dia/SOURCES.tex。
+         环境按节计数；sfa=算法；\tgq/\thl 渲染为 (⟹)/(⟸)。
+         缺图源：\gridG（例2.23）、\postG（例2.27 后）——见 TODO 注释。
+         ============================================================ -->
+
+    <h3 id="s1">1. Euler 回路</h3>
+
+    <div class="env rem" id="e1"><span class="env-name">注记2.1.</span> 问题背景：Königsberg（柯尼斯堡）七桥问题。
+      <figure><img class="dia-img dia-color" src="dia/gt-02-f1.svg" alt="柯尼斯堡：左为两条河流与四块陆地及七座桥，右为对应的多重图"></figure>
+      能否从某点出发，经过每座桥恰好一次，到达另一点？</div>
+
+    <div class="env def" id="e2"><span class="env-name">定义2.2.</span> <em>迹</em>：边不重复的途径。<br>
+      <em>Euler 迹</em>：经过 \(G\) 中每条边恰好一次的迹。<br>
+      <em>Euler 图</em>：包含闭 Euler 迹（起点和终点相同）的图。</div>
+
+    <div class="env thm" id="e3"><span class="env-name">例2.3.</span> 左图中，迹：\(B\to E\to A\to B\to C\)。Euler 迹：\(B\to E\to A\to B\to C\to D\to E\)。闭 Euler 迹：不存在。该图不是 Euler 图。右图中，迹：\(C\xrightarrow{e_1}A\xrightarrow{e_2}D\)。闭 Euler 迹：\(C\xrightarrow{e_1}A\xrightarrow{e_2}D\xrightarrow{e_5}C\xrightarrow{e_4}B\xrightarrow{e_3}C\)。该图是 Euler 图。
+      <figure><img class="dia-img" src="dia/gt-02-f2.svg" alt="两个迹的例子：左为五顶点图，右为四顶点图、边标 e1 至 e5"></figure></div>
+
+    <div class="env thm" id="e4"><span class="env-name">定理2.4.</span> 连通图 \(G=(V,E)\) 是 Euler 图当且仅当 \(G\) 没有奇数度顶点。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> (⟹) 设 \(G\) 有闭 Euler 迹，起点和终点为 \(u\)。\(C:u\to\cdots\to v\to\cdots\to u\)。对每个内部顶点 \(v\)，\(v\) 每次出现都关联 \(2\) 条边。因为 \(C\) 经过每条边恰好一次，故若 \(v\) 出现 \(k\) 次，则 \(d(v)=2k\)。\(u\) 也一样，故没有奇数度顶点。
+      <p>(⟸) 对边数用归纳法。边数为 \(2\) 时显然。假设边数不超过 \(n-1\) 时，结论成立，即没有奇数度顶点的连通图是 Euler 图。</p>
+      <p>当边数为 \(n\) 时，\(G\) 中必有圈 \(C\)（否则 \(G\) 为树，而树有度数为 \(1\) 的顶点）。若 \(C\) 是 Euler 迹，则证毕。若 \(C\) 不是 Euler 迹，令 \(G_1=G-E(C)\)。设 \(G_1\) 有 \(m\) 个连通分支 \(H_1,\ldots,H_m\)。每个 \(H_i\) 连通，边数不超过 \(n-1\) 且没有奇数度顶点。由归纳假设，每个 \(H_i\) 存在闭 Euler 迹 \(C_i\)。</p>
+      <figure><img class="dia-img" src="dia/gt-02-f3.svg" alt="归纳步骤示意：左为三角形圈与高亮连接边，右为拆出的两个连通分支 H1、H2"></figure>
+      <p>因为 \(G\) 连通，故存在 \(x_i\in V(C)\cap V(C_i)\)。此时经过 \(C\) 上的 \(x_i\) 时插入从 \(x_i\) 出发的 \(C_i\)，得到一条闭 Euler 迹，故结论对边数为 \(n\) 时也成立。<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e5"><span class="env-name">定理2.5.</span> 连通图 \(G\) 有 Euler 迹当且仅当 \(G\) 没有或恰有两个奇数度顶点。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> (⟹) 设 \(G\) 有 Euler 迹。除去 Euler 迹的起点和终点外的所有点的度都是偶数。
+      <p>(⟸) 若 \(G\) 没有奇数度顶点，则 \(G\) 是 Euler 图。若 \(G\) 恰有 \(2\) 个奇度数顶点 \(x_1,x_2\)，则 \(G+x_1x_2\) 没有奇数度顶点，故存在闭 Euler 迹，从中去掉边 \(x_1x_2\) 就得到 Euler 迹。<span class="qed">∎</span></div>
+
+    <div class="env def" id="e6"><span class="env-name">定义2.6.</span> <em>一笔画问题</em>：能否从某点出发，经过每条边一次，笔不离纸，回到出发点或到达另一点？</div>
+
+    <div class="env thm" id="e7"><span class="env-name">命题2.7.</span> 可以一笔画等价于存在 Euler 迹，也等价于奇数度顶点有 \(0\) 个或 \(2\) 个。</div>
+
+    <div class="env thm" id="e8"><span class="env-name">例2.8.</span> 下左图不能一笔画，右图可以。
+      <figure><img class="dia-img" src="dia/gt-02-f4.svg" alt="两个 4×4 点阵图：左为七桥多重图，右为带两条对角线并标 A、B 的格点图"></figure></div>
+
+    <div class="env def" id="e9"><span class="env-name">定义2.9.</span> <em>\(k\) 笔画问题</em>：能否从某点出发，经过每条边一次，笔离纸不超过 \(k-1\) 次，回到出发点或到达另一点？</div>
+
+    <div class="env thm" id="e10"><span class="env-name">命题2.10.</span> 对连通图，可以 \(k\) 笔画 当且仅当 奇数度顶点至多 \(2k\) 个。</div>
+
+    <div class="env thm" id="e11"><span class="env-name">例2.11.</span> 下左图可以2笔画，右图可以3笔画。
+      <figure><img class="dia-img" src="dia/gt-02-f5.svg" alt="左为七桥多重图加两条高亮边，右为六顶点图带锈色粗边"></figure></div>
+
+    <h3 id="s2">2. Hamilton 路</h3>
+
+    <div class="env rem" id="e12"><span class="env-name">注记2.12.</span> 问题背景：Euler 棋盘问题：\(n\times n\) 的棋盘上，马能否从某一点出发跳遍（走日）棋盘上所有点恰好一次，再返回出发点？（或不要求返回出发点？）</div>
+
+    <div class="env rem" id="e13"><span class="env-name">注记2.13.</span> 问题背景：Hamilton 难题（19 世纪）。能否从图 \(G\) 上一点出发，经过每个顶点恰好一次，再返回出发点？这样的路是存在的。
+      <figure><img class="dia-img" src="dia/gt-02-f6.svg" alt="十二面体线框图"></figure></div>
+
+    <div class="env def" id="e14"><span class="env-name">定义2.14.</span> <em>Hamilton 路</em>：经过图中每个顶点恰好一次的路。<br>
+      <em>Hamilton 圈</em>：起点终点相同的 Hamilton 路（首尾视为一次）。<br>
+      <em>Hamilton 图</em>：包含 Hamilton 圈的图。</div>
+
+    <div class="env thm" id="e15"><span class="env-name">例2.15.</span> 下图前两个是 Hamilton 图。第三个有 Hamilton 路，无 Hamilton 圈。
+      <figure><img class="dia-img" src="dia/gt-02-f7.svg" alt="三个子图：正方形、带一条弦的六边形、四顶点路径"></figure></div>
+
+    <div class="env thm" id="e16"><span class="env-name">定理2.16（必要性条件）.</span> 若 \(G=(V,E)\) 是 Hamilton 图，则对任意非空 \(S\subset V\)，图 \(G-S\) 的连通分支至多 \(|S|\) 个。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 设 \(C\) 是 \(G\) 的 Hamilton 圈。从 \(C\) 中去掉一个点，\(C\) 变为含 \(1\) 个连通分支的路。再去掉一个点最多使连通分支数增加 \(1\)。故 \(C-S\) 的连通分支至多 \(|S|\) 个。注意到图 \(G-S\) 的顶点集与图 \(C-S\) 相同，但边更多，故 \(G-S\) 的连通分支至多 \(|S|\) 个。<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e17"><span class="env-name">例2.17.</span> 考虑 \(4\times4\) 棋盘。取中间四点为 \(S\)，则 \(G-S\) 中有 \(4\) 个孤立点和 \(2\) 个圈。故 \(G-S\) 的连通分支数 \(=6>|S|=4\)，从而 \(G\) 不是 Hamilton 图。
+      <figure><img class="dia-img" src="dia/gt-02-f8.svg" alt="左为 4×4 马步图、中间四点填实，右为八个点与两个高亮圈"></figure></div>
+
+    <div class="env thm" id="e18"><span class="env-name">定理2.18（Ore）.</span> 设 \(G\) 是 \(n\)（\(n\ge3\)）阶简单图。若对任意 \(2\) 个不相邻的点 \(u,v\) 都有 \(d(u)+d(v)\ge n\)（称为<em>Ore 条件</em>），则 \(G\) 是 Hamilton 图。</div>
+
+    <div class="env rem" id="e19"><span class="env-name">注记2.19.</span> 直观上来说，边数足够多的图是 Hamilton 图。</div>
+
+    <div class="env thm" id="e20"><span class="env-name">引理2.20.</span> 设 \(n\) 阶图 \(G=(V,E)\)，\(uv\notin E\) 且 \(d(u)+d(v)\ge n\)，则 \(G\) 是 Hamilton 图当且仅当 \(G+uv\) 是 Hamilton 图。</div>
+
+    <div class="proof"><span class="env-name">Ore 定理的证明.</span> 将 \(G\) 中每一对不相邻的点连一条边，由引理知，每次加边前和加边后的图同为 Hamilton 图，或者同为非 Hamilton 图。最后得到 \(n\) 阶完全图，是 Hamilton 图，故原图 \(G\) 也是 Hamilton 图。<span class="qed">∎</span></div>
+
+    <div class="proof"><span class="env-name">引理的证明.</span> (⟹) 显然。(⟸) 反证法。假设 \(G\) 不是 Hamilton 图。因为 \(G+uv\) 是 Hamilton 图，所以 \(G+uv\) 中存在 Hamilton 圈，记为 \(P\)。
+      <figure><img class="dia-img" src="dia/gt-02-f9.svg" alt="Hamilton 圈示意：u、w1 至 wn、v 依次排开，两条高亮弧连接"></figure>
+      <p>注意到一定有 \(v=w_2\) 或 \(w_n\)，否则该圈 \(P\) 也构成 \(G\) 中的 Hamilton 圈，而 \(G\) 不是 Hamilton 图。不妨设 \(v=w_n\)。</p>
+      <p>断言在假设 \(d(u)+d(v)\ge n\) 下，一定存在 \(k\) 使得 \(vw_k\in E\)，\(uw_{k+1}\in E\)。此时 \(G\) 中存在从 \(u\) 到 \(u\) 的 Hamilton 圈
+      \[u\to w_2\to\cdots\to w_k\to v\to w_{n-1}\to\cdots\to w_{k+1}\to u,\]
+      与 \(G\) 不是 Hamilton 图矛盾。</p>
+      <p>最后证明断言。令
+      \[S=\{w_{i-1}:uw_i\in E,\ 2\le i\le n\},\quad T=\{w_i:vw_i\in E,\ 1\le i\le n-1\}.\]
+      注意到
+      \[w_1\in S,\quad w_{n-1},\quad w_n\notin S,\quad w_1\notin T,\quad w_{n-1}\in T,\quad w_n\notin T,\]
+      且 \(|S|=d(u)\)，\(|T|=d(v)\)。由于 \(v=w_n\notin S\cup T\)，所以
+      \(|S\cup T|&lt;n\)。结合 \(|S|+|T|\ge n\)，故 \(S\cap T\) 一定非空。即 \(w_{k+1}\) 和 \(u\) 相连，\(w_k\) 和 \(v\) 相连。<span class="qed">∎</span></div>
+
+    <h3 id="s3">3. 中国邮路问题</h3>
+
+    <div class="env rem" id="e21"><span class="env-name">注记2.21.</span> 中国邮路问题（管梅谷，1962）：在带权图 \(G\) 上，一名邮递员经过每条边至少 \(1\) 次，回到出发点。将经过边权值相加，权值最小的途径被称为最优邮路。问总权值。</div>
+
+    <div class="env thm" id="e22"><span class="env-name">命题2.22.</span> 当 \(G\) 是 Euler 图时，最优邮路 就是 闭 Euler 迹。当 \(G\) 恰好有 \(2\) 个奇度数顶点 \(a,b\) 时，最优邮路 就是 从 \(a\) 到 \(b\) 的 Euler 迹 加 从 \(b\) 到 \(a\) 的最短路（经过边的总权值最小）。</div>
+
+    <div class="env thm" id="e23"><span class="env-name">例2.23.</span> 在下图中，设每条边的权值为 \(1\)。奇度数顶点为 \(A,G\)。
+      <!-- TODO 缺图源：\gridG\dupG{G/H,H/A}（2026-12-30 待用户提供） -->
+      最小权值为 \(12\)，最优邮路为
+      \[\underbrace{A\to B\to C\to D\to A\to H\to G\to F\to E\to D\to G}_{\text{从 A 到 G 的 Euler 迹}}\underbrace{\to H\to A}_{\text{最短路}}.\]</div>
+
+    <div class="env rem" id="e24"><span class="env-name">注记2.24.</span> 方法是加最少的边把原图补成 Euler 图。即把每个奇度点变成偶度点。</div>
+
+    <div class="env thm" id="e25"><span class="env-name">例2.25.</span> 奇度数顶点：\(A,G\)。最优邮路：
+      \[A\xrightarrow1 B\xrightarrow2 C\xrightarrow3 D\xrightarrow2 A\xrightarrow3 H\xrightarrow1 G\xrightarrow2 F\xrightarrow3 E\xrightarrow4 D\xrightarrow1 G\xrightarrow1 D\xrightarrow2 A.\]
+      最小权值 \(=1+2+3+2+3+1+2+3+4+1+1+2=25\)。</div>
+
+    <div class="env thm" id="e26"><span class="env-name">算法2.26.</span> 找到最优补边的方式：
+      <ul>
+        <li>将奇度数顶点（共 \(2m\) 个）按两个一组进行分组：\(\{v_1,w_1\},\ldots,\{v_m,w_m\}\)。共有
+        \[\binom{2m}2\binom{2m-2}2\cdots\binom22\frac1{m!}=\frac{(2m)!}{2^m m!}\]
+        种不同的分组方式。</li>
+        <li>对每种分组方式：计算 \(v_i,w_i\) 之间的最短路的长度，记为 \(\ell_i\)。再计算 \(L=\ell_1+\ell_2+\cdots+\ell_m\)。</li>
+        <li>找到使得 \(L\) 最小的分组方式，将所有 \(v_i,w_i\) 的最短路加入原图。
+        <p>最优邮路就是新图的闭 Euler 迹。</p></li>
+      </ul></div>
+
+    <div class="env thm" id="e27"><span class="env-name">例2.27.</span> 考虑下图。奇度数顶点：\(A,B,C,D\)。找各组两点之间的最短路的长度：
+      \[\begin{array}{clll}\hline \text{分组}&\ell_1&\ell_2&L\\\hline \{A,B\},\{C,D\}&2&3&5\\\{A,C\},\{B,D\}&4&2&6\\\{A,D\},\{B,C\}&2&3&5\\\hline\end{array}\]
+      分组 1 和分组 3 的 \(L\) 都最小。最优邮路为补边后的闭 Euler 迹。满足条件的路径不唯一，比如
+      \[A\to x_1\to B\to x_2\to x_3\to x_5\to B\to x_1\to D\to x_4\to x_3\to C\to x_3\to x_4\to D\to x_5\to x_1\to A.\]</div>
+    <!-- TODO 缺图源：\postG 两子图（2026-12-30 待用户提供） -->
+
+    <div class="env rem" id="e28"><span class="env-name">注记2.28.</span> 奇度数顶点一定有偶数个，因为 \(\sum_{v\in V}d(v)=2|E|\)。</div>
+
+    <div class="env thm" id="e29"><span class="env-name">命题2.29.</span> 对于最优加边方案，不存在某条边被加了 \(2\) 次，即不存在某条边 \(e\) 既在从 \(v_i\) 到 \(w_i\) 的最短路上，又在从 \(v_j\) 到 \(w_j\) 的最短路上。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 反证法，假设存在：
+      <figure><img class="dia-img" src="dia/gt-02-f10.svg" alt="反证法示意：vi、vj 经高亮边 e 相连，虚线弧为两条最短路"></figure>
+      设 \(\ell_1,\ell_2\) 分别为从 \(v_i\) 到 \(w_i\)、从 \(v_j\) 到 \(w_j\) 的最短路长度。考虑新的分组：将 \(v_i,v_j\) 分成一组，\(w_i,w_j\) 分成一组，其余分组不变。则从 \(v_i\) 到 \(v_j\) 和从 \(w_i\) 到 \(w_j\) 的最短路长度之和小于等于 \(\ell_1+\ell_2-2w(e)\)，与原方案是最优方案矛盾。这里 \(w(e)\) 是边 \(e\) 的权重。<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e30"><span class="env-name">例2.30.</span> 考虑下面的带权图。奇度数顶点：\(A,B,C,D\)。
+      <figure><img class="dia-img" src="dia/gt-02-f11.svg" alt="带权图：八顶点，边权如例所述"></figure>
+      分组并考虑最短路径长度：
+      \[\begin{array}{clll}\hline \text{分组}&\ell_1&\ell_2&L\\\hline \{A,B\},\{C,D\}&1&3&4\\\{A,C\},\{B,D\}&4&3&7\\\{A,D\},\{B,C\}&2&5&7\\\hline\end{array}\]
+      分组 1 的 \(L\) 最小。最优邮路为下图的闭 Euler 迹。
+      <figure><img class="dia-img" src="dia/gt-02-f12.svg" alt="补边后的带权图：三条边变为重边"></figure>
+      <p>总长度为 \(36\)。</p>
+      \[\begin{aligned}A&\xrightarrow1 B\xrightarrow2 x_1\xrightarrow4 x_2\xrightarrow1 x_3\xrightarrow1 C\xrightarrow3 x_1\xrightarrow4 x_4\xrightarrow3 B\xrightarrow1 A\\&\xrightarrow3 D\xrightarrow2 x_3\xrightarrow2 D\xrightarrow1 x_4\xrightarrow2 x_3\xrightarrow1 C\xrightarrow4 x_4\xrightarrow1 A.\end{aligned}\]</div>
+    <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
+    <nav class="chap-nav">
+      <a class="prev" href="gt-01.html">← 上一章：第一章 图的基本概念</a>
+    </nav>
+    <!-- ========== 改这里结束 ========== -->
+</article>
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+
+</body>
+</html>
