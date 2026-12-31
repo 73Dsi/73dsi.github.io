@@ -161,7 +161,7 @@
 
     <div class="env rem" id="e20"><span class="env-name">注记3.2.</span> 找最小生成树问题的应用：最小连接问题。
       <figure><img class="dia-img" src="dia/gt-03-f6.svg" alt="五个小镇 A 至 E 与连接它们的公路网"></figure>
-      <p>小镇与公路。<br>设某图的顶点表示小镇，边表示公路，边的权重表示公路的长度。现计划在某些公路上铺设光缆，使得任意两座小镇都有通讯线路相连。问：如何布局可以使得铺设总长度最短？</p></div>
+      <p>设某图的顶点表示小镇，边表示公路，边的权重表示公路的长度。现计划在某些公路上铺设光缆，使得任意两座小镇都有通讯线路相连。问：如何布局可以使得铺设总长度最短？</p></div>
 
     <div class="env def" id="e21"><span class="env-name">算法3.3（Prim）.</span> 设 \(G=(V,E)\) 是 \(n\) 阶带权连通图。
       <ol>
@@ -251,7 +251,86 @@
       <p>取 \(v=v_2\)，\(G-v_2\) 的最小生成树总权值 \(=14\)。与 \(v_2\) 相连的权重最小的两条边的权重和 \(=1+7=8\)，故 \(G\) 的最小 Hamilton 圈的总权值 \(\ge 14+8=22\)（更好）。</p></div>
 
     <h3 id="s4">4. 最短路径问题</h3>
-    <p class="hint">待更新．</p>
+
+    <div class="env rem" id="e36"><span class="env-name">注记4.1.</span> 最短路径问题：给定带权图 \(G\)，找到从顶点 \(A\) 到顶点 \(E\) 的最短路径（经过边的总权重最小）。</div>
+
+    <div class="env def" id="e37"><span class="env-name">算法4.2（Dijkstra）.</span> 特点：对非负权图 \(G\) 中每个顶点 \(u\) 做标记 \((x,d)\)．\(x\) 为从 \(A\) 到 \(u\) 的最短路径上的倒数第 \(2\) 个点，\(d\) 为从 \(A\) 到 \(u\) 的最短路径长度．
+      <ol>
+        <li>对顶点 \(A\) 做标记 \((- ,0)\)．</li>
+        <li>做以下操作，直到顶点 \(E\) 已被标记，或其他所有点都被标记：
+          <ol>
+            <li>对每个已被标记的顶点 \(u\)，找出所有未被标记且与 \(u\) 相连的顶点 \(v\)，并计算 \(d_{uv}=\) \(uv\) 的权重 \(+d\)．</li>
+            <li>找 \(d_{u^*v^*}=\min d_{uv}\)（如果有多组 \(u^*,v^*\)，任选一组即可），将 \(v^*\) 标记为 \((u^*,d_{u^*v^*})\)．</li>
+          </ol>
+        </li>
+        <li>得到最短路径及长度（倒推法）．</li>
+      </ol>
+    </div>
+
+    <div class="env thm" id="e38"><span class="env-name">例4.3.</span> 考虑下图，找到从顶点 \(x_4\) 到顶点 \(x_5\) 的最短路．
+      <figure><img class="dia-img" src="dia/gt-03-f16.svg" alt="五顶点带权图，高亮最短路 x4-x1-x2-x5，各顶点带 Dijkstra 标记"></figure>
+      对 \(x_4\) 做标记 \((- ,0)\)．每次找离起点最近的未标记点．
+      <p>以下简记 \(d_{x_ix_j}=d_{ij}\)．</p>
+      \[\begin{array}{cll}\hline\text{循环}&\text{计算}&\text{标记}\\\hline 1&d_{43}=1,\ d_{41}=3&x_3:(x_4,1)\\2&d_{41}=3,\ d_{32}=3+1=4,\ d_{35}=5+1=6&x_1:(x_4,3)\\3&d_{32}=4,\ d_{35}=6,\ d_{15}=6,\ d_{12}=4&x_2:(x_1,4)\\4&d_{15}=6,\ d_{25}=5,\ d_{35}=6&x_5:(x_2,5)\\\hline\end{array}\]
+      最短路径：\(x_4\xrightarrow3x_1\xrightarrow1x_2\xrightarrow1x_5\)，长度（边的权重和）为 \(5\)．
+    </div>
+
+    <div class="env thm" id="e39"><span class="env-name">例4.4.</span> 找到从顶点 \(x_0\) 到顶点 \(x_4\) 的最短路．
+      <figure><img class="dia-img" src="dia/gt-03-f17.svg" alt="七顶点带权图，高亮最短路 x0-x1-x3-x4，各顶点带 Dijkstra 标记"></figure>
+      \[\begin{array}{cll}\hline\text{循环}&\text{计算}&\text{标记}\\\hline 1&d_{01}=1,\ d_{02}=2,\ d_{05}=15,\ d_{06}=16&x_1:(x_0,1)\\2&d_{02}=2,\ d_{05}=15,\ d_{06}=16,\ d_{12}=11,\ d_{13}=4,\ d_{15}=8&x_2:(x_0,2)\\3&d_{05}=15,\ d_{06}=16,\ d_{13}=4,\ d_{15}=8,\ d_{23}=11,\ d_{26}=8&x_3:(x_1,4)\\4&d_{05}=15,\ d_{06}=16,\ d_{15}=8,\ d_{26}=8,\ d_{34}=8&x_4:(x_3,8)\\\hline\end{array}\]
+      最短路径：\(x_0\xrightarrow1x_1\xrightarrow3x_3\xrightarrow4x_4\)，长度（边的权重和）为 \(8\)．
+    </div>
+
+    <div class="env thm" id="e40"><span class="env-name">命题4.5.</span> Dijkstra 算法复杂度：\(O(n^3)\)，其中 \(n\) 为图的顶点个数．</div>
+    <div class="proof"><span class="env-name">证明.</span> 标记第 \(k+1\) 个顶点所需的计算量：此时有 \(k\) 个顶点已被标记，每个已被标记的顶点至多与 \(n-k\) 个未标记点相连．故需要计算至多 \(k(n-k)\) 个 \(d_{uv}\)，需要至多 \(k(n-k)\) 个加法．从中找最小的 \(d_{u^*v^*}\)，需要比较 \(k(n-k)-1\) 次．故总共需要计算至多
+      \[\sum_{k=1}^{n-1}[2k(n-k)-1]=\frac{n^3}3-\frac43n+1.\]
+      <span class="qed">∎</span></div>
+
+    <div class="env def" id="e41"><span class="env-name">算法4.6（Dijkstra, 改良版）.</span> 找到从顶点 \(A\) 到顶点 \(E\) 的最短路径．
+      <ol>
+        <li>对顶点 \(A\) 做永久标记 \(0\)，对其余顶点做临时标记 \(\infty\)（正无穷）．</li>
+        <li>重复以下操作（找离 \(A\) 第 \(i\) 近的点），直到顶点 \(E\) 已被永久标记，或所有临时标记不再改变：
+          <ol>
+            <li>找到最新被永久标记的顶点 \(v_i\)，其永久标记为 \(d\)．</li>
+            <li>对每个与 \(v_i\) 相连且未被永久标记的顶点 \(v\)，计算 \(d_{v_i v}=d+v_iv\) 的权重．若 \(d_{v_i v} &lt; v\) 的临时标记，则将 \(v\) 的临时标记改为 \(d_{v_i v}\)．</li>
+            <li>找到图中临时标记最小的顶点 \(v\)，将 \(v\) 的临时标记改为永久标记．令 \(i\leftarrow i+1\)．</li>
+          </ol>
+        </li>
+        <li>得到最短路径长度．</li>
+      </ol>
+    </div>
+
+    <div class="env thm" id="e42"><span class="env-name">例4.7.</span> 找到从 \(x_4\) 到 \(x_5\) 的最短路径．蓝色是永久标记，红色是临时标记．图下为最新被永久标记的顶点．
+      <figure><img class="dia-img" src="dia/gt-03-f18.svg" alt="五顶点图五面板：Dijkstra 改良版逐步永久标记过程，青为永久标记、锈红为临时标记"></figure>
+      最短路径长度为 \(5\)．
+    </div>
+
+    <div class="env thm" id="e43"><span class="env-name">例4.8.</span> 找到从 \(x_0\) 到 \(x_4\) 的最短路径．
+      <figure><img class="dia-img" src="dia/gt-03-f19.svg" alt="七顶点图五面板：Dijkstra 改良版逐步永久标记过程，青为永久标记、锈红为临时标记"></figure>
+      最短路径长度为 \(8\)．
+    </div>
+
+    <div class="env thm" id="e44"><span class="env-name">命题4.9.</span> Dijkstra 算法改良版的复杂度为 \(O(n^2)\)．</div>
+    <div class="proof"><span class="env-name">证明.</span> 永久标记第 \(k+1\) 个顶点所需的计算量：设 \(v_k\) 为第 \(k\) 个被永久标记的顶点，最多有 \(n-k\) 个未被永久标记的顶点与之相连．故需要至多计算 \(n-k\) 个 \(d_{v_kv}\)，并进行 \(n-k\) 次比较．最后从 \(n-k\) 个未被永久标记的顶点中选出临时标记最小的点需要比较 \(n-k-1\) 次．故总共需要计算至多
+      \[\sum_{k=1}^{n-1}[2(n-k)+n-k-1]=\sum_{k=1}^{n-1}(3n-3k-1)=\frac32 n^2-\frac52 n+1.\]
+      <span class="qed">∎</span></div>
+
+    <div class="env def" id="e45"><span class="env-name">算法4.10（Floyd–Warshall）.</span> 找到所有顶点 \(v_1,\ldots,v_n\) 之间的最短路径的长度．
+      <ol>
+        <li>构造 \(n\times n\) 的对称矩阵 \(M^{(0)}\)：所有对角线元素都是 \(0\)，且若 \(v_i,v_j\) 相连，则令 \(M^{(0)}_{ij}\) 为 \(v_iv_j\) 的权重；若 \(i\ne j\) 且 \(v_i,v_j\) 不相连，则 \(M^{(0)}_{ij}=\infty\)．</li>
+        <li>当 \(k=1,2,\ldots,n\) 时，构造 \(n\times n\) 对称矩阵 \(M^{(k)}\)，令
+          \[M^{(k)}_{ij}=\min\{M^{(k-1)}_{ij},M^{(k-1)}_{ik}+M^{(k-1)}_{kj}\},\qquad 1\le i,j\le n.\]
+          \(M^{(k)}_{ij}\) 为从 \(v_i\) 到 \(v_j\)，且中间只经过集合 \(\{v_1,\ldots,v_k\}\) 中的顶点的最短路径的长度．</li>
+      </ol>
+    </div>
+
+    <div class="env thm" id="e46"><span class="env-name">例4.11.</span> 求下图中所有顶点 \(v_1,\ldots,v_6\) 之间的最短路径的长度．先初始化矩阵
+      <figure><img class="dia-img" src="dia/gt-03-f20.svg" alt="六顶点带权图与初始距离矩阵 M(0)"></figure>
+      再依次计算矩阵．蓝色标出本步变小的元素．
+      \[\small M^{(1)}=\begin{pmatrix}0&1&3&\infty&1&4\\1&0&1&\infty&2&\textcolor{#1a817c}{5}\\3&1&0&3&\textcolor{#1a817c}{4}&\textcolor{#1a817c}{7}\\\infty&\infty&3&0&1&2\\1&2&\textcolor{#1a817c}{4}&1&0&2\\4&\textcolor{#1a817c}{5}&\textcolor{#1a817c}{7}&2&2&0\end{pmatrix}\qquad M^{(2)}=\begin{pmatrix}0&1&\textcolor{#1a817c}{2}&\infty&1&4\\1&0&1&\infty&2&5\\\textcolor{#1a817c}{2}&1&0&3&\textcolor{#1a817c}{3}&\textcolor{#1a817c}{6}\\\infty&\infty&3&0&1&2\\1&2&\textcolor{#1a817c}{3}&1&0&2\\4&5&\textcolor{#1a817c}{6}&2&2&0\end{pmatrix}\]
+      \[\small M^{(3)}=\begin{pmatrix}0&1&2&\textcolor{#1a817c}{5}&1&4\\1&0&1&\textcolor{#1a817c}{4}&2&5\\2&1&0&3&3&6\\\textcolor{#1a817c}{5}&\textcolor{#1a817c}{4}&3&0&1&2\\1&2&3&1&0&2\\4&5&6&2&2&0\end{pmatrix}\qquad M^{(4)}=\begin{pmatrix}0&1&2&5&1&4\\1&0&1&4&2&5\\2&1&0&3&3&\textcolor{#1a817c}{5}\\5&4&3&0&1&2\\1&2&3&1&0&2\\4&5&\textcolor{#1a817c}{5}&2&2&0\end{pmatrix}\]
+      \[\small M^{(5)}=\begin{pmatrix}0&1&2&\textcolor{#1a817c}{2}&1&\textcolor{#1a817c}{3}\\1&0&1&\textcolor{#1a817c}{3}&2&\textcolor{#1a817c}{4}\\2&1&0&3&3&5\\\textcolor{#1a817c}{2}&\textcolor{#1a817c}{3}&3&0&1&2\\1&2&3&1&0&2\\\textcolor{#1a817c}{3}&\textcolor{#1a817c}{4}&5&2&2&0\end{pmatrix}\qquad M^{(6)}=\begin{pmatrix}0&1&2&2&1&3\\1&0&1&3&2&4\\2&1&0&3&3&5\\2&3&3&0&1&2\\1&2&3&1&0&2\\3&4&5&2&2&0\end{pmatrix}\]
+    </div>
 
     <h3 id="s5">5. 路径与回路的应用</h3>
     <p class="hint">待更新．</p>
