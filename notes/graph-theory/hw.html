@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图论及其应用 · 作业 · 笔记</title>
+<meta name="description" content="图论及其应用课程作业">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}]});"></script>
+</head>
+<body>
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../graph-theory.html">←
+          <span data-lang="zh">返回《图论及其应用》</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">图论及其应用 · 作业</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>    <li><a href="#s1">1. 第一次作业</a></li>
+    <li><a href="#s2">2. 第二次作业</a></li>
+    <li><a href="#s3">3. 第三次作业</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="gt-hw">
+
+    <!-- ============================================================
+         改这里：作业正文（照录讲义）。图源 dia/SOURCES.tex。
+         第二次、第三次作业暂空，待更新。
+         ============================================================ -->
+
+    <h3 id="s1">1. 第一次作业</h3>
+
+    <ol class="prob">
+      <li><span class="lab">1.</span>设下图是图 \(G\)。
+        <figure><img class="dia-img" style="width:150px" src="dia/hw-f1.svg" alt="五顶点带标号 v1 至 v5 的图 G"></figure>
+        <ol class="cparen">
+          <li>请写出图 \(G\) 的邻接矩阵。</li>
+          <li>请问图 \(G\) 中是否存在 Euler 迹，并解释原因。</li>
+          <li>请问图 \(G\) 是否是 Euler 图，并解释原因。</li>
+          <li>请问图 \(G\) 是否是 Hamilton 图，并解释原因。</li>
+          <li>请写出图 \(G\) 的一个生成树。</li>
+          <li>求图 \(G\) 的不同生成树的总个数。</li>
+        </ol></li>
+      <li><span class="lab">2.</span>
+        <ol class="cparen">
+          <li>设 \(G\) 是简单连通图。请给出两个“图 \(G\) 是树”的等价定义。</li>
+          <li>请给出一个图是 Hamilton 图的必要性条件。</li>
+          <li>请给出一个图是 Hamilton 图的充分性条件。</li>
+          <li>请问下图最少可以几笔画？
+            <figure><img class="dia-img" style="width:150px" src="dia/hw-f2.svg" alt="五边形加两条弦、每个顶点向外伸出双线尖刺的图"></figure>
+          </li>
+        </ol></li>
+      <li><span class="lab">3.</span>设下面的带权图是图 \(G\)。
+        <figure><img class="dia-img" style="width:150px" src="dia/hw-f3.svg" alt="七顶点带权图，边权见题面"></figure>
+        <ol class="cparen">
+          <li>简述 Prim 算法，并用 Prim 算法给出图 \(G\) 的最小生成树。</li>
+          <li>简述 Kruskal 算法，并用 Kruskal 算法给出图 \(G\) 的最小生成树。</li>
+          <li>求图 \(G\) 最小生成树的边的总权值。</li>
+          <li>假设一名邮递员从图 \(G\) 上某一点出发，经过每条边至少一次，再回到出发点。请找出使得经过的边的总权值最小的最优邮路，并写出最优邮路的边的总权值。</li>
+        </ol></li>
+    </ol>
+
+    <h3 id="s2">2. 第二次作业</h3>
+    <p class="hint">待更新．</p>
+
+    <h3 id="s3">3. 第三次作业</h3>
+    <p class="hint">待更新．</p>
+</article>
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="lang-zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图论及其应用 · 第三章 树 · 笔记</title>
+<meta name="description" content="图论及其应用第三章：树">
+<script data-base="../../">
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = (document.currentScript.getAttribute('data-base') || '') + 'style.css?t=' + Date.now();
+    document.head.appendChild(l);
+  })();
+</script>
+<noscript><link rel="stylesheet" href="../../style.css"></noscript>
+<script>
+/* 主题初始化（本页固定中文，不做语言切换） */
+(function () {
+  var d = document.documentElement;
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<!-- 数学公式支持（KaTeX）：行内 \( \) 与行间 \[ \] -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+</head>
+<body>
+<div class="top-bar">
+  <div class="container top-bar-inner">
+        <a class="back-link" href="../graph-theory.html">←
+          <span data-lang="zh">返回《图论及其应用》</span>
+        </a>
+        <div class="controls">
+          <button id="theme-toggle" type="button" aria-label="Switch theme / 切换主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="page-title">图论及其应用 · 第三章 · 树</h1>
+    <p class="disclaimer"><span data-lang="zh">笔记中如有错误，概由作者负责，与授课教师无关．</span><span data-lang="en">Any errors in these notes are the author's own responsibility and unrelated to the course instructors.</span></p>
+  </div>
+</header>
+<div class="note-layout">
+
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目录</p>
+  <ol>    <li><a href="#s1">1. 树及其性质</a></li>
+    <li><a href="#s2">2. 生成树</a></li>
+    <li><a href="#s3">3. 最小生成树</a></li>
+    <li><a href="#s4">4. 最短路径问题</a></li>
+    <li><a href="#s5">5. 路径与回路的应用</a></li>
+  </ol>
+</nav>
+
+<main class="container note-body">
+  <article class="note-entry" id="gt-03">
+
+    <!-- ============================================================
+         改这里：第三章正文（照录原稿，原稿 22--27）。图源 dia/SOURCES.tex。
+         ============================================================ -->
+
+    <h3 id="s1">1. 树及其性质</h3>
+
+    <div class="env def" id="e1"><span class="env-name">定义1.1.</span> 不含圈的连通图称为<em>树</em>。不含圈的图称为<em>森林</em>。</div>
+
+    <div class="env thm" id="e2"><span class="env-name">命题1.2.</span> 对树 \(G=(V,E)\)，有 \(|E|=|V|-1\)。</div>
+
+    <div class="env thm" id="e3"><span class="env-name">命题1.3.</span> 非平凡树中顶点的最小度为 \(1\)。</div>
+
+    <div class="env thm" id="e4"><span class="env-name">定理1.4.</span> 对简单图 \(G=(V,E)\)，下列命题等价：
+      <ol>
+        <li>\(G\) 是树。</li>
+        <li>\(G\) 中任意两点之间恰有一条路。</li>
+        <li>\(G\) 中无圈，且 \(|E|=|V|-1\)。</li>
+        <li>\(G\) 连通，且 \(|E|=|V|-1\)。</li>
+        <li>\(G\) 连通，且对任意 \(e\in E\)，\(G-e\) 不连通。</li>
+        <li>\(G\) 中无圈，且对任意 \(e\notin E\)，\(G+e\) 恰有一个圈。</li>
+      </ol>
+    </div>
+
+    <div class="proof"><span class="env-name">证明.</span> (\(1\Rightarrow 2\))：任取 \(u,v\in V\)，若 \(u,v\) 之间多于一条路，则 \(G\) 有圈，与 \(G\) 是树矛盾。
+      <p>(\(2\Rightarrow 3\))：若 \(G\) 有圈，则此圈上任意两点之间有两条路，与（2）中叙述矛盾。故 \(G\) 中无圈。下证边数满足 \(|E|=|V|-1\)。当 \(|V|=1\) 时，\(|E|=0\)，成立。假设结论对 \(|V|&lt;n\) 成立。当 \(|V|=n\) 时，任取 \(e=uv\in E\)。由（2）知 \(e\) 是连接 \(u,v\) 的唯一一条路。故 \(G-e\) 有 \(2\) 个连通分支 \(G_1,G_2\)。由于 \(G_i\) 中任意 \(2\) 个顶点之间恰有一条路，由归纳假设得
+      \[|E|=1+|E(G_1)|+|E(G_2)|=1+|V(G_1)|-1+|V(G_2)|-1=|V|-1.\]</p>
+      <p>(\(3\Rightarrow 4\))：反证法。设 \(G\) 不连通，有 \(k\) 个连通分支 \(G_1,\ldots,G_k\)（\(k\ge 2\)）。由于 \(G\) 无圈，故每个 \(G_i\) 都是树。故下面的估计给出矛盾：
+      \[|E|=\sum_{i=1}^k|E(G_i)|=\sum_{i=1}^k(|V(G_i)|-1)=|V|-k&lt;|V|-1.\]</p>
+      <p>(\(4\Rightarrow 5\))：反证法。若 \(G-e\) 连通，则 \[|E(G-e)|\ge |V(G-e)|-1=|V|-1,\] 从而 \(|E|=|E(G-e)|+1\ge |V|&gt;|V|-1\)，矛盾。</p>
+      <p>(\(5\Rightarrow 6\))：若 \(G\) 中有圈，则去掉圈中任一条边仍连通，与（5）矛盾。故 \(G\) 是树。由 (\(1\Rightarrow 2\)) 知，任意两点之间恰有一条路。对任意 \(e=uv\notin E\)，\(u,v\) 之间恰有一条不经过 \(e\) 的路，这条路和 \(e\) 构成一个圈。故 \(G+e\) 中恰有一个圈。</p>
+      <p>(\(6\Rightarrow 1\))：任取 \(u,v\in V\)。若 \(e=uv\in E\)，则 \(u,v\) 之间有路相连。若 \(e=uv\notin E\)，则由（6）知 \(G+e\) 中有圈，去掉边 \(e\) 后，\(u,v\) 在 \(G\) 中也有路相连。故 \(G\) 连通。又 \(G\) 中无圈，故 \(G\) 是树。<span class="qed">∎</span></p></div>
+
+    <h3 id="s2">2. 生成树</h3>
+
+    <div class="env def" id="e5"><span class="env-name">定义2.1.</span> 设 \(G=(V,E)\)，\(G'=(V',E')\)。<br>
+      \(G'\) 是 \(G\) 的<em>子图</em>：\(V'\subseteq V\)，\(E'\subseteq E\)。<br>
+      \(G'\) 是 \(G\) 的<em>生成子图</em>：\(V'=V\)，\(E'\subseteq E\)。<br>
+      \(G'\) 是 \(G\) 的<em>生成树</em>：\(G'\) 是生成子图，并且 \(G'\) 是树。</div>
+
+    <div class="env lz" id="e6"><span class="env-name">例2.2.</span> 对下左图来说，右边第一个是子图，第二个是生成子图，其余两个是生成树。
+      <figure><img class="dia-img" src="dia/gt-03-f1.svg" alt="左为五顶点带标号的图 G，右依次为其子图、生成子图和两棵生成树"></figure></div>
+
+    <div class="env rem" id="e7"><span class="env-name">注记2.3.</span> 两个生成树即使是同构的，如果它们的边集是不同的，也算不同的生成树。</div>
+
+    <div class="env thm" id="e8"><span class="env-name">定理2.4.</span> 每个连通图 \(G=(V,E)\) 都有生成树。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 若 \(G\) 中无圈，则 \(G\) 自身就构成一个生成树，终止。
+      <p>若 \(G\) 中有圈。去掉圈中任意一条边（记为 \(e_1\)），得到的图 \(G_1=(V,E\setminus\{e_1\})\) 仍是连通的。</p>
+      <p>若 \(G_1\) 无圈，则 \(G_1\) 构成一个生成树，终止；若 \(G_1\) 有圈，则再去掉圈中任意一条边（记为 \(e_2\)）。如此进行下去。由于图边数有限，此过程最终会终止，此时得到的图即 \(G\) 的生成树。<span class="qed">∎</span></p></div>
+
+    <div class="env def" id="e9"><span class="env-name">算法2.5（破圈法构造生成树）.</span> 设 \(G=(V,E)\) 是 \(n\) 阶连通图。令 \(F=E\)，\(T=(V,F)\)。
+      <ol>
+        <li>若图 \(T\) 中有圈，去掉圈中任意一条边。</li>
+        <li>重复 Step 1，直到终止。
+          <p>算法终止时，\(T=(V,F)\) 是 \(G\) 的一个生成树。</p></li>
+      </ol></div>
+
+    <div class="env lz" id="e10"><span class="env-name">例2.6.</span> 考虑下面的图，去掉 \(v_1v_2\)，去掉 \(v_6v_7\)。此时无圈，算法终止，得到生成树。
+      <figure><img class="dia-img" src="dia/gt-03-f2.svg" alt="破圈法三步：原图、去掉 v1v2、再去掉 v6v7 后得到生成树"></figure></div>
+
+    <div class="env def" id="e11"><span class="env-name">定义2.7.</span> 对于一个 \(n\) 阶的矩阵 \(M\)，其第 \(i\) 行第 \(j\) 列元素的<em>余因子</em>或<em>代数余子式</em>定义为 \(C_{ij}=(-1)^{i+j}\det M_{ij}\)，其中 \(M_{ij}\) 表示 \(M\) 去掉第 \(i\) 行和第 \(j\) 列后剩下构成的 \((n-1)\) 阶矩阵。</div>
+
+    <div class="env thm" id="e12"><span class="env-name">定理2.8（Kirchhoff）.</span> 设 \(A\) 是简单连通图 \(G\) 的邻接矩阵。将 \(A\) 中的 \(1\) 改成 \(-1\)，将每个对角线上的 \(0\) 改成其对应顶点的度，得到矩阵 \(M\)。则图 \(G\) 的生成树个数等于矩阵 \(M\) 的任意一个代数余子式。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 略。（利用 Cauchy-Binet 公式）<span class="qed">∎</span></div>
+
+    <div class="env rem" id="e13"><span class="env-name">注记2.9.</span> 该定理中矩阵 \(M\) 的所有代数余子式都相同。</div>
+
+    <div class="env lz" id="e14"><span class="env-name">例2.10.</span> 考虑下图。
+      <figure><img class="dia-img" src="dia/gt-03-f3.svg" alt="四顶点图：v1 连 v2、v3、v4，v2 连 v3、v4"></figure>
+      <p>其邻接矩阵和对应的 Kirchhoff 矩阵分别为
+      \[A=\begin{pmatrix}0&amp;1&amp;1&amp;1\\1&amp;0&amp;1&amp;1\\1&amp;1&amp;0&amp;0\\1&amp;1&amp;0&amp;0\end{pmatrix},\quad M=\begin{pmatrix}3&amp;-1&amp;-1&amp;-1\\-1&amp;3&amp;-1&amp;-1\\-1&amp;-1&amp;2&amp;0\\-1&amp;-1&amp;0&amp;2\end{pmatrix}.\]</p>
+      <p>由 Kirchhoff 定理知，\(G\) 的生成树个数就是余因子
+      \[C_{11}=(-1)^{1+1}\begin{vmatrix}3&amp;-1&amp;-1\\-1&amp;2&amp;0\\-1&amp;0&amp;2\end{vmatrix}=8.\]</p>
+      <figure><img class="dia-img" src="dia/gt-03-f4.svg" alt="八个四顶点生成树分两行排列"></figure></div>
+
+    <div class="env lz" id="e15"><span class="env-name">例2.11.</span> \(n\) 阶完全图有 \(n^{n-2}\) 个不同的生成树。
+      <p>邻接矩阵 \(A=J_n-I_n\)，矩阵 \(M=nI_n-J_n\)，其中 \(J_n\) 是全 \(1\) 矩阵。将第 \(2\) 至第 \(n-1\) 列加到第 \(1\) 列，再用第 \(1\) 行消去第 \(1\) 列下面的元素：
+      \[C_{11}=\begin{vmatrix}n-1&amp;-1&amp;\cdots&amp;-1\\-1&amp;n-1&amp;\cdots&amp;-1\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\-1&amp;-1&amp;\cdots&amp;n-1\end{vmatrix}=\begin{vmatrix}1&amp;-1&amp;\cdots&amp;-1\\0&amp;n&amp;\cdots&amp;0\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\0&amp;0&amp;\cdots&amp;n\end{vmatrix}=n^{n-2}.\]</p></div>
+
+    <div class="env thm" id="e16"><span class="env-name">定理2.12（Cayley 公式）.</span> 以 \(\{1,2,\ldots,n\}\) 为顶点的标记树有 \(n^{n-2}\) 个。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 每个标记树和每个 \(K_n\) 的生成树一一对应。<span class="qed">∎</span></div>
+
+    <div class="env rem" id="e17"><span class="env-name">注记2.13.</span> 即使两棵树同构，只要顶点间的连接关系不同，就算两个不同的标记树。</div>
+
+    <div class="env lz" id="e18"><span class="env-name">例2.14.</span> \(n=2\)，标记树有 \(1\) 棵。\(n=3\)，有 \(3\) 棵。\(n=4\)，有 \(4^{4-2}=16\) 棵。
+      <figure><img class="dia-img" src="dia/gt-03-f5.svg" alt="n=2 的一棵树与 n=3 的三棵标记树"></figure></div>
+
+    <h3 id="s3">3. 最小生成树</h3>
+
+    <div class="env def" id="e19"><span class="env-name">定义3.1.</span> 带权图 \(G\) 的<em>最小生成树</em>是一个生成树，且该生成树中边的总权值是 \(G\) 的所有生成树中最小的。</div>
+
+    <div class="env rem" id="e20"><span class="env-name">注记3.2.</span> 找最小生成树问题的应用：最小连接问题。
+      <figure><img class="dia-img" src="dia/gt-03-f6.svg" alt="五个小镇 A 至 E 与连接它们的公路网"></figure>
+      <p>小镇与公路。<br>设某图的顶点表示小镇，边表示公路，边的权重表示公路的长度。现计划在某些公路上铺设光缆，使得任意两座小镇都有通讯线路相连。问：如何布局可以使得铺设总长度最短？</p></div>
+
+    <div class="env def" id="e21"><span class="env-name">算法3.3（Prim）.</span> 设 \(G=(V,E)\) 是 \(n\) 阶带权连通图。
+      <ol>
+        <li>任取一顶点，记为 \(v_1\)。找与 \(v_1\) 相连且权重最小的边，记为 \(e_1\)，令 \(k=1\)。</li>
+        <li>当 \(k=1,2,\ldots,n-2\) 时：令 \(T_k\) 为由 \(\{e_1,\ldots,e_k\}\) 构成的子图。令 \(e_{k+1}\) 是形如 \(ux\) 且权重最小的边，\(u\) 是子图 \(T_k\) 中的一个顶点，\(x\) 不是子图 \(T_k\) 中的一个顶点。令 \(k\leftarrow k+1\)。</li>
+      </ol>
+      <p>最小生成树由边 \(e_1,e_2,\ldots,e_{n-1}\) 构成。</p></div>
+
+    <div class="env lz" id="e22"><span class="env-name">例3.4.</span> 考虑下图。取 \(v_1=x_0\)，\(e_1=x_0x_1\)。
+      <figure><img class="dia-img" src="dia/gt-03-f11.svg" alt="七顶点带权图：边权 1 至 10 及 15、16"></figure>
+      \[ \begin{array}{ccl} k &amp; T_k\text{ 的边集} &amp; e_{k+1} \\ 1 &amp; \{e_1\} &amp; x_0x_2 \\ 2 &amp; \{e_1,e_2\} &amp; x_1x_3 \\ 3 &amp; \{e_1,e_2,e_3\} &amp; x_3x_4 \\ 4 &amp; \{e_1,\ldots,e_4\} &amp; x_4x_5 \\ 5 &amp; \{e_1,\ldots,e_5\} &amp; x_2x_6 \end{array} \]
+      <p>每次找形如 \(ux\) 且权重最小的边，其中 \(u\in V(T_k)\)，\(x\notin V(T_k)\)。</p>
+      <figure><img class="dia-img" src="dia/gt-03-f12.svg" alt="Prim 算法六步过程：T1 至 T6，末步高亮最小生成树六条边"></figure>
+      <p>算法终止。其总权值为 \(1+2+3+4+5+6=21\)。</p>
+    </div>
+
+    <div class="env lz" id="e23"><span class="env-name">例3.5.</span> 考虑下图。取 \(v_1=x_1\)，\(e_1=x_1x_2\)。
+      <figure><img class="dia-img" src="dia/gt-03-f13.svg" alt="五顶点带权图：边权 1、3、1、3、2、2、3"></figure>
+      \[ \begin{array}{ccl} k &amp; T_k\text{ 的边集} &amp; e_{k+1} \\ 1 &amp; \{e_1\} &amp; x_1x_5 \\ 2 &amp; \{e_1,e_2\} &amp; x_2x_3 \\ 3 &amp; \{e_1,e_2,e_3\} &amp; x_3x_4 \end{array} \]
+      <p>每次只增加一个新顶点。</p>
+      <figure><img class="dia-img" src="dia/gt-03-f14.svg" alt="Prim 算法四步过程：T1 至 T4，末步高亮最小生成树四条边"></figure>
+      <p>算法终止，得最小生成树。其总权值为 \(1+2+3+1=7\)。</p>
+    </div>
+
+    <div class="env thm" id="e24"><span class="env-name">定理3.6.</span> Prim 算法所得的生成树是最小生成树。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 递归证明每个 \(T_k\) 都是某个最小生成树的子图。设 \(T_k\) 是某个最小生成树的子图。记该最小生成树（不一定唯一）为 \(H\)。记 \(e_{k+1}=ux\)，其中 \(u\in V(T_k)\)，\(x\notin V(T_k)\)。由于 \(T_k\) 无圈，且 \(x\) 不在 \(T_k\) 中，故 \(T_{k+1}=T_k+e_{k+1}\) 无圈，故 \(T_{k+1}\) 是树。
+      <p>若 \(T_{k+1}\) 也是 \(H\) 的子图，则证毕。</p>
+      <p>若 \(T_{k+1}\) 不是 \(H\) 的子图，则 \(ux\notin E(H)\)。由定理1.4 知 \(H+ux\) 中恰有一个圈
+      \[u\to x\to x_1\to x_2\to\cdots\to x_r\to u.\]</p>
+      <p>该圈上必有形如 \(yw\) 的边（异于 \(ux\)），其中 \(y\in V(T_k)\)，\(w\notin V(T_k)\)。（若 \(x_1\in V(T_k)\)，则 \(yw=x_1x\)。若 \(x_1\notin V(T_k)\)，\(x_2\in V(T_k)\)，则 \(yw=x_2x_1\)。以此类推。）</p>
+      <p>由 \(e_{k+1}\) 的定义可知，\(ux\) 的权重 \(\le\) \(yw\) 的权重。故 \(H-yw+ux\) 的边的总权值 \(\le\) \(H\) 的总权值。故 \(H-yw+ux\) 也是最小生成树。又由于 \(T_{k+1}\) 是 \(H-yw+ux\) 的子图，故证毕。<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e25"><span class="env-name">命题3.7.</span> Prim 算法的复杂度：\(O(n^3)\)，其中 \(n\) 为图的顶点个数。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 选 \(e_1\) 时：从至多 \(n-1\) 条边中选一条权重最小的边，故要比较至多 \(n-2\) 次。选 \(e_2\) 时：从至多 \(2(n-2)\) 条边中选一条权重最小的边，故要比较至多 \(2(n-2)-1\) 次。选 \(e_{k+1}\) 时，故要比较至多 \((k+1)(n-k-1)-1\) 次。故总共要比较至多
+      \[\sum_{k=0}^{n-2}[(k+1)(n-k-1)-1]=\sum_{k=1}^{n-1}(nk-k^2-1)=\frac{n^3}6-\frac{7n}6+1.\]</div>
+
+    <div class="env rem" id="e26"><span class="env-name">注记3.8.</span> <em>多项式算法</em>：算法复杂度以 \(n\) 的多项式为上界。<br><em>P 问题</em>（polynomial）：存在多项式算法的判定问题。<br><em>NP 问题</em>（nondeterministic polynomial）：任一猜测解都可在多项式时间内验证的问题。<br><em>NP 难问题</em>（NP-hard）：目前还没有找到多项式算法的问题。<br><em>NP 完备问题</em>（NP-complete）：特指 NP 问题中的一类问题。若能判定其中一个是 P 问题，则这类问题都是 P 问题。</div>
+
+    <div class="env def" id="e27"><span class="env-name">算法3.9（Kruskal）.</span> 设 \(G=(V,E)\) 是 \(n\) 阶带权连通简单图。
+      <ol>
+        <li>找权重最小的边，记为 \(e_1\)，令 \(k=1\)。令 \(E_1=E\setminus\{e_1\}\)。</li>
+        <li>当 \(k&lt;n-1\) 时，令 \(T_k\) 为 \(\{e_1,e_2,\ldots,e_k\}\) 构成的子图。令 \[E_k=\{e\in E\setminus E(T_k):T_k+e\text{ 不含圈}\},\] 则令 \(e_{k+1}\) 是 \(E_k\) 中权重最小的边。令 \(k\leftarrow k+1\)。</li>
+      </ol></div>
+
+    <div class="env lz" id="e28"><span class="env-name">例3.10.</span> \(e_1=x_1x_2\)，令 \(k=1\)。
+      <figure><img class="dia-img" src="dia/gt-03-f13.svg" alt="五顶点带权图：边权 1、3、1、3、2、2、3"></figure>
+      \[ \begin{array}{ccl} k &amp; T_k\text{ 的边集} &amp; e_{k+1} \\ 1 &amp; \{e_1\} &amp; x_3x_4 \\ 2 &amp; \{e_1,e_2\} &amp; x_1x_5 \\ 3 &amp; \{e_1,e_2,e_3\} &amp; x_2x_3 \end{array} \]
+      <p>选使得 \(T_k+e\) 不含圈的权重最小的边。</p>
+      <figure><img class="dia-img" src="dia/gt-03-f15.svg" alt="Kruskal 算法四步过程：T1 至 T4，末步高亮最小生成树四条边"></figure>
+      <p>算法终止，得最小生成树。其总权值为 \(1+1+2+3=7\)。</p>
+    </div>
+
+    <div class="env def" id="e29"><span class="env-name">引理3.11.</span> 设 \(T_0\) 和 \(T\) 是 \(G\) 的两个不同的生成树。设边 \(e\) 在 \(T\) 中但不在 \(T_0\) 中。则一定存在边 \(f\) 使得 \(f\) 在 \(T_0\) 中不在 \(T\) 中，且 \((T_0+e)-f\) 是生成树。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 设 \(G\) 有 \(n\) 个顶点。因为 \(T_0\) 是树且 \(e\) 不在 \(T_0\) 中，故 \(T_0+e\) 连通且恰有一个圈 \(C\)（\(e\) 在 \(C\) 上）。圈 \(C\) 上一定有一条不在 \(T\) 中的边，记为 \(f\)（否则 \(T\) 含圈，矛盾）。则 \(T_0+e-f\) 连通，有 \(n\) 个顶点、\(n-1\) 条边，故是生成树。<span class="qed">∎</span></div>
+
+    <div class="env rem" id="e30"><span class="env-name">注记3.12.</span> 下图分别为 \(T\)，\(T_0+e\)，\(T_0+e-f\)。后者比 \(T_0\) 更接近 \(T\)（公共边更多）。
+      <figure><img class="dia-img" src="dia/gt-03-f7.svg" alt="三个四顶点图：T、T0 加 e、T0 加 e 减 f，高亮边 e 与虚线边 f"></figure></div>
+
+    <div class="env thm" id="e31"><span class="env-name">定理3.13.</span> Kruskal 算法所得的图 \(T\) 是 \(G\) 的最小生成树。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> （1）\(T\) 中无圈。（2）\(T\) 包含所有顶点。反证法，设 \(v\) 不在 \(T\) 中。任取与 \(v\) 相连的一条边 \(e\)，易知 \(T+e\) 一定不含圈，算法还可以继续，与 \(T\) 是算法输出矛盾。
+      <p>（3）\(T\) 是连通的。任取 \(T\) 中两个顶点 \(v,w\)。因为 \(G\) 连通，故 \(G\) 中有路 \(P\) 连通 \(v,w\)。下面我们构造一条 \(T\) 中连通 \(v,w\) 的路：任取路 \(P\) 上的一条边 \(e=xy\)，若 \(e\) 在 \(T\) 中，则不操作。若 \(e\) 不在 \(T\) 中，则一定存在 \(T\) 中的路 \(Q\) 连接 \(x\) 和 \(y\)（\(T+e\) 中必有圈，否则算法不应终止）。用路 \(Q\) 取代 \(e\)。重复此操作便得到一条 \(T\) 中从 \(v\) 到 \(w\) 的途径，删去重复部分即得路。
+      <figure><img class="dia-img" src="dia/gt-03-f8.svg" alt="六顶点示意：v 到 w 的路 P 上边 xy 被 T 中的路 Q 取代，高亮边 2/5、5/6、6/3"></figure></p>
+      <p>由（1）（2）（3）知 \(T\) 是生成树。下面证 \(T\) 是最小生成树。</p>
+      <p>设 \(T_0\) 是最小生成树。若 \(T=T_0\)，则证毕。若 \(T\ne T_0\)，设 \(e_k\) 是第一条在 \(T\) 中但不在 \(T_0\) 中的边（Kruskal 算法加边顺序为 \(e_1,e_2,\ldots,e_{n-1}\)）。由引理，存在边 \(e\) 使得 \(e\) 在 \(T_0\) 中，不在 \(T\) 中，且 \(T_1=(T_0+e_k)-e\) 是生成树。</p>
+      <p>下面证 \(T_1\) 的总权重不超过 \(T_0\) 的总权重，所以只需证 \(e_k\) 的权重 \(\le\) \(e\) 的权重。</p>
+      <p>\(k=1\) 时，由于 \(e_1\) 的权重最小，结论成立。\(k&gt;1\) 时，注意到 \(e,e_1,\ldots,e_{k-1}\) 不包含圈（它们都在 \(T_0\) 中），故 \(e\) 的权重 \(\ge\) \(e_k\) 的权重（否则算法会在第 \(k\) 步选 \(e\)，而不是选 \(e_k\)）。</p>
+      <p>综上，\(T_1\) 也是最小生成树。注意到 \(T_1\) 比 \(T_0\) 更接近 \(T\)。若 \(T=T_1\)，则证毕。若 \(T\ne T_1\)，则重复上述过程，构造一系列更接近 \(T\) 的最小生成树 \(T_2,T_3,T_4,\ldots\)，直到某个 \(T_i\) 等于 \(T\)。<span class="qed">∎</span></p></div>
+
+    <div class="env thm" id="e32"><span class="env-name">命题3.14.</span> Kruskal 算法复杂度：\(O(N\lg N+n^2)\)，其中 \(n\) 为图的顶点个数，\(N\) 为边的条数。</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 略。<span class="qed">∎</span></div>
+
+    <div class="env rem" id="e33"><span class="env-name">注记3.15.</span> 最小生成树的应用：为最小 Hamilton 圈问题，如旅行销售员问题估计下界。<em>最小 Hamilton 圈问题</em>：在带权 Hamilton 图 \(G\) 中，找一条总权值最小的 Hamilton 圈。</div>
+
+    <div class="env thm" id="e34"><span class="env-name">命题3.16.</span> 设 \(H\) 是 \(G\) 的一个最小 Hamilton 圈。任取 \(v\in V\)，令 \(G'=G-v\) 和 \(H'=H-v\)。则 \(H'\) 是 \(G'\) 的生成树。
+      <figure><img class="dia-img" src="dia/gt-03-f9.svg" alt="左为八边形圈上高亮 e1、e2 两条边，右为去掉 v 后的生成树链"></figure>
+      <p>故 \(H\) 的总权值 \(=H'\) 的总权值 \(+w(e_1)+w(e_2)\)，从而
+      \[\text{$H$ 的总权值 $\ge G-v$ 的最小生成树的总权值 $+$ 与 $v$ 相连的权重最小的两条边的权重和。}\]</p></div>
+
+    <div class="env lz" id="e35"><span class="env-name">例3.17.</span> 考虑下面的带权图。
+      <figure><img class="dia-img" src="dia/gt-03-f10.svg" alt="六顶点带权图及其去掉 v1、去掉 v2 后的子图，高亮边见题面"></figure>
+      <p>取 \(v=v_1\)，\(G-v_1\) 的最小生成树总权值 \(=13\)。与 \(v_1\) 相连的权重最小的两条边的权重和 \(=2+6=8\)，故 \(G\) 的最小 Hamilton 圈的总权值 \(\ge 13+8=21\)。</p>
+      <p>取 \(v=v_2\)，\(G-v_2\) 的最小生成树总权值 \(=14\)。与 \(v_2\) 相连的权重最小的两条边的权重和 \(=1+7=8\)，故 \(G\) 的最小 Hamilton 圈的总权值 \(\ge 14+8=22\)（更好）。</p></div>
+
+    <h3 id="s4">4. 最短路径问题</h3>
+    <p class="hint">待更新．</p>
+
+    <h3 id="s5">5. 路径与回路的应用</h3>
+    <p class="hint">待更新．</p>
+    <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
+    <nav class="chap-nav">
+      <a class="prev" href="gt-02.html">← 上一章：第二章 路径与回路</a>
+    </nav>
+    <!-- ========== 改这里结束 ========== -->
+</article>
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+    </p>
+  </div>
+</footer>
+
+<script data-base="../../">
+  (function () {
+    var s = document.createElement('script');
+    s.src = (document.currentScript.getAttribute('data-base') || '') + 'main.js?t=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+
+<!-- 证明收尾公式时把 ∎ 移进公式块右端（与其他笔记页同一脚本） -->
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.proof').forEach(function (p) {
+    var q = p.querySelector('.qed');
+    if (!q) return;
+    var qp = q.parentNode;
+    qp.removeChild(q);
+    function lastDeep(n) {
+      if (n === q) return null;
+      if (n.nodeType === 3) return n.textContent.trim() !== '' ? n : null;
+      if (n.nodeType !== 1) return null;
+      var kids = n.childNodes;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var r = lastDeep(kids[i]);
+        if (r) return r;
+      }
+      return null;
+    }
+    var last = lastDeep(p);
+    var host = null;
+    if (last && last.nodeType === 1) {
+      if (last.matches('.katex-display')) host = last;
+      else if (last.closest('.katex-display')) host = last.closest('.katex-display');
+      else if (last.matches('p,div,li,section')) host = last;
+    } else if (last && last.parentElement && last.parentElement.closest('.katex-display')) {
+      host = last.parentElement.closest('.katex-display');
+    }
+    if (host) host.appendChild(q);
+    else if (last) last.parentNode.insertBefore(q, last.nextSibling);
+    else p.appendChild(q);
+  });
+});
+</script>
+
+</body>
+</html>
