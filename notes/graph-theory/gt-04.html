@@ -58,7 +58,9 @@
   <ol><li><a href="#s1">1. 平面图</a></li>
     <li><a href="#s2">2. 平面图的判定准则</a></li>
     <li><a href="#s3">3. 平面图的应用：多面体问题</a></li>
-    <li><a href="#s4">4. *Euler 公式的推广</a></li>
+    <li><a href="#s4">4. *Euler 公式的推广</a>
+      <ol class="toc-sub"><li><a href="#s4-1">4.1 Euler 公式在四维空间中的推广</a></li><li><a href="#s4-2">4.2 Euler 公式的另一个推广</a></li></ol>
+    </li>
     </ol>
 </nav>
 
@@ -174,10 +176,162 @@
     </div>
 
     <h3 id="s3">3. 平面图的应用：多面体问题</h3>
-    <p class="hint">待更新．</p>
+
+    <div class="env thm" id="e25"><span class="env-name">定理3.1.</span> 每个凸多面体对应一个平面图 \(G\)．图 \(G\) 的顶点是凸多面体的顶点，图 \(G\) 的边是凸多面体的棱．</div>
+
+    <div class="env thm" id="e26"><span class="env-name">例3.2.</span> 考虑正四面体的俯视图，就是一个平面图．
+      <figure><img class="dia-img" src="dia/gt-04-f12.svg" alt="正四面体立体图（虚线为隐棱）经箭头化为俯视图：三角形加中心点与三条辐条"></figure>
+    </div>
+
+    <div class="env def" id="e27"><span class="env-name">定义3.3.</span> 设 \(G=(V,E,F)\) 是凸多面体 \(P\) 对应的平面图．定义 \(V_n\) 为度数为 \(n\) 的顶点个数，\(F_n\) 为次数为 \(n\) 的面的个数．</div>
+
+    <div class="env rem" id="e28"><span class="env-name">注记3.4.</span> 由于凸多面体每个顶点至少是 \(3\) 条棱的交点，故 \(V_1=V_2=0\)，并且有
+      \[2|E|=\sum_{v\in V}d(v)=\sum_{n\ge3}nV_n.\tag{$*_1$}\]
+    </div>
+
+    <div class="env rem" id="e29"><span class="env-name">注记3.5.</span> 由于凸多面体每个面至少由 \(3\) 条棱围成，故 \(F_1=F_2=0\)，并且有
+      \[2|E|=\sum_{f\in F}d(f)=\sum_{n\ge3}nF_n.\tag{$*_2$}\]
+    </div>
+
+    <div class="env thm" id="e30"><span class="env-name">定理3.6.</span> 设 \(G=(V,E,F)\) 是凸多面体 \(P\) 对应的平面图，则 \(G\) 至少有 \(1\) 个面次数为 \(3\) 或 \(4\) 或 \(5\)．</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 反证法．设 \(F_3=F_4=F_5=0\)．由 \((\ast_2)\) 得 \(2|E|=\sum_{n\ge6}nF_n\ge6\sum_{n\ge6}F_n=6|F|\)．故 \(|F|\le1/3|E|\)．另一方面由 \((\ast_1)\) 得 \(2|E|\ge3|V|\)，故 \(|V|\le2/3|E|\)．由 Euler 公式得
+      \[2=|V|-|E|+|F|\le\frac23|E|-|E|+\tfrac13|E|=0,\]
+      矛盾．故 \(F_3,F_4,F_5\) 不同时为 \(0\)．
+      <span class="qed">∎</span></div>
+
+    <div class="env def" id="e31"><span class="env-name">定义3.7.</span> 每个面都全等且每个顶点处相等的凸多面体是<em>正多面体</em>（各面为正多边形）．</div>
+
+    <div class="env thm" id="e32"><span class="env-name">定理3.8（Euclid）.</span> 仅有 \(5\) 个正多面体．</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 设 \(G=(V,E,F)\) 是正多面体 \(P\) 对应的平面图．因为 \(P\) 是正多面体，故存在 \(2\) 个整数 \(h,k\)，使得
+      \[F_i=\begin{cases}|F|&i=h,\\0&i\ne h,\end{cases}\qquad V_i=\begin{cases}|V|&i=k,\\0&i\ne k.\end{cases}\]
+      注意到由上一定理知 \(3\le h\le5\)．由 Euler 公式得
+      \[-8=4(|E|-|V|-|F|)=2|E|+2|E|-4|V|-4|F|.\]
+      由于 \(2|E|=\sum nF_n=h|F|\)，\(2|E|=\sum nV_n=k|V|\)，故得
+      \[-8=(h-4)|F|+(k-4)|V|.\]
+      <ul>
+        <li>若 \(h=3\)，则 \(2|E|=3|F|=k|V|\)，\(-8=-|F|+(k-4)|V|\)，即 \(12=(6-k)|V|\)．故 \(3\le k\le5\)．
+          <ul>
+            <li>当 \(k=3\) 时，\(|V|=4,|F|=4\)，\(P\) 是正四面体．</li>
+            <li>当 \(k=4\) 时，\(|V|=6,|F|=8\)，\(P\) 是正八面体．</li>
+            <li>当 \(k=5\) 时，\(|V|=12,|F|=20\)，\(P\) 是正二十面体．</li>
+          </ul>
+        </li>
+        <li>若 \(h=4\)，则 \(8=(4-k)|V|\)，故 \(k=3\)，\(|V|=8,|F|=6\)，\(P\) 是立方体．</li>
+        <li>若 \(h=5\)，则 \(2|E|=5|F|=k|V|\)，\(-8=|F|+(k-4)|V|\)，即 \(20=(10-3k)|V|\)．故 \(k=3\)，\(|V|=20,|F|=12\)，\(P\) 是正十二面体．</li>
+      </ul>
+      <span class="qed">∎</span></div>
+
+    <figure><img class="dia-img" style="width:640px" src="dia/gt-04-f13.svg" alt="五种正多面体：第一行立体图（正四面体、立方体、正八面体、正十二面体、正二十面体），第二行对应平面图"></figure>
 
     <h3 id="s4">4. *Euler 公式的推广</h3>
-    <p class="hint">待更新．</p>
+
+    <div class="env def" id="e33"><span class="env-name">定义4.1.</span> <em>三角面凸多面体</em>：每个面都是三角形的凸多面体．</div>
+
+    <div class="env thm" id="e34"><span class="env-name">例4.2.</span> 下面这些三角面凸多面体都满足 Euler 公式 \(V-E+F=2\)．
+      <table class="fig" style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+      <tbody>
+      <tr>
+      <td style="padding:2px 7px;border-top:1px solid currentColor;"></td>
+      <td style="padding:2px 7px;border-top:1px solid currentColor;">正四面体</td>
+      <td style="padding:2px 7px;border-top:1px solid currentColor;">正八面体</td>
+      <td style="padding:2px 7px;border-top:1px solid currentColor;">正二十面体</td>
+      <td style="padding:2px 7px;border-top:1px solid currentColor;">双三角锥</td>
+      </tr>
+      <tr>
+      <td style="padding:2px 7px;"></td>
+      <td style="padding:2px 7px;"><img src="dia/gt-04-f14a.svg" alt="正四面体立体图" style="width:66px"></td>
+      <td style="padding:2px 7px;"><img src="dia/gt-04-f14b.svg" alt="正八面体立体图" style="width:76px"></td>
+      <td style="padding:2px 7px;"><img src="dia/gt-04-f14c.svg" alt="正二十面体立体图" style="width:83px"></td>
+      <td style="padding:2px 7px;"><img src="dia/gt-04-f14d.svg" alt="双三角锥立体图" style="width:74px"></td>
+      </tr>
+      <tr>
+      <td style="padding:2px 7px;border-top:1px solid currentColor;">顶点数 \(V\)</td>
+      <td style="padding:2px 7px;border-top:1px solid currentColor;">4</td>
+      <td style="padding:2px 7px;border-top:1px solid currentColor;">6</td>
+      <td style="padding:2px 7px;border-top:1px solid currentColor;">12</td>
+      <td style="padding:2px 7px;border-top:1px solid currentColor;">5</td>
+      </tr>
+      <tr>
+      <td style="padding:2px 7px;">棱数 \(E\)</td>
+      <td style="padding:2px 7px;">6</td>
+      <td style="padding:2px 7px;">12</td>
+      <td style="padding:2px 7px;">30</td>
+      <td style="padding:2px 7px;">9</td>
+      </tr>
+      <tr>
+      <td style="padding:2px 7px;">面数 \(F\)</td>
+      <td style="padding:2px 7px;">4</td>
+      <td style="padding:2px 7px;">8</td>
+      <td style="padding:2px 7px;">20</td>
+      <td style="padding:2px 7px;">6</td>
+      </tr>
+      <tr>
+      <td style="padding:2px 7px;border-bottom:1px solid currentColor;">\(V-E+F\)</td>
+      <td style="padding:2px 7px;border-bottom:1px solid currentColor;">2</td>
+      <td style="padding:2px 7px;border-bottom:1px solid currentColor;">2</td>
+      <td style="padding:2px 7px;border-bottom:1px solid currentColor;">2</td>
+      <td style="padding:2px 7px;border-bottom:1px solid currentColor;">2</td>
+      </tr>
+      </tbody>
+      </table>
+    </div>
+
+    <div class="env rem" id="e35"><span class="env-name">注记4.3.</span> 另一种方式看 Euler 公式：
+      <ul>
+        <li>面数 \(F=\)“二维面”的个数，记为 \(f_2\)．</li>
+        <li>棱数 \(E=\)“一维面”的个数，记为 \(f_1\)．</li>
+        <li>顶点数 \(V=\)“零维面”的个数，记为 \(f_0\)．</li>
+      </ul>
+      定义 \(f_i=\)“\(i\) 维面”的个数．故 Euler 公式可重新表达为 \(f_i\) 的交错和：\(f_0-f_1+f_2=2\)．</div>
+
+    <h4 id="s4-1">4.1 Euler 公式在四维空间中的推广</h4>
+
+    <div class="env rem" id="e36"><span class="env-name">注记4.4.</span> 先看低维：
+      <ul>
+        <li>\(\mathbb{R}^3\) 中 \(f_0-f_1+f_2=2\)．</li>
+        <li>\(\mathbb{R}^2\) 中，\(P\) 即多边形，每个“面”都是线段，则 \(f_0-f_1=V-E=0\)．</li>
+        <li>\(\mathbb{R}^1\) 中，只有两个端点，则 \(f_0=2\)．</li>
+      </ul>
+      设 \(P\) 是 \(\mathbb{R}^4\) 中的“凸多面体”，每个“面”都是四面体．猜测 \(f_0-f_1+f_2-f_3=0\)．</div>
+
+    <div class="env thm" id="e37"><span class="env-name">例4.5.</span> 考虑 \(\mathbb{R}^4\) 中的<em>单纯形</em>，即 \(\{v_1,\ldots,v_{n+1}\}\subset\mathbb{R}^n\)，其满足 \(\|v_i-v_j\|=\) 定值，\(i\ne j\)．二维正单纯形是正三角形，三维正单纯形是正四面体，四维正单纯形有五个顶点．
+      <figure><img class="dia-img" style="width:300px" src="dia/gt-04-f15.svg" alt="三幅图：三角形 K3、正四面体 tetG、带编号 1 至 5 的正五边形完全图 K5"></figure>
+      令 \(a=\sqrt5\)，则
+      \[v_1=(a,a,a,-1),\ v_2=(a,-a,-a,-1),\ v_3=(-a,a,-a,-1),\ v_4=(-a,-a,a,-1),\ v_5=(0,0,0,4).\]
+      \(f_0=V=5\)，\(f_1=E=\binom52=10\)，\(f_2=\binom53=10\)，\(f_3=\binom54=5\)．故 \(f_0-f_1+f_2-f_3=0\)．</div>
+
+    <div class="env thm" id="e38"><span class="env-name">定理4.6（Euler 公式在高维空间的推广）.</span> \(\mathbb{R}^n\) 中凸多胞体边界的交错和
+      \[\sum_{i=0}^{n-1}(-1)^if_i=\begin{cases}2&n\text{ 为奇数，}\\0&n\text{ 为偶数。}\end{cases}\]</div>
+
+    <h4 id="s4-2">4.2 Euler 公式的另一个推广</h4>
+
+    <div class="env def" id="e39"><span class="env-name">定义4.7.</span> 构造一个三角形的数阵（类似杨辉三角）．
+      <ol>
+        <li>初始化：左边全写 \(1\)，右边从上到下写 \(1,f_0,f_1,f_2,\ldots\)．</li>
+        <li>补全这个数阵，使得上一层的每个非首项等于下一层中与它相邻的两项之和．</li>
+      </ol>
+    </div>
+
+    <div class="env thm" id="e40"><span class="env-name">例4.8.</span> 下图依次是正八面体、正二十面体、双三角锥、四维单纯形、立方体的三角数阵．
+      <figure><img class="dia-img" style="width:747px" src="dia/gt-04-f16.svg" alt="五幅三角数阵：正八面体、正二十面体、双三角锥、四维单纯形、立方体，末行用色框标出"></figure>
+    </div>
+
+    <div class="env thm" id="e41"><span class="env-name">定理4.9.</span> 三角面凸面体的三角数阵的最后一排满足以下规律：
+      <ol>
+        <li>（Dehn–Sommerville, 1927）左右对称（回文）．</li>
+        <li>（Adiprasito, 2018）先递增到中间，再递减．</li>
+        <li>（Euler 公式）最后一个数是 \(1\)．</li>
+      </ol>
+    </div>
+
+    <div class="env thm" id="e42"><span class="env-name">例4.10.</span> 立方体不满足规律 1、2．</div>
+
+    <div class="proof"><span class="env-name">规律3的证明.</span> 最后一个数是
+      \[f_2-(f_1-(f_0-1))=f_2-f_1+f_0-1.\]
+      由 Euler 公式知 \(f_2-f_1+f_0-1=1\)．
+      <span class="qed">∎</span></div>
 
     <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
     <nav class="chap-nav">
