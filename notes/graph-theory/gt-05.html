@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>图论及其应用 · 第五章 染色问题 · 笔记</title>
-<meta name="description" content="图论及其应用第三章：树">
+<meta name="description" content="图论及其应用第五章：染色问题">
 <script data-base="../../">
   (function () {
     var l = document.createElement('link');
@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
-  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}]});"></script>
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 </head>
 <body>
 <div class="top-bar">
@@ -57,8 +57,7 @@
   <p class="toc-title">目录</p>
   <ol><li><a href="#s1">1. 点着色及其应用</a></li>
     <li><a href="#s2">2. 边着色及其应用</a></li>
-    <li><a href="#s3">3. 面着色</a></li>
-    <li><a href="#s4">4. 四色问题、五色问题</a></li>
+    <li><a href="#s3">3. 面着色及其应用</a></li>
     </ol>
 </nav>
 
@@ -66,15 +65,115 @@
   <article class="note-entry" id="gt-05">
 
     <h3 id="s1">1. 点着色及其应用</h3>
-    <p class="hint">待更新．</p>
+
+    <div class="env def" id="e1"><span class="env-name">定义1.1.</span> \(G=(V,E)\)．<em>点着色</em>：对每个顶点指定一种颜色．<br>
+      <em>真着色</em>：相邻的顶点有不同颜色的点着色．<br>
+      <em>色数</em> \(\chi(G)\)：对 \(G\) 真着色时所需的最少颜色数．</div>
+
+    <div class="env thm" id="e2"><span class="env-name">例1.2.</span> 对完全图 \(K_n\)，有 \(\chi(K_n)=n\)．对圈 \(C_n\)，有
+      \[\chi(C_n)=\begin{cases}2&n\text{ 偶，}\\3&n\text{ 奇。}\end{cases}\]
+      对有边的二部图 \(G\)，有 \(\chi(G)=2\)．
+      <figure><img class="dia-img" style="width:379px" src="dia/gt-05-f1.svg" alt="四幅着色图：K4 四色、C4 二色、C5 三色、K3,2 二色"></figure>
+    </div>
+
+    <div class="env thm" id="e3"><span class="env-name">例1.3.</span> <em>会议安排问题</em>：张、李、王、赵、刘、孙 6 个人分 6 组开会．
+      \[\begin{array}{lll}\text{第 1 组}=\{\text{张、李、王}\}&\text{第 2 组}=\{\text{赵、李、刘}\}&\text{第 3 组}=\{\text{张、刘、王}\}\\[2pt]\text{第 4 组}=\{\text{赵、刘、孙}\}&\text{第 5 组}=\{\text{张、王}\}&\text{第 6 组}=\{\text{刘、李、王}\}\end{array}\]
+      问：为了没有冲突，至少要安排几个不同的时间段开会议？<br>
+      构造一个图 \(G\)：每个组对应一个顶点，两组相连 \(\iff\) 组内有共同的组员．<br>
+      对顶点染色，使得相邻顶点不同色．每个颜色对应 1 个时间段．相邻顶点不同色为了保证每个人不会在同一时间段参加多个会议．
+      <figure><img class="dia-img" style="width:389px" src="dia/gt-05-f2.svg" alt="会议图：六组冲突图及其一种四着色"></figure>
+      第 1,2,3,6 组两两相连，故至少需要 4 个颜色；第 4 组只和第 2,3,6 组相连，故第 4 组可以染成第 1 组的颜色；第 5 组只和第 1,3,6 组相连，故第 5 组可以染成第 2 组的颜色．<br>
+      色数 \(\chi(G)\) 为最少的时间段个数，等于 4．故至少要安排 4 个不同时间段开会议．</div>
+
+    <div class="env thm" id="e4"><span class="env-name">例1.4.</span> <em>考试安排问题</em>：5 个学生学习 6 门课．
+      <table class="fig" style="border-collapse:collapse;margin:0.8em auto;text-align:center">
+      <tbody>
+      <tr><td style="padding:2px 7px">学生 1</td><td style="padding:2px 7px">数学、英语、生物</td></tr>
+      <tr><td style="padding:2px 7px">学生 2</td><td style="padding:2px 7px">数学、地理、生物</td></tr>
+      <tr><td style="padding:2px 7px">学生 3</td><td style="padding:2px 7px">计算机、英语、生物、历史</td></tr>
+      <tr><td style="padding:2px 7px">学生 4</td><td style="padding:2px 7px">英语、生物</td></tr>
+      <tr><td style="padding:2px 7px">学生 5</td><td style="padding:2px 7px">历史、数学</td></tr>
+      </tbody>
+      </table>
+      问：为了没有冲突，至少要安排几个不同的时间段考试？<br>
+      构造一个图 \(G\)：每个科目对应一个顶点，两科目相连 \(\iff\) 有学生同时学习这两科目．<br>
+      对顶点染色，使得相邻顶点不同色．每个颜色对应 1 个时间段．相邻顶点不同色为了保证每个人不会在同一时间段参加多个考试．
+      <figure><img class="dia-img" style="width:393px" src="dia/gt-05-f3.svg" alt="考试图：六门科目的冲突图及其一种四着色"></figure>
+      学生 3 学习计算机、英语、生物、历史，故至少需 4 个颜色；数学不和计算机相连，故数学可以和计算机同色；地理不和英语、历史相连，故地理可以和英语或历史同色．<br>
+      色数 \(\chi(G)\) 为最少的时间段个数，等于 4．<br>
+      时间段 1：数学、计算机．时间段 2：英语、地理．时间段 3：历史．时间段 4：生物．</div>
+
+    <div class="env thm" id="e5"><span class="env-name">定理1.5.</span> 对任意图 \(G\) 和其子图 \(H\)，有 \(\chi(G)\ge\chi(H)\)．</div>
+    <div class="proof"><span class="env-name">证明.</span> 略。<span class="qed">∎</span></div>
+
+    <div class="env def" id="e6"><span class="env-name">定义1.6.</span> \(G=(V,E)\)，\(H\subseteq V\)．\(H\) 是<em>独立集</em>：\(H\) 中任意两点不相邻．<br>
+      \(H\) 是<em>最大独立集</em>：\(H\) 是包含最多顶点数的独立集（可能不唯一）．<br>
+      \(G\) 的<em>独立数</em> \(\alpha(G)\)：最大独立集包含的顶点个数．</div>
+
+    <div class="env thm" id="e7"><span class="env-name">定理1.7.</span> 一个真着色将 \(V\) 划分成一些独立集．</div>
+
+    <div class="env thm" id="e8"><span class="env-name">例1.8.</span> 在下图中，\(H_1=\{A_1,A_3,B_2,B_4\}\) 和 \(H_2=\{A_2,A_4,B_1,B_3\}\) 都是（最大）独立集．\(\alpha(G)=4\)．
+      <figure><img class="dia-img" style="width:385px" src="dia/gt-05-f4.svg" alt="立方体状图：标号 A1 至 A4、B1 至 B4 及其一种四着色"></figure>
+    </div>
+
+    <div class="env thm" id="e9"><span class="env-name">例1.9.</span> 对完全图 \(K_n\)，有 \(\alpha(K_n)=1\)．</div>
+
+    <div class="env thm" id="e10"><span class="env-name">定理1.10.</span> 对任意 \(n\) 阶图 \(G\)，有 \(\chi(G)\ge n/\alpha(G)\)．</div>
+    <div class="proof"><span class="env-name">证明.</span> 令 \(\chi(G)=k\)．设被真着色为颜色 \(1,2,\ldots,k\) 的顶点集记为 \(V_1,\ldots,V_k\)．则 \(n=\sum_{i=1}^k|V_i|\)．由于每个 \(V_i\) 都是独立集，故 \(|V_i|\le\alpha(G)\)．从而 \(n\le k\alpha(G)\)，即 \(\chi(G)=k\ge n/\alpha(G)\)．<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e11"><span class="env-name">定理1.11（Brooks）.</span> 若连通简单图 \(G\) 不是完全图，也不是奇圈，则 \(\chi(G)\le\Delta(G)\)，其中 \(\Delta(G)\) 是 \(G\) 中顶点度数的最大值．</div>
+    <div class="proof"><span class="env-name">证明.</span> 略。<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e12"><span class="env-name">例1.12.</span> 对完全图 \(K_n\) 有 \(\chi(K_n)=n\)，而 \(\Delta(K_n)=n-1\)．对奇圈 \(C_n\) 有 \(\chi(C_n)=3\)，而 \(\Delta(C_n)=2\)．</div>
+
+    <div class="env thm" id="e13"><span class="env-name">例1.13.</span> 在下图中，\(\chi(G)=4\)，\(\Delta(G)=4\)，\(\alpha(G)=2\)．
+      <figure><img class="dia-img" style="width:92px" src="dia/gt-05-f5.svg" alt="五顶点图的四种着色：wheel 加一条弦"></figure>
+    </div>
+
+    <div class="env thm" id="e14"><span class="env-name">定理1.14.</span> 若连通简单图 \(G\) 不是完全图，也不是奇圈，则 \(n/\alpha(G)\le\chi(G)\le\Delta(G)\)．</div>
+
+    <div class="env thm" id="e15"><span class="env-name">定理1.15.</span> 对任意简单图 \(G=(V,E)\)，有 \(\chi(G)\le\Delta(G)+1\)．</div>
+    <div class="proof"><span class="env-name">证明.</span> 设颜色集合为 \(\{1,2,\ldots,\Delta(G)+1\}\)．设 \(V=\{v_1,\ldots,v_n\}\)．考虑对 \(v_1,v_2,\ldots,v_n\) 依次着色．令 \(v_1\) 用颜色 1．对于每个 \(v_i\)（\(2\le i\le n\)）：找出 \(v_1,\ldots,v_{i-1}\) 中与 \(v_i\) 相邻的点．将尚未被这些点用过的标号最小的颜色作为 \(v_i\) 的颜色．此着色为真着色．<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e16"><span class="env-name">例1.16.</span> 在下图中，\(\Delta(G)=3\)，颜色集合 \(\{1,2,3,4\}\)．对 \(v_1,\ldots,v_6\) 依次着色．\(v_1,v_2\) 用颜色 1．\(v_3\) 用颜色 2（尚未被 \(v_1,v_2\) 用过的标号最小的颜色），\(v_4\) 用颜色 2．\(v_5,v_6\) 用颜色 3．
+      <figure><img class="dia-img" style="width:125px" src="dia/gt-05-f6.svg" alt="六顶点图：v1 至 v6 的贪心着色"></figure>
+    </div>
+
+    <div class="env def" id="e17"><span class="env-name">定义1.17.</span> \(\chi_G(k)\) 为用 \(k\) 种颜色对图 \(G\) 的顶点真着色的方式数．</div>
+
+    <div class="env thm" id="e18"><span class="env-name">定理1.18.</span> 对任意 \(k<\chi(G)\)，\(\chi_G(k)=0\)．</div>
+
+    <div class="env thm" id="e19"><span class="env-name">例1.19.</span> 对于完全图 \(K_n\)，当 \(k\ge\chi(K_n)=n\) 时，有
+      \[\chi_{K_n}(k)=k(k-1)\cdots(k-n+1)=\frac{k!}{(k-n)!}.\]</div>
+
+    <div class="env thm" id="e20"><span class="env-name">例1.20.</span> \(\chi_{C_3}(k)=k(k-1)(k-2)=(k-1)^3-(k-1)\)．<br>
+      对 \(C_4\)，\(v_1,v_3\) 不同色时，有 \(k(k-1)(k-2)^2\) 种方式；同色时，有 \(k(k-1)^2\) 种方式，故 \(\chi_{C_4}(k)=(k-1)^4+(k-1)\)．
+      <figure><img class="dia-img" style="width:272px" src="dia/gt-05-f7.svg" alt="左：带编号 1 至 3 的三角形 K3；右：标号 v1 至 v4 的正方形 C4">
+      <figcaption style="font-size:.85rem;color:var(--muted);text-align:center;margin-top:-0.8em">圈 \(C_3\) 与 \(C_4\)．</figcaption></figure>
+    </div>
+
+    <div class="env thm" id="e21"><span class="env-name">定理1.21（递推性）.</span> 设简单图 \(G=(V,E)\)，\(e=uv\in E\)，则
+      \[\chi_G(k)=\chi_{G-e}(k)-\chi_{G/e}(k).\]
+      其中 \(G-uv\) 是 \(G\) 去掉边 \(uv\) 后的图；\(G/uv\) 是 \(G\) 去掉边 \(uv\) 再把 \(u,v\) 合成 1 点，即收缩 \(uv\) 后的图．</div>
+    <div class="proof"><span class="env-name">证明.</span> \(G-uv\) 的真着色有 2 类．Case 1：\(u,v\) 不同色，该着色也是 \(G\) 的真着色．Case 2：\(u,v\) 同色（比如黑色），所有和 \(u\) 或 \(v\) 相邻的点都不是黑色，该着色对应 \(G/uv\) 的真着色．<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e22"><span class="env-name">例1.22.</span> 对于圈 \(C_n\)，有 \(\chi_{C_n}(k)=(k-1)^n+(-1)^n(k-1)\)．</div>
+    <div class="proof"><span class="env-name">证明.</span> 数学归纳法．假设
+      \[\chi_{C_{n-1}}(k)=(k-1)^{n-1}+(-1)^{n-1}(k-1).\]
+      对 \(C_n\) 和其中一边 \(e\) 用定理 1.21．注意 \(C_n-e\) 是一条路，故 \(\chi_{C_n-e}(k)=k(k-1)^{n-1}\)；由于 \(C_n/e=C_{n-1}\)，故
+      \[\chi_{C_n}(k)=k(k-1)^{n-1}-(k-1)^{n-1}-(-1)^{n-1}(k-1)=(k-1)^n+(-1)^n(k-1).\] <span class="qed">∎</span></div>
+
+    <div class="env thm" id="e23"><span class="env-name">定理1.23.</span> 对任意 \(n\) 阶简单图 \(G=(V,E)\)，\(\chi_G(k)\) 具有如下形式：
+      \[\chi_G(k)=k^n-a_1k^{n-1}+a_2k^{n-2}+\cdots+(-1)^{n-1}a_{n-1}k,\]
+      其中 \(a_i\) 为非负整数，\(a_1=|E|\)．\(\chi_G(k)\) 称为 \(G\) 的<em>着色多项式</em>．</div>
+    <div class="proof"><span class="env-name">证明.</span> 对边数 \(|E|\) 用数学归纳法．\(|E|=0\) 时，\(\chi_G(k)=k^n\)，命题成立．假设 \(|E|\le m-1\) 时命题成立．考虑 \(|E|=m\) 时，任取 \(e\in E\)．注意到 \(|E(G-e)|=m-1\)，\(|V(G/e)|=n-1\)．由归纳假设得
+      \[\begin{aligned}\chi_{G-e}(k)&=k^n-b_1k^{n-1}+b_2k^{n-2}+\cdots+(-1)^{n-1}b_{n-1}k,\\\chi_{G/e}(k)&=k^{n-1}-c_1k^{n-2}+\cdots+(-1)^{n-2}c_{n-2}k.\end{aligned}\]
+      其中 \(b_1=m-1\)，\(b_i,c_i\ge0\)．故由递推性知 \(\chi_G(k)=k^n-(b_1+1)k^{n-1}+(b_2+c_1)k^{n-2}-\cdots\)．由于 \(b_1+1=m=|E|\)，\(b_i+c_{i-1}\ge0\)，命题成立．<span class="qed">∎</span></div>
 
     <h3 id="s2">2. 边着色及其应用</h3>
     <p class="hint">待更新．</p>
 
-    <h3 id="s3">3. 面着色</h3>
-    <p class="hint">待更新．</p>
-
-    <h3 id="s4">4. 四色问题、五色问题</h3>
+    <h3 id="s3">3. 面着色及其应用</h3>
     <p class="hint">待更新．</p>
 
     <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
