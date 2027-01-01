@@ -59,7 +59,9 @@
     <li><a href="#s2">2. 生成树</a></li>
     <li><a href="#s3">3. 最小生成树</a></li>
     <li><a href="#s4">4. 最短路径问题</a></li>
-    <li><a href="#s5">5. 路径与回路的应用</a></li>
+    <li><a href="#s5">5. 路径与回路的应用</a>
+      <ol class="toc-sub"><li><a href="#s5-1">5.1 有向图</a></li><li><a href="#s5-2">5.2 排表问题</a></li><li><a href="#s5-3">5.3 RNA 链问题</a></li><li><a href="#s5-4">5.4 竞赛图</a></li></ol>
+    </li>
   </ol>
 </nav>
 
@@ -333,7 +335,178 @@
     </div>
 
     <h3 id="s5">5. 路径与回路的应用</h3>
-    <p class="hint">待更新．</p>
+
+    <h4 id="s5-1">5.1 有向图</h4>
+
+    <div class="env def" id="e47"><span class="env-name">定义5.1.</span> \(G=(V,E)\) 是<em>有向图</em>，如果 \(G\) 的每条边都被指定了一个方向．</div>
+
+    <figure><img class="dia-img" src="dia/gt-03-f21.svg" alt="有向图五面板：无向三角形、有向圈、两条出弧、四顶点五弧有向图、四顶点带弯弧有向图"></figure>
+
+    <div class="env def" id="e48"><span class="env-name">定义5.2.</span> 设有向图 \(G=(V,E)\)，\(u\in V\)．<br>
+      \(u\) 的<em>入度</em>：指向 \(u\) 的边的个数．\(u\) 的<em>出度</em>：从 \(u\) 指出的有向边的个数．</div>
+
+    <div class="env thm" id="e49"><span class="env-name">定理5.3.</span> 有向图 \(G\) 的顶点的入度数之和等于出度数之和．</div>
+
+    <div class="env def" id="e50"><span class="env-name">定义5.4.</span> <em>途径</em>：一个从顶点到顶点、由顶点和有向边交替组成的序列．迹、路、圈的定义可同理推广到有向图上．</div>
+
+    <div class="env thm" id="e51"><span class="env-name">例5.5.</span> 在上图中，\(u\to x\to y\to u\) 是途径．\(u\to v\to x\to y\) 不是途径，因为 \(u\to v\) 不在该有向图中．</div>
+
+    <div class="env def" id="e52"><span class="env-name">定义5.6.</span> \(G\) 是<em>强连通</em>的，如果任意两个顶点之间都有有向路（两个方向）．</div>
+
+    <div class="env thm" id="e53"><span class="env-name">定理5.7.</span> 无孤立点的有向图 \(G\) 是 Euler 图 \(\iff G\) 是强连通的且每个点的入度等于出度．</div>
+
+    <h4 id="s5-2">5.2 排表问题</h4>
+
+    <div class="env thm" id="e54"><span class="env-name">例5.8.</span> 建围栏包含 \(4\) 项任务：立柱（\(a\)），切木材（\(b\)），上漆（\(c\)），钉钉子（\(d\)）．要求：
+      <ol>
+        <li>立柱必须在上漆和钉钉子之前完成（\(a\) 先于 \(c,d\)）．</li>
+        <li>切木材必须在钉钉子之前完成（\(b\) 先于 \(d\)）．</li>
+      </ol>
+      时间：
+      <ol>
+        <li>立柱 \(3\) 小时．</li>
+        <li>切木材 \(2\) 小时．</li>
+        <li>未切木材时，上漆 \(5\) 小时．切好木材时，上漆 \(4\) 小时．</li>
+        <li>未上漆时，钉钉子 \(2\) 小时．上好漆时，钉钉子 \(3\) 小时．</li>
+      </ol>
+      问：以何种顺序执行，用时最短？
+    </div>
+
+    <div class="proof"><span class="env-name">解法一.</span> 枚举．共 \(5\) 种可能，对应的时间分别为
+      \[\begin{array}{ccccc|l}a&b&c&d&&3+2+4+3=12\\a&b&d&c&&3+2+2+4=11\\a&c&b&d&&3+5+2+3=13\\b&a&c&d&&2+3+4+3=12\\b&a&d&c&&2+3+2+4=11\end{array}\]
+      故以 \(a,b,d,c\) 或 \(b,a,d,c\) 执行最快，要 \(11\) 小时．
+      <span class="qed">∎</span></div>
+
+    <div class="proof"><span class="env-name">解法二.</span> 构造有向图．每个顶点表示一个状态，每条有向边表示一个任务，数字表示该任务的耗时．\(S\) 是初始状态，\(T\) 是完成状态．\(A\) 表示只完成了立柱，\(D\) 表示完成了立柱和切木材．从 \(S\) 到 \(T\) 的一条路径表示一个建围栏的顺序．目标：找从 \(S\) 到 \(T\) 的最短路径．
+      <figure><img class="dia-img" src="dia/gt-03-f22.svg" alt="建围栏排表状态图：S 到 T 的八个状态顶点，十条有向弧带任务字母（锈红）与耗时"></figure>
+      用 Dijkstra 算法．标记 \(S\) 为 \((-,0)\)．各次循环如下：
+      \[\begin{array}{cll}\hline\text{循环}&\text{计算}&\text{标记}\\\hline 1&d_{SA}=3,\ d_{SB}=2&B:(S,2)\\2&d_{SA}=3,\ d_{BD}=2+3=5&A:(S,3)\\3&d_{AC}=3+5=8,\ d_{AD}=3+2=5,\ d_{BD}=2+3=5&D:(A,5)\\4&d_{AC}=8,\ d_{DE}=5+4=9,\ d_{DF}=5+2=7&F:(D,7)\\5&d_{AC}=8,\ d_{DE}=9,\ d_{FT}=7+4=11&C:(A,8)\\6&d_{CE}=8+2=10,\ d_{DE}=9,\ d_{FT}=11&E:(D,9)\\7&d_{ET}=9+3=12,\ d_{FT}=11&T:(F,11)\\\hline\end{array}\]
+      最短路径：\(S\to A\to D\to F\to T\)．
+      <span class="qed">∎</span></div>
+
+    <h4 id="s5-3">5.3 RNA 链问题</h4>
+
+    <div class="env def" id="e55"><span class="env-name">定义5.9.</span> <em>RNA 链</em>：一个由 U、C、A、G 组成的序列．（U：尿嘧啶，C：胞嘧啶，A：腺嘌呤，G：鸟嘌呤．）
+      <p>例：\(\text{UCGAGCUAGCGAAG}\)．</p>
+    </div>
+
+    <div class="env def" id="e56"><span class="env-name">定义5.10.</span> 有 \(2\) 种酶会让一个 RNA 链断裂：
+      <ul>
+        <li><em>G-酶</em>：在每个 G 后断裂．断裂后称为<em>G-片段</em>．</li>
+        <li><em>U,C-酶</em>：在每个 U 和 C 后断裂．断裂后称为<em>U,C-片段</em>．</li>
+      </ul>
+    </div>
+
+    <p>已知 RNA 链被 G-酶和 U,C-酶分解后的 G-片段和 U,C-片段，能否重建原 RNA 链？</p>
+
+    <div class="env thm" id="e57"><span class="env-name">例5.11.</span> 设一个 RNA 链被分解后的 G-片段为 AG，UCG．U,C-片段为 GAG，U，C．</div>
+
+    <div class="proof"><span class="env-name">解.</span> G-片段只有 \(2\) 个，故原 RNA 链为 AGUCG 或 UCGAG．
+      <ul>
+        <li>AGUCG 的 U,C-片段为 AGU，C，G，不符合题意．</li>
+        <li>UCGAG 的 U,C-片段为 U，C，GAG，符合题意．</li>
+      </ul>
+      故原 RNA 链为 UCGAG．
+      <span class="qed">∎</span></div>
+
+    <div class="env def" id="e58"><span class="env-name">算法5.12.</span> 重建 RNA 链的算法：
+      <ol>
+        <li>找<em>异常片段</em>（U,C片段不以 U 或 C 结尾或G片段不以G结尾），确定 RNA 链的结尾．</li>
+        <li>找特殊的不可分片段，确定RNA链的开头：
+          <ol>
+            <li>用U,C-酶分解所有G-片段，用G-酶分解所有U,C-片段．</li>
+            <li>找出所有内部片段（考虑重复），找出所有不可分片段（考虑重复）．
+              <br><em>不可分片段</em>：指不能被 U,C-酶分解的 G-片段，或不能被 G-酶分解的 U,C-片段．</li>
+            <li>在不可分片段中，但不在内部片段中的就是RNA链的开头和结尾．</li>
+          </ol></li>
+        <li>构造有向图，找有向图的从RNA链的开头到结尾的Euler迹．</li>
+      </ol>
+    </div>
+
+    <div class="env thm" id="e59"><span class="env-name">例5.13.</span> 设分解后的 G-片段为 AAG，CG，UAG．U,C-片段为 GAAG，U，AGC．</div>
+
+    <div class="proof"><span class="env-name">解.</span> U,C-片段中有 \(1\) 个异常片段：GAAG．说明 GAAG 一定在 RNA 链的结尾．
+      <p>U,C-片段共有 \(3\) 个，故原 RNA 链为 UAGCGAAG 或 AGCUGAAG．</p>
+      <ul>
+        <li>AGCUGAAG 的 G-片段为 AG，CUG，AAG，不符合题意．</li>
+        <li>UAGCGAAG 的 G-片段为 UAG，CG，AAG，符合题意．</li>
+      </ul>
+      故原RNA链为UAGCGAAG．
+      <span class="qed">∎</span></div>
+
+    <div class="env rem" id="e60"><span class="env-name">注记5.14.</span> 最多只有 \(2\) 个异常片段．</div>
+
+    <div class="env thm" id="e61"><span class="env-name">例5.15.</span> 设分解后的 G-片段：CUAG，AAG，AG，UCG，CG．U,C-片段：U，U，AGC，C，GAAG，GAGC．</div>
+
+    <div class="proof"><span class="env-name">解.</span> 用 U,C-酶分解所有 G-片段，用 G-酶分解所有 U,C-片段：
+      \[\begin{array}{ccl|ccl}\hline\text{G-片段}&\text{分解}& &\text{U,C-片段}&\text{分解}&\\\hline \text{CUAG}&\text{C},\textcolor{#1a817c}{\text{U}},\text{AG}&\text{可分}&\text{U}&\text{U}&\text{不可分}\\ \text{AAG}&\text{AAG}&\text{不可分}&\text{U}&\text{U}&\text{不可分}\\ \text{AG}&\text{AG}&\text{不可分}&\text{AGC}&\text{AG},\text{C}&\text{可分}\\ \text{UCG}&\text{U},\textcolor{#1a817c}{\text{C}},\text{G}&\text{可分}&\text{C}&\text{C}&\text{不可分}\\ \text{CG}&\text{C},\text{G}&\text{可分}&\text{GAAG}&\text{G},\text{AAG}&\text{可分}\\&&&\text{GAGC}&\text{G},\textcolor{#1a817c}{\text{AG}},\text{C}&\text{可分}\\\hline\end{array}\]
+      找出所有内部片段（考虑重复）：U，C，AG．找出所有不可分片段（考虑重复）：AAG，AG，U，U，C．
+      <p>在不可分片段中，但是不在内部片段中的，就是 RNA 链的开头和结尾（按重数相减）．AAG 和 U 是开头和结尾．又由于 GAAG 是异常片段，一定是 RNA 链的结尾，所以开头是 U，结尾是 GAAG．</p>
+      <p>构造有向图，找有向图的从 RNA 链的开头到结尾的 Euler 迹．</p>
+      <ul>
+        <li>有向图的顶点就由所有可分片段的第一个和最后一个片段组成．</li>
+        <li>每个可分片段对应一条有向边：从该可分片段的第一个片段指向最后一个片段，并将该可分片段标注在对应的有向边上．</li>
+      </ul>
+      <figure><img class="dia-img" src="dia/gt-03-f25.svg" alt="重建 RNA 链有向图：U、C、AG、G、AAG 五顶点，六条可分片段弧"></figure>
+      Euler 迹：\[\text{U}\xrightarrow{\text{UCG}}\text{G}\xrightarrow{\text{GAGC}}\text{C}\xrightarrow{\text{CUAG}}\text{AG}\xrightarrow{\text{AGC}}\text{C}\xrightarrow{\text{CG}}\text{G}\xrightarrow{\text{GAAG}}\text{AAG}.\]故原 RNA 链为 UCGAGCUAGCGAAG．
+      <span class="qed">∎</span></div>
+
+    <div class="env thm" id="e62"><span class="env-name">例5.16.</span> 设分解后的 G-片段为 AACUG，UAG，A，AG，AG，AG，G．U,C-片段为 U，AGAAC，AGAGA，GGAGU．</div>
+
+    <div class="proof"><span class="env-name">解.</span> G-片段中异常片段为 A，U,C-片段中异常片段为 AGAGA，故结尾是 AGAGA．用另一种酶分别分解：
+      \[\begin{array}{cll|cll}\hline\text{G-片段}&\text{分解}& &\text{U,C-片段}&\text{分解}&\\\hline \text{AACUG}&\text{AAC},\textcolor{#1a817c}{\text{U}},\text{G}&\text{可分}&\text{U}&\text{U}&\text{不可分}\\ \text{UAG}&\text{U},\text{AG}&\text{可分}&\text{AGAAC}&\text{AG},\text{AAC}&\text{可分}\\ \text{A}&\text{A}&\text{不可分}&\text{AGAGA}&\text{AG},\textcolor{#1a817c}{\text{AG}},\text{A}&\text{可分}\\ \text{AG（3 次）}&\text{AG}&\text{不可分}&\text{GGAGU}&\text{G},\textcolor{#1a817c}{\text{G,AG}},\text{U}&\text{可分}\\ \text{G}&\text{G}&\text{不可分}&&&\\\hline\end{array}\]
+      <p>找出所有内部片段（考虑重复）：U，AG，G，AG．找出所有不可分片段（考虑重复）：A，AG，AG，AG，G，U．</p>
+      <p>在不可分片段中，但不在内部片段中的就是 RNA 链的开头和结尾．AG：开头．A：结尾．</p>
+      <p>构造有向图，找有向图的 Euler 迹．</p>
+      <figure><img class="dia-img" src="dia/gt-03-f26.svg" alt="重建 RNA 链有向图：AAC、G、U、AG、A 五顶点，五条有向弧带可分片段标注"></figure>
+      Euler迹为
+      \[\text{AG}\xrightarrow{\text{AGAAC}}\text{AAC}\xrightarrow{\text{AACUG}}\text{G}\xrightarrow{\text{GGAGU}}\text{U}\xrightarrow{\text{UAG}}\text{AG}\xrightarrow{\text{AGAGA}}\text{A}.\]
+      故原 RNA 链为 AGAACUGGAGUAGAGA．
+      <span class="qed">∎</span></div>
+
+    <h4 id="s5-4">5.4 竞赛图</h4>
+
+    <div class="env def" id="e63"><span class="env-name">定义5.17.</span> 设 \(G\) 是完全图（任意两点之间均有边）．若 \(G\) 的每条边均被指定一个方向，则称 \(G\) 是<em>竞赛图</em>．</div>
+
+    <div class="env thm" id="e64"><span class="env-name">例5.18.</span> 以下是竞赛图的一些例子．
+      <figure><img class="dia-img" src="dia/gt-03-f23.svg" alt="竞赛图四例：三顶点有向圈、三顶点传递竞赛图、四顶点竞赛图（v1 至 v4）、五顶点正则竞赛图"></figure>
+    </div>
+
+    <div class="env rem" id="e65"><span class="env-name">注记5.19.</span> 竞赛图可以用来记录竞赛成绩（规定每两个人打一场）．每个顶点表示一个选手．若选手 \(u\) 打败选手 \(v\)，则用有向边 \(u\to v\) 表示．</div>
+
+    <div class="env def" id="e66"><span class="env-name">定义5.20.</span> 竞赛图中顶点 \(u\) 的分数就是 \(u\) 的出度．竞赛图的分数序列就是所有顶点的分数从单调非增的顺序排列．</div>
+
+    <div class="env thm" id="e67"><span class="env-name">例5.21.</span> 上面四个竞赛图的竞赛序列分别为 \((1,1,1)\)，\((2,1,0)\)，\((2,2,1,1)\)，\((2,2,2,2,2)\)．</div>
+
+    <div class="env thm" id="e68"><span class="env-name">例5.22.</span> 不存在竞赛图的分数序列是 \((3,2,1,1)\)．</div>
+
+    <div class="env thm" id="e69"><span class="env-name">定理5.23.</span> 设 \(S=(s_1,\ldots,s_n)\) 是竞赛图的分数序列，则
+      \[\sum_{i=1}^n s_i=\frac12 n(n-1)\]
+      就是有向边的个数．</div>
+
+    <div class="env thm" id="e70"><span class="env-name">定理5.24（Rédei, 1934）.</span> 每个竞赛图都有 Hamilton 路．</div>
+
+    <div class="proof"><span class="env-name">证明.</span> 对顶点数 \(n\) 用数学归纳法．\(n=1\) 和 \(2\) 时显然成立．假设当 \(n=k\ge2\) 时结论成立．令 \(G\) 是 \(k+1\) 个点的竞赛图，任取一点 \(u\)，考虑 \(G-u\)．由归纳假设，\(G-u\) 有 Hamilton 路，不妨记为 \(v_1\to v_2\to\cdots\to v_k\)．
+      <p>若 \(u\to v_1\) 是 \(G\) 中有向边，则 \(u\to v_1\to\cdots\to v_k\) 是 \(G\) 中 Hamilton 路．若 \(u\to v_1\) 不是 \(G\) 中有向边，则 \(v_1\to u\) 是 \(G\) 中有向边．</p>
+      <p>若 \(u\to v_2\) 是 \(G\) 中有向边，则 \(v_1\to u\to v_2\to\cdots\to v_k\) 是 Hamilton 路；若 \(u\to v_2\) 不是 \(G\) 中有向边，若 \(u\to v_3\) 是有向边，则 \(v_1\to v_2\to u\to v_3\to\cdots\to v_k\) 是 Hamilton 路．如此进行下去，总可以找到 Hamilton 路．</p>
+      <span class="qed">∎</span></div>
+
+    <figure><img class="dia-img" src="dia/gt-03-f24.svg" alt="Rédei 定理归纳证明配图：v1 至 v5 的有向路与顶点 u，高亮弧表示两种插入情形"></figure>
+
+    <div class="env def" id="e71"><span class="env-name">定义5.25.</span> 称竞赛图是<em>可传递的</em>，如果当 \(u\to w\) 和 \(w\to v\) 是有向边时，\(u\to v\) 也是有向边．</div>
+
+    <div class="env rem" id="e72"><span class="env-name">注记5.26.</span> 可传递的竞赛图一定不含有向三角圈．</div>
+
+    <div class="env thm" id="e73"><span class="env-name">定理5.27.</span> 设 \(G\) 是竞赛图，则下面的叙述等价：
+      <ol>
+        <li>\(G\) 有唯一 Hamilton 路．</li>
+        <li>\(G\) 是可传递的．</li>
+        <li>\(G\) 中每个顶点的分数不同．</li>
+      </ol>
+    </div>
+
+    <div class="proof"><span class="env-name">证明.</span> 略．
+      <span class="qed">∎</span></div>
     <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
     <nav class="chap-nav">
       <a class="prev" href="gt-02.html">← 上一章：第二章 路径与回路</a>
@@ -347,7 +520,7 @@
 <footer class="site-footer">
   <div class="container">
     <p>
-      <span data-lang="zh">© 2026 73Dsi · 最后更新：2026 年 12 月</span>
+      <span data-lang="zh">© 2026 73Dsi · 本站最后更新：2027 年 1 月</span>
     </p>
   </div>
 </footer>
