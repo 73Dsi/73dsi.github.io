@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
-  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}]});"></script>
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
 </head>
 <body>
 <div class="top-bar">
@@ -57,7 +57,9 @@
   <p class="toc-title">目录</p>
   <ol><li><a href="#s1">1. 流与割集</a></li>
     <li><a href="#s2">2. 构造最大流</a></li>
-    <li><a href="#s3">3. 应用</a></li>
+    <li><a href="#s3">3. 应用</a>
+      <ol class="toc-sub"><li><a href="#s5">3.1 供货问题</a></li><li><a href="#s6">3.2 带双向边的有向图的最大流问题</a></li><li><a href="#s7">3.3 无公共边的路径数估计问题</a></li></ol>
+    </li>
     <li><a href="#s4">4. 匹配问题</a></li>
     </ol>
 </nav>
@@ -66,16 +68,163 @@
   <article class="note-entry" id="gt-06">
 
     <h3 id="s1">1. 流与割集</h3>
-    <p class="hint">待更新．</p>
+    <div class="env def" id="e1"><span class="env-name">定义1.1.</span> 设 \(G\) 是带权有向图，设每条有向边 \(uv\) 上的权重 \(C_{uv}\) 是一个正整数．把每条有向边 \(uv\) 看成水管（水从 \(u\) 流向 \(v\)），把权重 \(C_{uv}\) 看成该水管的容积（单位时间内能流过水的最大体积）．</p>
+<p>设 \(G\) 上有 \(2\) 个特殊的顶点 \(s\) 和 \(t\)．\(s\) 称为起点，以 \(s\) 为端点的有向边均是从 \(s\) 指向其他顶点．\(t\) 称为终点，以 \(t\) 为端点的有向边均是从其他顶点指向 \(t\)．</p>
+<figure><img class="dia-img" style="width:157px" src="dia/gt-06-f1.svg" alt="带权有向图：起点 s 到 a、b，b 到 a，a、b 到 t 的五条弧，权重 3、6、3、7、2"></figure>
+<p>把实际流过有向边 \(uv\) 的水流记为 \(f_{uv}\)．如果 \(uv\) 不是有向边，则定义 \(f_{uv}=0\)，并令 \(C_{uv}=0\)．称 \(F=\{f_{uv}\}\) 是一个 <em>\((s,t)\)-流</em>，如果下面条件都满足：</p>
+<ol><li>\(0\le f_{uv}\le C_{uv}\)，\(\forall u,v\in V\)．</li>
+<li>流入 \(u\) 的水流 \(=\) 从 \(u\) 流出的水流，即 \(\sum_{v\in V}f_{vu}=\sum_{v\in V}f_{uv}\)，\(\forall u\in V\setminus\{s,t\}\)．</li></ol></div>
+    <div class="env thm" id="e2"><span class="env-name">例1.2.</span> 下图前两个是 \((s,t)\)-流，后两个不是．深色数字为容积，蓝色数字为实际流量．
+<figure><img class="dia-img" style="width:680px" src="dia/gt-06-f2.svg" alt="四幅流量图 F1 至 F4：弧上深色为容积、蓝色为实际流量"></figure></div>
+    <div class="env def" id="e3"><span class="env-name">定义1.3.</span> 设 \(F=\{f_{uv}\}\) 是一个 \((s,t)\)-流．定义 \(F\) 的<em>总流量</em>为
+\[\begin{aligned}\operatorname{Val}(F)&=\underbrace{\sum_{v\in V}f_{sv}}_{\text{从起点 $s$ 流出}}-\underbrace{\sum_{v\in V}f_{vs}}_{\text{流向起点 $s$}}\\&=\underbrace{\sum_{v\in V}f_{vt}}_{\text{流向终点 $t$}}-\underbrace{\sum_{v\in V}f_{tv}}_{\text{从终点 $t$ 流出}}.\end{aligned}\]</div>
+    <div class="env rem" id="e4"><span class="env-name">注记1.4.</span> 我们通常假设 \(f_{vs}=0,f_{tv}=0\)，\(\forall v\in V\)，故 \(\operatorname{Val}(F)=\sum_{v\in V}f_{sv}=\sum_{v\in V}f_{vt}\)．</div>
+    <div class="env thm" id="e5"><span class="env-name">例1.5.</span> 下面三个 \((s,t)\)-流的总流量分别为 \(1\)、\(2\)、\(8\)，
+<figure><img class="dia-img" style="width:512px" src="dia/gt-06-f3.svg" alt="三幅流量图，下标分别为 Val(F)=1、2、8"></figure></div>
+    <div class="env def" id="e6"><span class="env-name">定义1.6.</span> 若 \((s,t)\)-流 \(F\) 的总流量是所有 \((s,t)\)-流中最大的，则称 \(F\) 为<em>最大流</em>．</div>
+    <div class="env def" id="e7"><span class="env-name">定义1.7.</span> <em>最大流问题</em>：给定带权有向图 \(G\) 以及起点 \(s\) 和终点 \(t\)．最大总流量是多少？如何找到总流量最大的 \((s,t)\)-流？</div>
+    <div class="env thm" id="e8"><span class="env-name">定理1.8.</span> 对任意的 \((s,t)\)-流 \(F\)，有 \[\operatorname{Val}(F)\le\min\Biggl\{\sum_{v\in V}C_{sv},\sum_{v\in V}C_{vt}\Biggr\}.\]</div>
+    <div class="proof"><span class="env-name">证明.</span> \(\operatorname{Val}(F)=\sum_{v\in V}f_{sv}\le\sum_{v\in V}C_{sv}\)，并且 \(\operatorname{Val}(F)=\sum_{v\in V}f_{vt}\le\sum_{v\in V}C_{vt}\)．<span class="qed">∎</span></div>
+    <div class="env thm" id="e9"><span class="env-name">例1.9.</span> 考虑下图，对任意 \((s,t)\)-流 \(F\) 都有 \(\operatorname{Val}(F)\le\min\{100+200,300+400\}=300\)．
+<figure><img class="dia-img" style="width:200px" src="dia/gt-06-f4.svg" alt="六顶点带权有向图：s 到 a、b 权 100、200，a、b 到 c、d 权 1、2，c、d 到 t 权 300、400，另有 a 到 d 权 3、b 到 c 权 4"></figure></div>
+    <div class="env rem" id="e10"><span class="env-name">注记1.10.</span> 显然这个估计不够好，因为它没有考虑到中间的有向边．</div>
+    <div class="env def" id="e11"><span class="env-name">定义1.11.</span> 设 \(G\) 是带权有向图，设起点为 \(s\)，终点为 \(t\)．一个 <em>\((s,t)\)-割</em>就是顶点集 \(V\) 的一个划分 \((S,T)\)，使得 \(S\cap T=\varnothing\)，\(S\cup T=V\)，\(s\in S\)，\(t\in T\)．\((s,t)\)-割的<em>容积</em>定义为
+\[\operatorname{cap}(S,T)=\sum_{u\in S,v\in T}C_{uv},\]
+即所有从 \(S\) 指向 \(T\) 的有向边权重之和．</div>
+    <div class="env thm" id="e12"><span class="env-name">例1.12.</span> 下图中，令 \(S=\{s,a\}\)，\(T=\{t,b\}\)，则 \(\operatorname{cap}(S,T)=C_{sb}+C_{at}=6+7=13\)．令 \(S=\{s\}\)，\(T=\{t,a,b\}\)，则 \(\operatorname{cap}(S,T)=C_{sb}+C_{sa}=6+3=9\)．
+<figure><img class="dia-img" style="width:365px" src="dia/gt-06-f5.svg" alt="两幅流量图，以虚线划出割：左割线分离 S={s,a} 与 T={t,b}，右割线只分离 s"></figure></div>
+    <div class="env thm" id="e13"><span class="env-name">定理1.13.</span> 对任意的 \((s,t)\)-流 \(F\)，\(\operatorname{Val}(F)\) 不超过任意一个 \((s,t)\)-割的容积．</div>
+    <div class="proof"><span class="env-name">证明.</span> 令 \((S,T)\) 是任意一个 \((s,t)\)-割．注意到
+\[\sum_{v\in V}f_{uv}-\sum_{v\in V}f_{vu}=0,\quad \forall u\in S\setminus\{s\}.\]
+由定义，
+\[\begin{aligned}\operatorname{Val}(F)&=\sum_{v\in V}f_{sv}-\sum_{v\in V}f_{vs}=\sum_{u\in S}\left(\sum_{v\in V}f_{uv}-\sum_{v\in V}f_{vu}\right)\\&=\sum_{u\in S}\sum_{v\in S}f_{uv}+\sum_{u\in S}\sum_{v\in T}f_{uv}\\&\quad-\sum_{u\in S}\sum_{v\in S}f_{vu}-\sum_{u\in S}\sum_{v\in T}f_{vu}\\&=\underbrace{\sum_{u,v\in S}(f_{uv}-f_{vu})}_{=0}+\sum_{u\in S,v\in T}(f_{uv}-f_{vu})\\&=\sum_{u\in S,v\in T}(f_{uv}-f_{vu})\le\sum_{u\in S,v\in T}C_{uv}=\operatorname{cap}(S,T).\end{aligned}\]<span class="qed">∎</span></div>
+    <div class="env rem" id="e14"><span class="env-name">注记1.14.</span> 上一个定理是本定理的特例．</div>
+    <div class="env def" id="e15"><span class="env-name">定义1.15.</span> 若 \((S,T)\) 是所有 \((s,t)\)-割中容积最小的，则称 \((S,T)\) 是<em>最小割</em>．</div>
+    <div class="env thm" id="e16"><span class="env-name">推论1.16.</span> 对任意 \((s,t)\)-流 \(F\) 和任意 \((s,t)\)-割 \((S,T)\)，有 \[\operatorname{Val}(F)=\sum_{u\in S,v\in T}f_{uv}-\sum_{u\in S,v\in T}f_{vu},\]
+即从 \(S\) 流向 \(T\) 的流量减去从 \(T\) 流向 \(S\) 的流量．</div>
+    <div class="env thm" id="e17"><span class="env-name">推论1.17.</span> 若存在 \((s,t)\)-流 \(F\) 和 \((s,t)\)-割 \((S,T)\) 使得 \(\operatorname{Val}(F)=\operatorname{cap}(S,T)\)，则 \(F\) 是最大流，\((S,T)\) 是最小割．</div>
+    <div class="proof"><span class="env-name">证明.</span> 任取一个 \((s,t)\)-流 \(F_1\)，则 \(\operatorname{Val}(F_1)\le\operatorname{cap}(S,T)=\operatorname{Val}(F)\)．由于 \(F_1\) 的任意性，\(F\) 是最大流．同理任取一个 \((s,t)\)-割 \((S_1,T_1)\)，则 \(\operatorname{cap}(S_1,T_1)\ge\operatorname{Val}(F)=\operatorname{cap}(S,T)\)．由 \((S_1,T_1)\) 的任意性知 \((S,T)\) 是最小割．<span class="qed">∎</span></div>
+    <div class="env thm" id="e18"><span class="env-name">定理1.18（最大流最小割定理）.</span> 设 \(G\) 是带权有向图，设起点为 \(s\)，终点为 \(t\)，则最大流的总流量等于最小割的容积．</div>
 
     <h3 id="s2">2. 构造最大流</h3>
-    <p class="hint">待更新．</p>
+    <div class="env def" id="e19"><span class="env-name">定义2.1.</span> 设 \(G\) 是带权有向图．<em>链</em>是 \(G\) 中顶点和边交替组成的序列，且没有重复边，忽略边的方向．链中沿走向和有向边方向一致的边称为<em>前向边</em>，沿走向和有向边方向相反的边称为<em>后向边</em>．</div>
+    <div class="env thm" id="e20"><span class="env-name">例2.2.</span> 在左图中，链 \(sabt\) 的前向边为 \(sa,bt\)，后向边为 \(ba\)．在右图中，链 \(adbc\) 的前向边为 \(ad,bc\)，后向边为 \(bd\)．
+<figure><img class="dia-img" style="width:409px" src="dia/gt-06-f6.svg" alt="左：s-a-b-t 五边有向图带链 sabt；右：六顶点网络带链 adbc"></figure></div>
+    <div class="env def" id="e21"><span class="env-name">定义2.3.</span> 设 \(G\) 是带权有向图，设 \(F=\{f_{uv}\}\) 是一个 \((s,t)\)-流．链 \(C\) 称为 <em>\(F\)-增广链</em>，若下面条件都满足：对 \(C\) 中每条前向边 \(uv\)，有 \(f_{uv}\lt C_{uv}\)．对 \(C\) 中每条后向边 \(uv\)，有 \(f_{uv}\gt 0\)．</div>
+    <div class="env thm" id="e22"><span class="env-name">例2.4.</span> 在左图中，链 \(sabt\) 不是 \(F\)-增广链，因为 \(f_{sa}=C_{sa}\)．在右图中，链 \(sabt\) 是 \(F\)-增广链．
+<figure><img class="dia-img" style="width:334px" src="dia/gt-06-f7.svg" alt="两幅流量图：左图 f_sa 饱和不可增广，右图可沿 sabt 增广"></figure></div>
+    <div class="env thm" id="e23"><span class="env-name">定理2.5.</span> 如果一个 \((s,t)\)-流 \(F\) 存在从 \(s\) 到 \(t\) 的 \(F\)-增广链，则 \(F\) 不是最大流．</div>
+    <div class="env thm" id="e24"><span class="env-name">例2.6.</span> 链 \(sabt\) 是 \(F\)-增广链．给这条链上的前向边 \(uv\) 的 \(f_{uv}\) 加 \(1\)，后向边 \(uv\) 的 \(f_{uv}\) 减 \(1\)．
+<figure><img class="dia-img" style="width:365px" src="dia/gt-06-f8.svg" alt="增广前后两幅流量图：链 sabt 上前向边流量加 1、后向边减 1"></figure>
+做完上述操作后，得到一个新的 \((s,t)\)-流 \(F_1\)，\(\operatorname{Val}(F_1)=\operatorname{Val}(F)+1=3\)．</div>
+    <div class="env def" id="e25"><span class="env-name">定义2.7.</span> \(F\)-增广链 \(C\) 的<em>松弛数</em>
+\[\min\{\min_{uv\text{ 是前向边}}(C_{uv}-f_{uv}),\ \min_{uv\text{ 是后向边}}f_{uv}\}.\]</div>
+    <div class="env thm" id="e26"><span class="env-name">例2.8.</span> 链 \(sbcadt\) 是 \(F\)-增广链．松弛数 \(=\min\{11-2,8-1,10,4-0,14-1\}=4\)．
+<figure><img class="dia-img" style="width:465px" src="dia/gt-06-f9.svg" alt="增广前后两幅网络流量图：对角边标注容量与流量"></figure>
+给前向边的流量加 \(4\)，后向边的流量减 \(4\)，得到一个新 \((s,t)\)-流 \(F_1\)，满足 \(\operatorname{Val}(F_1)=\operatorname{Val}(F)+4=16\)．</div>
+    <div class="proof"><span class="env-name">最大流最小割定理的证明.</span> 先可以构造一个 \((s,t)\)-流 \(F\)，其不含从 \(s\) 到 \(t\) 的 \(F\)-增广链．下面构造一个 \((S,T)\)-割使得
+\[\operatorname{Val}(F)=\operatorname{cap}(S,T).\tag{$\ast$}\]
+令 \(S\) 是所有能被从起点 \(s\) 出发的 \(F\)-增广链到达的点（包括 \(s\)），\(T\) 是其余顶点．显然终点 \(t\in T\)．任取 \(u\in S,v\in T\)．易知 \(f_{uv}=C_{uv}\)，\(f_{vu}=0\)（否则 \(v\) 也能被 \(F\)-增广链到达）．注意到
+\[\operatorname{Val}(F)=\sum_{u\in S,v\in T}(f_{uv}-f_{vu})=\sum_{u\in S,v\in T}(C_{uv}-0)=\operatorname{cap}(S,T).\]
+由推论1.17 可知 \(F\) 是最大流，\((S,T)\) 是最小割．<span class="qed">∎</span></div>
+    <div class="env def" id="e27"><span class="env-name">算法2.9（构造最大流）.</span>
+<ol><li>任意构造一个整数 \((s,t)\)-流 \(F\)，例如零流．</li>
+<li>找到图中从 \(s\) 到 \(t\) 的 \(F\)-增广链．
+<ol><li>计算该增广链的松弛数，记为 \(M\)．</li>
+<li>更新 \(F\)：给该 \(F\)-增广链上的前向边 \(uv\) 的 \(f_{uv}\) 加 \(M\)，给后向边 \(uv\) 的 \(f_{uv}\) 减 \(M\)．
+<p>得到一个总流量更大的新的 \((s,t)\)-流 \(F\)．</p></li></ol></li>
+<li>重复上一步，直到没有 \(F\)-增广链．此时的 \((s,t)\)-流 \(F\) 为最大流．</li></ol></div>
+    <div class="env thm" id="e28"><span class="env-name">例2.10.</span> 构造图 \(G\) 从 \(s\) 到 \(t\) 的最大流．先任意构造一个 \((s,t)\)-流 \(F\)．
+<figure><img class="dia-img" style="width:465px" src="dia/gt-06-f10.svg" alt="初始流量图与一次增广后的流量图：六顶点网络"></figure>
+<p>找到图中从 \(s\) 到 \(t\) 的 \(F\)-增广链 \(sbct\)．松弛数 \(\min\{11-2,8-0,11-10\}=1\)．</p>
+<p>更新 \(F\)，再找到 \(F\)-增广链 \(sbcadt\)．松弛数 \(\min\{11-3,8-1,10,4-0,14-2\}=4\)．</p>
+<p>更新 \(F\)，此时没有从 \(s\) 到 \(t\) 的 \(F\)-增广链，故 \(F\) 为最大流，\(\operatorname{Val}(F)=17\)．</p>
+<figure><img class="dia-img" style="width:465px" src="dia/gt-06-f11.svg" alt="两次增广后的流量图与最小割虚线：六顶点网络"></figure>
+<p>检查：取 \(S=\{s,a,b,c\}\)，\(T=\{d,t\}\)．\(\operatorname{cap}(S,T)=C_{ad}+C_{bd}+C_{ct}=4+2+11=17\)．由推论1.17，最大总流量确实为 \(17\)．</p></div>
 
-    <h3 id="s3">3. 应用</h3>
-    <p class="hint">待更新．</p>
+<h3 id="s3">3. 应用</h3>
+    <h4 id="s5">3.1 供货问题</h4>
+    <div class="env thm" id="e29"><span class="env-name">例3.1.</span> 一公司有 \(A,B,C\) 三个仓库，各有 \(5,5,9\) 吨货物．现需往 \(D,E,F\) 三个门店运货，各需 \(7,6,6\) 吨货物．城市道路每天的限流情况如下．问：如何制订路线能尽可能满足需求？
+<figure><img class="dia-img" style="width:551px" src="dia/gt-06-f12.svg" alt="左：仓库到门店的限流网络；右：加起点 s 终点 t 并给出初始流的网络"></figure>
+<p>构造带权有向图，起点 \(s\) 和终点 \(t\)．构造从 \(s\) 到 \(t\) 的最大流．先任意构造一个 \((s,t)\)-流 \(F\)．</p>
+<figure><img class="dia-img" style="width:358px" src="dia/gt-06-f13.svg" alt="加 s、t 后的供货网络初始流量图"></figure>
+<p>初始总流量 \(5+5+3=13\)．找从 \(s\) 到 \(t\) 的 \(F\)-增广链 \(sCIJHFt\)．松弛数 \(=\min\{9-3,6-3,5-3,1-0,4-0,6-3\}=1\)．更新 \(F\)：</p>
+<figure><img class="dia-img" style="width:358px" src="dia/gt-06-f14.svg" alt="沿 sCIJHFt 增广 1 后的流量图"></figure>
+<p>总流量 \(14\)．找从 \(s\) 到 \(t\) 的 \(F\)-增广链 \(sCIBGDt\)．松弛数 \(=\min\{9-4,6-4,3-0,1-0,6-5,7-5\}=1\)．更新 \(F\)：</p>
+<figure><img class="dia-img" style="width:358px" src="dia/gt-06-f15.svg" alt="沿 sCIBGDt 增广 1 后的流量图"></figure>
+<p>此时没有从 \(s\) 到 \(t\) 的 \(F\)-增广链，故 \(F\) 为最大流，\(\operatorname{Val}(F)=15\)．故无法满足运货需求．</p></div>
+    <h4 id="s6">3.2 带双向边的有向图的最大流问题</h4>
+    <div class="env thm" id="e30"><span class="env-name">例3.2.</span> 如下图，蓝色的为双向边．
+<figure><img class="dia-img" style="width:453px" src="dia/gt-06-f16.svg" alt="左：含 rust 粗双向边的网络；右：双向边拆为两条 jade 弧的网络"></figure>
+<p>每条双向边 \(uv\) 用权为 \(C_{uv}\) 的有向边 \(u\to v\) 和 \(v\to u\) 替代．构造从 \(s\) 到 \(t\) 的最大流．</p>
+<figure><img class="dia-img" style="width:200px" src="dia/gt-06-f17.svg" alt="双向边替代后的流量图：弧上容量与青字流量"></figure>
+<p>\(S=\{s\},T=V\setminus\{s\}\)，\(\operatorname{Val}(F)=\operatorname{cap}(S,T)=4\)，故 \(F\) 是最大流．</p></div>
+    <h4 id="s7">3.3 无公共边的路径数估计问题</h4>
+    <div class="env rem" id="e31"><span class="env-name">注记3.3.</span> 问题：无向图中从起点 \(s\) 到终点 \(t\) 的无公共边的最多路径数为多少？</div>
+    <div class="env thm" id="e32"><span class="env-name">例3.4.</span> 考虑下图中 \(s\) 与 \(t\) 之间的路径．
+<figure><img class="dia-img" style="width:157px" src="dia/gt-06-f18.svg" alt="s、t 与中间三顶点的六边图"></figure>
+<ul><li>路径 1：\(s\to a\to t\)，路径 2：\(s\to a\to b\to t\)，有公共边 \(sa\)．</li>
+<li>路径 1：\(s\to c\to t\)，路径 2：\(s\to a\to b\to t\)，无公共边．此时无其他从 \(s\) 到 \(t\) 的无公共边的路径．</li>
+<li>路径 1：\(s\to a\to t\)，路径 2：\(s\to b\to t\)，路径 3：\(s\to c\to t\)．</li></ul>
+<p>从 \(s\) 到 \(t\) 无公共边的最多路径数为 \(3\)．</p></div>
+    <div class="env thm" id="e33"><span class="env-name">定理3.5（Menger）.</span> 从顶点 \(s\) 到顶点 \(t\) 的无公共边的最多路径数 \(=\) 使得 \(s,t\) 不再有路相连的最少删边数．</div>
+    <div class="proof"><span class="env-name">证明.</span> 把 \(G\) 中每条边 \(uv\) 用权为 \(1\) 的有向边 \(u\to v\) 和 \(v\to u\) 替代．最大流的总流量 \(=\) 无公共边的最多路径数．取整数最大流，在每对反向边上抵消相同的流量，再去掉有向圈，剩下的单位流就是无公共边的路径．由最大流最小割定理即得结论．<span class="qed">∎</span></div>
+    <div class="env thm" id="e34"><span class="env-name">例3.6.</span> 在下图中，删去 \(ab\) 和 \(cf\)，\(s,t\) 不再连通．因此从 \(s\) 到 \(t\) 无公共边的最多路径数为 \(2\)（\(s\to a\to b\to t\) 和 \(s\to c\to f\to b\to g\to t\)）．
+<figure><img class="dia-img" style="width:428px" src="dia/gt-06-f19.svg" alt="左：Menger 图加粗标出待删边 ab、cf；右：删去后 s 到 t 的连通情况"></figure></div>
 
-    <h3 id="s4">4. 匹配问题</h3>
-    <p class="hint">待更新．</p>
+<h3 id="s4">4. 匹配问题</h3>
+    <div class="env rem" id="e35"><span class="env-name">注记4.1.</span> 问题背景：若有 \(n\) 人从事 \(n\) 件工作，每人恰好能做 \(k\) 件事（\(k\ge1\)），每件工作恰好有 \(k\) 人能做．问：是否可以安排每人做一件他能做的工作，且每件工作恰有一人去完成？
+<p>例如 \(n=4,k=2\)．可以安排：甲做工作二，乙做工作一，丙做工作三，丁做工作四．</p>
+<figure><img class="dia-img" style="width:189px" src="dia/gt-06-f20.svg" alt="甲乙丙丁与工作一至四的二部图，青边为一种可行安排"></figure></div>
+    <div class="env def" id="e36"><span class="env-name">定义4.2.</span> \(G=(V,E)\)，\(M\subseteq E\)．\(M\) 是一个<em>匹配</em>：\(M\) 中任意两边不相邻．
+<p>\(M\) 是一个<em>完美匹配</em>：\(M\) 是匹配，且 \(G\) 的每个顶点都在 \(M\) 的一条边中．</p>
+<p>\(M\) 是<em>最大匹配</em>：\(M\) 是匹配，且不存在匹配 \(M'\) 使得 \(|M'|\gt|M|\)．</p></div>
+    <div class="env thm" id="e37"><span class="env-name">推论4.3.</span> 若存在完美匹配，则最大匹配的边数 等于 完美匹配的边数，等于 \(|V|/2\)．</div>
+    <div class="env thm" id="e38"><span class="env-name">例4.4.</span> 左图中，匹配 \(M_1=\{v_1v_6,v_2v_4\}\)．完美匹配 \(M_2=\{v_1v_6,v_4v_5,v_2v_3\}\)，\(M_3=\{v_1v_4,v_5v_6,v_2v_3\}\)．右图中匹配 \(M_1=\{v_1v_2\}\)．无完美匹配，\(M_1\) 是最大匹配．
+<figure><img class="dia-img" style="width:250px" src="dia/gt-06-f21.svg" alt="左：六顶点图加青边匹配 M1；右：三顶点图加青边 M1"></figure></div>
+    <div class="env def" id="e39"><span class="env-name">定义4.5.</span> \(G=(V,E)\)，\(M\subseteq E\)，\(S\subseteq V\)．\(M\) 是 \(S\) 的<em>边覆盖</em>：\(S\) 中的每个顶点都在 \(M\) 的一条边中．</div>
+    <div class="env def" id="e40"><span class="env-name">定义4.6.</span> 图 \(G=(V,E)\) 的顶点集 \(V\) 可以划分成 \(V=X\cup Y\) 且 \(X\cap Y=\varnothing\)，使得 \(E\) 中每条边都有 \(1\) 个端点在 \(X\) 中，另一个端点在 \(Y\) 中，就称 \(G\) 为<em>二部图</em>，此时记 \(V=X\triangle Y\)．</div>
+    <div class="env def" id="e41"><span class="env-name">定义4.7.</span> <em>\(k\)-正则二部图</em>：\(X\) 中每个点和 \(k\) 个 \(Y\) 中的点相连，且 \(Y\) 中每个点和 \(k\) 个 \(X\) 中的点相连．</div>
+    <div class="env thm" id="e42"><span class="env-name">定理4.8（Hall）.</span> 二部图 \(G=(X\triangle Y,E)\) 具有覆盖 \(X\) 的匹配，当且仅当
+\[\lvert N(S)\rvert\ge\lvert S\rvert,\qquad \forall S\subseteq X,\]
+其中 \(N(S)=\{u:uv\in E,v\in S\}\) 称为顶点集 \(S\) 的<em>邻集</em>．这个条件称为<em>Hall 条件</em>．</div>
+    <div class="env thm" id="e43"><span class="env-name">例4.9.</span> 左图有覆盖 \(X\) 的匹配．右图考虑 \(S=\{x_1,x_2,x_3\}\)，则 \(N(S)=\{y_1,y_2\}\)，从而 \(\lvert N(S)\rvert\lt\lvert S\rvert\)，无覆盖 \(X\) 的匹配．
+<figure><img class="dia-img" style="width:280px" src="dia/gt-06-f22.svg" alt="左：四对 x-y 带青边匹配；右：x4 连多个 y 无覆盖 X 的匹配"></figure></div>
+    <div class="env thm" id="e44"><span class="env-name">推论4.10.</span> 若 \(G=(X\triangle Y,E)\) 为 \(k\)-正则二部图（\(k\ge1\)），则 \(G\) 有完美匹配．</div>
+    <div class="proof"><span class="env-name">证明.</span> \(G\) 的总边数 \(=k\lvert X\rvert=k\lvert Y\rvert\)，故 \(\lvert X\rvert=\lvert Y\rvert\)．任取 \(S\subseteq X\)，下面证明 Hall 条件成立，即 \(\lvert S\rvert\le\lvert N(S)\rvert\)．记 \(E_1\) 为所有以 \(S\) 中一点为端点的边，\(E_2\) 为所有以 \(N(S)\) 中一点为端点的边．
+<figure><img class="dia-img" style="width:197px" src="dia/gt-06-f23.svg" alt="两个椭圆 S 与 N(S) 之间的青色平行边示意"></figure>
+由于 \(E_1\) 中每条边均在 \(E_2\) 中，故 \(E_1\subseteq E_2\)，且 \(\lvert E_1\rvert\le\lvert E_2\rvert\)．由 \(k\)-正则可知 \(\lvert E_1\rvert=k\lvert S\rvert\)，且 \(\lvert E_2\rvert=k\lvert N(S)\rvert\)．故 \(k\lvert S\rvert=\lvert E_1\rvert\le\lvert E_2\rvert=k\lvert N(S)\rvert\)．由 Hall 定理，存在覆盖 \(X\) 的匹配 \(M\)．由于 \(\lvert X\rvert=\lvert Y\rvert\)，故该匹配是完美匹配．<span class="qed">∎</span></div>
+    <div class="env thm" id="e45"><span class="env-name">推论4.11.</span> 若有 \(n\) 人从事 \(n\) 件工作，每人恰好能做 \(k\) 件事（\(k\ge1\)），每件工作恰好有 \(k\) 人能做，则一定可以安排每人做一件他能做的工作，且每件工作恰有一人去完成．</div>
+    <div class="proof"><span class="env-name">证明.</span> 构造 \(k\)-正则二部图，由上面的推论知存在完美匹配，故结论成立．<span class="qed">∎</span></div>
+    <div class="proof"><span class="env-name">Hall 定理的证明.</span> (⟹) 设 \(G\) 具有覆盖 \(X\) 的匹配 \(M\)．任取 \(S\subseteq X\)．因为 \(M\) 覆盖 \(X\)，所以 \(M\) 也覆盖 \(S\)．故 \(S\) 中每一点都在 \(M\) 的一条边中．这些边的另一个端点互不相同，且在 \(S\) 的邻集 \(N(S)\) 中，故 \(\lvert N(S)\rvert\ge\lvert S\rvert\)．
+<p>(⟸) 设 \(\forall S\subseteq X,\lvert S\rvert\le\lvert N(S)\rvert\)．反证法，设没有覆盖 \(X\) 的匹配．构造有向带权图：\(C_{sx}=1\)，\(\forall x\in X\)．\(C_{yt}=1\)，\(\forall y\in Y\)．\(C_{uv}=a\gt\lvert X\rvert\)，\(\forall uv\in E\)，取整数 \(a\)．</p>
+<figure><img class="dia-img" style="width:296px" src="dia/gt-06-f24.svg" alt="s 到 X 再到 Y 最后到 t 的有向带权网络，X 到 Y 的边权为 a"></figure>
+<p>每个匹配 \(M\) 对应一个 \((s,t)\)-流 \(F\)，且 \(\operatorname{Val}(F)=\lvert M\rvert\)．反过来，每个整数流中流量为 \(1\) 的 \(X\) 到 \(Y\) 的边构成匹配．由于没有覆盖 \(X\) 的匹配，故整数最大流的总流量小于 \(\lvert X\rvert\)．由最大流最小割定理知，最小割 \((S,T)\) 的容积 \(\lt\lvert X\rvert\)．</p>
+<p>由于 \(C_{uv}=a\gt\lvert X\rvert\)，\(\forall uv\in E\)，故 \(G\) 中的边不能从 \(S\) 指向 \(T\)．令 \(Z=X\cap S\)，则 \(N(Z)\subseteq S\)．</p>
+\[\lvert X\rvert>\operatorname{cap}(S,T)=\sum_{u\in S,v\in T}C_{uv}\ge\sum_{u\in N(Z)}C_{ut}+\sum_{v\in X\setminus Z}C_{sv}\]
+\[=\lvert N(Z)\rvert+\lvert X\setminus Z\rvert\overset{\text{Hall 条件}}{\ge}\lvert Z\rvert+\lvert X\setminus Z\rvert=\lvert X\rvert,\]
+矛盾．<span class="qed">∎</span></div>
+    <div class="env def" id="e46"><span class="env-name">定义4.12.</span> 设 \(G=(V,E)\)，\(K\subseteq V\)．\(K\) 是 \(G\) 的<em>点覆盖</em>：\(G\) 的每条边中都有顶点在 \(K\) 中．
+<p>\(K\) 是 \(G\) 的<em>最小点覆盖</em>：\(K\) 是点覆盖，且不存在点覆盖 \(K'\) 使得 \(\lvert K'\rvert\lt\lvert K\rvert\)．</p></div>
+    <div class="env thm" id="e47"><span class="env-name">例4.13.</span> 在下图中，点覆盖为 \(\{x_1,x_2,x_3\}\)，最小点覆盖为 \(\{y_1,y_2\}\)，最大匹配为 \(\{x_3y_1,x_2y_2\}\)．
+<figure><img class="dia-img" style="width:122px" src="dia/gt-06-f25.svg" alt="左三右二顶点图，青边标出匹配与点覆盖边"></figure></div>
+    <div class="env thm" id="e48"><span class="env-name">定理4.14（Kőnig, 1931）.</span> 若 \(G=(X\triangle Y,E)\) 是二部图，则 \(G\) 的最大匹配的边数 \(=G\) 的最小点覆盖的点数．</div>
+    <div class="env thm" id="e49"><span class="env-name">引理4.15.</span> 图 \(G\) 的任一匹配 \(M\) 和任一点覆盖 \(K\) 满足 \(\lvert M\rvert\le\lvert K\rvert\)．</div>
+    <div class="proof"><span class="env-name">证明.</span> \(K\) 覆盖 \(M\)，而 \(M\) 至少需要 \(\lvert M\rvert\) 个点才够覆盖，故 \(\lvert M\rvert\le\lvert K\rvert\)．<span class="qed">∎</span></div>
+    <div class="env thm" id="e50"><span class="env-name">引理4.16.</span> 若 \(G\) 中存在匹配 \(M\) 和点覆盖 \(K\) 使得 \(\lvert M\rvert=\lvert K\rvert\)，则 \(M\) 是 \(G\) 的最大匹配，\(K\) 是最小点覆盖．</div>
+    <div class="proof"><span class="env-name">证明.</span> 设 \(M^*\) 是最大匹配，\(K^*\) 是最小点覆盖．则 \(\lvert M\rvert\le\lvert M^*\rvert\le\lvert K^*\rvert\le\lvert K\rvert\)．由 \(\lvert M\rvert=\lvert K\rvert\) 知 \(\lvert M\rvert=\lvert M^*\rvert=\lvert K^*\rvert=\lvert K\rvert\)．<span class="qed">∎</span></div>
+    <div class="env thm" id="e51"><span class="env-name">引理4.17.</span> 设 \(M\) 是 \(G\) 的匹配．若存在起点、终点未被 \(M\) 覆盖的 \(M\)-交替路（两端边均不在 \(M\) 中），则 \(M\) 不是最大匹配．</div>
+    <div class="proof"><span class="env-name">证明.</span> 设该路为 \(u\to v_1\to v_2\to v_3\to v_4\to\cdots\to v_{2l-1}\to v_{2l}\to v\)．令
+\[M'=(M\setminus\{v_1v_2,v_3v_4,\ldots,v_{2l-1}v_{2l}\})\cup\{uv_1,v_2v_3,\ldots,v_{2l}v\}.\]
+<figure><img class="dia-img" style="width:205px" src="dia/gt-06-f26.svg" alt="左：M-交替路青边标出；右：交换后青边改为 M 的边"></figure>
+<p>则 \(M'\) 也是匹配，且 \(\lvert M'\rvert=\lvert M\rvert+1\)，故 \(M\) 不是最大匹配．<span class="qed">∎</span></p></div>
+    <div class="proof"><span class="env-name">Kőnig 定理的证明.</span> 设 \(M=\{x_1y_1,\ldots,x_ly_l\}\) 是最大匹配．令 \(Z=X\setminus\{x_1,\ldots,x_l\}\)，\(W=Y\setminus\{y_1,\ldots,y_l\}\)．将 \(\{x_1,\ldots,x_l\}\) 划分为 \(S_1\cup S_2\)，其中 \(S_1\) 表示能被从 \(Z\) 中的点为起点的 \(M\)-交替路到达的点．定义 \(T_i=\{y_j:x_jy_j\in M,\ x_j\in S_i\}\)（\(i=1,2\)）．
+<figure><img class="dia-img" style="width:200px" src="dia/gt-06-f27.svg" alt="六个圆角框 S2 T2 S1 T1 Z W 之间的青边与黑边示意"></figure>
+<p>下面证明 \(S_2\cup T_1\) 是最小点覆盖．先证 \(S_2\cup T_1\) 是点覆盖．只需证 \(S_1\cup Z\) 和 \(T_2\cup W\) 之间没有边．</p>
+<ul><li>若 \(u,y_j\) 相连，其中 \(u\in S_1\cup Z\)，\(y_j\in T_2\)，则 \(x_j\in S_2\) 也可以被 \(M\)-交替路到达，与 \(S_2\) 的定义矛盾．故 \(S_1\cup Z\) 和 \(T_2\) 之间无边．</li>
+<li>若 \(u,v\) 相连，其中 \(u\in S_1\cup Z\)，\(v\in W\)，则此时存在一条以 \(Z\) 中某点为起点，以 \(W\) 中某点为终点的 \(M\)-交替路．由引理，\(M\) 不是最大匹配，与假设矛盾．故 \(S_1\cup Z\) 和 \(W\) 之间无边．</li></ul>
+<p>综上 \(N(S_1\cup Z)\subseteq T_1\)，\(N(T_2\cup W)\subseteq S_2\)．故 \(S_2\cup T_1\) 是点覆盖．</p>
+<p>再证 \(S_2\cup T_1\) 是最小点覆盖．易知 \(\lvert S_2\cup T_1\rvert=\lvert M\rvert\)．故由之前的引理得证．<span class="qed">∎</span></p></div>
 
 <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
     <nav class="chap-nav">

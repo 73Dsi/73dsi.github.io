@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 120" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<g stroke="#000" stroke-width="0.73">
+<line x1="34" y1="24" x2="113" y2="24"/>
+<line x1="34" y1="48" x2="113" y2="96"/>
+<line x1="34" y1="72" x2="113" y2="48"/>
+<line x1="34" y1="96" x2="113" y2="72"/>
+</g>
+<g stroke="#1A817C" stroke-width="1.55">
+<line x1="34" y1="24" x2="113" y2="48"/>
+<line x1="34" y1="48" x2="113" y2="24"/>
+<line x1="34" y1="72" x2="113" y2="72"/>
+<line x1="34" y1="96" x2="113" y2="96"/>
+</g>
+<g fill="#000">
+<circle cx="34" cy="24" r="2.2"/><circle cx="34" cy="48" r="2.2"/><circle cx="34" cy="72" r="2.2"/><circle cx="34" cy="96" r="2.2"/>
+<circle cx="113" cy="24" r="2.2"/><circle cx="113" cy="48" r="2.2"/><circle cx="113" cy="72" r="2.2"/><circle cx="113" cy="96" r="2.2"/>
+</g>
+<g fill="#000" font-size="9.5">
+<text x="28" y="27.5" text-anchor="end">甲</text>
+<text x="28" y="51.5" text-anchor="end">乙</text>
+<text x="28" y="75.5" text-anchor="end">丙</text>
+<text x="28" y="99.5" text-anchor="end">丁</text>
+<text x="119" y="27.5">工作1</text>
+<text x="119" y="51.5">工作2</text>
+<text x="119" y="75.5">工作3</text>
+<text x="119" y="99.5">工作4</text>
+</g>
+</svg>
