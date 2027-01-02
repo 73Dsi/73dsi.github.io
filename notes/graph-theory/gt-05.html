@@ -253,7 +253,101 @@
     </table></div>
 
     <h3 id="s3">3. 面着色及其应用</h3>
-    <p class="hint">待更新．</p>
+    <div class="env def" id="e45"><span class="env-name">定义3.1.</span> 平面图 \(G=(V,E,F)\)．<em>面着色</em>：对每个面指定一种颜色．<br>
+    <em>真着色</em>：相邻的面有不同颜色的面着色．<br>
+    <em>色数</em>：对平面图真着色所需的最少颜色数．</div>
+
+    <div class="env thm" id="e46"><span class="env-name">例3.2.</span> 下图的颜色集： \(\{A,B,C,D\}\)．
+      <figure><img class="dia-img" style="width:146px" src="dia/gt-05-f16.svg" alt="平面图的五种面分别染 golden、jade、rust 等色，面标字母 A、B、C、D"></figure>
+    </div>
+
+    <div class="env thm" id="e47"><span class="env-name">定理3.3（四色定理）.</span> 任意平面图 \(G\) 是 \(4\)-面可着色的．</div>
+    <table style="border-collapse:collapse;margin:0.8em auto;text-align:left">
+      <tr><td style="padding:2px 10px;border:1px solid currentColor">1852, Francis Guthrie</td><td style="padding:2px 10px;border:1px solid currentColor">提出四色猜想</td></tr>
+      <tr><td style="padding:2px 10px;border:1px solid currentColor">1879, Kempe</td><td style="padding:2px 10px;border:1px solid currentColor">“证明”四色猜想</td></tr>
+      <tr><td style="padding:2px 10px;border:1px solid currentColor">1890, Heawood</td><td style="padding:2px 10px;border:1px solid currentColor">Kempe 的证明是错的；证明了五色定理</td></tr>
+      <tr><td style="padding:2px 10px;border:1px solid currentColor">1976, Appel–Haken</td><td style="padding:2px 10px;border:1px solid currentColor">计算机辅助证明四色猜想</td></tr>
+      <tr><td style="padding:2px 10px;border:1px solid currentColor">1989, Appel–Haken</td><td style="padding:2px 10px;border:1px solid currentColor">修正漏洞；找出四着色的算法复杂度为 \(O(n^4)\)</td></tr>
+      <tr><td style="padding:2px 10px;border:1px solid currentColor">1997, Robertson–Sanders–Seymour–Thomas</td><td style="padding:2px 10px;border:1px solid currentColor">找出四着色的算法复杂度改进为 \(O(n^2)\)</td></tr>
+      <tr><td style="padding:2px 10px;border:1px solid currentColor">2026.10.29, AI 辅助预印本</td><td style="padding:2px 10px;border:1px solid currentColor">找出四着色的算法复杂度改进为 \(O(n)\)</td></tr>
+    </table>
+
+    <div class="env def" id="e48"><span class="env-name">定义3.4.</span> 设 \(G=(V,E,F)\) 是平面图．称 \(G^*=(V^*,E^*,F^*)\) 是 \(G\) 的<em>对偶图</em>，其中 \(V^*=F\)，面 \(f_1,f_2\) 每条公共边对应 \(G^*\) 中的一条边．</div>
+
+    <div class="env thm" id="e49"><span class="env-name">例3.5.</span> 在 \(G\) 上画出对偶图 \(G^*\)．
+      <figure><img class="dia-img" style="width:563px" src="dia/gt-05-f17.svg" alt="三幅图：原图带面标号 f1 至 f5；叠加 rust 对偶边；单独的对偶图"></figure>
+    </div>
+
+    <div class="env thm" id="e50"><span class="env-name">例3.6.</span> 若与 \(e\) 相邻的两个面是同一个面，则对该面所对应的顶点画一个环．
+      <figure><img class="dia-img" style="width:178px" src="dia/gt-05-f18.svg" alt="五顶点平面图与 rust 对偶边，含外圈大曲线"></figure>
+    </div>
+
+    <div class="env rem" id="e51"><span class="env-name">注记3.7.</span> 连通平面图 \(G\) 的对偶图也是平面图．</div>
+
+    <div class="env rem" id="e52"><span class="env-name">注记3.8.</span> 连通平面图 \(G\) 和对偶图的对偶图 \((G^*)^*\) 同构．
+      <figure><img class="dia-img" style="width:458px" src="dia/gt-05-f19.svg" alt="两幅图：rust 对偶图；原图叠加对偶图"></figure>
+    </div>
+
+    <div class="env rem" id="e53"><span class="env-name">注记3.9.</span> 一个平面图可以有不同的平面嵌入．故 \(G_1,G_2\) 同构不能推出 \(G_1^*,G_2^*\) 同构．如下图中 \(G_1\) 和 \(G_2\) 同构．但由于最大度 \(\Delta(G_1^*)=5\)，\(\Delta(G_2^*)=4\)，故 \(G_1^*\) 和 \(G_2^*\) 不同构．
+      <figure><img class="dia-img" style="width:452px" src="dia/gt-05-f20.svg" alt="四宫格：两种平面嵌入 G1、G2 及其 rust 对偶图 G1 星、G2 星"></figure>
+    </div>
+
+    <div class="env rem" id="e54"><span class="env-name">注记3.10.</span> 平面图 \(G\) 是 \(k\)-面可着色的 \(\iff\) 对偶图 \(G^*\) 是 \(k\)-点可着色的．</div>
+
+    <div class="env thm" id="e55"><span class="env-name">定理3.11（五色定理）.</span> 任意简单平面图 \(G\) 是 \(5\)-面可着色的．</div>
+
+    <div class="env thm" id="e56"><span class="env-name">引理3.12.</span> 设图 \(G=(V,E)\) 是可用 \(k\) 种颜色对顶点真着色的．令 \(H\) 为 \(G\) 中颜色为 \(1\) 和 \(2\) 的顶点构成的子图．令 \(C\) 是 \(H\) 中的一个连通分支．交换 \(C\) 中点的颜色（将染颜色 \(1\) 的点染成颜色 \(2\)，将染颜色 \(2\) 的点染成颜色 \(1\)），这样得到的着色仍是 \(G\) 的真着色．
+      <figure><img class="dia-img" style="width:459px" src="dia/gt-05-f21.svg" alt="三幅图：八顶点四着色图；双色子图 H 标 C1、C2；交换 C1 颜色后的图"><figcaption style="font-size:.85rem;color:var(--muted);text-align:center;margin-top:-0.8em">\(G\)，双色子图 \(H\)，交换 \(C_1\) 中点的颜色．</figcaption></figure>
+    </div>
+
+    <div class="proof"><span class="env-name">五色定理的证明.</span> 只需要证明任意简单平面图 \(G\) 是 \(5\)-点可着色的，即 \(\chi(G)\le5\)．对 \(|V|\) 用数学归纳法．
+      <p>若 \(|V|\le5\)，则有 \(\chi(G)\le5\)．假设 \(|V|=n-1\) 时，简单平面图是 \(5\)-点可着色的．考虑 \(|V|=n>5\)．由于 \(G\) 是简单平面图，故 \(G\) 的顶点最小度 \(\le5\)．故存在 \(x\in V\) 使得 \(x\) 的度小于等于 \(5\)．令 \(H=G-x\)．</p>
+      <p>Case 1：与 \(x\) 相连顶点最多有 \(4\) 种颜色．由归纳假设，\(H\) 是 \(5\)-点可着色的，只需将 \(x\) 染成与 \(x\) 相连顶点未使用过的颜色，就可得到 \(G\) 的真着色，且颜色数 \(\le5\)．</p>
+      <p>Case 2：\(x\) 的度等于 \(5\)，且与 \(x\) 相连顶点 \(y_1,\ldots,y_5\) 有 \(5\) 种颜色．设 \(y_1,\ldots,y_5\) 按环绕 \(x\) 的次序排列，颜色分别为 \(1,2,3,4,5\)．令 \(H_{1,3}\) 是 \(H\) 中颜色为 \(1\) 和 \(3\) 的顶点构成的子图．</p>
+      <p>1° \(y_1,y_3\) 在 \(H_{1,3}\) 不同连通分支中．交换 \(y_1\) 所在 \(H_{1,3}\) 的连通分支中顶点的颜色．由引理知交换后的着色仍然为真着色，且此时 \(y_1,y_3\) 同为颜色 \(3\)，此时回到 Case 1．</p>
+      <p>2° \(y_1,y_3\) 在 \(H_{1,3}\) 同一连通分支中．则 \(H_{1,3}\) 中存在从 \(y_1\) 到 \(y_3\) 的路，并且该路上的顶点交替地染成颜色 \(1\) 和 \(3\)．记圈 \(C:x\to y_1\to v_1\to v_2\to\cdots\to v_k\to y_3\to x\)．</p>
+      <figure><img class="dia-img" style="width:310px" src="dia/gt-05-f22.svg" alt="两幅图：x 与五个彩色邻点 y1 至 y5；叠加圈 C 的 hi 路径并交换颜色"><figcaption style="font-size:.85rem;color:var(--muted);text-align:center;margin-top:-0.8em">圈 \(C\) 把 \(y_2\) 和 \(y_4\) 分开．</figcaption></figure>
+      <p>令 \(H_{2,4}\) 是 \(H\) 中颜色为 \(2\) 和 \(4\) 的顶点构成的子图．注意到要么 \(y_2\) 在圈 \(C\) 内，\(y_4,y_5\) 在圈 \(C\) 外，要么相反．故 \(y_2,y_4\) 在 \(H_{2,4}\) 不同连通分支中．交换 \(y_2\) 所在 \(H_{2,4}\) 的连通分支中顶点的颜色．由引理知交换后仍为真着色，且此时 \(y_2,y_4\) 同为颜色 \(4\)，此时又回到 Case 1．故 \(G\) 是 \(5\)-点可着色的．<span class="qed">∎</span></p>
+    </div>
+
+    <div class="proof"><span class="env-name">证明引理.</span> 反证法，假设存在 \(uv\in E\) 使 \(u,v\) 同色．
+      <ul>
+        <li>\(u\notin C,v\notin C\)．因为 \(u,v\) 的颜色未发生改变，故 \(u,v\) 同色与原着色是真着色矛盾．</li>
+        <li>\(u\in C,v\in C\)．\(u,v\) 同色说明 \(u,v\) 换色前也同色，与原着色是真着色矛盾．</li>
+        <li>\(u\in C,v\notin C\)．\(u,v\) 同色说明它们同为颜色 \(1\) 或颜色 \(2\)．不妨设同为颜色 \(1\)．故换色前 \(u\) 为颜色 \(2\)，\(v\) 为颜色 \(1\)，且 \(u,v\) 相连．说明 \(u,v\) 在连通分支 \(C\) 中，与 \(v\notin C\) 矛盾．</li>
+      </ul>
+      <span class="qed">∎</span>
+    </div>
+
+    <div class="env thm" id="e57"><span class="env-name">猜想3.13（Hadwiger, 1943）.</span> 对任意连通图 \(G\)，如果点色数 \(\chi(G)\ge p\)，那么 \(G\) 可以收缩成完全图 \(K_p\)．</div>
+
+    <div class="env rem" id="e58"><span class="env-name">注记3.14.</span> 猜想等价形式：如果连通图 \(G\) 不能收缩成完全图 \(K_p\)，那么点色数 \(\chi(G)\lt p\)．</div>
+
+    <div class="env rem" id="e59"><span class="env-name">注记3.15.</span> 逆命题不成立．存在连通图 \(G\)，可以收缩成完全图 \(K_p\)，并且点色数 \(\chi(G)\lt p\)．比如 \(G=C_4\)，收缩边 \(e\) 得 \(G'=K_3\)，\(\chi(G)=2\lt p=3\)．
+      <figure><img class="dia-img" style="width:202px" src="dia/gt-05-f23.svg" alt="两幅图：正方形带 hi 边 e；收缩后的三角形"></figure>
+    </div>
+
+    <div class="env rem" id="e60"><span class="env-name">注记3.16.</span> \(p\le6\) 时 Hadwiger 猜想成立．</div>
+
+    <div class="env thm" id="e61"><span class="env-name">定理3.17.</span> Hadwiger 猜想对 \(p=5\) 成立 \(\iff\) 每个平面图是 \(4\)-点可着色的．</div>
+    <div class="proof"><span class="env-name">证明.</span> 令 \(G\) 是平面图，则 \(G\) 不可以收缩成 \(K_5\)．由于 Hadwiger 猜想对 \(p=5\) 成立，故 \(\chi(G)\lt 5\)，即 \(\chi(G)\le4\)．反之略．<span class="qed">∎</span></div>
+
+    <div class="env thm" id="e62"><span class="env-name">定理3.18.</span> Hadwiger 猜想对 \(p\le3\) 成立．</div>
+    <div class="proof"><span class="env-name">证明.</span>
+      <ul>
+        <li>\(p=1\)，收缩所有边后，\(G\) 收缩成 \(K_1\)，故成立．</li>
+        <li>\(p=2\)，由 \(\chi(G)\ge2\) 知 \(G\) 至少有一条边，记为 \(e\)．取含 \(e\) 的生成树，收缩树中除 \(e\) 以外的边，化简后得到 \(K_2\)．</li>
+        <li>\(p=3\)，由 \(\chi(G)\ge3\) 知 \(G\) 不是二部图．由下面引理，令 \(\gamma\) 是 \(G\) 中长度最小的奇圈，则 \(\gamma\) 中不相邻的两点之间没有边，否则 \(\gamma\) 不是最短奇圈．把圈外的点沿连接它们到圈的树枝收缩到圈上，再沿圈收缩到只剩 \(3\) 个顶点，化简得到 \(K_3\)．故成立．</li>
+      </ul>
+      <span class="qed">∎</span>
+    </div>
+
+    <div class="env thm" id="e63"><span class="env-name">引理3.19.</span> 连通图 \(G\) 是二部图 \(\iff G\) 没有奇圈（长为奇数的圈）．</div>
+    <div class="proof"><span class="env-name">证明.</span> 设 \(G\) 是二部图，则 \(G\) 中每个圈形如 \(x_1\to y_1\to x_2\to y_2\to\cdots\to x_n\to y_n\to x_1\)，长度是偶数．
+      <p>反之，设 \(G=(V,E)\) 中每个圈长度都是偶数．任取一顶点 \(x\in V\)，令 \(X\) 为到 \(x\) 距离为偶数的点组成的集合，\(Y\) 为到 \(x\) 距离为奇数的点组成的集合．用反证法证明 \(G\) 为二部图且 \(X,Y\) 是一个划分．假设存在 \(a,b\in X\)，使 \(ab\in E\)．令 \(\alpha:x\to\cdots\to z\to\cdots\to a\) 和 \(\beta:x\to\cdots\to z\to\cdots\to b\) 分别为从 \(x\) 到 \(a,b\) 的最短路，其中 \(z\) 是这两条最短路经过的最后一个公共顶点．</p>
+      <figure><img class="dia-img" style="width:161px" src="dia/gt-05-f24.svg" alt="路径 x 经 z 到 a 与 b 的示意图，边 ab 以 hi 标出"></figure>
+      <p>注意到 \(|\alpha_1|=|\beta_1|\)（否则 \(\alpha\) 或 \(\beta\) 可更短），\(|\alpha_2|\equiv|\beta_2|\pmod 2\)（因为 \(a,b\in X\)，\(\alpha,\beta\) 长为偶数）．构造圈 \(z\to\cdots\to a\to b\to\cdots\to z\)，长度 \(|\alpha_2|+|\beta_2|+1\) 为奇数，矛盾．故 \(X\) 中无边．同理可证 \(Y\) 中也无边．故 \(G\) 是二部图．<span class="qed">∎</span></p>
+    </div>
 
     <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
     <nav class="chap-nav">
