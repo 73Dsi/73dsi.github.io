@@ -71,9 +71,9 @@
       <em>色数</em> \(\chi(G)\)：对 \(G\) 真着色时所需的最少颜色数．</div>
 
     <div class="env thm" id="e2"><span class="env-name">例1.2.</span> 对完全图 \(K_n\)，有 \(\chi(K_n)=n\)．对圈 \(C_n\)，有
-      \[\chi(C_n)=\begin{cases}2&n\text{ 偶，}\\3&n\text{ 奇。}\end{cases}\]
+      \[\chi(C_n)=\begin{cases}2&n\text{ 偶，}\\3&n\text{ 奇.}\end{cases}\]
       对有边的二部图 \(G\)，有 \(\chi(G)=2\)．
-      <figure><img class="dia-img" style="width:379px" src="dia/gt-05-f1.svg" alt="四幅着色图：K4 四色、C4 二色、C5 三色、K3,2 二色"></figure>
+      <figure><img class="dia-img" style="width:399px" src="dia/gt-05-f1.svg" alt="四幅着色图：K4 四色、C4 二色、C5 三色、K3,2 二色"></figure>
     </div>
 
     <div class="env thm" id="e3"><span class="env-name">例1.3.</span> <em>会议安排问题</em>：张、李、王、赵、刘、孙 6 个人分 6 组开会．
@@ -171,7 +171,86 @@
       其中 \(b_1=m-1\)，\(b_i,c_i\ge0\)．故由递推性知 \(\chi_G(k)=k^n-(b_1+1)k^{n-1}+(b_2+c_1)k^{n-2}-\cdots\)．由于 \(b_1+1=m=|E|\)，\(b_i+c_{i-1}\ge0\)，命题成立．<span class="qed">∎</span></div>
 
     <h3 id="s2">2. 边着色及其应用</h3>
-    <p class="hint">待更新．</p>
+    <div class="env def" id="e24"><span class="env-name">定义2.1.</span> \(G=(V,E)\)．<em>边着色</em>：对每条边指定一种颜色．<br>
+    <em>真着色</em>：相邻的边有不同颜色的边着色．<br>
+    <em>边色数</em> \(\chi'(G)\)：对 \(G\) 真边着色时所需的最少颜色数．</div>
+    <div class="env thm" id="e25"><span class="env-name">例2.2.</span> 下面两图均有 \(\chi'(G)=3\)．
+      <figure><img class="dia-img" style="width:229px" src="dia/gt-05-f8.svg" alt="左：K4 的一种三边着色；右：三角形的三边着色"></figure></div>
+    <div class="env thm" id="e26"><span class="env-name">定理2.3.</span> \(\chi'(G)\ge\Delta(G)\)．</div>
+    <div class="proof"><span class="env-name">证明.</span> 设 \(u\in V\) 满足 \(d(u)=\Delta(G)\)．对与 \(u\) 相连的边染色，至少需要 \(\Delta(G)\) 种颜色，故 \(\chi'(G)\ge\Delta(G)\)．<span class="qed">∎</span></div>
+    <div class="env thm" id="e27"><span class="env-name">定理2.4.</span> 若 \(G\) 是完全二部图 \(K_{m,n}\)，则 \(\chi'(G)=\Delta(G)=\max\{m,n\}\)．</div>
+    <div class="proof"><span class="env-name">证明.</span> 不妨设 \(m\ge n\)．设颜色集为 \(\{0,1,\ldots,m-1\}\)，\(\forall 1\le i\le m,\ 1\le j\le n\)，将边 \(x_iy_j\) 染颜色 \(i+j\pmod m\)．注意到：<br>
+    \(x_iy_1,x_iy_2,\ldots,x_iy_n\) 的颜色分别为 \(i+1,i+2,\ldots,i+n\pmod m\)．由于它们是 \(n\) 个连续整数且 \(n\le m\)，故模 \(m\) 两两不同．<br>
+    \(x_1y_j,x_2y_j,\ldots,x_my_j\) 的颜色分别为 \(j+1,j+2,\ldots,j+m\pmod m\)．由于它们是 \(m\) 个连续整数，故模 \(m\) 两两不同．<br>
+    故此着色为真着色．<span class="qed">∎</span></div>
+    <div class="env thm" id="e28"><span class="env-name">定理2.5.</span> 若 \(G\) 是二部图，则 \(\chi'(G)=\Delta(G)\)．</div>
+    <div class="proof"><span class="env-name">证明.</span> 略。<span class="qed">∎</span></div>
+    <div class="env thm" id="e29"><span class="env-name">定理2.6（Vizing, 1964）.</span> 若 \(G\) 是简单图，则 \(\chi'(G)=\Delta(G)\) 或 \(\Delta(G)+1\)．</div>
+    <div class="proof"><span class="env-name">证明.</span> 略。<span class="qed">∎</span></div>
+    <div class="env rem" id="e30"><span class="env-name">注记2.7.</span> 满足 \(\chi'(G)=\Delta(G)\) 的图称为<em>第一类边色图</em>．例如二部图、\(C_4\)、\(K_4\)．<br>
+    满足 \(\chi'(G)=\Delta(G)+1\) 的图称为<em>第二类边色图</em>，例如 \(K_{2n+1}\)，\(C_{2n+1}\)．
+      <figure><img class="dia-img" style="width:366px" src="dia/gt-05-f9.svg" alt="四幅图：C4 的二边着色、K3 的三边着色、K5 的五边着色、C5 的三边着色"></figure></div>
+    <div class="env def" id="e31"><span class="env-name">定义2.8.</span> \(G=(V,E)\)，\(M\subseteq E\)．\(M\) 是一个<em>匹配</em>：\(M\) 中任意两边不相邻．</div>
+    <div class="env rem" id="e32"><span class="env-name">注记2.9.</span> \(M_1=\{v_1v_3,v_2v_4\}\) 是下图的一个匹配．
+      <figure><img class="dia-img" style="width:114px" src="dia/gt-05-f10.svg" alt="六顶点图，匹配 v1v3 与 v2v4 以青色加粗标出"></figure></div>
+    <div class="env rem" id="e33"><span class="env-name">注记2.10.</span> 边着色就是将边集划分成不相交的匹配集．</div>
+    <div class="env thm" id="e34"><span class="env-name">例2.11.</span> 在左图中，\(\chi'(G)=3\)，\(M_{\text{蓝}}=\{v_1v_2,v_3v_4\}\)，\(M_{\text{红}}=\{v_1v_4,v_2v_3\}\)，\(M_{\text{黑}}=\{v_1v_3,v_2v_4\}\)．<br>
+    在右图中，\(\chi'(G)=4\)，\(M_{\text{蓝}}=\{v_2v_6,v_1v_4\}\)，\(M_{\text{红}}=\{v_2v_4,v_1v_3\}\)，\(M_{\text{黑}}=\{v_1v_2,v_4v_5\}\)，\(M_{\text{黄}}=\{v_2v_3\}\)．
+      <figure><img class="dia-img" style="width:294px" src="dia/gt-05-f11.svg" alt="左：K4 的三边着色；右：六顶点图按四个匹配划分的四边着色"></figure></div>
+    <div class="env thm" id="e35"><span class="env-name">例2.12.</span> 应用：<em>老师排课问题</em>．数学老师 \(x_1\)：班级 1、班级 3．语文老师 \(x_2\)：班级 1、班级 2、班级 4．英语老师 \(x_3\)：班级 3、班级 4．<br>
+    问：为了没有冲突，最少要安排几个不同的时间段？<br>
+    构造二部图 \(G\)．\(x_i\) 代表老师，\(y_j\) 代表班级．\(x_i,y_j\) 相连，若老师 \(x_i\) 需要给班级 \(y_j\) 上课．
+      <figure><img class="dia-img" style="width:411px" src="dia/gt-05-f12.svg" alt="左：老师与班级的二部图；右：它的一种三边着色"></figure>
+    对边进行真着色．
+    <ol>
+      <li>找出包含边尽可能多的匹配 \(M_1=\{x_1y_1,x_2y_2,x_3y_3\}\)．</li>
+      <li>把 \(M_1\) 从原图中去掉，在剩下的图中找出包含边尽可能多的匹配 \(M_2=\{x_1y_3,x_2y_1,x_3y_4\}\)．</li>
+      <li>再把 \(M_2\) 去掉，在剩下的图中找出匹配 \(M_3=\{x_2y_4\}\)．</li>
+    </ol>
+      <figure><img class="dia-img" style="width:411px" src="dia/gt-05-f13.svg" alt="左：锈色的匹配 M2 与剩余的边；右：只含单边 2/y4 的图"></figure>
+    又由 \(\chi'(G)\ge\Delta(G)=3\) 可知，最少要安排 \(3\) 个不同的时间段：
+    <table style="border-collapse:collapse;margin:0.8em auto;text-align:left">
+      <tr><td style="padding:2px 10px;border:1px solid currentColor"></td><td style="padding:2px 10px;border:1px solid currentColor">时间段 1（\(M_1\)）</td><td style="padding:2px 10px;border:1px solid currentColor">时间段 2（\(M_2\)）</td><td style="padding:2px 10px;border:1px solid currentColor">时间段 3（\(M_3\)）</td></tr>
+      <tr><td style="padding:2px 10px;border:1px solid currentColor">数学老师</td><td style="padding:2px 10px;border:1px solid currentColor">班级 1</td><td style="padding:2px 10px;border:1px solid currentColor">班级 3</td><td style="padding:2px 10px;border:1px solid currentColor"></td></tr>
+      <tr><td style="padding:2px 10px;border:1px solid currentColor">语文老师</td><td style="padding:2px 10px;border:1px solid currentColor">班级 2</td><td style="padding:2px 10px;border:1px solid currentColor">班级 1</td><td style="padding:2px 10px;border:1px solid currentColor">班级 4</td></tr>
+      <tr><td style="padding:2px 10px;border:1px solid currentColor">英语老师</td><td style="padding:2px 10px;border:1px solid currentColor">班级 3</td><td style="padding:2px 10px;border:1px solid currentColor">班级 4</td><td style="padding:2px 10px;border:1px solid currentColor"></td></tr>
+    </table></div>
+    <div class="env rem" id="e36"><span class="env-name">注记2.13.</span> Ramsey 理论的问题背景：\(6\) 个人中一定有 \(3\) 个人互相认识，或者有 \(3\) 个人互相不认识．<br>
+    构造图 \(G=K_6\)（六阶完全图）：有 \(6\) 个顶点，每个人对应 \(1\) 个顶点．两个人如果认识，则将他们之间的边染红色．如果不认识，则将他们之间的边染蓝色．</div>
+    <div class="env thm" id="e37"><span class="env-name">定理2.14（Ramsey）.</span> 图 \(G\) 中一定存在红色三角形（红色 \(K_3\)）或者蓝色三角形（蓝色 \(K_3\)）．</div>
+    <div class="proof"><span class="env-name">证明.</span> 从 \(G\) 中任取一个顶点，记为 \(P\)．顶点 \(P\) 有 \(5\) 条边，其中一定有 \(3\) 条边是红色，或者有 \(3\) 条边是蓝色（鸽巢原理）．不妨设 \(5\) 条边中有 \(3\) 条边是红色，将它们连接的点记为 \(a,b,c\)．<br>
+    下面考虑 \(a,b,c\) 之间的边染色情况．如果 \(a,b,c\) 之间的边都是蓝色，则 \(G\) 中有蓝色三角形．如果 \(a,b,c\) 之间至少有一条红边，不妨设是 \(ab\)，则 \(G\) 中有红色三角形 \(Pab\)．
+      <figure><img class="dia-img" style="width:423px" src="dia/gt-05-f14.svg" alt="四种染色情形：P 的边与 abc 的边取红蓝两色的所有组合"></figure>
+    综上，图 \(G\) 中一定存在红色 \(K_3\) 或者蓝色 \(K_3\)．<span class="qed">∎</span></div>
+    <div class="env thm" id="e38"><span class="env-name">定理2.15（Ramsey, 一般形式）.</span> 对任意整数 \(m\ge2,n\ge2\)，都存在整数 \(p\)，使得无论怎么对 \(K_p\) 的边染红、蓝色，一定存在红色 \(K_m\) 或者蓝色 \(K_n\)．</div>
+    <div class="env rem" id="e39"><span class="env-name">注记2.16.</span> 将使得上述定理成立的最小整数 \(p\) 定义为 <em>Ramsey 数</em> \(r(m,n)\)．例：\(r(3,3)=6\)．\(p=6\) 时，Ramsey 定理成立．\(p=5\) 时，存在染色使得既没有红色 \(K_3\)，又没有蓝色 \(K_3\)．
+      <figure><img class="dia-img" style="width:89px" src="dia/gt-05-f15.svg" alt="K5 的一种红蓝染色，既无红三角形也无蓝三角形"></figure></div>
+    <div class="env rem" id="e40"><span class="env-name">注记2.17.</span> \(r(2,n)=n\)．将 \(K_n\) 的边染红色或蓝色．要么至少有一条边是红色（此时存在红色 \(K_2\)），要么所有边都是蓝色（此时存在蓝色 \(K_n\)）．故 \(r(2,n)\le n\)．将 \(K_{n-1}\) 的边都染蓝色，此时既没有红色 \(K_2\)，又没有蓝色 \(K_n\)，故 \(r(2,n)>n-1\)．同理 \(r(m,2)=m\)．</div>
+    <div class="proof"><span class="env-name">Ramsey 定理的证明.</span> 只需证明 \(r(m,n)\) 存在．对 \(m,n\) 用数学归纳法．首先 \(r(2,n)=n\)，\(r(m,2)=m\)．假设 \(r(m-1,n)\) 和 \(r(m,n-1)\) 存在．令 \(p=r(m-1,n)+r(m,n-1)\)，下面证明：对 \(K_p\) 的边染红、蓝色，一定存在红色 \(K_m\) 或者蓝色 \(K_n\)．<br>
+    任取 \(x\in V(K_p)\)．令 \(R_x\) 为所有和 \(x\) 连红边的顶点，\(B_x\) 为所有和 \(x\) 连蓝边的顶点．则 \(|R_x|+|B_x|=p-1\)，故一定有 \(|R_x|\ge r(m-1,n)\) 或 \(|B_x|\ge r(m,n-1)\)，否则两者之和 \(\le p-2\)．<br>
+    若 \(|R_x|\ge r(m-1,n)\)．令 \(q=|R_x|\)，考虑由 \(R_x\) 构成的 \(K_q\)．由归纳假设，\(R_x\) 中一定存在红色 \(K_{m-1}\) 或蓝色 \(K_n\)．如果存在红色 \(K_{m-1}\)，则该红色 \(K_{m-1}\) 与 \(x\) 一起构成 \(K_p\) 中的红色 \(K_m\)．如果存在蓝色 \(K_n\)，则该蓝色 \(K_n\) 也是 \(K_p\) 中的蓝色 \(K_n\)．<br>
+    若 \(|B_x|\ge r(m,n-1)\)，与上一情况同理．<span class="qed">∎</span></div>
+    <div class="env rem" id="e41"><span class="env-name">注记2.18.</span> 上述证明的推论
+    \[r(m,n)\le r(m-1,n)+r(m,n-1).\qquad(\ast)\]</div>
+    <div class="env rem" id="e42"><span class="env-name">注记2.19.</span>
+    \[r(m,n)\le\binom{m+n-2}{m-1}=\binom{m+n-2}{n-1}.\qquad(\triangle)\]</div>
+    <div class="proof"><span class="env-name">证明.</span> 对 \(m+n\) 用数学归纳法．\(m+n=4\) 时 \(m=n=2\)，\(r(2,2)=2=\binom21\)．假设 \((\triangle)\) 对所有满足 \(4\le m+n\lt a+b\) 的 \(m,n\) 成立．由 \((\ast)\) 可得（\(a,b\ge3\)）
+    \[r(a,b)\le r(a-1,b)+r(a,b-1)\le\binom{a+b-3}{a-2}+\binom{a+b-3}{a-1}=\binom{a+b-2}{a-1}.\]
+    使用了 \(\binom nk=\binom{n-1}k+\binom{n-1}{k-1}\)．<span class="qed">∎</span></div>
+    <div class="env rem" id="e43"><span class="env-name">注记2.20.</span> \(r(m,n)\) 目前只对较小的 \(m,n\) 是已知的，如
+    \[\begin{array}{lll}r(3,3)=6&r(3,4)=9&r(3,5)=14\\r(3,6)=18&r(3,7)=23&r(3,8)=28\\r(3,9)=36&r(4,4)=18&\end{array}\]
+    \(r(3,10)\) 仍未知：\(40\le r(3,10)\le41\)．J. H. Kim 给出
+    \[C_1\frac{n^2}{\ln n}\le r(3,n)\le C_2\frac{n^2}{\ln n}.\]
+    Shearer 给出上界常数至多为 1，Hefty–Horn–King–Pfender 给出下界常数至少为 \(1/2\)．</div>
+    <div class="env rem" id="e44"><span class="env-name">注记2.21.</span> \(m=n\) 时，\((\triangle)\) 给出上界 \(r(n,n)\le\binom{2n-2}{n-1}\)．
+    具体界如下表：
+    <table style="border-collapse:collapse;margin:0.8em auto;text-align:left">
+      <tr><td style="padding:2px 10px;border:none">Andrew Thomason</td><td style="padding:2px 10px;border:none">\(r(n,n)\le\frac{\binom{2n-2}{n-1}}{\sqrt{n-1}}\)</td></tr>
+      <tr><td style="padding:2px 10px;border:none">1935, Erdős–Szekeres</td><td style="padding:2px 10px;border:none">\(2^{n/2}\le r(n,n)\le 4^n\)</td></tr>
+      <tr><td style="padding:2px 10px;border:none">2023, Sah</td><td style="padding:2px 10px;border:none">\(r(n,n)\le4^{n-c(\log n)^2}\)</td></tr>
+      <tr><td style="padding:2px 10px;border:none">2023.3, Campos 等</td><td style="padding:2px 10px;border:none">\(r(n,n)\le(4-\varepsilon)^n,\quad\varepsilon=2^{-7}\)</td></tr>
+      <tr><td style="padding:2px 10px;border:none">2026.12.30, AI 辅助预印本</td><td style="padding:2px 10px;border:none">\(r(n,n)\le2.96777^n\)</td></tr>
+    </table></div>
 
     <h3 id="s3">3. 面着色及其应用</h3>
     <p class="hint">待更新．</p>
@@ -179,6 +258,7 @@
     <!-- ========== 改这里：上/下一章链接（增删章节时，两侧页面的链接都要同步改） ========== -->
     <nav class="chap-nav">
       <a class="prev" href="gt-04.html">← 上一章：第四章 平面图</a>
+      <a class="next" href="gt-06.html">下一章：第六章 最大流最小割 →</a>
     </nav>
     <!-- ========== 改这里结束 ========== -->
 </article>

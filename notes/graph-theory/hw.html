@@ -58,6 +58,7 @@
   <ol>    <li><a href="#s1">1. 第一次作业</a></li>
     <li><a href="#s2">2. 第二次作业</a></li>
     <li><a href="#s3">3. 第三次作业</a></li>
+    <li><a href="#s4">4. 2025 秋期末</a></li>
   </ol>
 </nav>
 
@@ -153,6 +154,78 @@
           </li>
           <li>验证上一问构造出来的是最大流，即找一个 \((s,t)\)-割，使其容量等于该最大流的流量。</li>
         </ol></li>
+    </ol>
+
+    <h3 id="s4">4. 2025 秋期末</h3>
+
+    <ol class="prob">
+      <li><span class="lab">1.</span>简述题（每小题 6 分，共 30 分）
+        <ol class="cparen">
+          <li>简述迹的定义。</li>
+          <li>简述欧拉图的定义。</li>
+          <li>简述树的定义。</li>
+          <li>简述 Brooks 定理。</li>
+          <li>简述平面图的欧拉公式。</li>
+        </ol></li>
+      <li><span class="lab">2.</span>（10 分）设下面的带权图是图 \(G\)。
+        <ol class="cparen">
+          <li>简述 Prim 算法或者 Kruskal 算法。</li>
+          <li>用 Prim 算法或者 Kruskal 算法给出图 \(G\) 的最小生成树。</li>
+          <li>求图 \(G\) 最小生成树的边的总权值。</li>
+          <li>假设一名邮递员从图 \(G\) 上某一点出发，经过每条边至少一次，再回到出发点．经过边的总权值最小的路称为最优邮路．求最优邮路的边的总权值．</li>
+        </ol>
+        <figure><img class="dia-img" style="width:245px" src="dia/hw-f7.svg" alt="七顶点带权图 A 至 G，边权见卷面"></figure>
+      </li>
+      <li><span class="lab">3.</span>（10 分）
+        <ol class="cparen">
+          <li>设一个 RNA 链的 G-片段和 U,C-片段如下：G-片段：G，UCG，G，G，UUC；U,C-片段：GGGU，U，GU，C，C．请重建原 RNA 链，或说明实验数据错误．</li>
+          <li>设一个 RNA 链的 G-片段和 U,C-片段如下：G-片段：UCACG，AA，CCG，AAAG，G；U,C-片段：C，GGU，GAAAGAA，C，AC，C．请重建原 RNA 链，或说明实验数据错误．</li>
+        </ol></li>
+      <li><span class="lab">4.</span>（10 分）
+        <ol class="cparen">
+          <li>简述什么是着色多项式。</li>
+          <li>简述着色多项式的递推公式。</li>
+          <li>现在用 \(k\) 种不同的颜色对下图的顶点进行真着色，共有多少种不同的着色方式？</li>
+        </ol>
+        <figure><img class="dia-img" style="width:80px" src="dia/hw-f8.svg" alt="五顶点图：左侧竖边、底边、右侧竖边及经中间顶点的斜对角线"></figure>
+      </li>
+      <li><span class="lab">5.</span>（10 分）10 个学生学习的课程情况如下：
+        <table style="border-collapse:collapse;margin:0.8em auto;text-align:left">
+          <tr><td style="padding:2px 10px;border:1px solid currentColor">Anna</td><td style="padding:2px 10px;border:1px solid currentColor">数学，英语，计算机</td><td style="padding:2px 10px;border:1px solid currentColor">Ben</td><td style="padding:2px 10px;border:1px solid currentColor">数学，物理，经济</td></tr>
+          <tr><td style="padding:2px 10px;border:1px solid currentColor">Cindy</td><td style="padding:2px 10px;border:1px solid currentColor">统计，经济，英语</td><td style="padding:2px 10px;border:1px solid currentColor">Dan</td><td style="padding:2px 10px;border:1px solid currentColor">化学，物理，数学</td></tr>
+          <tr><td style="padding:2px 10px;border:1px solid currentColor">Eva</td><td style="padding:2px 10px;border:1px solid currentColor">英语，计算机</td><td style="padding:2px 10px;border:1px solid currentColor">Fred</td><td style="padding:2px 10px;border:1px solid currentColor">化学，统计</td></tr>
+          <tr><td style="padding:2px 10px;border:1px solid currentColor">Grace</td><td style="padding:2px 10px;border:1px solid currentColor">数学，经济</td><td style="padding:2px 10px;border:1px solid currentColor">Hank</td><td style="padding:2px 10px;border:1px solid currentColor">统计，英语</td></tr>
+          <tr><td style="padding:2px 10px;border:1px solid currentColor">Iris</td><td style="padding:2px 10px;border:1px solid currentColor">物理，计算机，统计</td><td style="padding:2px 10px;border:1px solid currentColor">John</td><td style="padding:2px 10px;border:1px solid currentColor">计算机，数学，统计</td></tr>
+        </table>
+        <ol class="cparen">
+          <li>为了没有冲突，请问最少需要安排几个不同的考试时间段？</li>
+          <li>写出对应的时间安排表．</li>
+        </ol></li>
+      <li><span class="lab">6.</span>（10 分）
+        <ol class="cparen">
+          <li>简述最大流最小割定理。</li>
+          <li>构造下面有向带权图的最大 \((S,T)\)-流。</li>
+          <li>求出最大流的总流量。</li>
+          <li>验证上一问构造出来的是最大流，即找一个 \((S,T)\)-割，使其容积等于该最大流的流量。</li>
+        </ol>
+        <figure><img class="dia-img" style="width:215px" src="dia/hw-f9.svg" alt="六顶点有向带权流网络：S、A、C、T 上排，B、D 下排，容量见卷面"></figure>
+      </li>
+      <li><span class="lab">7.</span>（10 分）
+        <ol class="cparen">
+          <li>给出一个判断一个图是平面图的必要条件。</li>
+          <li>证明完全二部图 \(k_{3,4}\) 不是平面图。</li>
+          <li>判断下面的图是否是平面图，并给出证明。</li>
+        </ol>
+        <figure><img class="dia-img" style="width:189px" src="dia/hw-f10.svg" alt="八顶点平面图待判断题：顶点 A 至 H"></figure>
+      </li>
+      <li><span class="lab">8.</span>（10 分）
+        <ol class="cparen">
+          <li>简述 Dijkstra 算法或者 Dijkstra 改良版算法。</li>
+          <li>求下面带权图从顶点 \(A\) 到顶点 \(E\) 的最短路。</li>
+          <li>求出最短路的长度。</li>
+        </ol>
+        <figure><img class="dia-img" style="width:266px" src="dia/hw-f11.svg" alt="十一顶点带权图 A 至 K，边权见卷面"></figure>
+      </li>
     </ol>
 </article>
 </main>
